@@ -37,6 +37,31 @@ app = FastAPI()
 async def health():
     return {"status": "ok", "service": "trendcord"}
 
+# --- Basit Prometheus-uyumlu metrikler ---
+_request_count = {"total": 0}
+
+
+@app.middleware("http")
+async def _metrics_counter(request: Request, call_next):
+    _request_count["total"] += 1
+    return await call_next(request)
+
+
+@app.get("/metrics")
+async def metrics():
+    import os
+    db_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "trendyol_tracker.sqlite")
+    db_size = os.path.getsize(db_path) if os.path.exists(db_path) else 0
+    lines = [
+        "# HELP trendcord_http_requests_total Total HTTP requests",
+        "# TYPE trendcord_http_requests_total counter",
+        f"trendcord_http_requests_total {_request_count['total']}",
+        "# HELP trendcord_db_size_bytes SQLite DB size in bytes",
+        "# TYPE trendcord_db_size_bytes gauge",
+        f"trendcord_db_size_bytes {db_size}",
+    ]
+    return Response("\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
+
 # Mobil API router + rate limit middleware (sadece /api/* yollari)
 app.include_router(mobile_router)
 app.add_middleware(RateLimitMiddleware)
