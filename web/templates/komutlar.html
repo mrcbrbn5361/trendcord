@@ -67,28 +67,5 @@
     </div>
 </section>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var detail = document.getElementById('cmd-detail');
-    var nameEl = document.getElementById('cmd-detail-name');
-    var descEl = document.getElementById('cmd-detail-desc');
-    var closeBtn = document.getElementById('cmd-detail-close');
-    if (!detail || !nameEl || !descEl) return;
 
-    document.querySelectorAll('.cmd-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            var name = chip.getAttribute('data-name') || '';
-            var desc = chip.getAttribute('data-desc') || 'Bu komut için açıklama mevcut değil.';
-            nameEl.textContent = '/' + name;
-            descEl.textContent = desc;
-            detail.classList.remove('hidden');
-            detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-    });
-
-    if (closeBtn) closeBtn.addEventListener('click', function () {
-        detail.classList.add('hidden');
-    });
-});
-</script>
 {% endblock %}
