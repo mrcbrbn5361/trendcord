@@ -192,23 +192,45 @@ class Database:
             logger.error(f"[DB ERROR] add_product: {e}")
             return False
 
-    def get_all_products(self, guild_id=None, user_id=None):
+    def get_all_products(self, guild_id=None, user_id=None, limit=None, offset=0):
         try:
             q = "SELECT * FROM products"
             params = []
-            if guild_id: 
+            if guild_id:
                 q += " WHERE guild_id = ?"
                 params.append(str(guild_id))
-            elif user_id: 
+            elif user_id:
                 q += " WHERE user_id = ?"
                 params.append(str(user_id))
-            
+
+            q += " ORDER BY last_checked DESC"
+            if limit is not None:
+                q += " LIMIT ? OFFSET ?"
+                params.extend([int(limit), int(offset)])
+
             self.cursor.execute(q, params)
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
             logger.error(f"[DB ERROR] get_all_products: {e}")
             return []
+
+    def count_products(self, guild_id=None, user_id=None):
+        try:
+            q = "SELECT COUNT(*) FROM products"
+            params = []
+            if guild_id:
+                q += " WHERE guild_id = ?"
+                params.append(str(guild_id))
+            elif user_id:
+                q += " WHERE user_id = ?"
+                params.append(str(user_id))
+            self.cursor.execute(q, params)
+            row = self.cursor.fetchone()
+            return int(row[0]) if row else 0
+        except Exception as e:
+            logger.error(f"[DB ERROR] count_products: {e}")
+            return 0
 
     def update_product_price(self, pid, price, original_price=None, basket_price=None, discount_pct=None, campaign_name=None, campaign_type=None, campaign_end=None):
         try:
