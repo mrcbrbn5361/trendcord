@@ -1,27 +1,70 @@
 {% extends "layout.html" %}
-{% block title %}Favoriler - Trendcord{% endblock %}
+{% block title %}Favorilerim - Trendcord{% endblock %}
+{% block description %}Trendyol ürünlerini favorilerinize ekleyin, fiyat değişimlerini kolayca takip edin.{% endblock %}
+
 {% block content %}
 <section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
     <div class="max-w-container-max mx-auto">
-        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">❤️ Favori Ürünlerim</h1>
+        <!-- Header -->
+        <div class="text-center mb-12 md:mb-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">
+                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg>
+                FAVORİ ÜRÜNLERİM
+            </div>
+            <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Favorilerim</h1>
+            <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Takip ettiğiniz ürünleri buradan hızlıca görüntüleyin ve fiyat değişimlerini kaçırmayın.</p>
+        </div>
+
         {% if favorites %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
             {% for f in favorites %}
-            <div class="glass-panel p-4 rounded-lg">
-                <h3 class="font-label-bold text-on-surface text-sm mb-2">{{ f.name or 'Ürün' }}</h3>
-                <p class="text-on-surface-variant text-xs mb-2">Fiyat: <b>{{ f.current_price }} TL</b></p>
-                <div class="flex gap-2">
-                    <a href="/product/{{ f.product_id }}" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-label-bold">Detay</a>
+            <div class="glass-card rounded-2xl p-4 md:p-5 group flex flex-col gap-4">
+                <a href="/product/{{ f.product_id }}" class="block relative w-full aspect-square rounded-xl overflow-hidden border border-border-glass bg-surface-container-low">
+                    {% if f.image_url %}
+                    <img src="{{ f.image_url }}" alt="{{ f.name }}" width="400" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-fallback="product">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-on-surface-variant">
+                        <svg class="icon text-5xl" aria-hidden="true" focusable="false"><use href="#i-shopping_bag"/></svg>
+                    </div>
+                    {% endif %}
+                    {% if f.current_price and f.current_price > 0 %}
+                    <span class="absolute bottom-2 left-2 px-3 py-1 rounded-full bg-primary text-on-primary font-label-bold text-xs shadow-lg">
+                        {{ "{:,.0f}".format(f.current_price) }} TL
+                    </span>
+                    {% endif %}
+                </a>
+                <div class="flex-1 min-w-0">
+                    <a href="/product/{{ f.product_id }}" class="block hover:text-primary transition-colors">
+                        <h3 class="font-label-bold text-on-surface text-sm md:text-base truncate">{{ f.name or 'Ürün' }}</h3>
+                    </a>
+                    <p class="text-on-surface-variant font-body-md text-[13px] mt-1 font-mono truncate">ID: {{ f.product_id }}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="/product/{{ f.product_id }}" class="flex-1 text-center px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs hover:opacity-90 active:scale-95 transition-all">
+                        Detay
+                    </a>
                     <form action="/favorite/delete/{{ f.product_id }}" method="POST" class="contents">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
-                        <button type="submit" class="px-3 py-1 rounded-full border border-error text-error text-xs font-label-bold">Kaldır</button>
+                        <button type="submit" aria-label="Favorilerden çıkar" class="w-10 h-10 rounded-full bg-error/10 text-error flex items-center justify-center hover:bg-error/20 active:scale-95 transition-all">
+                            <svg class="icon text-lg" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
+                        </button>
                     </form>
                 </div>
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-on-surface-variant">Henüz favori ürününüz yok.</p>
+        <div class="flex flex-col items-center justify-center py-16 md:py-24 glass-panel rounded-lg border-dashed border-border-glass">
+            <div class="w-32 h-32 md:w-48 md:h-48 relative mb-6">
+                <div class="absolute inset-0 bg-primary/20 blur-[60px] rounded-full"></div>
+                <svg class="icon text-primary text-[60px] md:text-[80px] relative z-10" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg>
+            </div>
+            <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-2">Henüz favori ürününüz yok</h3>
+            <p class="text-on-surface-variant font-body-md text-[13px] md:text-body-md max-w-md text-center mb-6 px-4">Discord'da <code class="px-1.5 py-0.5 rounded bg-primary/10 text-primary">/favori &lt;ürün-id&gt;</code> komutu ile ürünleri favorilerinize ekleyebilirsiniz.</p>
+            <a href="/dashboard" class="px-8 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs md:text-label-bold orange-glow hover:scale-[1.03] active:scale-95 transition-transform">
+                Ürünlerime Git
+            </a>
+        </div>
         {% endif %}
     </div>
 </section>

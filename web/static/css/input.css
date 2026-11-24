@@ -30,8 +30,8 @@
     --color-surface-variant-rgb: 245 245 245;
     --color-on-surface: #333333;
     --color-on-surface-rgb: 51 51 51;
-    --color-on-surface-variant: #4A4A4A;
-    --color-on-surface-variant-rgb: 74 74 74;
+    --color-on-surface-variant: #3A3A3A;
+    --color-on-surface-variant-rgb: 58 58 58;
     /* Marka turuncu, WCAG AA metin-guvenli tonda (#B0410C = 5.82:1 beyaz uzerinde).
        Canli turuncu yalnizca dekoratif buyuk yuzeyler icin `--color-primary-vivid`. */
     --color-primary: #B0410C;
