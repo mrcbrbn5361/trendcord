@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import json
 import hmac
 import base64
@@ -1545,6 +1546,36 @@ async def admin_logs(request: Request):
         "activities": recent_activity, "get_guild_name": get_guild_name
     })
     return templates.TemplateResponse("admin_logs.html", ctx)
+
+@app.get("/admin/backup")
+async def admin_backup(request: Request):
+    redirect = await owner_redirect(request)
+    if redirect:
+        return redirect
+    import os, shutil
+    from fastapi.responses import FileResponse
+    db_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "trendyol_tracker.sqlite")
+    backup_path = os.path.join(os.path.dirname(db_path), "backup_download.sqlite")
+    # simple copy (WAL checkpoint best-effort)
+    try:
+        if db_instance:
+            db_instance.conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+    except Exception:
+        pass
+    shutil.copy2(db_path, backup_path)
+    return FileResponse(backup_path, filename="trendcord_backup.sqlite")
+
+
+@app.post("/admin/cleanup")
+async def admin_cleanup(request: Request):
+    redirect = await owner_redirect(request)
+    if redirect:
+        return redirect
+    if db_instance:
+        stale = db_instance.get_stale_products(minutes=45, limit=1000)
+        db_instance.mark_products_stale([p["product_id"] for p in stale])
+    return RedirectResponse("/admin/products", status_code=303)
+
 
 @app.get("/admin/system")
 async def admin_system(request: Request):
