@@ -32,6 +32,11 @@ mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 app = FastAPI()
 
+# --- Health / readiness endpoint (monitoring, load balancers, uptime checks) ---
+@app.get("/health")
+async def health():
+    return {"status": "ok", "service": "trendcord"}
+
 # Mobil API router + rate limit middleware (sadece /api/* yollari)
 app.include_router(mobile_router)
 app.add_middleware(RateLimitMiddleware)

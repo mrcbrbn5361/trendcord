@@ -27,22 +27,12 @@ warnings.filterwarnings(
 # .env yükle
 dotenv.load_dotenv()
 
-# Log rotation ayarları (5MB max, 3 yedek dosya)
+# Merkezi loglama (logs/trendcord.log + console, 10MB x5 rotation)
 LOG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logs')
 os.makedirs(LOG_DIR, exist_ok=True)
 
-file_handler = logging.handlers.RotatingFileHandler(
-    os.path.join(LOG_DIR, 'bot.log'),
-    maxBytes=5*1024*1024,
-    backupCount=3,
-    encoding='utf-8'
-)
-file_handler.setFormatter(logging.Formatter("[%(levelname)s] %(name)s: %(message)s"))
-
-console_handler = logging.StreamHandler()
-console_handler.setFormatter(logging.Formatter("[%(levelname)s] %(name)s: %(message)s"))
-
-logging.basicConfig(level=logging.INFO, handlers=[file_handler, console_handler])
+from logging_setup import setup_logging
+setup_logging(log_dir=LOG_DIR, level=logging.INFO)
 logger = logging.getLogger("Trendcord")
 
 # Windows asyncio tasima gurultusu: uzaktan kapalanan soketler icin
@@ -51,6 +41,14 @@ logger = logging.getLogger("Trendcord")
 logging.getLogger("asyncio").setLevel(logging.CRITICAL)
 
 TOKEN = os.getenv('DISCORD_TOKEN')
+if not TOKEN:
+    logger.critical("DISCORD_TOKEN is required; aborting startup.")
+    sys.exit(1)
+
+SECRET_KEY = os.getenv('SECRET_KEY', '')
+if not SECRET_KEY or SECRET_KEY in ('generate_a_random_secret_key_here', 'change-this-in-production'):
+    logger.critical("SECRET_KEY must be set to a strong random value; aborting startup.")
+    sys.exit(1)
 PREFIX = os.getenv('COMMAND_PREFIX', '!')
 
 # Termux Wake Lock

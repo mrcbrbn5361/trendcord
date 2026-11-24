@@ -4,6 +4,9 @@ import os
 import threading
 from datetime import datetime
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 class Database:
     def __init__(self, db_name=None):
@@ -186,7 +189,7 @@ class Database:
             self.conn.commit()
             return True
         except Exception as e:
-            print(f"[DB ERROR] add_product: {e}")
+            logger.error(f"[DB ERROR] add_product: {e}")
             return False
 
     def get_all_products(self, guild_id=None, user_id=None):
@@ -204,7 +207,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_all_products: {e}")
+            logger.error(f"[DB ERROR] get_all_products: {e}")
             return []
 
     def update_product_price(self, pid, price, original_price=None, basket_price=None, discount_pct=None, campaign_name=None, campaign_type=None, campaign_end=None):
@@ -239,7 +242,7 @@ class Database:
             self.conn.commit()
             return True
         except Exception as e:
-            print(f"[DB ERROR] update_price: {e}")
+            logger.error(f"[DB ERROR] update_price: {e}")
             return False
 
     def get_stale_products(self, older_than_minutes=45, limit=50):
@@ -254,7 +257,7 @@ class Database:
             cols = [d[0] for d in self.cursor.description]
             return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_stale_products: {e}")
+            logger.error(f"[DB ERROR] get_stale_products: {e}")
             return []
 
     def count_stale_products(self, older_than_minutes=45) -> int:
@@ -266,7 +269,7 @@ class Database:
                 "OR last_checked < ?", (cutoff.isoformat(),))
             return self.cursor.fetchone()[0] or 0
         except Exception as e:
-            print(f"[DB ERROR] count_stale_products: {e}")
+            logger.error(f"[DB ERROR] count_stale_products: {e}")
             return 0
 
     def mark_products_stale(self, guild_id=None) -> int:
@@ -278,7 +281,7 @@ class Database:
             self.conn.commit()
             return n
         except Exception as e:
-            print(f"[DB ERROR] mark_products_stale: {e}")
+            logger.error(f"[DB ERROR] mark_products_stale: {e}")
             return 0
 
     def get_product(self, pid):
@@ -292,7 +295,7 @@ class Database:
             cols = [d[0] for d in self.cursor.description]
             return dict(zip(cols, row))
         except Exception as e:
-            print(f"[DB ERROR] get_product: {e}")
+            logger.error(f"[DB ERROR] get_product: {e}")
             return None
 
     def delete_product(self, pid):
@@ -306,7 +309,7 @@ class Database:
             self.cursor.execute('DELETE FROM products WHERE product_id = ?', (pid,))
             res["product"] = self.cursor.rowcount > 0
         except Exception as e:
-            print(f"[DB ERROR] delete_product: {e}")
+            logger.error(f"[DB ERROR] delete_product: {e}")
             return res
         for table, key in (("alerts", "alerts"), ("price_history", "history")):
             try:
@@ -353,7 +356,7 @@ class Database:
             cols = [d[0] for d in self.cursor.description]
             return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] search_products: {e}")
+            logger.error(f"[DB ERROR] search_products: {e}")
             return []
 
     def add_user(self, user_id, username, avatar_url=''):
@@ -367,7 +370,7 @@ class Database:
             self.conn.commit()
             return True
         except Exception as e:
-            print(f"[DB ERROR] add_user: {e}")
+            logger.error(f"[DB ERROR] add_user: {e}")
             return False
 
     def get_all_users(self):
@@ -377,7 +380,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_all_users: {e}")
+            logger.error(f"[DB ERROR] get_all_users: {e}")
             return []
 
     def get_user(self, user_id):
@@ -388,7 +391,7 @@ class Database:
             row = self.cursor.fetchone()
             return dict(zip(colnames, row)) if row else None
         except Exception as e:
-            print(f"[DB ERROR] get_user: {e}")
+            logger.error(f"[DB ERROR] get_user: {e}")
             return None
 
     def get_stats(self):
@@ -418,7 +421,7 @@ class Database:
                 stats["db_size"] = os.path.getsize(db_path)
             return stats
         except Exception as e:
-            print(f"[DB ERROR] get_system_stats: {e}")
+            logger.error(f"[DB ERROR] get_system_stats: {e}")
             return {"total_users": 0, "total_products": 0, "total_checks": 0, "db_size": 0}
 
     def get_all_products_admin(self):
@@ -433,7 +436,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_all_products_admin: {e}")
+            logger.error(f"[DB ERROR] get_all_products_admin: {e}")
             return []
 
     # ---------- Guild kurulum (provisioner) ----------
@@ -442,7 +445,7 @@ class Database:
             self.cursor.execute("INSERT OR IGNORE INTO guild_settings (guild_id) VALUES (?)", (str(guild_id),))
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] ensure_guild_settings: {e}")
+            logger.error(f"[DB ERROR] ensure_guild_settings: {e}")
 
     def get_guild_settings(self, guild_id):
         self.ensure_guild_settings(guild_id)
@@ -453,7 +456,7 @@ class Database:
                 return {"guild_id": str(guild_id), "auto_setup": 1, "modules": "{}", "left_at": None}
             return {"guild_id": row[0], "auto_setup": row[1], "modules": row[2] or "{}", "left_at": row[3]}
         except Exception as e:
-            print(f"[DB ERROR] get_guild_settings: {e}")
+            logger.error(f"[DB ERROR] get_guild_settings: {e}")
             return {"guild_id": str(guild_id), "auto_setup": 0, "modules": "{}", "left_at": None}
 
     def set_guild_settings(self, guild_id, auto_setup=None, modules=None, left_at=None):
@@ -467,7 +470,7 @@ class Database:
                 self.cursor.execute("UPDATE guild_settings SET left_at = ? WHERE guild_id = ?", (left_at, str(guild_id)))
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] set_guild_settings: {e}")
+            logger.error(f"[DB ERROR] set_guild_settings: {e}")
 
     def upsert_setup_state(self, guild_id, mode='CLIENT', status='PENDING', analyzed_roles=None, last_error=None):
         from datetime import datetime
@@ -480,7 +483,7 @@ class Database:
                  datetime.utcnow().isoformat(), last_error))
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] upsert_setup_state: {e}")
+            logger.error(f"[DB ERROR] upsert_setup_state: {e}")
 
     def get_setup_state(self, guild_id):
         try:
@@ -491,7 +494,7 @@ class Database:
             return {"guild_id": row[0], "mode": row[1], "status": row[2], "analyzed_roles": row[3],
                     "last_run_at": row[4], "last_error": row[5]}
         except Exception as e:
-            print(f"[DB ERROR] get_setup_state: {e}")
+            logger.error(f"[DB ERROR] get_setup_state: {e}")
             return None
 
     def mark_entity(self, guild_id, key, entity_type, discord_id, spec=None):
@@ -505,7 +508,7 @@ class Database:
                  datetime.utcnow().isoformat()))
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] mark_entity: {e}")
+            logger.error(f"[DB ERROR] mark_entity: {e}")
 
     def get_entities(self, guild_id, active_only=True):
         try:
@@ -516,7 +519,7 @@ class Database:
             return [{"key": r[0], "entity_type": r[1], "discord_id": r[2], "spec": r[3], "deleted_at": r[4]}
                     for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_entities: {e}")
+            logger.error(f"[DB ERROR] get_entities: {e}")
             return []
 
     def get_entity(self, guild_id, key):
@@ -525,7 +528,7 @@ class Database:
             row = self.cursor.fetchone()
             return {"key": row[0], "entity_type": row[1], "discord_id": row[2], "spec": row[3], "deleted_at": row[4]} if row else None
         except Exception as e:
-            print(f"[DB ERROR] get_entity: {e}")
+            logger.error(f"[DB ERROR] get_entity: {e}")
             return None
 
     def mark_entity_deleted(self, guild_id, key):
@@ -535,7 +538,7 @@ class Database:
                                 (datetime.utcnow().isoformat(), str(guild_id), key))
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] mark_entity_deleted: {e}")
+            logger.error(f"[DB ERROR] mark_entity_deleted: {e}")
 
     def get_entity_by_discord_id(self, discord_id):
         try:
@@ -543,7 +546,7 @@ class Database:
             row = self.cursor.fetchone()
             return {"key": row[0], "guild_id": row[1], "entity_type": row[2]} if row else None
         except Exception as e:
-            print(f"[DB ERROR] get_entity_by_discord_id: {e}")
+            logger.error(f"[DB ERROR] get_entity_by_discord_id: {e}")
             return None
 
     def get_product(self, product_id):
@@ -557,7 +560,7 @@ class Database:
             row = self.cursor.fetchone()
             return dict(zip(colnames, row)) if row else None
         except Exception as e:
-            print(f"[DB ERROR] get_product: {e}")
+            logger.error(f"[DB ERROR] get_product: {e}")
             return None
 
     def get_product_price_history(self, product_id, limit=20):
@@ -570,7 +573,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_product_price_history: {e}")
+            logger.error(f"[DB ERROR] get_product_price_history: {e}")
             return []
 
     def get_recent_activity(self, limit=20):
@@ -587,7 +590,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_recent_activity: {e}")
+            logger.error(f"[DB ERROR] get_recent_activity: {e}")
             return []
 
     def get_all_guilds_from_db(self):
@@ -605,7 +608,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_all_guilds_from_db: {e}")
+            logger.error(f"[DB ERROR] get_all_guilds_from_db: {e}")
             return []
 
     def get_guild_products_detail(self, guild_id):
@@ -621,7 +624,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_guild_products_detail: {e}")
+            logger.error(f"[DB ERROR] get_guild_products_detail: {e}")
             return []
 
     # ===== FİYAT ALARMLARI =====
@@ -640,7 +643,7 @@ class Database:
                 FOREIGN KEY(product_id) REFERENCES products(product_id))''')
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] _create_alerts_table: {e}")
+            logger.error(f"[DB ERROR] _create_alerts_table: {e}")
 
     def add_alert(self, product_id, user_id, guild_id, channel_id, target_price, direction='below'):
         try:
@@ -654,7 +657,7 @@ class Database:
             self.conn.commit()
             return self.cursor.lastrowid
         except Exception as e:
-            print(f"[DB ERROR] add_alert: {e}")
+            logger.error(f"[DB ERROR] add_alert: {e}")
             return None
 
     def get_user_alerts(self, user_id):
@@ -666,7 +669,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_user_alerts: {e}")
+            logger.error(f"[DB ERROR] get_user_alerts: {e}")
             return []
 
     def delete_alert(self, alert_id, user_id):
@@ -676,7 +679,7 @@ class Database:
             self.conn.commit()
             return self.cursor.rowcount > 0
         except Exception as e:
-            print(f"[DB ERROR] delete_alert: {e}")
+            logger.error(f"[DB ERROR] delete_alert: {e}")
             return False
 
     def get_active_alerts(self):
@@ -687,7 +690,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_active_alerts: {e}")
+            logger.error(f"[DB ERROR] get_active_alerts: {e}")
             return []
 
     def trigger_alert(self, alert_id):
@@ -697,7 +700,7 @@ class Database:
             self.conn.commit()
             return True
         except Exception as e:
-            print(f"[DB ERROR] trigger_alert: {e}")
+            logger.error(f"[DB ERROR] trigger_alert: {e}")
             return False
 
     # ===== BİLDİRİM TERCİHLERİ =====
@@ -713,7 +716,7 @@ class Database:
                 PRIMARY KEY(user_id, guild_id))''')
             self.conn.commit()
         except Exception as e:
-            print(f"[DB ERROR] _create_prefs_table: {e}")
+            logger.error(f"[DB ERROR] _create_prefs_table: {e}")
 
     def get_user_preferences(self, user_id, guild_id):
         try:
@@ -729,7 +732,7 @@ class Database:
                 'notify_on_rise': 1, 'notify_threshold': 5.0
             }
         except Exception as e:
-            print(f"[DB ERROR] get_user_preferences: {e}")
+            logger.error(f"[DB ERROR] get_user_preferences: {e}")
             return None
 
     def set_user_preferences(self, user_id, guild_id, channel_id=None, on_drop=None, on_rise=None, threshold=None):
@@ -767,7 +770,7 @@ class Database:
             self.conn.commit()
             return True
         except Exception as e:
-            print(f"[DB ERROR] set_user_preferences: {e}")
+            logger.error(f"[DB ERROR] set_user_preferences: {e}")
             return False
 
     # ===== SUNUCU İSTATİSTİKLERİ =====
@@ -811,7 +814,7 @@ class Database:
 
             return stats
         except Exception as e:
-            print(f"[DB ERROR] get_guild_stats: {e}")
+            logger.error(f"[DB ERROR] get_guild_stats: {e}")
             return {}
 
     def get_guild_compare(self, guild_id):
@@ -824,7 +827,7 @@ class Database:
             colnames = [d[0] for d in self.cursor.description]
             return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
         except Exception as e:
-            print(f"[DB ERROR] get_guild_compare: {e}")
+            logger.error(f"[DB ERROR] get_guild_compare: {e}")
             return []
 
     def close(self):

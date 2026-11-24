@@ -101,7 +101,7 @@ class TrendyolScraper:
         try:
             self.session_curl.get(
                 'https://www.trendyol.com/',
-                impersonate='chrome110', timeout=10, verify=False,
+                impersonate='chrome110', timeout=10, verify=True,
             )
             self._last_ping = now
             logger.debug("Session ping: OK")
@@ -134,7 +134,7 @@ class TrendyolScraper:
                     self._ping_trendyol()
                     resp = self.session_curl.get(
                         url, headers=self._headers(),
-                        impersonate='chrome110', timeout=timeout, verify=False,
+                        impersonate='chrome110', timeout=timeout, verify=True,
                     )
                     if resp.status_code == 200 and len(resp.text) > 500:
                         return resp.text, resp.status_code, resp.url
