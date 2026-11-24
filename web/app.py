@@ -654,7 +654,7 @@ async def dashboard(request: Request, guild_id: str = Query(None)):
         bot_token = os.getenv('DISCORD_TOKEN', '')
         headers = {"Authorization": f"Bot {bot_token}"}
         async with httpx.AsyncClient(timeout=5.0) as client:
-            for uid_key in unique_ids[:100]:
+            for uid_key in unique_ids[:50]:
                 try:
                     resp = await client.get(f"https://discord.com/api/v10/users/{uid_key}", headers=headers)
                     if resp.status_code == 200:
@@ -948,15 +948,10 @@ async def servers_list(request: Request):
     total_products = 0
     active_users_set = set()
 
+    counts_by_guild = db_instance.get_product_counts_by_guild() if db_instance else {}
     if bot_instance:
         for g in bot_instance.guilds:
-            product_count = 0
-            if db_instance:
-                prods = db_instance.get_all_products(guild_id=str(g.id))
-                product_count = len(prods)
-                for p in prods:
-                    if p.get('user_id'):
-                        active_users_set.add(p['user_id'])
+            product_count = counts_by_guild.get(str(g.id), 0)
             total_products += product_count
             total_members += g.member_count
             icon_url = get_guild_icon_url(g)
@@ -967,6 +962,10 @@ async def servers_list(request: Request):
                 "icon_url": icon_url,
                 "product_count": product_count
             })
+    if db_instance:
+        for p in db_instance.get_all_products()[:5000]:
+            if p.get('user_id'):
+                active_users_set.add(p['user_id'])
     elif db_instance:
         db_guilds = db_instance.get_all_guilds_from_db()
         for g in db_guilds:
@@ -1142,7 +1141,7 @@ async def users_list(request: Request):
             bot_token = os.getenv('DISCORD_TOKEN', '')
             headers = {"Authorization": f"Bot {bot_token}"}
             async with httpx.AsyncClient(timeout=5.0) as client:
-                for uid_key in unique_ids[:100]:
+                for uid_key in unique_ids[:50]:
                     try:
                         resp = await client.get(f"https://discord.com/api/v10/users/{uid_key}", headers=headers)
                         if resp.status_code == 200:

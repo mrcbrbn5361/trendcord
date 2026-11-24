@@ -232,6 +232,15 @@ class Database:
             logger.error(f"[DB ERROR] count_products: {e}")
             return 0
 
+    def get_product_counts_by_guild(self):
+        """Guild başına ürün sayısı (dashboard N+1 önleme)."""
+        try:
+            self.cursor.execute("SELECT guild_id, COUNT(*) FROM products GROUP BY guild_id")
+            return {str(r[0]): int(r[1]) for r in self.cursor.fetchall()}
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_product_counts_by_guild: {e}")
+            return {}
+
     def update_product_price(self, pid, price, original_price=None, basket_price=None, discount_pct=None, campaign_name=None, campaign_type=None, campaign_end=None):
         try:
             now = datetime.now().isoformat()
