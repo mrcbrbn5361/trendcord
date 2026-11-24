@@ -490,5 +490,25 @@ class ProductCommands(commands.Cog):
         else:
             await ctx.followup.send(embed=embed)
 
+    @commands.hybrid_command(name="istatistik", description="Trendcord anlik istatistikleri")
+    async def stats_cmd(self, ctx):
+        """Sistem istatistikleri: urun, kullanici, sunucu, fiyat kontrol."""
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        total_products = len(self.bot.db.get_all_products())
+        total_users = len(self.bot.db.get_all_users())
+        guild_count = len(self.bot.guilds)
+        ping = int(self.bot.latency * 1000)
+        embed = discord.Embed(title="📊 Trendcord İstatistikleri", color=0xF27A1A)
+        embed.add_field(name="Ürün", value=f"**{total_products}**", inline=True)
+        embed.add_field(name="Kullanıcı", value=f"**{total_users}**", inline=True)
+        embed.add_field(name="Sunucu", value=f"**{guild_count}**", inline=True)
+        embed.add_field(name="Gecikme", value=f"**{ping} ms**", inline=True)
+        embed.set_footer(text="Trendcord Core")
+        if isinstance(ctx, commands.Context):
+            await ctx.send(embed=embed)
+        else:
+            await ctx.followup.send(embed=embed)
+
 async def setup(bot):
     await bot.add_cog(ProductCommands(bot))
