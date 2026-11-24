@@ -537,6 +537,12 @@ async def privacy(request: Request):
 async def terms(request: Request):
     return templates.TemplateResponse("terms.html", template_context(request))
 
+@app.get("/robots.txt")
+async def robots():
+    content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard\nDisallow: /api/\nSitemap: https://trendcord.miracdeveloper.com.tr/sitemap.xml\n"
+    return Response(content, media_type="text/plain")
+
+
 @app.get("/sitemap.xml")
 async def sitemap(request: Request):
     base_url = "https://trendcord.miracdeveloper.com.tr"
