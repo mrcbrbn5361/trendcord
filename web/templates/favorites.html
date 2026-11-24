@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Favoriler - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+    <div class="max-w-container-max mx-auto">
+        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">❤️ Favori Ürünlerim</h1>
+        {% if favorites %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+            {% for f in favorites %}
+            <div class="glass-panel p-4 rounded-lg">
+                <h3 class="font-label-bold text-on-surface text-sm mb-2">{{ f.name or 'Ürün' }}</h3>
+                <p class="text-on-surface-variant text-xs mb-2">Fiyat: <b>{{ f.current_price }} TL</b></p>
+                <div class="flex gap-2">
+                    <a href="/product/{{ f.product_id }}" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-label-bold">Detay</a>
+                    <form action="/favorite/delete/{{ f.product_id }}" method="POST" class="contents">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+                        <button type="submit" class="px-3 py-1 rounded-full border border-error text-error text-xs font-label-bold">Kaldır</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-on-surface-variant">Henüz favori ürününüz yok.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

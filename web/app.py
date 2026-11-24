@@ -1572,6 +1572,41 @@ async def admin_system(request: Request):
 
 
 # ===== FİYAT ALARMLARI =====
+@app.get("/favorites", response_class=HTMLResponse)
+async def favorites_page(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse("/login")
+    user_id = user.get("id", "")
+    favs = db_instance.get_favorites(user_id) if db_instance else []
+    ctx = template_context(request, {"favorites": favs, "noindex": True})
+    return templates.TemplateResponse("favorites.html", ctx)
+
+
+@app.post("/favorite/add")
+async def add_favorite(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse("/login")
+    form = await request.form()
+    product_id = form.get("product_id", "")
+    user_id = user.get("id", "")
+    if db_instance and product_id:
+        db_instance.add_favorite(user_id, product_id)
+    return RedirectResponse("/favorites", status_code=303)
+
+
+@app.post("/favorite/delete/{product_id}")
+async def delete_favorite(request: Request, product_id: str):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse("/login")
+    user_id = user.get("id", "")
+    if db_instance:
+        db_instance.remove_favorite(user_id, product_id)
+    return RedirectResponse("/favorites", status_code=303)
+
+
 @app.get("/alerts")
 async def alerts_page(request: Request):
     user = request.session.get("user")

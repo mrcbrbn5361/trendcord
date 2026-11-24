@@ -26,6 +26,44 @@ class Database:
         with self._lock:
             self._create_tables()
 
+
+    def add_favorite(self, user_id, product_id):
+        try:
+            self.cursor.execute("INSERT OR IGNORE INTO favorites (user_id, product_id) VALUES (?, ?)", (str(user_id), str(product_id)))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] add_favorite: {e}")
+            return False
+
+    def remove_favorite(self, user_id, product_id):
+        try:
+            self.cursor.execute("DELETE FROM favorites WHERE user_id = ? AND product_id = ?", (str(user_id), str(product_id)))
+            self.conn.commit()
+            return self.cursor.rowcount > 0
+        except Exception as e:
+            logger.error(f"[DB ERROR] remove_favorite: {e}")
+            return False
+
+    def get_favorites(self, user_id):
+        try:
+            self.cursor.execute(
+                "SELECT f.product_id, p.name, p.current_price, p.image_url, p.url FROM favorites f LEFT JOIN products p ON p.product_id = f.product_id WHERE f.user_id = ? ORDER BY f.created_at DESC",
+                (str(user_id),))
+            colnames = [d[0] for d in self.cursor.description]
+            return [dict(zip(colnames, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_favorites: {e}")
+            return []
+
+    def is_favorite(self, user_id, product_id):
+        try:
+            self.cursor.execute("SELECT 1 FROM favorites WHERE user_id = ? AND product_id = ?", (str(user_id), str(product_id)))
+            return self.cursor.fetchone() is not None
+        except Exception as e:
+            logger.error(f"[DB ERROR] is_favorite: {e}")
+            return False
+
     def close(self):
         with self._lock:
             try:
@@ -115,6 +153,19 @@ class Database:
             UNIQUE (guild_id, key)
         )''')
         self.conn.commit()
+
+        # Favoriler tablosu (bot + web ortak)
+        self.cursor.execute('''CREATE TABLE IF NOT EXISTS favorites (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id TEXT NOT NULL,
+            product_id TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (user_id, product_id)
+        )''')
+        try:
+            self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_favorites_user ON favorites(user_id)')
+        except Exception:
+            pass
 
         # Kullanıcılar tablosu
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS users (
