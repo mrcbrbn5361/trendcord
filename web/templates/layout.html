@@ -121,14 +121,12 @@
         <div class="max-w-container-max mx-auto px-margin-desktop h-[72px] flex items-center justify-between">
             <div class="flex items-center gap-10">
                 <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter">Trendcord</a>
-                <nav aria-label="Ana menü" class="flex flex-nowrap gap-4 overflow-x-auto">
+                <nav aria-label="Ana menü" class="flex gap-7">
                     <a href="/features" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}">Özellikler</a>
                     <a href="/servers" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}">Sunucular</a>
                     <a href="/users" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}">Kullanıcılar</a>
                     <a href="/compare" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/compare') %}aria-current="page"{% endif %}">Karşılaştır</a>
                     <a href="/alerts" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/alerts') %}aria-current="page"{% endif %}">Alarm</a>
-                    <a href="/favorites" class="hidden xl:inline nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/favorites') %}aria-current="page"{% endif %}>Favoriler</a>
-                    <a href="/komutlar" class="hidden xl:inline nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/komutlar') %}aria-current="page"{% endif %}>Komutlar</a>
                     <a href="/stats" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/stats') %}aria-current="page"{% endif %}">Veriler</a>
                     {% if is_owner %}<a href="/admin" class="font-label-bold text-label-bold text-primary hover:text-primary transition-colors">Admin</a>{% endif %}
                     <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors">Destek</a>
@@ -245,6 +243,12 @@
                         <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-group"/></svg> Kullanıcılar
                     </a>
                     <a href="/features" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
+                    <a href="/favorites" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
+                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg> Favoriler
+                    </a>
+                    <a href="/komutlar" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
+                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-code"/></svg> Komutlar
+                    </a>
                         <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg> Özellikler
                     </a>
                     <a href="/how-it-works" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
