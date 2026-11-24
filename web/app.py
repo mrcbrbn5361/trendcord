@@ -1642,7 +1642,10 @@ async def delete_favorite(request: Request, product_id: str):
 async def komutlar_page(request: Request):
     cmds = []
     if bot_instance:
-        cmds = sorted(c.name for c in bot_instance.commands)
+        cmds = sorted(
+            ({"name": c.name, "description": (c.description or "").strip()} for c in bot_instance.commands),
+            key=lambda x: x["name"],
+        )
     ctx = template_context(request, {"commands": cmds, "noindex": True})
     return templates.TemplateResponse("komutlar.html", ctx)
 
