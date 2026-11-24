@@ -490,8 +490,8 @@ class ProductCommands(commands.Cog):
         else:
             await ctx.followup.send(embed=embed)
 
-    @commands.hybrid_command(name="istatistik", description="Trendcord anlik istatistikleri")
-    async def stats_cmd(self, ctx):
+    @commands.hybrid_command(name="ozet", description="Trendcord ozet istatistikleri")
+    async def ozet_cmd(self, ctx):
         """Sistem istatistikleri: urun, kullanici, sunucu, fiyat kontrol."""
         if isinstance(ctx, discord.Interaction):
             await ctx.response.defer()
