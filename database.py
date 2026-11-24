@@ -1,6 +1,7 @@
 import sqlite3
 import json
 import os
+import threading
 from datetime import datetime
 import re
 
@@ -9,12 +10,29 @@ class Database:
         if db_name is None:
             db_name = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "trendyol_tracker.sqlite")
         os.makedirs(os.path.dirname(db_name), exist_ok=True)
-        
-        self.conn = sqlite3.connect(db_name, check_same_thread=False)
+
+        # Thread-safe access: web (uvicorn threads) + bot share one connection.
+        self._lock = threading.RLock()
+        self.conn = sqlite3.connect(db_name, check_same_thread=False, timeout=30.0)
         # WAL modu: Eşzamanlı okuma/yazma (Web + Bot) için kritik
         self.conn.execute("PRAGMA journal_mode=WAL;")
+        self.conn.execute("PRAGMA busy_timeout=30000;")
+        self.conn.execute("PRAGMA synchronous=NORMAL;")
+        self.conn.execute("PRAGMA foreign_keys=ON;")
         self.cursor = self.conn.cursor()
-        self._create_tables()
+        with self._lock:
+            self._create_tables()
+
+    def close(self):
+        with self._lock:
+            try:
+                self.conn.commit()
+            except Exception:
+                pass
+            try:
+                self.conn.close()
+            except Exception:
+                pass
 
     def _create_tables(self):
         # Ürünler tablosu
