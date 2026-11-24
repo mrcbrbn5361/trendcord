@@ -121,7 +121,7 @@
         <div class="max-w-container-max mx-auto px-margin-desktop h-[72px] flex items-center justify-between">
             <div class="flex items-center gap-10">
                 <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter">Trendcord</a>
-                <nav aria-label="Ana menü" class="flex gap-7">
+                <nav aria-label="Ana menü" class="flex flex-wrap gap-4">
                     <a href="/features" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}">Özellikler</a>
                     <a href="/servers" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}">Sunucular</a>
                     <a href="/users" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}">Kullanıcılar</a>
