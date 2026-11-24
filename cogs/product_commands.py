@@ -463,5 +463,32 @@ class ProductCommands(commands.Cog):
         embed.set_footer(text=f"Trendcord Core v2.0")
         await ctx.send(embed=embed)
 
+    @commands.hybrid_command(name="fiyat", description="Bir ürünün güncel fiyatını göster")
+    async def show_price(self, ctx, product_id: str):
+        """Ürün ID ile anlık fiyat bilgisi."""
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        products = self.bot.db.get_all_products()
+        product = next((p for p in products if p["product_id"] == product_id), None)
+        if not product:
+            msg = f"❌ `{product_id}` ID'li ürün bulunamadı."
+            if isinstance(ctx, commands.Context):
+                await ctx.send(msg)
+            else:
+                await ctx.followup.send(msg)
+            return
+        embed = discord.Embed(title="💰 Güncel Fiyat", color=0xF27A1A)
+        embed.add_field(name="Ürün", value=product["name"][:80], inline=False)
+        embed.add_field(name="Mevcut", value=f"**{product['current_price']:.2f} TL**", inline=True)
+        if product.get("basket_price") and product["basket_price"] < product["current_price"]:
+            embed.add_field(name="Sepette", value=f"**{product['basket_price']:.2f} TL**", inline=True)
+        if product.get("original_price") and product["original_price"] > product["current_price"]:
+            embed.add_field(name="Eski", value=f"~~{product['original_price']:.2f} TL~~", inline=True)
+        embed.add_field(name="Son Kontrol", value=str(product.get("last_checked", "N/A"))[:19], inline=False)
+        if isinstance(ctx, commands.Context):
+            await ctx.send(embed=embed)
+        else:
+            await ctx.followup.send(embed=embed)
+
 async def setup(bot):
     await bot.add_cog(ProductCommands(bot))
