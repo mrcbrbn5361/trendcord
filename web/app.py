@@ -1643,7 +1643,7 @@ async def komutlar_page(request: Request):
     cmds = []
     if bot_instance:
         cmds = sorted(
-            ({"name": c.name, "description": (c.description or "").strip()} for c in bot_instance.commands),
+            ({"name": c.name, "description": ((getattr(c, "description", None) or getattr(c, "help", None) or "")).strip()} for c in bot_instance.commands),
             key=lambda x: x["name"],
         )
     ctx = template_context(request, {"commands": cmds, "noindex": True})
