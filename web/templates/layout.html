@@ -100,6 +100,15 @@
       }
     }
     </script>
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('trendcord-theme');
+          if (t === 'light') document.documentElement.classList.remove('dark');
+          else document.documentElement.classList.add('dark');
+        } catch (e) { document.documentElement.classList.add('dark'); }
+      })();
+    </script>
 </head>
 <body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
 
