@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Bot Komutlari - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+    <div class="max-w-container-max mx-auto">
+        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">Bot Komutlari</h1>
+        <div class="glass-panel rounded-lg p-6">
+            <div class="flex flex-wrap gap-2">
+                {% for c in commands %}
+                <span class="px-3 py-1 rounded-full bg-surface-container-low border border-border-glass text-on-surface text-xs font-label-bold">/{{ c }}</span>
+                {% endfor %}
+            </div>
+            <p class="text-on-surface-variant text-xs mt-4">Toplam {{ commands|length }} komut.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

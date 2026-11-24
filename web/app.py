@@ -1607,6 +1607,15 @@ async def delete_favorite(request: Request, product_id: str):
     return RedirectResponse("/favorites", status_code=303)
 
 
+@app.get("/komutlar", response_class=HTMLResponse)
+async def komutlar_page(request: Request):
+    cmds = []
+    if bot_instance:
+        cmds = sorted(c.name for c in bot_instance.commands)
+    ctx = template_context(request, {"commands": cmds, "noindex": True})
+    return templates.TemplateResponse("komutlar.html", ctx)
+
+
 @app.get("/alerts")
 async def alerts_page(request: Request):
     user = request.session.get("user")
