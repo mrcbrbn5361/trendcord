@@ -609,7 +609,7 @@ async def sitemap(request: Request):
     return Response(content=xml, media_type="application/xml")
 
 @app.get("/dashboard", response_class=HTMLResponse)
-async def dashboard(request: Request, guild_id: str = Query(None)):
+async def dashboard(request: Request, guild_id: str = Query(None), page: int = Query(1)):
     user = request.session.get("user")
     token = request.session.get("access_token")
     if not user or not token: return RedirectResponse("/login")
@@ -642,10 +642,23 @@ async def dashboard(request: Request, guild_id: str = Query(None)):
             return RedirectResponse("/login")
     except: pass
 
+    PER_PAGE = 50
+    page = max(1, int(page or 1))
     if is_owner:
-        products = db_instance.get_all_products(guild_id=guild_id) if db_instance else []
+        total_count = db_instance.count_products(guild_id=guild_id) if db_instance else 0
+        products = db_instance.get_all_products(guild_id=guild_id, limit=PER_PAGE, offset=(page-1)*PER_PAGE) if db_instance else []
     else:
-        products = db_instance.get_all_products(guild_id=guild_id) if guild_id and db_instance else db_instance.get_all_products(user_id=uid) if db_instance else []
+        if guild_id and db_instance:
+            total_count = db_instance.count_products(guild_id=guild_id)
+            products = db_instance.get_all_products(guild_id=guild_id, limit=PER_PAGE, offset=(page-1)*PER_PAGE)
+        elif db_instance:
+            total_count = db_instance.count_products(user_id=uid)
+            products = db_instance.get_all_products(user_id=uid, limit=PER_PAGE, offset=(page-1)*PER_PAGE)
+        else:
+            total_count = 0
+            products = []
+    total_pages = max(1, (total_count + PER_PAGE - 1) // PER_PAGE)
+    page = min(page, total_pages)
 
     # Discord API'den kullanıcı avatarlarını çek
     user_avatars = {}
@@ -675,10 +688,12 @@ async def dashboard(request: Request, guild_id: str = Query(None)):
     invite_url = build_invite_url(os.getenv('CLIENT_ID', ''))
 
     ctx = template_context(request, {
-        "request": request, "user": user, "products": products, 
+        "request": request, "user": user, "products": products,
         "guilds": active_guilds, "current_guild": current_guild, "invite_url": invite_url,
         "is_owner": is_owner, "get_guild_name": get_guild_name,
-        "user_avatars": user_avatars, "noindex": True
+        "user_avatars": user_avatars, "noindex": True,
+        "page": page, "total_pages": total_pages, "total_count": total_count,
+        "per_page": PER_PAGE
     })
     return templates.TemplateResponse("dashboard.html", ctx)
 

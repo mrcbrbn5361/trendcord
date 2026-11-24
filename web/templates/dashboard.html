@@ -256,6 +256,18 @@
             {% endfor %}
         </div>
 
+        {% if total_pages and total_pages > 1 %}
+        <nav class="flex items-center justify-center gap-3 py-6" aria-label="Sayfalama">
+            {% if page > 1 %}
+            <a href="/dashboard?page={{ page-1 }}{% if current_guild %}&guild_id={{ current_guild.id }}{% endif %}" class="px-4 py-2 rounded-full border border-border-glass text-on-surface-variant hover:text-on-surface transition-colors font-label-bold text-xs">← Önceki</a>
+            {% endif %}
+            <span class="text-on-surface-variant font-label-bold text-xs">{{ page }} / {{ total_pages }} ({{ total_count }} ürün)</span>
+            {% if page < total_pages %}
+            <a href="/dashboard?page={{ page+1 }}{% if current_guild %}&guild_id={{ current_guild.id }}{% endif %}" class="px-4 py-2 rounded-full border border-border-glass text-on-surface-variant hover:text-on-surface transition-colors font-label-bold text-xs">Sonraki →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
         <!-- Empty State -->
         {% if not products %}
         <div class="flex flex-col items-center justify-center py-16 md:py-24 glass-panel rounded-lg border-dashed border-border-glass">
