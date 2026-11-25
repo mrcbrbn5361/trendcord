@@ -22,6 +22,7 @@ from web.auth import get_access_token, get_user_info, get_login_url, get_user_gu
 from web.sessions import ServerSessionMiddleware
 from web.api_mobile import router as mobile_router, RateLimitMiddleware, register_api_error_handler
 import mcp_server
+import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 logger = logging.getLogger("trendcord.web")
@@ -1683,7 +1684,7 @@ async def komutlar_page(request: Request):
     cmds = []
     if bot_instance:
         cmds = sorted(
-            ({"name": c.name, "description": ((getattr(c, "description", None) or getattr(c, "help", None) or "")).strip()} for c in bot_instance.commands),
+            ({"name": c.name, "description": command_descriptions.get(c.name, (getattr(c, "description", None) or getattr(c, "help", None) or "").strip())} for c in bot_instance.commands),
             key=lambda x: x["name"],
         )
     ctx = template_context(request, {"commands": cmds, "noindex": True})

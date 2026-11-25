@@ -40,10 +40,14 @@
         </div>
 
         <div class="glass-panel rounded-lg p-6 md:p-8 max-w-5xl mx-auto mt-gutter">
-            <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-5">Kullanılabilir araçlar</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-2">Kullanılabilir araçlar</h2>
+            <p class="text-on-surface-variant font-body-md text-[13px] md:text-sm mb-6">MCP istemciniz bu araçları doğrudan çağırabilir. Her araç, token sahibi kullanıcıya scope'lanır.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {% for t in tools %}
-                <div class="px-3.5 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary font-label-bold text-xs md:text-sm">/{{ t.name }}</div>
+                <div class="rounded-xl border border-border-glass bg-surface-container-low p-4">
+                    <code class="block text-primary font-mono text-xs md:text-sm font-bold mb-2">{{ t.name }}</code>
+                    <p class="text-on-surface font-body-md text-[13px] md:text-sm leading-relaxed">{{ t.description }}</p>
+                </div>
                 {% endfor %}
             </div>
         </div>

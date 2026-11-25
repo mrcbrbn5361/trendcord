@@ -118,33 +118,49 @@
 
     <!-- [MASAÜSTÜ] Üst Header -->
     <header data-site-header class="hidden lg:block sticky top-0 z-50 bg-background border-b border-outline-variant">
-        <div class="max-w-container-max mx-auto px-margin-desktop h-[72px] flex items-center justify-between">
-            <div class="flex items-center gap-10">
-                <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter">Trendcord</a>
-                <nav aria-label="Ana menü" class="flex gap-7">
-                    <a href="/features" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}">Özellikler</a>
-                    <a href="/servers" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}">Sunucular</a>
-                    <a href="/users" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}">Kullanıcılar</a>
-                    <a href="/compare" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/compare') %}aria-current="page"{% endif %}">Karşılaştır</a>
-                    <a href="/alerts" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/alerts') %}aria-current="page"{% endif %}">Alarm</a>
-                    <a href="/favorites" class="nav-link font-label-bold text-xs whitespace-nowrap text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/favorites') %}aria-current="page"{% endif %}>Favori</a>
-                    <a href="/komutlar" class="nav-link font-label-bold text-xs whitespace-nowrap text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/komutlar') %}aria-current="page"{% endif %}>Komutlar</a>
-                    <a href="/stats" class="nav-link font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" {% if request.url.path.startswith('/stats') %}aria-current="page"{% endif %}">Veriler</a>
-                    {% if is_owner %}<a href="/admin" class="font-label-bold text-label-bold text-primary hover:text-primary transition-colors">Admin</a>{% endif %}
-                    <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors">Destek</a>
-                    <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-label-bold hover:opacity-90 transition-all active:scale-95">Botu Ekle</a>
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-[72px] flex items-center justify-between gap-3">
+            <div class="flex items-center gap-4 md:gap-6 min-w-0">
+                <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter shrink-0">Trendcord</a>
+                <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
+                    <a href="/features" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}>Özellikler</a>
+                    <a href="/servers" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}>Sunucular</a>
+                    <a href="/users" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}>Kullanıcılar</a>
+                    <a href="/compare" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/compare') %}aria-current="page"{% endif %}>Karşılaştır</a>
+                    <a href="/alerts" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/alerts') %}aria-current="page"{% endif %}>Alarm</a>
+                    <details class="relative group">
+                        <summary class="nav-link cursor-pointer list-none font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                            Daha
+                            <svg class="icon text-[10px]" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg>
+                        </summary>
+                        <div class="absolute right-0 top-full mt-3 w-56 glass-panel rounded-xl p-2 hidden group-open:block z-50 shadow-xl">
+                            <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Favorilerim</a>
+                            <a href="/komutlar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Bot Komutları</a>
+                            <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">MCP Sunucusu</a>
+                            <a href="/stats" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Veriler</a>
+                            <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Destek Sunucusu</a>
+                            {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Admin Panel</a>{% endif %}
+                        </div>
+                    </details>
                 </nav>
             </div>
-            <div class="flex items-center gap-3">
-                <button type="button" data-theme-toggle class="w-10 h-10 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-all hover:border-primary/30" title="Temayı Değiştir" aria-label="Temayı Değiştir">
-                    <svg class="icon text-on-surface-variant theme-toggle-icon text-xl" aria-hidden="true" focusable="false"><use href="#i-light_mode"/></svg>
+            <div class="flex items-center gap-2 md:gap-3 shrink-0">
+                <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block px-3 md:px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs md:text-label-bold hover:opacity-90 active:scale-95 transition-all whitespace-nowrap">Botu Ekle</a>
+                <button type="button" data-theme-toggle class="w-9 h-9 md:w-10 md:h-10 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-all hover:border-primary/30 shrink-0" title="Temayı Değiştir" aria-label="Temayı Değiştir">
+                    <svg class="icon text-on-surface-variant theme-toggle-icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-light_mode"/></svg>
                 </button>
                 {% if user %}
-                    <div class="flex items-center gap-4">
-                        <div class="text-right hidden md:block">
-                            <p class="font-label-bold text-label-bold text-on-surface-variant">Hoş Geldin{% if is_owner %} 👑{% endif %}</p>
-                            <p class="text-xs text-primary">{{ user.username }}</p>
-                        </div>
+                    <a href="/users/{{ user.id }}" class="w-9 h-9 md:w-10 md:h-10 rounded-full glass-panel border-2 border-primary/20 overflow-hidden shrink-0 block" aria-label="Profilim">
+                        <img src="{{ user.avatar_url }}" alt="Profil fotoğrafınız" width="400" height="400" class="w-full h-full object-cover" data-fallback="avatar">
+                    </a>
+                    <form action="/logout" method="POST" class="contents">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+                        <button type="submit" class="text-on-surface-variant hover:text-error transition-colors shrink-0" title="Çıkış" aria-label="Çıkış Yap"><svg class="icon text-on-surface-variant hover:text-error transition-colors" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg></button>
+                    </form>
+                {% else %}
+                    <a href="/login" class="px-3 md:px-5 py-2 md:py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs md:text-label-bold hover:opacity-90 transition-all active:scale-95 whitespace-nowrap">Discord ile Bağlan</a>
+                {% endif %}
+            </div>
+        </div>
                         <a href="/users/{{ user.id }}" class="w-10 h-10 rounded-full glass-panel border-2 border-primary/20 overflow-hidden cursor-pointer active:scale-95 transition-transform block">
                             <img src="{{ user.avatar_url }}" alt="Profil fotoğrafınız" width="400" height="400" class="w-full h-full object-cover" data-fallback="avatar">
                         </a>
