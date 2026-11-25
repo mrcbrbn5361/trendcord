@@ -215,13 +215,10 @@ Tüm işlemler token sahibi kullanıcıya scope'lanır. Transport: MCP Streamabl
 
 Token'ı sunucuda komutla üretmek yerine `/mcp` sayfasından Discord girişiyle de oluşturabilirsiniz.
 
-Ürün bulma akışı (API key gerektirmez):
-1. MCP destekli yapay zeka aracının kendi web aramasıyla Trendyol ürün linkini bulun.
-2. `trendcord_lookup_url` aracını çağırın; Trendcord sayfayı tarar ve fiyat/indirim/kampanya bilgisini döner.
-3. Bulunan ürünü `trendcord_add_product` ile takibe alabilirsiniz.
-
-Trendyol'un arama sayfası bot koruması nedeniyle sunucudan doğrudan erişime kapalı olabilir; bu yüzden
-arama adımını AI istemcisinin web araması yapar, ürün verisini Trendcord okur.
+Ürün bulma akışı (API key gerekmez):
+- `trendcord_search_products` doğrudan Trendyol'da canlı arama yapar (5 dk önbellekli). Fiyat aralığı ve sıralama destekler.
+- Belirli bir linkiniz varsa `trendcord_lookup_url` ile ürün detayını alın, ardından `trendcord_add_product` ile takibe ekleyin.
+- MCP destekli bir AI aracının kendi web aramasıyla bulduğu Trendyol linkini de `trendcord_lookup_url`'a verebilirsiniz.
 
 ## UI Audit
 

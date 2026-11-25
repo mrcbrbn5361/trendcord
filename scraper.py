@@ -36,6 +36,11 @@ def safe_float(val):
             s = s.replace(',', '.')
         else:
             s = s.replace(',', '')
+    elif '.' in s:
+        # Turkce formatta nokta binlik ayiricidir: 53.899 -> 53899
+        parts = s.split('.')
+        if len(parts) == 2 and len(parts[1]) == 3 and parts[1].isdigit():
+            s = s.replace('.', '')
     try: return float(s)
     except: return None
 
@@ -192,33 +197,41 @@ class TrendyolScraper:
         return True
 
     def search_trendyol(self, query, limit=10):
-        """Trendyol arama sayfasindan urun kartlarini cikarir (best-effort)."""
+        """Trendyol arama sayfasindan urun kartlarini cikarir.
+
+        Calisan URL formu: /sr?q=<arama>  (/tr/sr?wc= artik 404 donuyor).
+        """
         from urllib.parse import quote
         from bs4 import BeautifulSoup
-        url = f"https://www.trendyol.com/tr/sr?wc={quote(str(query))}"
-        fetched = self.fetch(url, timeout=20)
+        url = f"https://www.trendyol.com/sr?q={quote(str(query))}"
+        fetched = self.fetch(url, timeout=25)
         html = fetched[0] if isinstance(fetched, tuple) else fetched
         if not html:
             return []
         soup = BeautifulSoup(html, "html.parser")
         out = []
-        cards = soup.select("[data-id]")[: limit * 4]
-        for card in cards:
-            pid = card.get("data-id")
+        for card in soup.select("a.product-card")[: limit * 3]:
+            href = card.get("href") or ""
+            pid = card.get("id") or ""
+            if not pid:
+                m = re.search(r"-p-(\d+)", href)
+                pid = m.group(1) if m else ""
             if not pid or not pid.isdigit():
                 continue
             img = card.find("img")
-            name = (img.get("alt") if img else "") or card.get_text(" ", strip=True)[:80]
+            name = (img.get("alt") if img else "") or card.get_text(" ", strip=True)[:100]
             price_txt = ""
-            for sel in ["[data-price]", ".price", ".prc-box-dscntd", ".prc-box-sllng"]:
-                el = card.select_one(sel) if sel.startswith(".") else None
+            for sel in [".single-price", ".price-section", ".price-value"]:
+                el = card.select_one(sel)
                 if el:
                     price_txt = el.get_text(" ", strip=True)
                     break
             price = safe_float(price_txt) if price_txt else None
-            href = card.get("href") or ""
+            if price is None:
+                m = re.search(r"([\d.]+(?:,\d+)?)\s*TL", card.get_text(" ", strip=True))
+                price = safe_float(m.group(1)) if m else None
             if href and not href.startswith("http"):
-                href = "https://www.trendyol.com" + href
+                href = "https://www.trendyol.com" + href.split("?")[0]
             out.append({
                 "product_id": pid,
                 "name": name[:120],
