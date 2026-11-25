@@ -1,0 +1,213 @@
+"""Trendcord MCP server - bağımlılıksız Streamable HTTP (JSON-RPC 2.0).
+
+İstemci örneği:
+  { "mcpServers": { "trendcord": { "url": "https://trendcord.miracdeveloper.com.tr/mcp",
+    "headers": { "Authorization": "Bearer <TOKEN>" } } } }
+"""
+import contextvars
+import hashlib
+import json
+import re
+import time
+
+_current_user = contextvars.ContextVar("trendcord_mcp_user", default=None)
+_db = None
+_bot = None
+_scraper = None
+
+
+def set_instances(db, bot, scraper=None):
+    global _db, _bot, _scraper
+    _db = db
+    _bot = bot
+    _scraper = scraper
+
+
+def current_user_id() -> str:
+    uid = _current_user.get()
+    if not uid:
+        raise RuntimeError("MCP authentication required")
+    return str(uid)
+
+
+def verify_bearer(raw: str) -> str:
+    if not raw or len(raw) < 20 or len(raw) > 128 or not re.match(r"^[A-Za-z0-9_-]+$", raw):
+        raise PermissionError("invalid_token")
+    th = hashlib.sha256(raw.encode()).hexdigest()
+    from web.api_mobile import _token_db
+    with _token_db() as c:
+        row = c.execute(
+            "SELECT user_id, expires_at, revoked FROM api_tokens WHERE token_hash=?", (th,)
+        ).fetchone()
+        if not row:
+            raise PermissionError("invalid_token")
+        uid, expires_at, revoked = row
+        if revoked or time.time() > float(expires_at):
+            raise PermissionError("expired_token")
+    return str(uid)
+
+
+# ---------------------------------------------------------------------------
+# Tools
+# ---------------------------------------------------------------------------
+def _search_products(query: str, limit: int = 10, live: bool = True) -> list:
+    limit = max(1, min(int(limit), 25))
+    out = []
+    if _db:
+        for p in (_db.search_products(query) or [])[:limit]:
+            out.append({
+                "source": "tracked", "product_id": p.get("product_id"),
+                "name": p.get("name"), "current_price": p.get("current_price"),
+                "url": p.get("url"),
+            })
+    if live and _scraper:
+        try:
+            for r in (_scraper.search_trendyol(query, limit=limit) or []):
+                out.append({"source": "trendyol", **r})
+        except Exception as e:
+            out.append({"source": "error", "message": str(e)[:120]})
+    return out[: limit * 2]
+
+
+def _list_products(guild_id: str = "", limit: int = 50) -> list:
+    uid = current_user_id()
+    if not _db:
+        return []
+    if guild_id:
+        return _db.get_all_products(guild_id=str(guild_id), limit=max(1, min(int(limit), 200)))
+    return _db.get_all_products(user_id=uid, limit=max(1, min(int(limit), 200)))
+
+
+def _add_product(url: str, guild_id: str, channel_id: str = "") -> dict:
+    uid = current_user_id()
+    if not _scraper or not _db:
+        return {"ok": False, "error": "service_unavailable"}
+    data = _scraper.scrape_product(url)
+    if not data or not data.get("product_id"):
+        return {"ok": False, "error": "scrape_failed"}
+    ok = _db.add_product(data, guild_id, uid, channel_id or "0")
+    return {"ok": bool(ok), "product_id": data["product_id"], "name": data.get("name")}
+
+
+def _delete_product(product_id: str) -> dict:
+    uid = current_user_id()
+    if not _db:
+        return {"ok": False}
+    p = _db.get_product(product_id)
+    if not p or str(p.get("user_id")) != uid:
+        return {"ok": False, "error": "not_found_or_not_owner"}
+    return {"ok": bool(_db.delete_product(product_id))}
+
+
+def _refresh_price(product_id: str) -> dict:
+    if not _db or not _scraper:
+        return {"ok": False}
+    p = _db.get_product(product_id)
+    if not p:
+        return {"ok": False, "error": "not_found"}
+    data = _scraper.scrape_product(p["url"])
+    if not data:
+        return {"ok": False, "error": "scrape_failed"}
+    _db.update_product_price(product_id, data)
+    return {"ok": True, "price": data.get("current_price")}
+
+
+def _price_history(product_id: str, limit: int = 20) -> list:
+    return _db.get_product_price_history(product_id, limit=max(1, min(int(limit), 100))) if _db else []
+
+
+def _create_alert(product_id: str, target_price: float, direction: str = "below", guild_id: str = "0", channel_id: str = "0") -> dict:
+    uid = current_user_id()
+    if not _db:
+        return {"ok": False}
+    if direction not in ("below", "above"):
+        return {"ok": False, "error": "invalid_direction"}
+    aid = _db.add_alert(product_id, uid, guild_id, channel_id, float(target_price), direction)
+    return {"ok": bool(aid), "alert_id": aid}
+
+
+def _list_alerts() -> list:
+    return _db.get_user_alerts(current_user_id()) if _db else []
+
+
+def _delete_alert(alert_id: int) -> dict:
+    return {"ok": bool(_db.delete_alert(int(alert_id), current_user_id()))} if _db else {"ok": False}
+
+
+def _fav_add(product_id: str) -> dict:
+    return {"ok": bool(_db.add_favorite(current_user_id(), product_id))} if _db else {"ok": False}
+
+
+def _fav_remove(product_id: str) -> dict:
+    return {"ok": bool(_db.remove_favorite(current_user_id(), product_id))} if _db else {"ok": False}
+
+
+def _fav_list() -> list:
+    return _db.get_favorites(current_user_id()) if _db else []
+
+
+def _stats() -> dict:
+    return _db.get_system_stats() if _db else {}
+
+
+TOOLS = {
+    "trendcord_search_products": {"fn": _search_products, "description": "Trendyol'da ve takip edilen ürünlerde arama yapar.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}}, "required": ["query"]}},
+    "trendcord_list_products": {"fn": _list_products, "description": "Takip edilen ürünleri listeler.", "schema": {"type": "object", "properties": {"guild_id": {"type": "string", "default": ""}, "limit": {"type": "integer", "default": 50}}}},
+    "trendcord_add_product": {"fn": _add_product, "description": "Trendyol ürününü takibe alır.", "schema": {"type": "object", "properties": {"url": {"type": "string"}, "guild_id": {"type": "string"}, "channel_id": {"type": "string", "default": ""}}, "required": ["url", "guild_id"]}},
+    "trendcord_delete_product": {"fn": _delete_product, "description": "Ürün takibini kaldırır.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_refresh_price": {"fn": _refresh_price, "description": "Ürün fiyatını hemen tazeler.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_price_history": {"fn": _price_history, "description": "Fiyat geçmişini döner.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}, "limit": {"type": "integer", "default": 20}}, "required": ["product_id"]}},
+    "trendcord_create_alert": {"fn": _create_alert, "description": "Fiyat alarmı oluşturur.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}, "target_price": {"type": "number"}, "direction": {"type": "string", "enum": ["below", "above"], "default": "below"}, "guild_id": {"type": "string", "default": "0"}, "channel_id": {"type": "string", "default": "0"}}, "required": ["product_id", "target_price"]}},
+    "trendcord_list_alerts": {"fn": _list_alerts, "description": "Aktif alarmları listeler.", "schema": {"type": "object", "properties": {}}},
+    "trendcord_delete_alert": {"fn": _delete_alert, "description": "Alarmı siler.", "schema": {"type": "object", "properties": {"alert_id": {"type": "integer"}}, "required": ["alert_id"]}},
+    "trendcord_favorites_add": {"fn": _fav_add, "description": "Ürünü favorilere ekler.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_favorites_remove": {"fn": _fav_remove, "description": "Ürünü favorilerden çıkarır.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_favorites_list": {"fn": _fav_list, "description": "Favorileri listeler.", "schema": {"type": "object", "properties": {}}},
+    "trendcord_stats": {"fn": _stats, "description": "Genel istatistikleri döner.", "schema": {"type": "object", "properties": {}}},
+}
+
+
+def tools_list() -> list:
+    return [
+        {"name": name, "description": t["description"], "inputSchema": t["schema"]}
+        for name, t in TOOLS.items()
+    ]
+
+
+def handle(payload: dict) -> dict:
+    """JSON-RPC 2.0 isteğini işler, yanıt döner."""
+    method = payload.get("method")
+    rid = payload.get("id")
+
+    def ok(result):
+        return {"jsonrpc": "2.0", "id": rid, "result": result}
+
+    def err(code, message):
+        return {"jsonrpc": "2.0", "id": rid, "error": {"code": code, "message": message}}
+
+    if method == "initialize":
+        return ok({
+            "protocolVersion": "2025-06-18",
+            "capabilities": {"tools": {"listChanged": False}},
+            "serverInfo": {"name": "trendcord", "version": "2.0.0"},
+        })
+    if method in ("notifications/initialized", "notifications/cancelled"):
+        return ok({})
+    if method == "ping":
+        return ok({})
+    if method == "tools/list":
+        return ok({"tools": tools_list()})
+    if method == "tools/call":
+        params = payload.get("params") or {}
+        name = params.get("name")
+        args = params.get("arguments") or {}
+        t = TOOLS.get(name)
+        if not t:
+            return err(-32601, f"Unknown tool: {name}")
+        try:
+            result = t["fn"](**args)
+            text = json.dumps(result, ensure_ascii=False, default=str)
+            return ok({"content": [{"type": "text", "text": text}]})
+        except Exception as e:
+            return ok({"content": [{"type": "text", "text": f"ERROR: {e}"}], "isError": True})
+    return err(-32601, "Method not found")

@@ -14,13 +14,14 @@ import mimetypes
 from pathlib import Path
 from urllib.parse import parse_qsl, quote
 from fastapi import FastAPI, Request, Form, Query, HTTPException
-from fastapi.responses import RedirectResponse, HTMLResponse, Response, FileResponse
+from fastapi.responses import RedirectResponse, HTMLResponse, Response, FileResponse, JSONResponse
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.base import BaseHTTPMiddleware
 from web.auth import get_access_token, get_user_info, get_login_url, get_user_guilds, generate_state
 from web.sessions import ServerSessionMiddleware
 from web.api_mobile import router as mobile_router, RateLimitMiddleware, register_api_error_handler
+import mcp_server
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 logger = logging.getLogger("trendcord.web")
@@ -32,6 +33,44 @@ mimetypes.add_type("image/svg+xml", ".svg")
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 app = FastAPI()
+
+# --- MCP (Streamable HTTP) ---
+@app.middleware("http")
+async def _mcp_auth(request: Request, call_next):
+    if request.url.path.startswith("/mcp"):
+        auth = request.headers.get("authorization", "")
+        raw = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+        try:
+            uid = mcp_server.verify_bearer(raw)
+        except PermissionError as e:
+            return JSONResponse(
+                {"jsonrpc": "2.0", "error": {"code": -32001, "message": str(e)}, "id": None},
+                status_code=401,
+            )
+        token = mcp_server._current_user.set(uid)
+        try:
+            return await call_next(request)
+        finally:
+            mcp_server._current_user.reset(token)
+    return await call_next(request)
+
+
+# --- MCP JSON-RPC (Streamable HTTP) ---
+@app.post("/mcp")
+async def mcp_post(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse_error"}}, status_code=400)
+    resp = mcp_server.handle(payload)
+    return JSONResponse(resp, media_type="application/json")
+
+
+@app.get("/mcp", response_class=HTMLResponse)
+async def mcp_get(request: Request):
+    ctx = template_context(request, {"tools": mcp_server.tools_list(), "noindex": True})
+    return templates.TemplateResponse("mcp.html", ctx)
+
 
 # --- Health / readiness endpoint (monitoring, load balancers, uptime checks) ---
 @app.get("/health")
@@ -238,7 +277,7 @@ class CSRFMiddleware:
     # Mobil API cookie degil, `Authorization: Bearer <token>` ile dogrulanir
     # (bkz. web/api_mobile.py:get_current_user). Cookie tabanli oturum
     # kullanmadigi icin tarayici kaynakli CSRF tehlikesi bulunmaz.
-    EXEMPT_PREFIXES = ("/api/",)
+    EXEMPT_PREFIXES = ("/api/", "/mcp")
 
     def __init__(self, app):
         self.app = app
@@ -418,6 +457,7 @@ def set_instances(bot, db):
     global bot_instance, db_instance
     bot_instance = bot
     db_instance = db
+    mcp_server.set_instances(db, bot, getattr(bot, "scraper", None))
 
 def _ensure_db():
     global db_instance

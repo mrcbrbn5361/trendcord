@@ -191,6 +191,44 @@ class TrendyolScraper:
             return False
         return True
 
+    def search_trendyol(self, query, limit=10):
+        """Trendyol arama sayfasindan urun kartlarini cikarir (best-effort)."""
+        from urllib.parse import quote
+        from bs4 import BeautifulSoup
+        url = f"https://www.trendyol.com/tr/sr?wc={quote(str(query))}"
+        html = self.fetch(url, timeout=20)
+        if not html:
+            return []
+        soup = BeautifulSoup(html, "html.parser")
+        out = []
+        cards = soup.select("[data-id]")[: limit * 4]
+        for card in cards:
+            pid = card.get("data-id")
+            if not pid or not pid.isdigit():
+                continue
+            img = card.find("img")
+            name = (img.get("alt") if img else "") or card.get_text(" ", strip=True)[:80]
+            price_txt = ""
+            for sel in ["[data-price]", ".price", ".prc-box-dscntd", ".prc-box-sllng"]:
+                el = card.select_one(sel) if sel.startswith(".") else None
+                if el:
+                    price_txt = el.get_text(" ", strip=True)
+                    break
+            price = safe_float(price_txt) if price_txt else None
+            href = card.get("href") or ""
+            if href and not href.startswith("http"):
+                href = "https://www.trendyol.com" + href
+            out.append({
+                "product_id": pid,
+                "name": name[:120],
+                "current_price": price,
+                "image_url": img.get("src") if img else "",
+                "url": href or f"https://www.trendyol.com/p-{pid}",
+            })
+            if len(out) >= limit:
+                break
+        return out
+
     def scrape_product(self, url):
         url = str(url).strip()
 

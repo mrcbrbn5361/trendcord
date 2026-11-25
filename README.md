@@ -177,3 +177,36 @@ işlemleri harici istemciler ve yeni/ek bota komutları için kullanıma açar.
 ```bash
 ./deploy.sh "api: ürün yönetim endpointleri + issue_token"
 ```
+## MCP Sunucusu
+
+Trendcord, MCP destekli yapay zeka araçlarına `https://trendcord.miracdeveloper.com.tr/mcp` adresinden bağlanabilir.
+
+### İstemci ayarı
+
+```json
+{
+  "mcpServers": {
+    "trendcord": {
+      "url": "https://trendcord.miracdeveloper.com.tr/mcp",
+      "headers": { "Authorization": "Bearer <TOKEN>" }
+    }
+  }
+}
+```
+
+Token üretimi:
+
+```bash
+python issue_token.py <discord_user_id> 30
+```
+
+### Araçlar
+
+- `trendcord_search_products` — Trendyol + takip edilen ürünlerde arama
+- `trendcord_list_products`, `trendcord_add_product`, `trendcord_delete_product`
+- `trendcord_refresh_price`, `trendcord_price_history`
+- `trendcord_create_alert`, `trendcord_list_alerts`, `trendcord_delete_alert`
+- `trendcord_favorites_add`, `trendcord_favorites_remove`, `trendcord_favorites_list`
+- `trendcord_stats`
+
+Tüm işlemler token sahibi kullanıcıya scope'lanır. Transport: MCP Streamable HTTP (JSON-RPC 2.0).

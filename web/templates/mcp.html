@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}MCP - Trendcord{% endblock %}
+{% block description %}Trendcord MCP sunucusu: yapay zeka araçlarından ürün takibi ve arama.{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+    <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-12 md:mb-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">
+                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>
+                MCP SUNUCUSU
+            </div>
+            <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Trendcord MCP</h1>
+            <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">MCP destekli yapay zeka araçlarına Trendcord'u bağlayın; ürün arayın, takibe alın, alarm kurun.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter max-w-5xl mx-auto">
+            <div class="glass-panel rounded-lg p-6 md:p-8">
+                <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Bağlantı</h2>
+                <p class="text-on-surface-variant font-body-md text-[14px] mb-3">Endpoint:</p>
+                <code class="block px-4 py-3 rounded-xl bg-surface-container-low border border-border-glass text-primary font-mono text-sm break-all">https://trendcord.miracdeveloper.com.tr/mcp</code>
+                <p class="text-on-surface-variant font-body-md text-[14px] mt-5 mb-3">İstemci ayarı:</p>
+                <pre class="px-4 py-3 rounded-xl bg-surface-container-low border border-border-glass text-on-surface font-mono text-xs overflow-x-auto">{
+  "mcpServers": {
+    "trendcord": {
+      "url": "https://trendcord.miracdeveloper.com.tr/mcp",
+      "headers": { "Authorization": "Bearer &lt;TOKEN&gt;" }
+    }
+  }
+}</pre>
+            </div>
+
+            <div class="glass-panel rounded-lg p-6 md:p-8">
+                <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Token alma</h2>
+                <p class="text-on-surface-variant font-body-md text-[14px] mb-4">Discord kullanıcı ID'niz ile sunucuda bir API token üretin:</p>
+                <code class="block px-4 py-3 rounded-xl bg-surface-container-low border border-border-glass text-primary font-mono text-sm break-all">python issue_token.py &lt;discord_user_id&gt; 30</code>
+                <p class="text-on-surface-variant font-body-md text-[13px] mt-4">Token yalnızca bir kez gösterilir. Tüm MCP işlemleri token sahibi kullanıcıya scope'lanır.</p>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-lg p-6 md:p-8 max-w-5xl mx-auto mt-gutter">
+            <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-5">Kullanılabilir araçlar</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {% for t in tools %}
+                <div class="px-3.5 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary font-label-bold text-xs md:text-sm">/{{ t.name }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
