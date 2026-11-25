@@ -107,4 +107,4 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run unit tests
-        run: python -m pytest tests/test_db.py -q
+        run: python -m pytest tests/test_db.py tests/test_mcp.py -q

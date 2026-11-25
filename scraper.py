@@ -196,7 +196,8 @@ class TrendyolScraper:
         from urllib.parse import quote
         from bs4 import BeautifulSoup
         url = f"https://www.trendyol.com/tr/sr?wc={quote(str(query))}"
-        html = self.fetch(url, timeout=20)
+        fetched = self.fetch(url, timeout=20)
+        html = fetched[0] if isinstance(fetched, tuple) else fetched
         if not html:
             return []
         soup = BeautifulSoup(html, "html.parser")

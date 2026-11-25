@@ -37,7 +37,7 @@ app = FastAPI()
 # --- MCP (Streamable HTTP) ---
 @app.middleware("http")
 async def _mcp_auth(request: Request, call_next):
-    if request.url.path.startswith("/mcp"):
+    if request.url.path.startswith("/mcp") and request.method == "POST":
         auth = request.headers.get("authorization", "")
         raw = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
         try:
