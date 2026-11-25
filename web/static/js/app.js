@@ -454,3 +454,27 @@ document.addEventListener('DOMContentLoaded', function () {
         detail.classList.add('hidden');
     });
 });
+
+/* Navbar "Daha" menusu */
+document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-nav-more]');
+    var menu = document.getElementById('navMoreMenu');
+    if (!btn || !menu) return;
+
+    function close() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = menu.hidden;
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+        if (!menu.hidden && !btn.contains(e.target) && !menu.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+    });
+});

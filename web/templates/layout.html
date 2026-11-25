@@ -121,18 +121,19 @@
         <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-[72px] flex items-center justify-between gap-3">
             <div class="flex items-center gap-4 md:gap-6 min-w-0">
                 <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter shrink-0">Trendcord</a>
-                <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
-                    <a href="/features" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}>Özellikler</a>
-                    <a href="/servers" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}>Sunucular</a>
-                    <a href="/users" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}>Kullanıcılar</a>
-                    <a href="/compare" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/compare') %}aria-current="page"{% endif %}>Karşılaştır</a>
-                    <a href="/alerts" class="nav-link font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/alerts') %}aria-current="page"{% endif %}>Alarm</a>
-                    <details class="relative group">
-                        <summary class="nav-link cursor-pointer list-none font-label-bold text-xs xl:text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                <nav aria-label="Ana menü" class="hidden md:flex items-center gap-4 lg:gap-5 whitespace-nowrap">
+                    <a href="/features" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}>Özellikler</a>
+                    <a href="/servers" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}>Sunucular</a>
+                    <a href="/users" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}>Kullanıcılar</a>
+                    <a href="/compare" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/compare') %}aria-current="page"{% endif %}>Karşılaştır</a>
+                    <div class="relative">
+                        <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu"
+                            class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 px-1 py-1">
                             Daha
-                            <svg class="icon text-[10px]" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg>
-                        </summary>
-                        <div class="absolute right-0 top-full mt-3 w-56 glass-panel rounded-xl p-2 hidden group-open:block z-50 shadow-xl">
+                            <svg class="icon text-[12px]" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg>
+                        </button>
+                        <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-3 w-60 glass-panel rounded-xl p-2 z-[60] shadow-xl">
+                            <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Fiyat Alarmları</a>
                             <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Favorilerim</a>
                             <a href="/komutlar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Bot Komutları</a>
                             <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">MCP Sunucusu</a>
@@ -140,7 +141,7 @@
                             <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Destek Sunucusu</a>
                             {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Admin Panel</a>{% endif %}
                         </div>
-                    </details>
+                    </div>
                 </nav>
             </div>
             <div class="flex items-center gap-2 md:gap-3 shrink-0">
@@ -314,7 +315,7 @@
         </div>
     </div>
 
-    <script src="/static/js/app.js?v=4" defer></script>
+    <script src="/static/js/app.js?v=5" defer></script>
 
     <!-- EngelsizForum WCAG 2.1 AAA Erişilebilirlik Widget'ı
      DİKKAT: engelsizforum.com 308 ile www'ye yönleniyor. CSP yalnızca
