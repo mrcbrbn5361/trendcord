@@ -478,3 +478,48 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Escape') close();
     });
 });
+
+/* MCP sayfasi: site icinde token uretme */
+document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('createTokenBtn');
+    var days = document.getElementById('tokenDays');
+    var result = document.getElementById('tokenResult');
+    var value = document.getElementById('tokenValue');
+    var err = document.getElementById('tokenError');
+    var copyBtn = document.getElementById('copyTokenBtn');
+    if (!btn) return;
+
+    btn.addEventListener('click', async function () {
+        btn.disabled = true;
+        btn.textContent = 'Oluşturuluyor...';
+        if (err) err.classList.add('hidden');
+        try {
+            var res = await fetch('/mcp/token', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': btn.getAttribute('data-csrf') || ''
+                },
+                body: JSON.stringify({ days: parseInt(days && days.value || '30', 10) })
+            });
+            var data = await res.json();
+            if (!res.ok || !data.token) throw new Error(data.error || 'token_failed');
+            if (value) value.textContent = data.token;
+            if (result) result.classList.remove('hidden');
+        } catch (e) {
+            if (err) {
+                err.textContent = 'Token oluşturulamadı: ' + e.message;
+                err.classList.remove('hidden');
+            }
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Token Oluştur';
+        }
+    });
+
+    if (copyBtn && value) copyBtn.addEventListener('click', async function () {
+        try { await navigator.clipboard.writeText(value.textContent); copyBtn.textContent = 'Kopyalandı!'; }
+        catch (e) { copyBtn.textContent = 'Kopyalama başarısız'; }
+        setTimeout(function () { copyBtn.textContent = 'Kopyala'; }, 1800);
+    });
+});

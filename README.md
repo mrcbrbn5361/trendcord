@@ -213,9 +213,15 @@ python issue_token.py <discord_user_id> 30
 
 Tüm işlemler token sahibi kullanıcıya scope'lanır. Transport: MCP Streamable HTTP (JSON-RPC 2.0).
 
-Canlı Trendyol araması bot koruması nedeniyle bazı sunucularda bloklanabilir. Daha güvenilir sonuç için
-`SERPER_API_KEY` veya `BRAVE_API_KEY` environment değişkenlerinden birini .env dosyasına ekleyebilirsiniz.
-Bu durumda arama Google/Brave üzerinden Trendyol ürünlerinde yapılır ve 10 dk önbelleğe alınır.
+Token'ı sunucuda komutla üretmek yerine `/mcp` sayfasından Discord girişiyle de oluşturabilirsiniz.
+
+Ürün bulma akışı (API key gerektirmez):
+1. MCP destekli yapay zeka aracının kendi web aramasıyla Trendyol ürün linkini bulun.
+2. `trendcord_lookup_url` aracını çağırın; Trendcord sayfayı tarar ve fiyat/indirim/kampanya bilgisini döner.
+3. Bulunan ürünü `trendcord_add_product` ile takibe alabilirsiniz.
+
+Trendyol'un arama sayfası bot koruması nedeniyle sunucudan doğrudan erişime kapalı olabilir; bu yüzden
+arama adımını AI istemcisinin web araması yapar, ürün verisini Trendcord okur.
 
 ## UI Audit
 

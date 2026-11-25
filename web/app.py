@@ -67,6 +67,50 @@ async def mcp_post(request: Request):
     return JSONResponse(resp, media_type="application/json")
 
 
+@app.post("/mcp/token")
+async def mcp_token_create(request: Request):
+    """Giris yapmis kullanicinin MCP/API token uretmesi (web arayuzu)."""
+    user = request.session.get("user")
+    if not user:
+        return JSONResponse({"error": "login_required"}, status_code=401)
+    uid = str(user.get("id", "") or "")
+    if not uid.isdigit():
+        return JSONResponse({"error": "invalid_user"}, status_code=400)
+
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    days = body.get("days", 30)
+    try:
+        days = int(days)
+    except Exception:
+        days = 30
+    days = max(1, min(days, 90))
+
+    from web.api_mobile import _token_db
+    import secrets, hashlib, time
+    # Basit rate limit: ayni kullanici son 1 saatte en fazla 3 token uretebilir.
+    with _token_db() as c:
+        recent = c.execute(
+            "SELECT COUNT(*) FROM api_tokens WHERE user_id=? AND created_at>?",
+            (uid, time.time() - 3600),
+        ).fetchone()[0]
+    if recent >= 3:
+        return JSONResponse({"error": "rate_limited"}, status_code=429)
+
+    raw = secrets.token_urlsafe(40)
+    th = hashlib.sha256(raw.encode()).hexdigest()
+    now = time.time()
+    ttl = days * 86400
+    with _token_db() as c:
+        c.execute(
+            "INSERT INTO api_tokens (token_hash, user_id, created_at, expires_at) VALUES (?,?,?,?)",
+            (th, uid, now, now + ttl),
+        )
+    return JSONResponse({"token": raw, "expires_in": ttl, "days": days})
+
+
 @app.get("/mcp", response_class=HTMLResponse)
 async def mcp_get(request: Request):
     ctx = template_context(request, {"tools": mcp_server.tools_list(), "noindex": True})
