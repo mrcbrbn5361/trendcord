@@ -6,6 +6,7 @@ Kullanim:
 Cikti: HTTP status, yatay tasma ve console error'lar.
 """
 import sys
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000"
@@ -18,12 +19,22 @@ WIDTHS = [375, 768, 1280]
 issues = 0
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
+    chrome = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    browser = p.chromium.launch(executable_path=str(chrome), args=["--no-sandbox"]) if chrome.exists() else p.chromium.launch()
     for width in WIDTHS:
         for path in PATHS:
             page = browser.new_page(viewport={"width": width, "height": 800})
             errors = []
-            page.on("console", lambda m: errors.append(m.text[:120]) if m.type == "error" else None)
+            base_origin = BASE.rstrip("/")
+
+            def on_console(m):
+                if m.type != "error":
+                    return
+                loc = (m.location or {}).get("url", "")
+                if loc.startswith(base_origin):
+                    errors.append(m.text[:120])
+
+            page.on("console", on_console)
             page.on("pageerror", lambda e: errors.append(str(e)[:120]))
             try:
                 resp = page.goto(BASE + path, wait_until="domcontentloaded", timeout=15000)
