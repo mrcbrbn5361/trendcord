@@ -117,7 +117,7 @@
     {% block body_start %}{% endblock %}
 
     <!-- [MASAÜSTÜ] Üst Header -->
-    <header data-site-header class="hidden lg:block sticky top-0 z-50 bg-background border-b border-outline-variant">
+    <header data-site-header class="hidden md:block sticky top-0 z-50 bg-background border-b border-outline-variant">
         <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-[72px] flex items-center justify-between gap-3">
             <div class="flex items-center gap-4 md:gap-6 min-w-0">
                 <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter shrink-0">Trendcord</a>
@@ -165,7 +165,7 @@
     </header>
 
     <!-- [MOBİL] Üst Header -->
-    <div data-site-header class="lg:hidden fixed top-0 w-full z-50 bg-background border-b border-outline-variant">
+    <div data-site-header class="md:hidden fixed top-0 w-full z-50 bg-background border-b border-outline-variant">
         <div class="flex items-center justify-between px-margin-mobile h-16">
             <a href="/" class="font-display-hero text-xl italic uppercase font-black text-primary tracking-tighter">Trendcord</a>
             <div class="flex items-center gap-2">
@@ -190,7 +190,7 @@
     </main>
 
     <!-- [MOBİL] Alt Menü (App-style Bottom Bar) -->
-    <nav aria-label="Alt menü" class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-background border-t border-outline-variant" style="padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -2px 12px rgba(0,0,0,0.05);">
+    <nav aria-label="Alt menü" class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-background border-t border-outline-variant" style="padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -2px 12px rgba(0,0,0,0.05);">
         <div class="flex justify-around items-center px-2 pt-2 pb-1">
             <a href="/" class="flex flex-col items-center justify-center py-1 px-2 font-label-bold text-xs transition-all duration-150 active:scale-90 {{ 'text-primary bg-primary/10 rounded-xl' if request.url.path == '/' else 'text-on-surface-variant hover:text-primary' }}" style="min-width:48px" {% if request.url.path == '/' %}aria-current="page"{% endif %}>
                 <svg class="icon text-xl " aria-hidden="true" focusable="false"><use href="#i-home"/></svg>
