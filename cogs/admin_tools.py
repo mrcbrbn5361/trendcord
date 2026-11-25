@@ -1,6 +1,7 @@
 import discord
 import logging
 import os
+import asyncio
 from discord.ext import commands
 from discord import app_commands
 
@@ -70,6 +71,8 @@ class AdminTools(commands.Cog):
         for filename in __import__('os').listdir("cogs"):
             if filename.endswith(".py") and not filename.startswith("__"):
                 name = filename[:-3]
+                if name == "admin_tools":
+                    continue  # komutun calistigi cog'u reload etme
                 try:
                     await self.bot.reload_extension(f"cogs.{name}")
                     loaded.append(name)
@@ -80,6 +83,56 @@ class AdminTools(commands.Cog):
         embed.add_field(name="✅ Başarılı", value=", ".join(loaded) if loaded else "Yok", inline=False)
         if failed:
             embed.add_field(name="❌ Başarısız", value="\n".join(failed), inline=False)
+        await ctx.send(embed=embed)
+
+    @commands.hybrid_command(name="sistem-guncelle", description="Tüm cog'ları yeniden yükler ve slash komutlarını tüm sunucularda senkronize eder (bot sahibi)")
+    @commands.is_owner()
+    async def sistem_guncelle(self, ctx):
+        """Kod güncellemesini sunucuya yeniden davet etmeden tüm sunucularda uygular."""
+        if ctx.interaction:
+            await ctx.interaction.response.defer(thinking=True)
+        else:
+            await ctx.defer()
+
+        loaded, failed = [], []
+        for filename in sorted(os.listdir("cogs")):
+            if filename.endswith(".py") and not filename.startswith("__"):
+                name = filename[:-3]
+                try:
+                    await self.bot.reload_extension(f"cogs.{name}")
+                    loaded.append(name)
+                except Exception as e:
+                    failed.append(f"{name}: {e}")
+
+        # Global sync (1-60 dk içinde yayılır)
+        global_ok = True
+        try:
+            await self.bot.tree.sync()
+        except Exception as e:
+            global_ok = False
+            failed.append(f"global sync: {e}")
+
+        # Guild sync (anında) — rate limit dostu tempo
+        guild_ok, guild_fail = 0, 0
+        for g in self.bot.guilds:
+            try:
+                await self.bot.tree.sync(guild=discord.Object(id=g.id))
+                guild_ok += 1
+            except Exception:
+                guild_fail += 1
+            await asyncio.sleep(1)
+
+        embed = discord.Embed(
+            title="Sistem Güncelleme Tamamlandı",
+            description="Bot yeniden davet edilmeden tüm sunuculara uygulandı.",
+            color=self.orange,
+        )
+        embed.add_field(name="Cog'lar", value=f"{len(loaded)} yüklendi", inline=True)
+        embed.add_field(name="Global sync", value="OK" if global_ok else "HATA", inline=True)
+        embed.add_field(name="Sunucu sync", value=f"{guild_ok} OK / {guild_fail} hata", inline=True)
+        if failed:
+            embed.add_field(name="Hatalar", value="\n".join(failed[:8]), inline=False)
+        embed.set_footer(text=f"Toplam sunucu: {len(self.bot.guilds)}")
         await ctx.send(embed=embed)
 
     @commands.command(name="coglist")
