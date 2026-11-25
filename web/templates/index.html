@@ -52,34 +52,34 @@
 <!-- Hero: Trendyol Kampanya Banner Tarzı -->
 <section class="px-margin-mobile md:px-margin-desktop pt-6 md:pt-10 pb-10 md:pb-16 relative">
     <div class="max-w-container-max mx-auto">
-        <div class="ty-banner rounded-lg px-6 py-12 md:px-16 md:py-20 text-center md:text-left">
+        <div class="ty-banner dark rounded-lg px-6 py-12 md:px-16 md:py-20 text-center md:text-left">
             <div class="relative z-10 max-w-2xl mx-auto md:mx-0">
-                <div class="hero-enter inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/20 text-white font-label-bold text-label-bold mb-5 backdrop-blur-sm border border-white/30" style="--hero-delay: 40ms">
+                <div class="hero-enter inline-flex items-center gap-2 px-4 py-1 rounded-full bg-surface/20 text-on-surface font-label-bold text-label-bold mb-5 backdrop-blur-sm border border-outline-variant" style="--hero-delay: 40ms">
                     <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>
                     TRENDYOL FİYAT TAKİP BOTU
                 </div>
                 {# h1 LCP öğesidir: animasyon gecikmesi ve opaklık geçişi
                    Lighthouse LCP süresini uzatır, bu yüzden burada giriş
                    animasyonu yok — metin ilk boyamada görünür. #}
-                <h1 class="font-display-hero italic uppercase font-black text-white tracking-tighter leading-[0.95] mb-5" style="font-size: clamp(2.2rem, 7vw, 4.5rem);">
+                <h1 class="font-display-hero italic uppercase font-black text-on-surface tracking-tighter leading-[0.95] mb-5" style="font-size: clamp(2.2rem, 7vw, 4.5rem);">
                     İndirimleri <br>Yakala
                 </h1>
-                <p class="hero-enter text-white text-base md:text-xl font-semibold mb-8 max-w-xl mx-auto md:mx-0" style="--hero-delay: 120ms">
+                <p class="hero-enter text-on-surface text-base md:text-xl font-semibold mb-8 max-w-xl mx-auto md:mx-0" style="--hero-delay: 120ms">
                     Trendyol'daki ürünlerin fiyatını 7/24 takip et, düşüş olunca Discord'a anında bildirim gelsin.
                 </p>
                 <div class="hero-enter flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start w-full sm:w-auto" style="--hero-delay: 200ms">
                     {% if user %}
-                    <a href="/dashboard" class="px-8 md:px-10 py-4 rounded-lg bg-white text-primary font-black text-sm md:text-base uppercase tracking-wide hover:bg-white/90 active:scale-95 transition-transform duration-200 shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <a href="/dashboard" class="px-8 md:px-10 py-4 rounded-lg bg-surface text-primary font-black text-sm md:text-base uppercase tracking-wide hover:bg-surface/90 active:scale-95 transition-transform duration-200 shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto">
                         <svg class="icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg>
                         Panele Git
                     </a>
                     {% else %}
-                    <a href="/login" class="px-8 md:px-10 py-4 rounded-lg bg-white text-primary font-black text-sm md:text-base uppercase tracking-wide hover:bg-white/90 active:scale-95 transition-transform duration-200 shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <a href="/login" class="px-8 md:px-10 py-4 rounded-lg bg-surface text-primary font-black text-sm md:text-base uppercase tracking-wide hover:bg-surface/90 active:scale-95 transition-transform duration-200 shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto">
                         <svg class="icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-add_circle"/></svg>
                         Discord ile Başla
                     </a>
                     {% endif %}
-                    <a href="/how-it-works" class="px-8 md:px-10 py-4 rounded-lg bg-black/15 border border-white/40 text-white font-black text-sm md:text-base uppercase tracking-wide hover:bg-black/25 active:scale-95 transition-transform duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <a href="/how-it-works" class="px-8 md:px-10 py-4 rounded-lg bg-surface-container-highest/30 border border-outline-variant text-on-surface font-black text-sm md:text-base uppercase tracking-wide hover:bg-black/25 active:scale-95 transition-transform duration-200 flex items-center justify-center gap-2 w-full sm:w-auto">
                         <svg class="icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-travel_explore"/></svg>
                         Nasıl Çalışır?
                     </a>
@@ -87,7 +87,7 @@
             </div>
             <!-- Dekoratif fiyat etiketi -->
             <div class="hidden lg:block absolute right-16 top-1/2 -translate-y-1/2 hero-enter" style="--hero-delay: 400ms">
-                <div class="bg-white rounded-lg shadow-2xl p-5 w-64 rotate-3">
+                <div class="bg-surface rounded-lg shadow-2xl p-5 w-64 rotate-3">
                     <div class="flex items-start gap-3">
                         <div class="w-14 h-14 rounded-md bg-surface-container-high flex items-center justify-center shrink-0">
                             <svg class="icon text-on-surface-variant text-2xl" aria-hidden="true" focusable="false"><use href="#i-watch"/></svg>
@@ -223,34 +223,34 @@
 </section>
 
 <!-- Footer -->
-<footer class="ty-footer w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
+<footer class="ty-footer dark w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
     <div class="flex flex-col items-center md:items-start gap-4">
-        <span class="font-display-hero text-headline-md italic text-white">Trendcord</span>
-        <p class="text-[#9a9a9a] font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin en gelişmiş ve en hızlı Trendyol fiyat takip çözümü.</p>
+        <span class="font-display-hero text-headline-md italic text-on-surface">Trendcord</span>
+        <p class="text-on-surface-variant font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin en gelişmiş ve en hızlı Trendyol fiyat takip çözümü.</p>
     </div>
         <div class="flex gap-6 md:gap-8">
             <div class="flex flex-col gap-3">
-                <span class="font-label-bold text-label-bold text-white uppercase">Sayfalar</span>
-                <a href="/features" class="text-[#cfcfcf] font-body-md">Özellikler</a>
-                <a href="/servers" class="text-[#cfcfcf] font-body-md">Sunucular</a>
-                <a href="/users" class="text-[#cfcfcf] font-body-md">Kullanıcılar</a>
-                <a href="/compare" class="text-[#cfcfcf] font-body-md">Karşılaştırma</a>
-                <a href="/alerts" class="text-[#cfcfcf] font-body-md">Fiyat Alarmı</a>
-                <a href="/how-it-works" class="text-[#cfcfcf] font-body-md">Nasıl Çalışır?</a>
-                <a href="/stats" class="text-[#cfcfcf] font-body-md">Veriler</a>
+                <span class="font-label-bold text-label-bold text-on-surface uppercase">Sayfalar</span>
+                <a href="/features" class="text-on-surface font-body-md">Özellikler</a>
+                <a href="/servers" class="text-on-surface font-body-md">Sunucular</a>
+                <a href="/users" class="text-on-surface font-body-md">Kullanıcılar</a>
+                <a href="/compare" class="text-on-surface font-body-md">Karşılaştırma</a>
+                <a href="/alerts" class="text-on-surface font-body-md">Fiyat Alarmı</a>
+                <a href="/how-it-works" class="text-on-surface font-body-md">Nasıl Çalışır?</a>
+                <a href="/stats" class="text-on-surface font-body-md">Veriler</a>
             </div>
             <div class="flex flex-col gap-3">
-                <span class="font-label-bold text-label-bold text-white uppercase">Bağlantılar</span>
-                <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="text-[#cfcfcf] font-body-md">Destek Sunucusu</a>
-                <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="text-[#cfcfcf] font-body-md">Botu Ekle</a>
+                <span class="font-label-bold text-label-bold text-on-surface uppercase">Bağlantılar</span>
+                <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="text-on-surface font-body-md">Destek Sunucusu</a>
+                <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="text-on-surface font-body-md">Botu Ekle</a>
             </div>
             <div class="flex flex-col gap-3">
-                <span class="font-label-bold text-label-bold text-white uppercase">Kurumsal</span>
-                <a href="/privacy" class="text-[#cfcfcf] font-body-md">Gizlilik</a>
-                <a href="/terms" class="text-[#cfcfcf] font-body-md">Şartlar</a>
+                <span class="font-label-bold text-label-bold text-on-surface uppercase">Kurumsal</span>
+                <a href="/privacy" class="text-on-surface font-body-md">Gizlilik</a>
+                <a href="/terms" class="text-on-surface font-body-md">Şartlar</a>
             </div>
         </div>
-    <div class="text-[#8a8a8a] font-body-md text-body-md text-center md:text-right">
+    <div class="text-on-surface-variant font-body-md text-body-md text-center md:text-right">
         © 2025-2026 Trendcord. Tüm hakları saklıdır.
     </div>
 </footer>

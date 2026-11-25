@@ -198,7 +198,7 @@
             {% for p in products %}
             <!-- Mobile: horizontal card | Desktop: vertical card -->
             <div class="flex md:flex-col gap-4 glass-panel p-3 md:p-4 rounded-lg group touch-scale relative" data-filter-row data-filter-show="flex" data-name="{{ p.name|lower }}">
-                <label class="absolute top-2 left-2 z-10 w-6 h-6 rounded-md bg-black/40 backdrop-blur-sm border border-white/30 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer">
+                <label class="absolute top-2 left-2 z-10 w-6 h-6 rounded-md bg-surface-container-highest/80 backdrop-blur-sm border border-outline-variant flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer">
                     <input type="checkbox" data-bulk-check value="{{ p.product_id }}" class="w-3.5 h-3.5 accent-primary cursor-pointer" aria-label="{{ p.name }} ürününü seç">
                 </label>
                 <div class="relative w-24 h-24 md:w-full md:aspect-square rounded-xl overflow-hidden shrink-0 border border-border-glass bg-surface-container-low">
@@ -213,7 +213,7 @@
                     <form action="/product/delete/{{ p.product_id }}" method="POST" class="absolute top-2 right-2 z-10">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
                         <input type="hidden" name="guild_id" value="{{ current_guild.id if current_guild else '' }}">
-                        <button type="submit" aria-label="Ürünü takipten çıkar" class="w-7 h-7 rounded-full bg-black/40 hover:bg-error text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all backdrop-blur-sm">
+                        <button type="submit" aria-label="Ürünü takipten çıkar" class="w-7 h-7 rounded-full bg-surface-container-highest/80 hover:bg-error text-white flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all backdrop-blur-sm">
                             <svg class="icon text-xs" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
                         </button>
                     </form>
@@ -308,21 +308,21 @@
     </section>
 
     <!-- Footer -->
-    <footer class="ty-footer mt-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
-        <div class="font-display-hero text-headline-md italic text-white">Trendcord</div>
+    <footer class="ty-footer dark mt-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
+        <div class="font-display-hero text-headline-md italic text-on-surface">Trendcord</div>
         <div class="flex gap-6">
-            <a href="/features" class="font-label-bold text-label-bold text-[#cfcfcf]">Özellikler</a>
-            <a href="/privacy" class="font-label-bold text-label-bold text-[#cfcfcf]">Gizlilik</a>
-            <a href="/terms" class="font-label-bold text-label-bold text-[#cfcfcf]">Şartlar</a>
+            <a href="/features" class="font-label-bold text-label-bold text-on-surface">Özellikler</a>
+            <a href="/privacy" class="font-label-bold text-label-bold text-on-surface">Gizlilik</a>
+            <a href="/terms" class="font-label-bold text-label-bold text-on-surface">Şartlar</a>
         </div>
-        <div class="font-body-md text-body-md text-[#8a8a8a]">© 2025-2026 Trendcord</div>
+        <div class="font-body-md text-body-md text-on-surface-variant">© 2025-2026 Trendcord</div>
     </footer>
 </div>
 
 <!-- Add Product Modal -->
 <div id="addProductModal" class="fixed inset-0 z-[100] px-6" data-modal-open="false" hidden
      role="dialog" aria-modal="true" aria-labelledby="addProductModalTitle">
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm overlay-fade" data-modal-backdrop></div>
+    <div class="absolute inset-0 bg-surface-container-highest/80 backdrop-blur-sm overlay-fade" data-modal-backdrop></div>
     <div class="relative h-full w-full grid place-items-center">
     <div class="w-full max-w-lg bg-surface-container-high rounded-[2rem] p-8 shadow-2xl border border-border-glass modal-scale">
         <div class="flex items-center justify-between mb-6">
@@ -351,7 +351,7 @@
 {% if request.query_params.get('added') %}
 <div id="addedSuccess" class="fixed inset-0 z-[200] grid place-items-center px-6" data-modal-open="true"
      role="dialog" aria-modal="true" aria-labelledby="addedSuccessTitle">
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" data-modal-backdrop></div>
+    <div class="absolute inset-0 bg-surface-container-highest/80 backdrop-blur-sm" data-modal-backdrop></div>
     <div class="relative w-full max-w-sm bg-surface-container-high rounded-[2rem] p-10 text-center shadow-2xl border border-border-glass">
         <div class="w-20 h-20 rounded-full bg-success-soft flex items-center justify-center text-success mx-auto mb-6">
             <svg class="icon text-4xl" aria-hidden="true" focusable="false"><use href="#i-check_circle"/></svg>
@@ -367,7 +367,7 @@
 {% if request.query_params.get('error') %}
 <div id="errorModal" class="fixed inset-0 z-[200] grid place-items-center px-6" data-modal-open="true"
      role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" data-modal-backdrop></div>
+    <div class="absolute inset-0 bg-surface-container-highest/80 backdrop-blur-sm" data-modal-backdrop></div>
     <div class="relative w-full max-w-sm bg-surface-container-high rounded-[2rem] p-10 text-center shadow-2xl border border-border-glass">
         <div class="w-20 h-20 rounded-full bg-error-container/30 flex items-center justify-center text-error mx-auto mb-6">
             <svg class="icon text-4xl" aria-hidden="true" focusable="false"><use href="#i-error"/></svg>
@@ -390,7 +390,7 @@
 {% if silinen %}
 <div id="deletedSuccess" class="fixed inset-0 z-[200] grid place-items-center px-6" data-modal-open="true"
      role="dialog" aria-modal="true" aria-labelledby="deletedSuccessTitle">
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" data-modal-backdrop></div>
+    <div class="absolute inset-0 bg-surface-container-highest/80 backdrop-blur-sm" data-modal-backdrop></div>
     <div class="relative w-full max-w-sm bg-surface-container-high rounded-[2rem] p-10 text-center shadow-2xl border border-border-glass">
         <div class="w-20 h-20 rounded-full bg-success-soft flex items-center justify-center text-success mx-auto mb-6">
             <svg class="icon text-4xl" aria-hidden="true" focusable="false"><use href="#i-check_circle"/></svg>
