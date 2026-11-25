@@ -92,6 +92,7 @@
     --color-surface-container-lowest: #0e0e0e;
     --color-surface-container-lowest-rgb: 14 14 14;
     --color-surface-container-low: #1c1b1b;
+    --color-surface-container-low-rgb: 28 27 27;
     --color-surface-container: #20201f;
     --color-surface-container-rgb: 32 32 31;
     --color-surface-container-high: #2a2a2a;
@@ -468,8 +469,11 @@ header.is-scrolled {
 }
 
 .step-number {
-    -webkit-text-stroke: 1px rgba(255, 182, 138, 0.3);
+    -webkit-text-stroke: 1px rgba(242, 122, 26, 0.55);
     color: transparent;
+}
+.dark .step-number {
+    -webkit-text-stroke: 1px rgba(255, 157, 85, 0.55);
 }
 
 .theme-toggle-icon {

@@ -3,7 +3,7 @@
 COMMAND_DESCRIPTIONS = {
     "alarm": "Belirttiğiniz ürünün fiyatı hedef fiyatınıza ulaştığında Discord kanalına veya özel mesajınıza bildirim gönderir. Fiyat düşüşü (alt) veya yükselişi (üzeri) için alarm kurabilirsiniz.",
     "alarm-sil": "Aktif fiyat alarmlarınızdan birini ID numarası ile kaldırır. Alarm ID'sini /alarmlar komutu ile görebilirsiniz.",
-    "alarmlar": "Kurduğunuz taktif fiyat alarmlarını, hedef fiyatlarını ve yönlerini tek mesajda listeler.",
+    "alarmlar": "Kurduğunuz tüm aktif fiyat alarmlarını, hedef fiyatlarını ve yönlerini tek mesajda listeler.",
     "bakim_kontrol": "Bot sahibi için bakım modunun durumunu kontrol eder ve gerekirse servisleri yeniden başlatır.",
     "bakım": "Bot sahibi bakım modunu açar veya kapatır. Bakım modunda kullanıcı komutları geçici olarak devre dışı kalır.",
     "bildirim-ayarla": "Fiyat bildirimlerinin nereye gönderileceğini (kanal veya özel mesaj) ve hangi değişimlerde tetikleneceğini ayarlar.",

@@ -90,3 +90,49 @@ body[class*="engelsiz-fontsize-"] .font-stat-giant { font-size: calc(3.75rem  * 
 
 /* Widget kendi panelinde ayni zoom olcegini kullanmali (panel icerigi de okunur) */
 #engelsiz-accessibility-widget { font-size: calc(14px * var(--tc-zoom, 1)); }
+
+/* 4) KONTRAST: widget'in varsayilan turuncu (#F27A1A) uzerine beyaz yazi
+ *    WCAG AA (4.5:1) altinda kaliyor. Marka tonunu koyulastirip beyazi
+ *    koruyoruz; acik temada beyaz zemin uzerindeki beyaz ikonlari da
+ *    koyuya ceviriyoruz. */
+.engelsiz-btn-pill.engelsiz-active,
+.engelsiz-trigger-btn.engelsiz-active {
+    background-color: #B0410C !important;
+    color: #FFFFFF !important;
+}
+.engelsiz-btn-icon,
+.engelsiz-trigger-btn {
+    color: #1F1F1F !important;
+}
+.engelsiz-footer a {
+    color: #B0410C !important;
+}
+.dark .engelsiz-btn-icon,
+.dark .engelsiz-trigger-btn {
+    color: #E5E2E1 !important;
+}
+.dark .engelsiz-footer a {
+    color: #FF9D55 !important;
+}
+
+/* Widget, kendi stylesheet'ini runtime'da enjekte ediyor ve ID'li
+ * !important kurallari kullaniyor. Ayni/ustun ozellik + !important ile
+ * bizim kurallarimiz kazanir. */
+html #engelsiz-accessibility-widget .engelsiz-trigger-btn {
+    background-color: #B0410C !important;
+    color: #FFFFFF !important;
+}
+html #engelsiz-accessibility-widget .engelsiz-btn-icon {
+    color: #1F1F1F !important;
+}
+html #engelsiz-accessibility-widget .engelsiz-btn-pill.engelsiz-active {
+    background-color: #B0410C !important;
+    color: #FFFFFF !important;
+    border-color: #B0410C !important;
+}
+html #engelsiz-accessibility-widget .engelsiz-footer a {
+    color: #B0410C !important;
+}
+html.dark #engelsiz-accessibility-widget .engelsiz-footer a {
+    color: #B0410C !important;
+}
