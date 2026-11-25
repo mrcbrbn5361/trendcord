@@ -161,19 +161,6 @@
                 {% endif %}
             </div>
         </div>
-                        <a href="/users/{{ user.id }}" class="w-10 h-10 rounded-full glass-panel border-2 border-primary/20 overflow-hidden cursor-pointer active:scale-95 transition-transform block">
-                            <img src="{{ user.avatar_url }}" alt="Profil fotoğrafınız" width="400" height="400" class="w-full h-full object-cover" data-fallback="avatar">
-                        </a>
-                        <form action="/logout" method="POST" class="contents">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
-                            <button type="submit" class="text-on-surface-variant hover:text-error transition-colors" title="Çıkış" aria-label="Çıkış Yap"><svg class="icon text-on-surface-variant hover:text-error transition-colors" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg></button>
-                        </form>
-                    </div>
-                {% else %}
-                    <a href="/login" class="px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-label-bold hover:opacity-90 transition-all active:scale-95">Discord ile Bağlan</a>
-                {% endif %}
-            </div>
-        </div>
     </header>
 
     <!-- [MOBİL] Üst Header -->

@@ -27,7 +27,7 @@ COMMAND_DESCRIPTIONS = {
     "icerik-guncelle": "Sunucudaki yönetilen bilgi ve duyuru kanallarının içeriğini yeniden oluşturur; bot tarafından eklenen mesajlar güncellenir.",
     "istatistik": "Bot sahibi için sunucu, ürün, kullanıcı ve sistem kaynak kullanımı metriklerini gösterir.",
     "kanalliste": "Bulunduğunuz sunucudaki metin kanallarını listeler; bildirim kanalı seçerken yardımcı olur.",
-    "karsilastir": "İki ürünü yan yana karşılaştırır veya sunucudaki en iyi indirimli ürünleri sıralar; fiyat ve tasarruf farkını gösterir.",
+    "karşılaştır": "İki ürünü yan yana karşılaştırır veya sunucudaki en iyi indirimli ürünleri sıralar; fiyat ve tasarruf farkını gösterir.",
     "komutlar": "Bu komut da dâhil olmak üzere botun tüm komutlarını ve ne işe yaradıklarını listeler.",
     "loglar": "Bot sahibi için son sistem loglarını gösterir; hata ayıklama ve takip amaçlıdır.",
     "ozet": "Trendcord'un genel özetini ürün, kullanıcı ve sunucu sayılarıyla birlikte gösterir.",
