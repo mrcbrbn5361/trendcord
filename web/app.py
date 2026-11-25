@@ -178,7 +178,7 @@ PERMISSIONS_POLICY = ", ".join([
     "accelerometer=()", "autoplay=()", "camera=()", "display-capture=()",
     "encrypted-media=()", "fullscreen=(self)", "geolocation=()", "gyroscope=()",
     "magnetometer=()", "microphone=()", "midi=()", "payment=()",
-    "picture-in-picture=()", "publickey-credentials-get=(self)", "unload=()",
+    "picture-in-picture=()", "publickey-credentials-get=(self)", "unload=(self)",
     "screen-wake-lock=()", "sync-xhr=()", "usb=()", "xr-spatial-tracking=()",
 ])
 

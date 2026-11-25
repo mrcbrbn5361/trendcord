@@ -216,3 +216,12 @@ Tüm işlemler token sahibi kullanıcıya scope'lanır. Transport: MCP Streamabl
 Canlı Trendyol araması bot koruması nedeniyle bazı sunucularda bloklanabilir. Daha güvenilir sonuç için
 `SERPER_API_KEY` veya `BRAVE_API_KEY` environment değişkenlerinden birini .env dosyasına ekleyebilirsiniz.
 Bu durumda arama Google/Brave üzerinden Trendyol ürünlerinde yapılır ve 10 dk önbelleğe alınır.
+
+## UI Audit
+
+`ash
+pip install playwright
+playwright install chromium
+python tools/ui_audit.py http://localhost:8000
+`
+Tüm sayfaları 375/768/1280px genişliklerde tarar; taşma ve konsol hatalarını bildirir.
