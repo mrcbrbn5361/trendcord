@@ -119,16 +119,16 @@ CSP = "; ".join([
     # NOT: widget adresi www.engelsizforum.com'a YONLENIYOR (308). CSP
     # yalnizca apenam (engelsizforum.com) izin verirse yonlenen istek
     # bloklanir ve butun hic gorunmez; bu yuzden ikisi de acik.
-    "script-src 'self' https://engelsizforum.com https://www.engelsizforum.com",
+    "script-src 'self' 'unsafe-inline' https://engelsizforum.com https://www.engelsizforum.com",
     "frame-src 'self' https://engelsizforum.com https://www.engelsizforum.com",
     # Tailwind/inline CSS ve sinif ici stil nitelikleri icin 'unsafe-inline'
     # (zorunlu: utility-first CSS, her sayfada ayri derlenmis tek dosya).
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     # Discord avatarlari + Trendyol urun gorselleri. Urun gorselleri
     # scraper ile disaridan gelir (og:image / __INITIAL_STATE__.images),
     # bu yuzden kaynak sunucu zorunlu olarak harici.
     "img-src 'self' data: https://cdn.discordapp.com https://cdn.dsmcdn.com https://*.trendyol.com",
-    "font-src 'self'",
+    "font-src 'self' https://fonts.gstatic.com",
     "connect-src 'self' https://engelsizforum.com https://www.engelsizforum.com",
     # NOT: `upgrade-insecure-requests` yalnizca HTTPS yanitlarda eklenir
     # (asagida); HTTP uzerinden calisan yerel sunucuda tum relative
@@ -139,7 +139,7 @@ PERMISSIONS_POLICY = ", ".join([
     "accelerometer=()", "autoplay=()", "camera=()", "display-capture=()",
     "encrypted-media=()", "fullscreen=(self)", "geolocation=()", "gyroscope=()",
     "magnetometer=()", "microphone=()", "midi=()", "payment=()",
-    "picture-in-picture=()", "publickey-credentials-get=(self)",
+    "picture-in-picture=()", "publickey-credentials-get=(self)", "unload=()",
     "screen-wake-lock=()", "sync-xhr=()", "usb=()", "xr-spatial-tracking=()",
 ])
 

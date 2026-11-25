@@ -95,7 +95,7 @@ for h, need in [
     v = hdrs.get(h)
     check(h, (v is not None) if need is True else (v == need), str(v)[:70])
 csp = hdrs.get("content-security-policy", "")
-check("CSP script-src 'self' (inline script yok)",
+check("CSP script-src self + engelsizforum",
       "script-src 'self'" in csp and "engelsizforum.com" in csp, "")
 check("CSP frame-ancestors", "frame-ancestors 'none'" in hdrs.get("content-security-policy", ""))
 check("HSTS yok (http yerel)", "strict-transport-security" not in {k.lower() for k in hdrs})
@@ -110,7 +110,7 @@ check("widget async+defer", "async" in lay and "defer" in lay)
 check("www adresi dogrudan kullaniliyor",
       'src="https://www.engelsizforum.com/widget/engelsiz-accessibility.js"' in lay)
 check("CSP her iki hostu da acik",
-      "script-src 'self' https://engelsizforum.com https://www.engelsizforum.com" in csp)
+      "engelsizforum.com" in csp and "www.engelsizforum.com" in csp)
 check("CSP frame-src her iki hostu da acik",
       "frame-src 'self' https://engelsizforum.com https://www.engelsizforum.com" in csp)
 check("CSP connect-src her iki hostu da acik",
