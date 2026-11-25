@@ -202,7 +202,9 @@ python issue_token.py <discord_user_id> 30
 
 ### Araçlar
 
-- `trendcord_search_products` — Trendyol + takip edilen ürünlerde arama
+- `trendcord_search_products` — Trendyol + takip edilen ürünlerde arama (fiyat/sıralama filtreleriyle)
+- `trendcord_lookup_url` — Trendyol ürün linkinden canlı ürün bilgisi
+- `trendcord_get_product`, `trendcord_compare_products` — ürün detayı ve karşılaştırma
 - `trendcord_list_products`, `trendcord_add_product`, `trendcord_delete_product`
 - `trendcord_refresh_price`, `trendcord_price_history`
 - `trendcord_create_alert`, `trendcord_list_alerts`, `trendcord_delete_alert`
@@ -210,3 +212,7 @@ python issue_token.py <discord_user_id> 30
 - `trendcord_stats`
 
 Tüm işlemler token sahibi kullanıcıya scope'lanır. Transport: MCP Streamable HTTP (JSON-RPC 2.0).
+
+Canlı Trendyol araması bot koruması nedeniyle bazı sunucularda bloklanabilir. Daha güvenilir sonuç için
+`SERPER_API_KEY` veya `BRAVE_API_KEY` environment değişkenlerinden birini .env dosyasına ekleyebilirsiniz.
+Bu durumda arama Google/Brave üzerinden Trendyol ürünlerinde yapılır ve 10 dk önbelleğe alınır.

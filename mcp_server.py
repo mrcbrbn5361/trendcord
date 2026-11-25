@@ -50,23 +50,109 @@ def verify_bearer(raw: str) -> str:
 # ---------------------------------------------------------------------------
 # Tools
 # ---------------------------------------------------------------------------
-def _search_products(query: str, limit: int = 10, live: bool = True) -> list:
+_live_cache = {}
+_LIVE_TTL = 300
+
+
+def _search_products(query: str, limit: int = 10, live: bool = True,
+                     min_price: float = 0, max_price: float = 0,
+                     sort: str = "relevance") -> list:
+    """Trendyol + takip edilen ürünlerde arama. Filtre ve sıralama destekler."""
     limit = max(1, min(int(limit), 25))
     out = []
+
+    # 1) Takip edilen ürünler
     if _db:
-        for p in (_db.search_products(query) or [])[:limit]:
+        tokens = [t for t in re.split(r"\s+", str(query).lower()) if t]
+        for p in (_db.search_products(query) or []):
+            price = float(p.get("current_price") or 0)
+            if min_price and price < float(min_price):
+                continue
+            if max_price and price > float(max_price):
+                continue
+            name = str(p.get("name") or "").lower()
+            score = sum(1 for t in tokens if t in name)
             out.append({
                 "source": "tracked", "product_id": p.get("product_id"),
-                "name": p.get("name"), "current_price": p.get("current_price"),
-                "url": p.get("url"),
+                "name": p.get("name"), "current_price": price,
+                "image_url": p.get("image_url"), "url": p.get("url"),
+                "relevance": score,
             })
-    if live and _scraper:
-        try:
-            for r in (_scraper.search_trendyol(query, limit=limit) or []):
-                out.append({"source": "trendyol", **r})
-        except Exception as e:
-            out.append({"source": "error", "message": str(e)[:120]})
+
+    # 2) Canlı arama (önbellekli, best-effort)
+    if live:
+        ck = f"{query}:{limit}"
+        cached = _live_cache.get(ck)
+        if cached and time.time() - cached[0] < _LIVE_TTL:
+            live_results = cached[1]
+        else:
+            live_results = []
+            try:
+                from search_provider import external_search
+                live_results = external_search(query, limit) or []
+            except Exception:
+                pass
+            if not live_results and _scraper:
+                try:
+                    live_results = _scraper.search_trendyol(query, limit=limit) or []
+                except Exception:
+                    live_results = []
+            _live_cache[ck] = (time.time(), live_results)
+        for r in live_results:
+            price = float(r.get("current_price") or 0)
+            if min_price and price < float(min_price):
+                continue
+            if max_price and price > float(max_price):
+                continue
+            out.append({"source": r.get("source", "trendyol"), **r, "relevance": 0})
+
+    if sort == "price_asc":
+        out.sort(key=lambda x: float(x.get("current_price") or 0))
+    elif sort == "price_desc":
+        out.sort(key=lambda x: float(x.get("current_price") or 0), reverse=True)
+    else:
+        out.sort(key=lambda x: x.get("relevance", 0), reverse=True)
     return out[: limit * 2]
+
+
+def _lookup_url(url: str) -> dict:
+    """Trendyol ürün linkinden güncel ürün bilgilerini getirir (canlı)."""
+    if not _scraper:
+        return {"ok": False, "error": "scraper_unavailable"}
+    if not _scraper.is_product_url(url):
+        return {"ok": False, "error": "invalid_product_url"}
+    data = _scraper.scrape_product(url)
+    if not data:
+        return {"ok": False, "error": "fetch_failed"}
+    return {"ok": True, **data}
+
+
+def _get_product(product_id: str) -> dict:
+    """Takip edilen bir ürünün detayını döner."""
+    if not _db:
+        return {}
+    return _db.get_product(product_id) or {}
+
+
+def _compare_products(product_ids: str) -> dict:
+    """Virgülle ayrılmış ürün ID'lerini fiyat/indirim açısından karşılaştırır."""
+    if not _db:
+        return {}
+    items = []
+    for pid in [x.strip() for x in str(product_ids).split(",") if x.strip()][:10]:
+        p = _db.get_product(pid)
+        if p:
+            items.append({
+                "product_id": p.get("product_id"), "name": p.get("name"),
+                "current_price": p.get("current_price"),
+                "original_price": p.get("original_price"),
+                "discount_pct": p.get("discount_pct"),
+            })
+    return {
+        "products": items,
+        "cheapest": min(items, key=lambda x: x.get("current_price") or 0)["product_id"] if items else None,
+        "max_discount": max(items, key=lambda x: x.get("discount_pct") or 0)["product_id"] if items else None,
+    }
 
 
 def _list_products(guild_id: str = "", limit: int = 50) -> list:
@@ -151,7 +237,10 @@ def _stats() -> dict:
 
 
 TOOLS = {
-    "trendcord_search_products": {"fn": _search_products, "description": "Trendyol'da ve takip edilen ürünlerde arama yapar.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}}, "required": ["query"]}},
+    "trendcord_search_products": {"fn": _search_products, "description": "Trendyol'da ve takip edilen ürünlerde arama yapar.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}, "min_price": {"type": "number", "default": 0}, "max_price": {"type": "number", "default": 0}, "sort": {"type": "string", "enum": ["relevance", "price_asc", "price_desc"], "default": "relevance"}}, "required": ["query"]}},
+    "trendcord_lookup_url": {"fn": _lookup_url, "description": "Trendyol ürün linkinden canlı ürün bilgisi getirir.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
+    "trendcord_get_product": {"fn": _get_product, "description": "Takip edilen ürünün detayını döner.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_compare_products": {"fn": _compare_products, "description": "Ürünleri fiyat ve indirime göre karşılaştırır.", "schema": {"type": "object", "properties": {"product_ids": {"type": "string", "description": "Virgülle ayrılmış ürün ID'leri"}}, "required": ["product_ids"]}},
     "trendcord_list_products": {"fn": _list_products, "description": "Takip edilen ürünleri listeler.", "schema": {"type": "object", "properties": {"guild_id": {"type": "string", "default": ""}, "limit": {"type": "integer", "default": 50}}}},
     "trendcord_add_product": {"fn": _add_product, "description": "Trendyol ürününü takibe alır.", "schema": {"type": "object", "properties": {"url": {"type": "string"}, "guild_id": {"type": "string"}, "channel_id": {"type": "string", "default": ""}}, "required": ["url", "guild_id"]}},
     "trendcord_delete_product": {"fn": _delete_product, "description": "Ürün takibini kaldırır.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
