@@ -611,6 +611,26 @@ async def features(request: Request):
 async def how_it_works(request: Request):
     return templates.TemplateResponse("how_it_works.html", template_context(request))
 
+@app.get("/arama", response_class=HTMLResponse)
+async def arama(request: Request, q: str = Query("")):
+    """Herkese acik urun arama (SearchAction hedefi)."""
+    _ensure_db()
+    q = (q or "").strip()
+    results = []
+    if q and db_instance:
+        try:
+            results = db_instance.search_products(q) or []
+        except Exception:
+            results = []
+    ctx = template_context(request, {
+        "q": q,
+        "results": results[:50],
+        "noindex": not bool(q),
+        "active_page": "search",
+    })
+    return templates.TemplateResponse("arama.html", ctx)
+
+
 @app.get("/stats")
 async def stats_page(request: Request):
     return templates.TemplateResponse("stats.html", template_context(request))
@@ -649,6 +669,8 @@ async def sitemap(request: Request):
     add(f"{base_url}/users", now, "daily", "0.7")
     add(f"{base_url}/privacy", now, "yearly", "0.3")
     add(f"{base_url}/terms", now, "yearly", "0.3")
+    add(f"{base_url}/komutlar", now, "monthly", "0.6")
+    add(f"{base_url}/mcp", now, "monthly", "0.6")
 
     # Dinamik: ürün detay sayfaları
     try:

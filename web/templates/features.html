@@ -4,6 +4,22 @@
 {% block og_title %}Özellikler - Trendcord Gelişmiş Fiyat Takip Teknolojisi{% endblock %}
 {% block og_description %}Gerçek zamanlı fiyat bildirimi, 7/24 bulut altyapısı, görsel web paneli, sınırsız ürün takibi ve fiyat alarmı.{% endblock %}
 
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Trendcord nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Trendcord, Trendyol ürün fiyatlarını 7/24 takip eden ve fiyat değişikliklerini Discord sunucunuza bildiren ücretsiz bir bot ve web panelidir."}},
+    {"@type": "Question", "name": "Trendcord ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Trendcord'un tüm özellikleri ücretsizdir."}},
+    {"@type": "Question", "name": "Trendcord nasıl kullanılır?", "acceptedAnswer": {"@type": "Answer", "text": "Discord hesabınızla giriş yapın, Trendyol ürün linkini ekleyin ve fiyat bildirimlerini almaya başlayın."}},
+    {"@type": "Question", "name": "Bilgisayarımın açık olması gerekiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Trendcord 7/24 bulut altyapısında çalışır."}},
+    {"@type": "Question", "name": "Fiyat alarmı nasıl kurulur?", "acceptedAnswer": {"@type": "Answer", "text": "Web panelinden veya Discord'daki /alarm komutu ile ürün ve hedef fiyatı seçerek alarm oluşturabilirsiniz."}}
+  ]
+}
+</script>
+{% endblock %}
 {% block content %}
 
 <script type="application/ld+json">

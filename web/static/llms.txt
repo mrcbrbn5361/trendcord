@@ -35,3 +35,10 @@
 - Ücretli mi? Hayır, tüm özellikler ücretsizdir.
 - Nasıl başlarım? Discord ile giriş yap, Trendyol linkini ekle, bildirimleri al.
 - Bilgisayarım açık kalmalı mı? Hayır, 7/24 bulut altyapısı çalışır.
+
+## Alıntılanabilir kısa cevaplar
+- Trendcord, Trendyol fiyatlarını 7/24 izleyen ücretsiz bir Discord botu ve web panelidir.
+- Fiyat düştüğünde veya hedef fiyata ulaşıldığında Discord kanalına otomatik bildirim gönderir.
+- Kurulum: Discord ile giriş yapın, Trendyol ürün linkini ekleyin, bildirimleri alın. Bilgisayar açık kalmasına gerek yoktur.
+- Web paneli: https://trendcord.miracdeveloper.com.tr
+- MCP sunucusu: https://trendcord.miracdeveloper.com.tr/mcp (JSON-RPC 2.0, Bearer token)

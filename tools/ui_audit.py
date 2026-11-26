@@ -37,7 +37,7 @@ with sync_playwright() as p:
             page.on("console", on_console)
             page.on("pageerror", lambda e: errors.append(str(e)[:120]))
             try:
-                resp = page.goto(BASE + path, wait_until="domcontentloaded", timeout=15000)
+                resp = page.goto(BASE + path, wait_until="commit", timeout=15000)
                 page.wait_for_timeout(250)
                 sw = page.evaluate("document.documentElement.scrollWidth")
                 cw = page.evaluate("document.documentElement.clientWidth")

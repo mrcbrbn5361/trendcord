@@ -95,11 +95,24 @@
       "description": "Trendyol fiyat takip Discord botu",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://trendcord.miracdeveloper.com.tr/dashboard?q={search_term_string}",
+        "target": "https://trendcord.miracdeveloper.com.tr/arama?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
     </script>
+    {% block jsonld %}{% endblock %}
+    {% if request.url.path != '/' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Trendcord", "item": "https://trendcord.miracdeveloper.com.tr"},
+        {"@type": "ListItem", "position": 2, "name": "{{ request.url.path.split('/')[-1].replace('-', ' ').title() }}", "item": "{{ canonical_url }}"}
+      ]
+    }
+    </script>
+    {% endif %}
     <script>
       (function() {
         try {

@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block title %}{% if q %}"{{ q }}" Ürün Arama - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
+{% block description %}Trendcord takip edilen ürünlerde arama yapın. Trendyol fiyat takibi, fiyat alarmı ve Discord bildirimleri.{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SearchResultsPage",
+  "name": "Trendcord Ürün Arama",
+  "url": "{{ canonical_url }}"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <div class="text-center mb-10 md:mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">
+        ÜRÜN ARAMA
+      </div>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Ürün Ara</h1>
+      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Trendcord'un takip ettiği ürünlerde isim veya ürün ID'sine göre arayın.</p>
+    </div>
+
+    <form action="/arama" method="GET" class="max-w-2xl mx-auto flex gap-2 mb-10">
+      <input type="search" name="q" value="{{ q }}" placeholder="Ürün adı veya ID" aria-label="Ürün ara"
+        class="flex-1 bg-surface-container-low border border-border-glass rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary font-body-md">
+      <button type="submit" class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-bold text-sm hover:opacity-90 transition-all">Ara</button>
+    </form>
+
+    {% if q %}
+      {% if results %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter max-w-5xl mx-auto">
+        {% for p in results %}
+        <a href="/product/{{ p.product_id }}" class="glass-card rounded-xl p-4 flex gap-3 hover:border-primary/40 transition-colors">
+          {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" width="80" height="80" class="w-20 h-20 rounded-lg object-cover shrink-0" loading="lazy">{% endif %}
+          <div class="min-w-0">
+            <h2 class="font-label-bold text-on-surface text-sm truncate">{{ p.name }}</h2>
+            <p class="text-primary font-bold text-sm mt-1">{{ p.current_price }} TL</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="glass-panel rounded-lg p-8 text-center max-w-2xl mx-auto">
+        <p class="text-on-surface font-body-md">"<span class="text-primary">{{ q }}</span>" için takip edilen ürün bulunamadı.</p>
+        <p class="text-on-surface-variant font-body-md text-sm mt-3">Trendyol'da canlı arama yapmak için MCP destekli yapay zeka aracınızda <code class="px-1 rounded bg-primary/10 text-primary">trendcord_search_products</code> aracını kullanabilirsiniz.</p>
+        <a href="/dashboard" class="inline-block mt-5 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-sm">Paneline Git</a>
+      </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

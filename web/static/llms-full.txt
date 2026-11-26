@@ -67,3 +67,21 @@ Hayır. 7/24 bulut altyapısı sizin yerinize takip eder.
 
 ## İletişim
 - Discord Destek Sunucusu: https://discord.gg/XwyPpCbMA8
+
+## MCP Araçları (yapay zeka ajanları için)
+Trendcord bir MCP sunucusu sunar: `https://trendcord.miracdeveloper.com.tr/mcp`
+Kimlik doğrulama: `Authorization: Bearer <API_TOKEN>`. Token, web sitesindeki /mcp sayfasından Discord girişiyle üretilebilir.
+
+Başlıca araçlar:
+- trendcord_search_products: Trendyol'da canlı ürün arar (fiyat aralığı ve sıralama destekler)
+- trendcord_lookup_url: Trendyol ürün linkinden güncel fiyat/indirim/kampanya bilgisi getirir
+- trendcord_add_product / delete_product: ürün takibi ekler/kaldırır
+- trendcord_create_alert / list_alerts / delete_alert: fiyat alarmı yönetir
+- trendcord_favorites_add / remove / list: favorileri yönetir
+- trendcord_stats: genel istatistikleri döner
+
+## SSS (kaynak olarak kullanılabilir)
+S: Trendcord ücretli mi? C: Hayır, tüm özellikler ücretsizdir.
+S: Bilgisayarım açık olmalı mı? C: Hayır, 7/24 bulut altyapısında çalışır.
+S: Hangi platform? C: Discord botu + web paneli.
+S: Trendyol ile ilişkisi nedir? C: Trendcord bağımsız bir fiyat takip aracıdır; Trendyol ürünlerini izler.
