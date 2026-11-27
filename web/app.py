@@ -1183,6 +1183,16 @@ async def product_detail(request: Request, pid: str):
 
     chart = [{"t": (h.get("timestamp") or "")[:16], "p": float(h["price"])}
              for h in chrono if h.get("price") is not None]
+    chart_all = [{"t": (h.get("timestamp") or ""), "p": float(h["price"])}
+                 for h in chrono if h.get("price") is not None]
+
+    offers = []
+    if db_instance:
+        try:
+            from services.pricing import net_cart
+            offers = net_cart(db_instance.get_net_cart_offers(pid))
+        except Exception:
+            offers = []
 
     das = timing = unit = None
     if db_instance:
@@ -1201,6 +1211,8 @@ async def product_detail(request: Request, pid: str):
         "history": history_desc[:40],
         "stats": stats,
         "chart_json": json.dumps(chart, ensure_ascii=False),
+        "chart_all_json": json.dumps(chart_all, ensure_ascii=False),
+        "offers": offers,
         "das": das,
         "timing": timing,
         "unit": unit,

@@ -149,7 +149,34 @@
                     <span class="text-xs text-on-surface-variant">{{ stats.count }} kayıt</span>
                 </div>
                 {% if stats.count >= 2 %}
-                <div id="chart-wrap" class="w-full"></div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                    {% for label, key in [('1 Hafta','1w'), ('1 Ay','1m'), ('6 Ay','6m'), ('1 Yıl','1y')] %}
+                    <button type="button" data-range="{{ key }}" class="px-3 py-1 rounded-full border border-border-glass text-on-surface-variant text-xs font-label-bold hover:border-primary/40 transition-colors">{{ label }}</button>
+                    {% endfor %}
+                </div>
+                <div id="chart-range-wrap" class="w-full"></div>
+                <script type="application/json" id="chartDataAll">{{ chart_all_json|safe }}</script>
+                <script src="/static/js/chart-range.js?v=1" defer></script>
+
+      {% if offers %}
+      <div class="glass-panel rounded-xl p-4 md:p-6 mt-5">
+        <h3 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-3">Satıcılar (Kargo Dahil Net)</h3>
+        <div class="space-y-2">
+          {% for o in offers[:15] %}
+          <div class="flex items-center justify-between gap-3 py-2 border-b border-border-glass last:border-0">
+            <div class="min-w-0">
+              <p class="text-on-surface text-sm truncate">{{ o.seller_name or 'Satıcı' }}</p>
+              <p class="text-on-surface-variant text-xs">Ürün {{ o.price }} + Kargo {{ o.shipping_cost or 0 }} - Kupon {{ o.coupon_discount }}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-primary font-bold text-sm">{{ o.net_total }} TL</p>
+              {% if o.rank == 1 %}<p class="text-success text-xs font-label-bold">EN UCUZ</p>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
 
       {% if das or timing %}
       <div class="glass-panel rounded-xl p-4 md:p-6 mt-5">
@@ -252,6 +279,12 @@
                     <svg class="icon text-xs" aria-hidden="true" focusable="false"><use href="#i-history"/></svg>Takip başlangıcı: {{ stats.first_ts }}
                 </p>
                 {% endif %}
+            </div>
+
+            <div class="glass-panel rounded-lg p-5 flex flex-wrap gap-3 items-center">
+                <a href="/alerts" class="px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs hover:opacity-90 transition-all">Alarm Kur</a>
+                <button type="button" data-compare-add="{{ product.product_id }}" class="px-5 py-2 rounded-full border border-primary/40 text-primary font-label-bold text-xs hover:bg-primary/10 transition-all">Karşılaştırmaya Ekle</button>
+                <span id="compareAdded" class="text-success text-xs font-label-bold hidden">Eklendi ✓</span>
             </div>
 
             <div class="glass-panel rounded-lg p-5">

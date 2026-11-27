@@ -523,3 +523,19 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(function () { copyBtn.textContent = 'Kopyala'; }, 1800);
     });
 });
+
+/* Urun detay: karsilastirma listesi (yerel) */
+document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-compare-add]');
+    var label = document.getElementById('compareAdded');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+        try {
+            var id = btn.getAttribute('data-compare-add');
+            var list = JSON.parse(localStorage.getItem('trendcord-compare') || '[]');
+            if (list.indexOf(id) === -1) list.push(id);
+            localStorage.setItem('trendcord-compare', JSON.stringify(list.slice(-10)));
+            if (label) label.classList.remove('hidden');
+        } catch (e) {}
+    });
+});
