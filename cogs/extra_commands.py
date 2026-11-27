@@ -6,6 +6,8 @@ from discord import app_commands
 from services.transparency import das_from_db
 from services.pricing import net_cart
 from services.transparency import timing_from_db
+from services.sellers import risk_from_db
+from services.reviews import review_from_db
 from glitch_view import GlitchVoteView, glitch_embed
 
 logger = logging.getLogger("Trendcord")
@@ -356,6 +358,45 @@ class ExtraCommands(commands.Cog):
         value = 1 if str(choice).lower().startswith("e") else 0
         ok = self.bot.db.vote_glitch(event_id, str(ctx.author.id), value)
         await self._reply(ctx, content="Oy kaydedildi." if ok else "Oy kaydedilemedi.", ephemeral=True)
+
+
+    @commands.hybrid_command(name="satisci-risk", description="Satici risk skorunu goster")
+    @app_commands.describe(seller_key="Satici ID veya adi")
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def satisci_risk(self, ctx, seller_key: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        r = risk_from_db(self.bot.db, seller_key)
+        embed = discord.Embed(title="Satıcı Risk Skoru", color=self.orange)
+        if not r:
+            embed.description = "Bu satıcı için henüz topluluk sinyali yok."
+        else:
+            color = 0xEF4444 if r["level"] == "YUKSEK" else (0xF59E0B if r["level"] == "ORTA" else 0x10B981)
+            embed.color = color
+            embed.add_field(name="Skor", value=f"**{r['risk_score']}/100 — {r['level']}**", inline=True)
+            embed.add_field(name="Örneklem", value=str(r["sample_size"]), inline=True)
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="yorum-analiz", description="Urunun gercek puan tahminini goster")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def yorum_analiz(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Ürün bulunamadı.", ephemeral=True)
+            return
+        r = review_from_db(self.bot.db, product_id)
+        embed = discord.Embed(title="Yorum Analizi", color=self.orange, url=p.get("url"))
+        if not r:
+            embed.description = "Bu ürün için yorum sinyali henüz yok."
+        else:
+            embed.add_field(name="Listelenen", value=str(r["listed_rating"]), inline=True)
+            embed.add_field(name="Gerçek (tahmini)", value=f"**{r['real_rating']}**", inline=True)
+            embed.add_field(name="Anomali", value=str(r["anomaly_score"]), inline=True)
+            embed.set_footer(text=r["note"])
+        await self._reply(ctx, embed=embed)
 
 async def setup(bot):
     await bot.add_cog(ExtraCommands(bot))

@@ -421,6 +421,64 @@ class Database:
             logger.error(f"[DB ERROR] get_cross_matches: {e}")
             return []
 
+
+    def get_seller_signal(self, seller_key):
+        try:
+            self.cursor.execute("SELECT * FROM seller_signals WHERE seller_key=?", (str(seller_key),))
+            r = self.cursor.fetchone()
+            if not r:
+                return None
+            cols = [d[0] for d in self.cursor.description]
+            return dict(zip(cols, r))
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_seller_signal: {e}")
+            return None
+
+    def save_seller_signal(self, seller_key, data):
+        try:
+            self.cursor.execute(
+                """INSERT OR REPLACE INTO seller_signals
+                   (seller_key, seller_name, cancel_rate, stock_swing, complaint_score,
+                    late_ship_rate, risk_score, sample_size, updated_at)
+                   VALUES (?,?,?,?,?,?,?,?,datetime('now'))""",
+                (str(seller_key), str(data.get("seller_name") or ""),
+                 data.get("cancel_rate", 0), data.get("stock_swing", 0),
+                 data.get("complaint_score", 0), data.get("late_ship_rate", 0),
+                 data.get("risk_score", 0), data.get("sample_size", 0)))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_seller_signal: {e}")
+            return False
+
+    def get_review_anomaly(self, product_id):
+        try:
+            self.cursor.execute("SELECT * FROM review_anomalies WHERE product_id=?", (str(product_id),))
+            r = self.cursor.fetchone()
+            if not r:
+                return None
+            cols = [d[0] for d in self.cursor.description]
+            d = dict(zip(cols, r))
+            d["sample_size"] = d.get("sample_size") or 0
+            return d
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_review_anomaly: {e}")
+            return None
+
+    def save_review_anomaly(self, product_id, data):
+        try:
+            self.cursor.execute(
+                """INSERT OR REPLACE INTO review_anomalies
+                   (product_id, listed_rating, real_rating, duplicate_count, polarization, anomaly_score, computed_at)
+                   VALUES (?,?,?,?,?,?,datetime('now'))""",
+                (str(product_id), data.get("listed_rating"), data.get("real_rating"),
+                 data.get("duplicate_count", 0), data.get("polarization", 0), data.get("anomaly_score", 0)))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_review_anomaly: {e}")
+            return False
+
     def close(self):
         with self._lock:
             try:

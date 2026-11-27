@@ -687,6 +687,23 @@ async def api_public_market(request: Request):
     return JSONResponse(db_instance.get_market_stats() if db_instance else {})
 
 
+@app.get("/api/public/transparency/{product_id}")
+async def api_public_transparency(request: Request, product_id: str):
+    if not _require_public_key(request):
+        return JSONResponse({"error": "invalid_api_key"}, status_code=401)
+    return JSONResponse({
+        "discount_score": das_from_db(db_instance, product_id) if db_instance else None,
+        "timing": timing_from_db(db_instance, product_id) if db_instance else None,
+    })
+
+
+@app.get("/api/public/glitch")
+async def api_public_glitch(request: Request):
+    if not _require_public_key(request):
+        return JSONResponse({"error": "invalid_api_key"}, status_code=401)
+    return JSONResponse({"events": db_instance.list_glitch_events(limit=20) if db_instance else []})
+
+
 @app.get("/api/public/drops")
 async def api_public_drops(request: Request, limit: int = Query(20)):
     if not _require_public_key(request):
@@ -766,6 +783,17 @@ async def export_products_json():
     import json
     rows = db_instance.get_trending_products(500) if db_instance else []
     return JSONResponse(rows)
+
+
+@app.get("/glitch", response_class=HTMLResponse)
+async def glitch_page(request: Request):
+    """Hata fiyat olaylari (topluluk onayi bekleyenler)."""
+    _ensure_db()
+    events = db_instance.list_glitch_events(limit=30) if db_instance else []
+    for ev in events:
+        ev["product_name"] = (db_instance.get_product(ev["product_id"]) or {}).get("name", "Ürün") if db_instance else "Ürün"
+    ctx = template_context(request, {"events": events, "noindex": True, "active_page": "glitch"})
+    return templates.TemplateResponse("glitch.html", ctx)
 
 
 @app.get("/arama", response_class=HTMLResponse)
@@ -978,7 +1006,11 @@ async def dashboard(request: Request, guild_id: str = Query(None), page: int = Q
         "is_owner": is_owner, "get_guild_name": get_guild_name,
         "user_avatars": user_avatars, "noindex": True,
         "page": page, "total_pages": total_pages, "total_count": total_count,
-        "per_page": PER_PAGE
+        "per_page": PER_PAGE,
+        "glitches": [
+            {**g, "product_name": (db_instance.get_product(g["product_id"]) or {}).get("name", "Ürün")}
+            for g in (db_instance.list_glitch_events(status="PENDING", limit=5) if db_instance else [])
+        ],
     })
     return templates.TemplateResponse("dashboard.html", ctx)
 

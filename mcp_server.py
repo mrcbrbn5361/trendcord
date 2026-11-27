@@ -9,6 +9,9 @@ import hashlib
 import json
 import re
 import time
+from services.transparency import das_from_db, timing_from_db
+from services.sellers import risk_from_db
+from services.reviews import review_from_db
 
 _current_user = contextvars.ContextVar("trendcord_mcp_user", default=None)
 _db = None
@@ -251,7 +254,32 @@ def _market_stats() -> dict:
     return out
 
 
+
+def _transparency(product_id: str):
+    if not _db:
+        return {}
+    return {
+        "discount_score": das_from_db(_db, product_id),
+        "timing": timing_from_db(_db, product_id),
+    }
+
+
+def _glitch_radar():
+    return _db.list_glitch_events(limit=20) if _db else []
+
+
+def _seller_risk(seller_key: str):
+    return risk_from_db(_db, seller_key) or {"note": "veri yok"}
+
+
+def _review_analysis(product_id: str):
+    return review_from_db(_db, product_id) or {"note": "veri yok"}
+
 TOOLS = {
+    "trendcord_transparency": {"fn": _transparency, "description": "Urunun indirim dogruluk skoru ve al/zamanla sinyalini dondurur.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_glitch_radar": {"fn": _glitch_radar, "description": "Acik hata fiyat olaylarini listeler.", "schema": {"type": "object", "properties": {}}},
+    "trendcord_seller_risk": {"fn": _seller_risk, "description": "Satici risk skorunu dondurur.", "schema": {"type": "object", "properties": {"seller_key": {"type": "string"}}, "required": ["seller_key"]}},
+    "trendcord_review_analysis": {"fn": _review_analysis, "description": "Urunun tahmini gercek puanini ve anomali skorunu dondurur.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_search_products": {"fn": _search_products, "description": "Trendyol'da ve takip edilen ürünlerde arama yapar. Fiyat aralığı (min_price / max_price) ve sıralama (relevance / price_asc / price_desc) seçenekleriyle sonuçları daraltabilirsiniz. Canlı arama 5 dakika önbelleğe alınır.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}, "min_price": {"type": "number", "default": 0}, "max_price": {"type": "number", "default": 0}, "sort": {"type": "string", "enum": ["relevance", "price_asc", "price_desc"], "default": "relevance"}}, "required": ["query"]}},
     "trendcord_lookup_url": {"fn": _lookup_url, "description": "Trendyol ürün linkinden canlı ürün bilgisi getirir: ürün adı, güncel fiyat, sepet fiyatı, indirim oranı, kampanya, görsel ve ürün ID'si. En güvenilir arama yöntemidir.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
     "trendcord_get_product": {"fn": _get_product, "description": "Takip edilen bir ürünün kayıtlı detayını döner: ad, fiyat, orijinal fiyat, indirim, son kontrol zamanı, sunucu ve kullanıcı bilgileri.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},

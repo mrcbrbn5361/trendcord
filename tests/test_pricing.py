@@ -26,3 +26,15 @@ def test_unit_price_and_shrinkflation():
     assert s["flagged"] is True
     assert s["shrink_pct"] > 16
     assert shrinkflation(1.2, 1.0, 50, 60)["flagged"] is False
+
+def test_seller_risk_and_review():
+    from services.sellers import seller_risk
+    from services.reviews import real_rating
+    r = seller_risk(1.0, 1.0, 1.0, 1.0, sample_size=50)
+    assert r["risk_score"] >= 70
+    assert r["level"] == "YUKSEK"
+    low = seller_risk(0, 0, 0, 0, sample_size=3)
+    assert low["risk_score"] < 40
+    rv = real_rating(4.9, 38, 10, category_mean=4.0, duplicate_ratio=0.4, polarization=0.6)
+    assert rv["real_rating"] < 4.9
+    assert rv["anomaly_score"] > 0

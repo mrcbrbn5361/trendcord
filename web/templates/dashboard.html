@@ -77,6 +77,16 @@
 
     <!-- Main Content -->
     <section class="p-margin-mobile md:p-margin-desktop space-y-4 md:space-y-gutter">
+        {% if glitches %}
+        <div class="rounded-xl border border-warning/40 bg-warning/10 p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div>
+                <p class="font-label-bold text-warning text-sm">⚡ Hata Fiyat Uyarısı</p>
+                <p class="text-on-surface text-xs mt-1">{{ glitches|length }} doğrulanmamış fiyat sapması var.</p>
+            </div>
+            <a href="/glitch" class="px-4 py-2 rounded-full bg-warning/20 text-warning font-label-bold text-xs hover:bg-warning/30 transition-colors">İncele →</a>
+        </div>
+        {% endif %}
+
 
         {% set total_savings_val = namespace(value=0) %}
         {% for p in products %}
