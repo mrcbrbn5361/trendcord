@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Tüm Mağazalar - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Tüm Mağazalar</h1>
+    <p class="text-on-surface-variant font-body-md text-sm mb-8">Trendcord'un şu an desteklediği pazaryerleri ve adaptörler.</p>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl">
+      {% for s in stores %}
+      <div class="glass-card rounded-xl p-4 text-center">
+        <p class="font-label-bold text-on-surface text-sm">{{ s.label }}</p>
+        <p class="text-on-surface-variant text-xs mt-1">Aktif adaptör</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="text-on-surface-variant text-xs mt-8 max-w-2xl">Akakçe'de listelenen 1000+ mağaza, Generic adaptör ile tek tek taranır. Yeni mağaza eklemek için adapter kaydı yeterlidir.</p>
+  </div>
+</section>
+{% endblock %}"

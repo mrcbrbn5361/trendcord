@@ -998,6 +998,17 @@ async def aktuel(request: Request):
     return templates.TemplateResponse("liste.html", ctx)
 
 
+@app.get("/magazalar", response_class=HTMLResponse)
+async def magazalar(request: Request):
+    from services.marketplace import ADAPTERS
+    stores = [{"name": k, "label": k.capitalize()} for k in ADAPTERS.keys()]
+    ctx = template_context(request, {
+        "title": "Tüm Mağazalar", "subtitle": "Trendcord'un desteklediği pazaryerleri ve mağazalar.",
+        "stores": stores, "noindex": False, "active_page": "magazalar",
+    })
+    return templates.TemplateResponse("magazalar.html", ctx)
+
+
 @app.get("/glitch", response_class=HTMLResponse)
 async def glitch_page(request: Request):
     """Hata fiyat olaylari (topluluk onayi bekleyenler)."""
