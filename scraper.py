@@ -244,7 +244,7 @@ class TrendyolScraper:
         return out
 
     def extract_shared_offers(self, html, pid):
-        """__envoy__SHARED_PROPS icinden birincil satıcı teklifini cikarir."""
+        """__envoy__SHARED_PROPS icinden tum satıcı tekliflerini cikarir."""
         import json
         m = re.search(r'window\["__envoy__SHARED_PROPS"\]\s*=\s*', html or "")
         if not m:
@@ -253,35 +253,50 @@ class TrendyolScraper:
             data, _ = json.JSONDecoder().raw_decode(html[m.end():])
             product = data.get("product") or {}
             ml = product.get("merchantListing") or {}
-            winner = ml.get("winnerVariant") or {}
-            merchant = ml.get("merchant") or {}
-            price = winner.get("price") or {}
+            rating = product.get("ratingScore") or {}
 
             def val(obj):
                 if isinstance(obj, dict):
                     return safe_float(obj.get("value"))
                 return safe_float(obj)
 
-            discounted = val(price.get("discountedPrice"))
-            selling = val(price.get("sellingPrice"))
-            coupon_price = val(price.get("couponApplicablePrice"))
-            shipping = 0 if winner.get("freeCargo") else None
-            campaign = ml.get("campaign") or {}
-            campaign_name = campaign.get("name") or ""
-            offer = {
-                "seller_key": str(merchant.get("id") or ""),
-                "seller_name": str(merchant.get("name") or ""),
-                "price": discounted or selling,
-                "basket_price": coupon_price,
-                "shipping_cost": shipping,
-                "coupon_discount": (selling - discounted) if (selling and discounted and selling > discounted) else 0,
-                "net_total": coupon_price or discounted or selling,
-                "sponsored": False,
-                "stock_qty": 1 if winner.get("isRunningOut") else None,
-                "campaign_name": str(campaign_name)[:120],
-                "source": "trendyol",
-            }
-            return ([offer] if offer.get("seller_name") else []), str(winner.get("barcode") or "")
+            def build_offer(merchant, winner, sponsored=False):
+                if not winner:
+                    return None
+                price = winner.get("price") or {}
+                discounted = val(price.get("discountedPrice"))
+                selling = val(price.get("sellingPrice"))
+                coupon_price = val(price.get("couponApplicablePrice"))
+                score = (merchant.get("sellerScore") or {}).get("value")
+                return {
+                    "seller_key": str(merchant.get("id") or ""),
+                    "seller_name": str(merchant.get("name") or ""),
+                    "price": discounted or selling,
+                    "basket_price": coupon_price,
+                    "shipping_cost": 0 if winner.get("freeCargo") else None,
+                    "coupon_discount": (selling - discounted) if (selling and discounted and selling > discounted) else 0,
+                    "net_total": coupon_price or discounted or selling,
+                    "sponsored": bool(sponsored),
+                    "stock_qty": 1 if winner.get("isRunningOut") else None,
+                    "campaign_name": str((ml.get("campaign") or {}).get("name") or "")[:120],
+                    "seller_score": safe_float(score),
+                    "rating": safe_float(rating.get("averageRating")),
+                    "review_count": int(rating.get("commentCount") or 0),
+                    "source": "trendyol",
+                }
+
+            offers = []
+            primary = build_offer(ml.get("merchant") or {}, ml.get("winnerVariant") or {})
+            if primary and primary.get("seller_name"):
+                offers.append(primary)
+            for merchant in (ml.get("otherMerchants") or []):
+                variants = merchant.get("variants") or []
+                if not variants:
+                    continue
+                offer = build_offer(merchant, variants[0])
+                if offer and offer.get("seller_name"):
+                    offers.append(offer)
+            return offers, str((ml.get("winnerVariant") or {}).get("barcode") or "")
         except Exception as e:
             logger.debug(f"shared offer parse error: {e}")
             return [], ""

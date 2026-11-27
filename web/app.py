@@ -25,6 +25,7 @@ import mcp_server
 from services.transparency import das_from_db, timing_from_db
 from services.cart import simulate_cart
 from services.cross_platform import compare_matches
+from services.pricing import parse_pack_size, unit_price
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
@@ -1183,11 +1184,15 @@ async def product_detail(request: Request, pid: str):
     chart = [{"t": (h.get("timestamp") or "")[:16], "p": float(h["price"])}
              for h in chrono if h.get("price") is not None]
 
-    das = timing = None
+    das = timing = unit = None
     if db_instance:
         try:
             das = das_from_db(db_instance, pid, product.get("current_price"))
             timing = timing_from_db(db_instance, pid)
+            pack, unit_name = parse_pack_size(product.get("name"))
+            if pack and unit_name:
+                up = unit_price(product.get("current_price"), pack, unit_name)
+                unit = {"pack": pack, "unit": unit_name, "price": up[0] if up else None}
         except Exception:
             pass
 
@@ -1198,6 +1203,7 @@ async def product_detail(request: Request, pid: str):
         "chart_json": json.dumps(chart, ensure_ascii=False),
         "das": das,
         "timing": timing,
+        "unit": unit,
         "get_guild_name": get_guild_name,
     })
     return templates.TemplateResponse("product_detail.html", ctx)

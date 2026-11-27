@@ -12,6 +12,7 @@ import threading
 import uvicorn
 import webhook_dispatch
 from services.transparency import detect_glitch
+from services.sellers import seller_risk
 from glitch_view import GlitchVoteView, glitch_embed
 from discord.ext import commands, tasks
 
@@ -196,11 +197,39 @@ async def refresh_product(p, notify=True):
     if not data or not data.get('success'):
         return False
 
-    for offer in (data.get("offers") or []):
+    offers = data.get("offers") or []
+    for offer in offers:
         try:
             item = dict(offer)
             item["product_id"] = p["product_id"]
             bot.db.save_price_observation(p["product_id"], item)
+        except Exception:
+            pass
+
+    # Trendyol analizinden gelen satıcı puanı ve yorum verisini sinyal katmanına yaz
+    if offers:
+        first = offers[0]
+        try:
+            score = first.get("seller_score")
+            if score:
+                proxy = seller_risk(complaint_score=(10.0 - float(score)) / 10.0,
+                                    sample_size=first.get("review_count") or 10)
+                bot.db.save_seller_signal(first.get("seller_key") or "", {
+                    "seller_name": first.get("seller_name"),
+                    "complaint_score": (10.0 - float(score)) / 10.0,
+                    "risk_score": proxy["risk_score"],
+                    "sample_size": first.get("review_count") or 10,
+                })
+        except Exception:
+            pass
+        try:
+            if first.get("rating"):
+                bot.db.save_review_anomaly(p["product_id"], {
+                    "listed_rating": first["rating"],
+                    "real_rating": first["rating"],
+                    "sample_size": first.get("review_count") or 0,
+                    "duplicate_count": 0, "polarization": 0, "anomaly_score": 0,
+                })
         except Exception:
             pass
     if data.get("barcode"):
