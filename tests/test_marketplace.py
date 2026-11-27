@@ -25,3 +25,19 @@ def test_cross_marketplace_compare_empty():
             return []
     rows = cross_marketplace_compare("P1", DummyDB())
     assert len(rows) == 1 and rows[0]["best"] is True
+
+def test_hepsi_adapter_registered():
+    from services.marketplace import get_adapter
+    a = get_adapter("hepsiburada")
+    assert a.name == "hepsiburada"
+    o = a.normalize({"price": 57998.80, "stock": "20 adetten az", "url": "https://x"})
+    assert o.price == 57998.80
+    assert o.marketplace == "hepsiburada"
+
+def test_hepsi_adapter_registered():
+    from services.marketplace import get_adapter
+    a = get_adapter("hepsiburada")
+    assert a.name == "hepsiburada"
+    o = a.normalize({"price": 57998.8, "stock": "20 adetten az", "url": "https://x"})
+    assert o.price == 57998.8
+    assert o.marketplace == "hepsiburada"

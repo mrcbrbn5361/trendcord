@@ -6,6 +6,9 @@ skorlarını (DAS, net sepet, birim fiyat, satıcı riski) tüm kaynaklara uygul
 """
 from __future__ import annotations
 
+import re
+import httpx
+
 from dataclasses import dataclass
 from typing import List, Dict, Any, Optional
 
@@ -80,9 +83,62 @@ class AkakceAdapter(MarketplaceAdapter):
         )
 
 
+class HepsiburadaAdapter(MarketplaceAdapter):
+    name = "hepsiburada"
+
+    def fetch_product(self, url):
+        try:
+            r = httpx.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
+            if r.status_code != 200:
+                return None
+            html = r.text
+            name = ""
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.I | re.S)
+            if m:
+                name = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+            price = None
+            m = re.search(r"([\d\.]+,\d{2})\s*TL", html)
+            if m:
+                from scraper import safe_float
+                price = safe_float(m.group(1) + " TL")
+            stock = None
+            m = re.search(r"Stok Adedi</div><div[^>]*><span>([^<]{1,40})</span>", html, re.I)
+            if m:
+                stock = m.group(1).strip() if m else None
+            return {"name": name, "price": price, "stock": stock, "url": url}
+        except Exception:
+            return None
+
+    def search(self, query, limit=10):
+        try:
+            r = httpx.get("https://www.hepsiburada.com/ara", params={"q": query}, timeout=20,
+                          headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
+            if r.status_code != 200:
+                return []
+            out = []
+            for m in re.finditer(r'href="(/[^"]*-pm-[A-Za-z0-9]+)"', r.text):
+                url = "https://www.hepsiburada.com" + m.group(1)
+                out.append({"url": url})
+                if len(out) >= limit:
+                    break
+            return out
+        except Exception:
+            return []
+
+    def normalize(self, raw):
+        return Offer(
+            marketplace=self.name,
+            seller_name="hepsiburada",
+            price=float(raw.get("price") or 0),
+            url=raw.get("url", ""),
+            stock_qty=raw.get("stock"),
+        )
+
+
 ADAPTERS = {
     "trendyol": TrendyolAdapter(),
     "akakce": AkakceAdapter(),
+    "hepsiburada": HepsiburadaAdapter(),
 }
 
 
