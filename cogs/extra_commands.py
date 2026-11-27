@@ -172,12 +172,12 @@ class ExtraCommands(commands.Cog):
 
 
 
-    @commands.hybrid_command(name="radar", description="Trendyol fiyat radarini goster")
+    @commands.hybrid_command(name="radar", description="Çoklu mağaza fiyat radarını göster")
     async def radar(self, ctx):
         if isinstance(ctx, discord.Interaction):
             await ctx.response.defer()
         trending = self.bot.db.get_trending_products(10)
-        embed = discord.Embed(title="Trendyol Fiyat Radari", color=self.orange)
+        embed = discord.Embed(title="Çoklu Mağaza Fiyat Radarı", color=self.orange)
         if trending:
             for p in trending:
                 embed.add_field(name=p["name"][:45], value=f"{p['searches']} arama | {p['min_price']} - {p['max_price']} TL", inline=False)
@@ -210,13 +210,13 @@ class ExtraCommands(commands.Cog):
         await self._reply(ctx, embed=embed)
 
 
-    @commands.hybrid_command(name="endeks", description="Trendyol fiyat endeksini goster")
+    @commands.hybrid_command(name="endeks", description="Çoklu mağaza fiyat endeksini göster")
     @commands.cooldown(1, 5, commands.BucketType.user)
     async def endeks(self, ctx):
         if isinstance(ctx, discord.Interaction):
             await ctx.response.defer()
         idx = self.bot.db.get_price_index(7)
-        embed = discord.Embed(title="Trendyol Fiyat Endeksi (TPI)", color=self.orange)
+        embed = discord.Embed(title="Fiyat Endeksi (TPI)", color=self.orange)
         if idx:
             embed.description = "\n".join(f"{r['day']}: {r['avg_price']} TL ({r['samples']} kayit)" for r in idx[-7:])
         else:
@@ -492,7 +492,7 @@ class ExtraCommands(commands.Cog):
         await self._reply(ctx, embed=embed)
 
 
-    @commands.hybrid_command(name="magaza-ara", description="Trendyol/Hepsiburada/Akakce uzerinde urun ara")
+    @commands.hybrid_command(name="magaza-ara", description="Trendyol/Hepsiburada/Akakçe ve mağazalarda ürün ara")
     @commands.cooldown(1, 10, commands.BucketType.user)
     async def magaza_ara(self, ctx, *, query: str):
         if isinstance(ctx, discord.Interaction):

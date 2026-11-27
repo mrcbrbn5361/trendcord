@@ -206,7 +206,7 @@ async def refresh_product(p, notify=True):
         except Exception:
             pass
 
-    # Trendyol analizinden gelen satıcı puanı ve yorum verisini sinyal katmanına yaz
+    # Kaynak analizinden gelen satıcı puanı ve yorum verisini sinyal katmanına yaz
     if offers:
         first = offers[0]
         try:

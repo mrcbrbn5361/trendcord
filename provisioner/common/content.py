@@ -26,7 +26,7 @@ def invite_url(client_id: str) -> str:
 def E(title, desc, *, url=None, image=False, thumbnail=None):
     e = discord.Embed(title=title[:256], description=desc[:4096],
                       color=ORANGE, url=url)
-    e.set_footer(text="Trendcord • Trendyol Fiyat Takip",
+    e.set_footer(text="Trendcord • Çoklu Mağaza Fiyat İstihbaratı",
                  icon_url=IMG)
     if image:
         e.set_image(url=IMG)
@@ -97,8 +97,7 @@ def b_duyurular(g):
 
 def b_trendcord(g):
     e = E("🛒 Trendcord Nedir?",
-          "**Trendcord**, Trendyol ürünlerinin fiyatını 7/24 takip eden "
-          "Discord botu ve platformudur.\n\n"
+          "**Trendcord**, Trendyol, Hepsiburada, Akakçe ve diğer mağazalardaki ürün fiyatlarını 7/24 takip eden çoklu mağaza fiyat istihbarat platformudur.\n\n"
           "✅ Ürün fiyatı takibi\n"
           "✅ Fiyat düşüşünde anında bildirim\n"
           "✅ Fiyat alarmı (hedef fiyat)\n"
@@ -113,7 +112,7 @@ def b_trendcord(g):
 def b_rehber(g):
     e = E("📖 Kullanım Rehberi",
           "**Ürün takibe alma:**\n"
-          "└ `/ekle` → Trendyol ürün linkini yapıştır\n\n"
+          "└ `/ekle`  → Ürün linkini yapıştır\n\n"
           "**Takip listesi:**\n"
           "└ `/takiptekiler` → sunucundaki takipler\n\n"
           "**Fiyat alarmı:**\n"
@@ -241,7 +240,7 @@ def b_kuponlar(g):
 
 def b_kampanyalar(g):
     e = E("🎁 Kampanyalar",
-          "Resmi Trendyol ve Trendcord kampanyaları burada duyurulur. "
+          "Mağaza kampanyaları ve Trendcord duyuruları burada paylaşılır. "
           "Takipte kal!")
     return [(e, None)]
 
@@ -256,7 +255,7 @@ def b_genel(g):
 def b_alisveris(g):
     e = E("🛍️ Alışveriş Sohbeti",
           "E-ticaret deneyimleri: kargo, iade, satıcı yorumları, "
-          "Trendyol ipuçları…")
+          "E-ticaret ipuçları…")
     return [(e, None)]
 
 

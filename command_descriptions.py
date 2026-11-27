@@ -15,7 +15,7 @@ COMMAND_DESCRIPTIONS = {
     "destek": "Trendcord destek sunucusunun davet bağlantısını paylaşır; yardım ve öneriler için kullanılır.",
     "duyuru": "Bot sahibi sunucuya duyuru mesajı gönderir; tüm takipçilere ulaşan resmî bildirimdir.",
     "duyuru-gonder": "Bot sahibi seçilen kanala biçimlendirilmiş bir duyuru gönderir ve gerekirse pinler.",
-    "ekle": "Trendyol ürün linkini takip listesine ekler. Bot linki tarar, güncel fiyatı kaydeder ve fiyat değişimlerini izlemeye başlar.",
+    "ekle": "Ürün linkini takip listesine ekler. Bot linki tarar, güncel fiyatı kaydeder ve değişimleri izler listesine ekler. Bot linki tarar, güncel fiyatı kaydeder ve fiyat değişimlerini izlemeye başlar.",
     "enindirimli": "Takip edilen ürünler arasında indirim oranı en yüksek olanları sıralar; en avantajlı fırsatları gösterir.",
     "enpahali": "Takip edilen ürünleri fiyata göre yüksekten düşüğe sıralar; en pahalı ürünleri listeler.",
     "enyeni": "En son eklenen ürünleri eklenme zamanına göre sıralayarak gösterir.",

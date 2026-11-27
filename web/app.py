@@ -751,7 +751,7 @@ async def radar(request: Request):
 
 @app.get("/endeks", response_class=HTMLResponse)
 async def endeks(request: Request):
-    """Trendyol Fiyat Endeksi (TPI) - gunluk ortalama fiyat grafigi."""
+    """Fiyat Endeksi (TPI) - gunluk ortalama fiyat grafigi."""
     _ensure_db()
     idx = db_instance.get_price_index(14) if db_instance else []
     queries = db_instance.get_query_stats(10) if db_instance else []
@@ -766,7 +766,7 @@ async def endeks(request: Request):
 
 @app.get("/analiz", response_class=HTMLResponse)
 async def analiz(request: Request):
-    """Trendyol fiyat istihbarati ozeti."""
+    """Çoklu mağaza fiyat istihbaratı özeti."""
     _ensure_db()
     stats = db_instance.get_market_stats() if db_instance else {}
     trending = db_instance.get_trending_products(10) if db_instance else []

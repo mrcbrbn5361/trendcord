@@ -201,7 +201,7 @@ class ProductCommands(commands.Cog):
             else:
                 await target.followup.send(msg)
 
-    @commands.hybrid_command(name="ekle", description="Trendyol ürününü takip et")
+    @commands.hybrid_command(name="ekle", description="Ürünü takip et")
     async def ekle(self, ctx, url: str):
         """Trendyol ürün linkini takibe alır."""
         if isinstance(ctx, discord.Interaction):
@@ -366,12 +366,12 @@ class ProductCommands(commands.Cog):
         """Güncel komut listesi (botun kendi komutlarından otomatik)."""
         from provisioner.common.content import COMMAND_HELP, commands_help_text
         embed = discord.Embed(title="🧰 Trendcord Yardım", color=self.orange,
-                              description="Trendyol fiyat takip botu — güncel komutlar")
+                              description="Çoklu mağaza fiyat istihbarat botu — güncel komutlar")
         for baslik, cmdlar in COMMAND_HELP:
             embed.add_field(name=baslik, value=f"`{cmdlar}`", inline=False)
         embed.add_field(name="📌 Tüm komutlar", value=commands_help_text(),
                         inline=False)
-        embed.set_footer(text="Trendcord • Trendyol Fiyat Takip Botu")
+        embed.set_footer(text="Trendcord • Çoklu Mağaza Fiyat İstihbaratı")
         if isinstance(ctx, commands.Context):
             await ctx.send(embed=embed)
         else:
