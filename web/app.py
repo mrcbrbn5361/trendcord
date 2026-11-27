@@ -857,6 +857,22 @@ async def yillik(request: Request, aralik: str = Query("1y")):
     return templates.TemplateResponse("liste.html", ctx)
 
 
+@app.get("/kategori/{category}", response_class=HTMLResponse)
+async def kategori(request: Request, category: str):
+    _ensure_db()
+    products = []
+    if db_instance:
+        try:
+            products = db_instance.get_all_products(limit=200) or []
+            products = [x for x in products if (x.get("category") or "").lower() == str(category).lower()]
+        except Exception:
+            products = []
+    ctx = template_context(request, {
+        "category": category, "products": products, "noindex": True, "active_page": "kategori",
+    })
+    return templates.TemplateResponse("kategori.html", ctx)
+
+
 @app.get("/birim-fiyatlar", response_class=HTMLResponse)
 async def birim_fiyatlar(request: Request):
     rows = []

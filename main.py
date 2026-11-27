@@ -242,6 +242,12 @@ async def refresh_product(p, notify=True):
         except Exception:
             pass
 
+    if data.get("category"):
+        try:
+            bot.db.update_product_category(p["product_id"], data["category"])
+        except Exception:
+            pass
+
     old_p = p['current_price']
     new_p = bot.db._safe_float(data.get('current_price', 0))
     orig_p = bot.db._safe_float(data.get('original_price', 0))

@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}{{ category }} - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">{{ category }}</h1>
+    {% if products %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+      {% for p in products %}
+      <a href="/product/{{ p.product_id }}" class="glass-card rounded-xl p-4 block hover:border-primary/40 transition-colors">
+        <h3 class="font-label-bold text-on-surface text-sm truncate">{{ p.name }}</h3>
+        <p class="text-primary font-bold text-sm mt-1">{{ p.current_price }} TL</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-on-surface-variant text-center">Bu kategoride takip edilen ürün yok.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

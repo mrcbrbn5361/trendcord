@@ -43,3 +43,17 @@ def test_get_product():
     assert p["name"] == "Test"
     db.close()
     os.remove(path)
+
+def test_product_category():
+    import tempfile, os
+    from database import Database
+    fd, path = tempfile.mkstemp(suffix=".sqlite")
+    os.close(fd); os.remove(path)
+    db = Database(db_name=path)
+    db.add_product({"product_id": "C1", "name": "Test", "url": "https://x", "current_price": 10, "category": "Elektronik"}, "g", "u", "c")
+    p = db.get_product("C1")
+    assert p["category"] == "Elektronik"
+    db.update_product_category("C1", "Telefon")
+    p = db.get_product("C1")
+    assert p["category"] == "Telefon"
+    db.close(); os.remove(path)

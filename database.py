@@ -562,6 +562,16 @@ class Database:
             logger.error(f"[DB ERROR] get_basket_discounts: {e}")
             return []
 
+
+    def update_product_category(self, pid, category):
+        try:
+            self.cursor.execute("UPDATE products SET category=? WHERE product_id=?", (str(category or ""), str(pid)))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] update_product_category: {e}")
+            return False
+
     def close(self):
         with self._lock:
             try:
@@ -592,7 +602,8 @@ class Database:
             user_id TEXT, 
             channel_id TEXT,
             username TEXT DEFAULT '',
-            avatar_url TEXT DEFAULT '')''')
+            avatar_url TEXT DEFAULT '',
+            category TEXT DEFAULT '')''')
         
         # Fiyat geçmişi tablosu (İstatistikler için)
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS price_history (
@@ -803,12 +814,13 @@ class Database:
             self.cursor.execute('''INSERT OR REPLACE INTO products 
                 (product_id, name, url, image_url, current_price, original_price, basket_price,
                  discount_pct, campaign_name, campaign_type, campaign_end,
-                 last_checked, guild_id, user_id, channel_id, username, avatar_url)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', 
+                 last_checked, guild_id, user_id, channel_id, username, avatar_url, category)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', 
                 (str(data['product_id']), str(data['name']), str(data['url']), str(img), 
                  price, original_price, basket_price,
                  discount_pct, campaign_name, campaign_type, campaign_end,
-                 now, str(gid), str(uid), str(cid), str(username), str(avatar_url)))
+                 now, str(gid), str(uid), str(cid), str(username), str(avatar_url),
+                 str(data.get('category', '') or '')))
             self.conn.commit()
             return True
         except Exception as e:

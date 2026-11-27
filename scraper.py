@@ -252,6 +252,7 @@ class TrendyolScraper:
         try:
             data, _ = json.JSONDecoder().raw_decode(html[m.end():])
             product = data.get("product") or {}
+            category = (product.get("category") or {}).get("name") or product.get("webCategory") or ""
             ml = product.get("merchantListing") or {}
             rating = product.get("ratingScore") or {}
 
@@ -283,6 +284,7 @@ class TrendyolScraper:
                     "rating": safe_float(rating.get("averageRating")),
                     "review_count": int(rating.get("commentCount") or 0),
                     "source": "trendyol",
+                    "category": category,
                 }
 
             offers = []
@@ -345,6 +347,8 @@ class TrendyolScraper:
                             result['image_url'] = result['image_url'][0] if result['image_url'] else ''
                     try:
                         offers, barcode = self.extract_shared_offers(html, pid)
+                        if offers and offers[0].get("category"):
+                            result["category"] = offers[0]["category"]
                         if offers:
                             result["offers"] = offers
                         if barcode:
