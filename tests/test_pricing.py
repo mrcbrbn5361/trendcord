@@ -38,3 +38,21 @@ def test_seller_risk_and_review():
     rv = real_rating(4.9, 38, 10, category_mean=4.0, duplicate_ratio=0.4, polarization=0.6)
     assert rv["real_rating"] < 4.9
     assert rv["anomaly_score"] > 0
+
+def test_cart_sim_and_cross_platform():
+    from services.cart import simulate_cart
+    from services.cross_platform import compare_matches
+    from services.pricing import parse_pack_size
+    items = [
+        {"product_id": "A", "name": "A", "price": 100, "shipping_cost": 0, "coupon_discount": 0},
+        {"product_id": "B", "name": "B", "price": 80, "shipping_cost": 0, "coupon_discount": 0},
+    ]
+    sim = simulate_cart(items, 150, preferred_product_ids=["B"])
+    assert sim["current_total"] == 180
+    assert sim["free_shipping_reached"] is True
+    assert parse_pack_size("Ürün 500 gr") == (0.5, "kg")
+    rows = compare_matches([
+        {"marketplace": "trendyol", "net_price": 100, "match_key": "x"},
+        {"marketplace": "other", "net_price": 90, "match_key": "x"},
+    ], own_net_price=100)
+    assert rows[0]["marketplace"] == "other" and rows[0]["best"] is True

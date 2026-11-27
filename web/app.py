@@ -23,6 +23,8 @@ from web.sessions import ServerSessionMiddleware
 from web.api_mobile import router as mobile_router, RateLimitMiddleware, register_api_error_handler
 import mcp_server
 from services.transparency import das_from_db, timing_from_db
+from services.cart import simulate_cart
+from services.cross_platform import compare_matches
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
@@ -697,6 +699,19 @@ async def api_public_transparency(request: Request, product_id: str):
     })
 
 
+@app.post("/api/public/cart-sim")
+async def api_public_cart_sim(request: Request):
+    if not _require_public_key(request):
+        return JSONResponse({"error": "invalid_api_key"}, status_code=401)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    target = body.get("target", 0)
+    items = body.get("items") or []
+    return JSONResponse(simulate_cart(items, target, preferred_product_ids=body.get("preferred_product_ids")))
+
+
 @app.get("/api/public/glitch")
 async def api_public_glitch(request: Request):
     if not _require_public_key(request):
@@ -783,6 +798,25 @@ async def export_products_json():
     import json
     rows = db_instance.get_trending_products(500) if db_instance else []
     return JSONResponse(rows)
+
+
+@app.get("/arbitraj", response_class=HTMLResponse)
+async def arbitraj(request: Request):
+    """Net sepet, birim fiyat ve coklu magaza karsilastirmasi."""
+    _ensure_db()
+    user = request.session.get("user")
+    prefs = db_instance.get_cart_preferences(str(user.get("id", ""))) if (db_instance and user) else {"free_shipping_target": 0, "preferred_product_ids": []}
+    products = db_instance.get_all_products(user_id=str(user.get("id", "")), limit=50) if (db_instance and user) else []
+    items = [{"product_id": x.get("product_id"), "name": x.get("name"), "price": x.get("current_price"),
+              "shipping_cost": 0, "coupon_discount": 0, "sponsored": False} for x in products]
+    sim = simulate_cart(items, prefs.get("free_shipping_target", 0), preferred_product_ids=prefs.get("preferred_product_ids"))
+    matches = []
+    if products and db_instance:
+        barcode = (db_instance.get_product(products[0].get("product_id")) or {}).get("barcode") or ""
+        if barcode:
+            matches = compare_matches(db_instance.get_cross_matches(barcode), products[0].get("current_price"))
+    ctx = template_context(request, {"sim": sim, "matches": matches, "noindex": True, "active_page": "arbitraj"})
+    return templates.TemplateResponse("arbitraj.html", ctx)
 
 
 @app.get("/glitch", response_class=HTMLResponse)

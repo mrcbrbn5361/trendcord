@@ -13,6 +13,8 @@ def net_cart(offers):
         coupon = float(o.get("coupon_discount") or 0)
         net = price + shipping - coupon
         out.append({
+            "product_id": o.get("product_id"),
+            "name": o.get("name"),
             "seller_key": o.get("seller_key"),
             "seller_name": o.get("seller_name"),
             "price": price,
@@ -60,3 +62,24 @@ def shrinkflation(current_pack, previous_pack, current_unit, previous_unit):
         "unit_increase_pct": round(unit_increase, 2),
         "score": int(round(clamp(shrink_pct * 4 + unit_increase * 2))),
     }
+
+def parse_pack_size(name):
+    """Urun adindan gramaj/adet ve birim cikarir (best-effort)."""
+    import re
+    text = str(name or "").lower().replace(",", ".")
+    patterns = [
+        (r"(\d+(?:\.\d+)?)\s*kg", "kg"),
+        (r"(\d+(?:\.\d+)?)\s*gr(?:am)?", "kg"),
+        (r"(\d+(?:\.\d+)?)\s*lt", "lt"),
+        (r"(\d+(?:\.\d+)?)\s*adet", "adet"),
+        (r"(\d+(?:\.\d+)?)\s*'li", "adet"),
+        (r"(\d+(?:\.\d+)?)\s*gb", "gb"),
+    ]
+    for pat, unit in patterns:
+        m = re.search(pat, text)
+        if m:
+            value = float(m.group(1))
+            if unit == "kg" and "gr" in m.group(0):
+                value = value / 1000
+            return value, unit
+    return None, None

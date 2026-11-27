@@ -12,6 +12,9 @@ import time
 from services.transparency import das_from_db, timing_from_db
 from services.sellers import risk_from_db
 from services.reviews import review_from_db
+from services.cart import simulate_cart
+from services.pricing import parse_pack_size, unit_price
+from services.cross_platform import compare_matches
 
 _current_user = contextvars.ContextVar("trendcord_mcp_user", default=None)
 _db = None
@@ -275,7 +278,42 @@ def _seller_risk(seller_key: str):
 def _review_analysis(product_id: str):
     return review_from_db(_db, product_id) or {"note": "veri yok"}
 
+
+def _coupon_sim(target: float):
+    if not _db:
+        return {}
+    rows = _db.get_all_products(limit=50) or []
+    items = [{"product_id": r.get("product_id"), "name": r.get("name"),
+              "price": r.get("current_price"), "shipping_cost": 0,
+              "coupon_discount": 0, "sponsored": False} for r in rows]
+    return simulate_cart(items, target)
+
+
+def _unit_price(product_id: str):
+    if not _db:
+        return {}
+    p = _db.get_product(product_id)
+    if not p:
+        return {"error": "not_found"}
+    pack, unit = parse_pack_size(p.get("name"))
+    if not pack:
+        return {"error": "pack_size_unknown"}
+    return {"pack": pack, "unit": unit, "unit_price": unit_price(p.get("current_price"), pack, unit)}
+
+
+def _cross_platform(product_id: str):
+    if not _db:
+        return {}
+    p = _db.get_product(product_id)
+    if not p:
+        return {"error": "not_found"}
+    barcode = p.get("barcode") or ""
+    return {"barcode": barcode, "matches": compare_matches(_db.get_cross_matches(barcode), p.get("current_price"))}
+
 TOOLS = {
+    "trendcord_coupon_sim": {"fn": _coupon_sim, "description": "Kargo bedava esigi icin net sepet ve takip listesinden urun onerisi simulasyonu.", "schema": {"type": "object", "properties": {"target": {"type": "number"}}, "required": ["target"]}},
+    "trendcord_unit_price": {"fn": _unit_price, "description": "Urunun birim fiyatini (TL/kg, TL/adet) hesaplar.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
+    "trendcord_cross_platform": {"fn": _cross_platform, "description": "Barkod/model eslesmesiyle diger magaza fiyatlarini karsilastirir.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_transparency": {"fn": _transparency, "description": "Urunun indirim dogruluk skoru ve al/zamanla sinyalini dondurur.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_glitch_radar": {"fn": _glitch_radar, "description": "Acik hata fiyat olaylarini listeler.", "schema": {"type": "object", "properties": {}}},
     "trendcord_seller_risk": {"fn": _seller_risk, "description": "Satici risk skorunu dondurur.", "schema": {"type": "object", "properties": {"seller_key": {"type": "string"}}, "required": ["seller_key"]}},

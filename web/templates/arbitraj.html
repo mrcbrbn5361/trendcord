@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}Net Sepet ve Arbitraj - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Net Sepet Arbitrajı</h1>
+    <p class="text-on-surface-variant font-body-md text-sm mb-8">Kargo barajı, kupon ve çoklu mağaza karşılaştırması.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl mb-10">
+      {% for label, val in [('Mevcut net', sim.current_total), ('Kargo barajı', sim.free_shipping_target), ('Eksik', sim.missing_for_free_shipping)] %}
+      <div class="glass-panel rounded-xl p-4 text-center">
+        <p class="text-on-surface-variant font-label-bold text-xs">{{ label }}</p>
+        <p class="text-primary font-headline-md font-bold mt-1">{{ val }} TL</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if sim.suggested_product %}
+    <div class="glass-panel rounded-xl p-5 max-w-4xl mb-10">
+      <p class="text-on-surface font-body-md text-sm">Kargo bedava için takip listenizden öneri:</p>
+      <p class="text-primary font-bold mt-2">{{ sim.suggested_product.name }}</p>
+    </div>
+    {% endif %}
+
+    <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Çoklu Mağaza</h2>
+    {% if matches %}
+    <div class="glass-panel rounded-lg p-5 max-w-4xl">
+      {% for m in matches %}
+      <div class="flex justify-between py-2 border-b border-border-glass last:border-0 text-sm">
+        <span class="text-on-surface">{{ m.rank }}. {{ m.marketplace }}</span>
+        <span class="text-primary font-bold">{{ m.net_price }} TL{% if m.best %} ✅{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-on-surface-variant">Barkod eşleşmesi bulunamadı.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -8,6 +8,9 @@ from services.pricing import net_cart
 from services.transparency import timing_from_db
 from services.sellers import risk_from_db
 from services.reviews import review_from_db
+from services.cart import simulate_cart
+from services.pricing import parse_pack_size, unit_price
+from services.cross_platform import compare_matches
 from glitch_view import GlitchVoteView, glitch_embed
 
 logger = logging.getLogger("Trendcord")
@@ -396,6 +399,71 @@ class ExtraCommands(commands.Cog):
             embed.add_field(name="Gerçek (tahmini)", value=f"**{r['real_rating']}**", inline=True)
             embed.add_field(name="Anomali", value=str(r["anomaly_score"]), inline=True)
             embed.set_footer(text=r["note"])
+        await self._reply(ctx, embed=embed)
+
+
+    @commands.hybrid_command(name="kupon-sim", description="Kargo baraji ve kupon simulasyonu")
+    @commands.cooldown(1, 8, commands.BucketType.user)
+    async def kupon_sim(self, ctx, target: float):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        prefs = self.bot.db.get_cart_preferences(str(ctx.author.id))
+        products = self.bot.db.get_all_products(user_id=str(ctx.author.id), limit=50) or []
+        items = [{
+            "product_id": x.get("product_id"), "name": x.get("name"),
+            "price": x.get("current_price"), "shipping_cost": 0,
+            "coupon_discount": 0, "sponsored": False,
+        } for x in products]
+        result = simulate_cart(items, target, preferred_product_ids=prefs.get("preferred_product_ids"))
+        embed = discord.Embed(title="Sepet Simülasyonu", color=self.orange)
+        embed.add_field(name="Mevcut net", value=f"{result['current_total']} TL", inline=True)
+        embed.add_field(name="Hedef", value=f"{result['free_shipping_target']} TL", inline=True)
+        embed.add_field(name="Eksik", value=f"{result['missing_for_free_shipping']} TL", inline=True)
+        sug = result.get("suggested_product")
+        embed.add_field(name="Öneri", value=(sug["name"][:60] if sug else "Takip listesinde uygun ürün yok."), inline=False)
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="birim-fiyat", description="Urunun birim fiyatini goster")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def birim_fiyat(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Ürün bulunamadı.", ephemeral=True)
+            return
+        pack, unit = parse_pack_size(p.get("name"))
+        price = p.get("current_price") or 0
+        embed = discord.Embed(title="Birim Fiyat", color=self.orange, url=p.get("url"))
+        if pack and unit:
+            up = unit_price(price, pack, unit)
+            embed.add_field(name="Birim", value=f"**{up[0]} TL / {up[1]}**", inline=True)
+            embed.add_field(name="Paket", value=f"{pack} {unit}", inline=True)
+        else:
+            embed.description = "Ürün adından gramaj/adet çıkarılamadı."
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="coklu-magaza", description="Barkod/model ile diger magazalari karsilastir")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def coklu_magaza(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Ürün bulunamadı.", ephemeral=True)
+            return
+        barcode = p.get("barcode") or ""
+        matches = self.bot.db.get_cross_matches(barcode) if barcode else []
+        rows = compare_matches(matches, p.get("current_price"))
+        embed = discord.Embed(title="Çoklu Mağaza", color=self.orange, url=p.get("url"))
+        if rows:
+            embed.description = "\n".join(
+                f"**{r['rank']}. {r['marketplace']}** — {r['net_price']} TL" + (" ✅" if r["best"] else "")
+                for r in rows[:8])
+        else:
+            embed.description = "Barkod eşleşmesi bulunamadı."
         await self._reply(ctx, embed=embed)
 
 async def setup(bot):

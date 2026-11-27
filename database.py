@@ -479,6 +479,35 @@ class Database:
             logger.error(f"[DB ERROR] save_review_anomaly: {e}")
             return False
 
+
+    def get_cart_preferences(self, user_id):
+        try:
+            self.cursor.execute("SELECT free_shipping_target, preferred_product_ids FROM cart_preferences WHERE user_id=?", (str(user_id),))
+            r = self.cursor.fetchone()
+            if not r:
+                return {"free_shipping_target": 0, "preferred_product_ids": []}
+            import json
+            try:
+                ids = json.loads(r[1] or "[]")
+            except Exception:
+                ids = []
+            return {"free_shipping_target": float(r[0] or 0), "preferred_product_ids": ids}
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_cart_preferences: {e}")
+            return {"free_shipping_target": 0, "preferred_product_ids": []}
+
+    def save_cart_preferences(self, user_id, target, preferred_product_ids):
+        try:
+            import json
+            self.cursor.execute(
+                "INSERT OR REPLACE INTO cart_preferences (user_id, free_shipping_target, preferred_product_ids, updated_at) VALUES (?,?,?,datetime('now'))",
+                (str(user_id), float(target or 0), json.dumps(preferred_product_ids or [])))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_cart_preferences: {e}")
+            return False
+
     def close(self):
         with self._lock:
             try:
