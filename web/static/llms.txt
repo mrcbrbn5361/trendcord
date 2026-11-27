@@ -1,8 +1,8 @@
 # Trendcord
-> Trendyol fiyat takip botu. Discord sunucularında 7/24 fiyat takibi yapar, indirimleri anında bildirir.
+> Coklu magaza fiyat istihbarat platformu. Discord sunucularında 7/24 fiyat takibi yapar, indirimleri anında bildirir.
 
 ## Ana Sayfa
-- [Trendcord](https://trendcord.miracdeveloper.com.tr): Türkiye'nin en gelişmiş Trendyol fiyat takip çözümü
+- [Trendcord](https://trendcord.miracdeveloper.com.tr): Türkiye'nin en gelişmiş coklu magaza fiyat istihbarati çözümü
 
 ## Özellikler
 - [Özellikler](https://trendcord.miracdeveloper.com.tr/features): Gerçek zamanlı fiyat bildirimi, görsel web paneli, sınırsız ürün takibi, ürün karşılaştırma ve fiyat alarmı
