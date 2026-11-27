@@ -41,3 +41,10 @@ def test_hepsi_adapter_registered():
     o = a.normalize({"price": 57998.8, "stock": "20 adetten az", "url": "https://x"})
     assert o.price == 57998.8
     assert o.marketplace == "hepsiburada"
+
+def test_generic_adapter_normalize():
+    from services.marketplace import get_adapter
+    a = get_adapter("generic")
+    o = a.normalize({"price": 123.45, "url": "https://x"})
+    assert o.marketplace == "generic"
+    assert o.price == 123.45

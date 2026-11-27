@@ -22,6 +22,7 @@ class Offer:
     coupon_discount: float = 0.0
     net_total: float = 0.0
     url: str = ""
+    image_url: str = ""
     stock_qty: Optional[int] = None
     delivery_days: Optional[int] = None
     seller_score: Optional[float] = None
@@ -135,10 +136,68 @@ class HepsiburadaAdapter(MarketplaceAdapter):
         )
 
 
+class GenericAdapter(MarketplaceAdapter):
+    name = "generic"
+
+    def fetch_product(self, url):
+        try:
+            import httpx
+            from bs4 import BeautifulSoup
+            r = httpx.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
+            if r.status_code != 200:
+                return None
+            soup = BeautifulSoup(r.text, "html.parser")
+            name = ""
+            for sel in ["meta[property='og:title']", "meta[name='title']", "h1"]:
+                el = soup.select_one(sel)
+                if el:
+                    name = (el.get("content") if el.name == "meta" else el.get_text(" ", strip=True)) or ""
+                    if name:
+                        break
+            if not name and soup.title:
+                name = soup.title.string or ""
+            price = None
+            # JSON-LD
+            for s in soup.select("script[type='application/ld+json']"):
+                try:
+                    import json
+                    d = json.loads(s.get_text(strip=True))
+                    offers = d.get("offers") if isinstance(d, dict) else None
+                    if isinstance(offers, dict):
+                        price = offers.get("price") or offers.get("lowPrice")
+                    elif isinstance(offers, list) and offers:
+                        price = offers[0].get("price")
+                except Exception:
+                    pass
+                if price:
+                    break
+            if price is None:
+                m = __import__("re").search(r"([\d\.]+,\d{2})\s*TL", r.text)
+                if m:
+                    from scraper import safe_float
+                    price = safe_float(m.group(1) + " TL")
+            image = ""
+            m = soup.select_one("meta[property='og:image']")
+            if m:
+                image = m.get("content", "")
+            return {"name": name.strip()[:200], "price": price, "image_url": image, "url": url}
+        except Exception:
+            return None
+
+    def normalize(self, raw):
+        return Offer(
+            marketplace=self.name,
+            seller_name="generic",
+            price=float(raw.get("price") or 0),
+            url=raw.get("url", ""),
+            image_url=raw.get("image_url", ""),
+        )
+
 ADAPTERS = {
     "trendyol": TrendyolAdapter(),
     "akakce": AkakceAdapter(),
     "hepsiburada": HepsiburadaAdapter(),
+    "generic": GenericAdapter(),
 }
 
 
