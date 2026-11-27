@@ -24,6 +24,9 @@ def net_cart(offers):
             "net_total": round(net, 2),
             "sponsored": bool(o.get("sponsored")),
             "stock_qty": o.get("stock_qty"),
+            "delivery_days": o.get("delivery_days"),
+            "seller_score": o.get("seller_score"),
+            "campaign_name": o.get("campaign_name"),
         })
     out.sort(key=lambda x: x["net_total"])
     for i, item in enumerate(out):

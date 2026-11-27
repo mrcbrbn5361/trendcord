@@ -166,7 +166,14 @@
           <div class="flex items-center justify-between gap-3 py-2 border-b border-border-glass last:border-0">
             <div class="min-w-0">
               <p class="text-on-surface text-sm truncate">{{ o.seller_name or 'Satıcı' }}</p>
-              <p class="text-on-surface-variant text-xs">Ürün {{ o.price }} + Kargo {{ o.shipping_cost or 0 }} - Kupon {{ o.coupon_discount }}</p>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                {% if o.seller_score %}<span class="px-2 py-0.5 rounded-full bg-success/10 text-success text-[10px] font-label-bold">Puan {{ o.seller_score }}</span>{% endif %}
+                {% if o.stock_qty %}<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-label-bold">Stok {{ o.stock_qty }}</span>{% endif %}
+                {% if o.delivery_days %}<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-label-bold">{{ o.delivery_days }} saat kargo</span>{% endif %}
+                {% if o.campaign_name %}<span class="px-2 py-0.5 rounded-full bg-warning/10 text-warning text-[10px] font-label-bold">{{ o.campaign_name }}</span>{% endif %}
+                {% if o.coupon_discount %}<span class="px-2 py-0.5 rounded-full bg-success/10 text-success text-[10px] font-label-bold">Kupon -{{ o.coupon_discount }} TL</span>{% endif %}
+              </div>
+              <p class="text-on-surface-variant text-xs mt-1">Ürün {{ o.price }} + Kargo {{ o.shipping_cost or 0 }} - Kupon {{ o.coupon_discount }}</p>
             </div>
             <div class="text-right shrink-0">
               <p class="text-primary font-bold text-sm">{{ o.net_total }} TL</p>

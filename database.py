@@ -327,7 +327,8 @@ class Database:
         try:
             self.cursor.execute(
                 """SELECT seller_key, seller_name, price, shipping_cost, coupon_code,
-                          coupon_discount, net_total, sponsored, stock_qty
+                          coupon_discount, net_total, sponsored, stock_qty,
+                          delivery_days, seller_score, campaign_name
                    FROM price_observations WHERE product_id=? ORDER BY captured_at DESC LIMIT ?""",
                 (str(product_id), int(limit)))
             cols = [d[0] for d in self.cursor.description]
@@ -723,7 +724,7 @@ class Database:
             product_id TEXT NOT NULL, seller_key TEXT, seller_name TEXT,
             price REAL, basket_price REAL, shipping_cost REAL DEFAULT 0,
             coupon_code TEXT, coupon_discount REAL DEFAULT 0, net_total REAL,
-            sponsored INTEGER DEFAULT 0, stock_qty INTEGER, campaign_name TEXT,
+            sponsored INTEGER DEFAULT 0, stock_qty INTEGER, delivery_days INTEGER, seller_score REAL, campaign_name TEXT,
             source TEXT, captured_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )""")
         self.cursor.execute("""CREATE TABLE IF NOT EXISTS cross_platform_matches (
