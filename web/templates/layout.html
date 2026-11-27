@@ -122,6 +122,17 @@
         } catch (e) { document.documentElement.classList.add('dark'); }
       })();
     </script>
+<style>
+@media (max-width: 768px) {
+  a, button, input, select, textarea { min-height: 40px; }
+  .glass-panel, .glass-card { padding: 1rem; }
+  h1 { font-size: 1.75rem; line-height: 1.2; }
+  h2 { font-size: 1.35rem; }
+  table { font-size: 0.85rem; }
+  .mobile-stack { flex-direction: column !important; }
+  .mobile-full { width: 100% !important; }
+}
+</style>
 </head>
 <body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
 
