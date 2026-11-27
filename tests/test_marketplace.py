@@ -48,3 +48,23 @@ def test_generic_adapter_normalize():
     o = a.normalize({"price": 123.45, "url": "https://x"})
     assert o.marketplace == "generic"
     assert o.price == 123.45
+
+def test_search_all_dedups():
+    from services import marketplace
+    class A:
+        name = "trendyol"
+        def search(self, query, limit=5):
+            return [{"url": "https://x/1", "name": "P1", "price": 100}]
+    class B:
+        name = "akakce"
+        def search(self, query, limit=5):
+            return [{"url": "https://x/1", "name": "P1", "price": 100}, {"url": "https://x/2", "name": "P2", "price": 200}]
+    orig = marketplace.ADAPTERS
+    marketplace.ADAPTERS = {"trendyol": A(), "akakce": B()}
+    try:
+        rows = marketplace.search_all("q", limit=5)
+    finally:
+        marketplace.ADAPTERS = orig
+    assert len(rows) == 2
+    assert rows[0]["marketplace"] == "trendyol"
+    assert rows[1]["marketplace"] == "akakce"

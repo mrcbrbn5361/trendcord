@@ -47,6 +47,14 @@ class MarketplaceAdapter:
 class TrendyolAdapter(MarketplaceAdapter):
     name = "trendyol"
 
+    def search(self, query, limit=10):
+        try:
+            from scraper import TrendyolScraper
+            rows = TrendyolScraper().search_trendyol(query, limit=limit) or []
+            return [{"url": r.get("url"), "name": r.get("name"), "price": r.get("current_price")} for r in rows]
+        except Exception:
+            return []
+
     def fetch_product(self, url):
         try:
             from scraper import TrendyolScraper
@@ -65,6 +73,24 @@ class TrendyolAdapter(MarketplaceAdapter):
 
 class AkakceAdapter(MarketplaceAdapter):
     name = "akakce"
+
+    def search(self, query, limit=10):
+        try:
+            import httpx, re
+            from urllib.parse import quote
+            r = httpx.get(f"https://www.akakce.com/arama/?q={quote(str(query))}", timeout=20,
+                          headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
+            if r.status_code != 200:
+                return []
+            out = []
+            for m in re.finditer(r'href="(/[^"]*-fiyati,[^"]+\.html)"', r.text):
+                slug = m.group(1).split("/")[-1].replace("-", " ").replace(".html", "")
+                out.append({"url": "https://www.akakce.com" + m.group(1), "name": slug[:100]})
+                if len(out) >= limit:
+                    break
+            return out
+        except Exception:
+            return []
 
     def fetch_product(self, url):
         try:
@@ -200,6 +226,24 @@ ADAPTERS = {
     "generic": GenericAdapter(),
 }
 
+
+
+def search_all(query, limit=5):
+    """Tum adaptörlerde arama yapar ve sonuclari birlestirir."""
+    out = []
+    seen = set()
+    for name, adapter in ADAPTERS.items():
+        try:
+            for item in (adapter.search(query, limit=limit) or []):
+                key = item.get("url") or item.get("name")
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                item.setdefault("marketplace", name)
+                out.append(item)
+        except Exception:
+            continue
+    return out[: limit * 4]
 
 def get_adapter(name: str) -> MarketplaceAdapter:
     if name not in ADAPTERS:

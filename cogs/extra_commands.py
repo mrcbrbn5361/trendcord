@@ -12,6 +12,7 @@ from services.cart import simulate_cart
 from services.pricing import parse_pack_size, unit_price
 from services.cross_platform import compare_matches
 from services.akakce import fetch_akakce_product
+from services.marketplace import search_all
 from glitch_view import GlitchVoteView, glitch_embed
 
 logger = logging.getLogger("Trendcord")
@@ -488,6 +489,24 @@ class ExtraCommands(commands.Cog):
             embed.add_field(name="Gonderi", value=f"{data['delivery_days']} is gunu", inline=True)
         if data.get("lower_price_signal"):
             embed.add_field(name="Sinyal", value=data["lower_price_signal"], inline=False)
+        await self._reply(ctx, embed=embed)
+
+
+    @commands.hybrid_command(name="magaza-ara", description="Trendyol/Hepsiburada/Akakce uzerinde urun ara")
+    @commands.cooldown(1, 10, commands.BucketType.user)
+    async def magaza_ara(self, ctx, *, query: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        rows = search_all(query, limit=5)
+        embed = discord.Embed(title=f"Mağaza Araması: {query[:40]}", color=self.orange)
+        if rows:
+            for r in rows[:15]:
+                name = (r.get("name") or r.get("url") or "")[:60]
+                price = r.get("price")
+                price_txt = f" — {price} TL" if price else ""
+                embed.add_field(name=f"[{r.get('marketplace')}] {name}", value=(r.get("url") or "link yok") + price_txt, inline=False)
+        else:
+            embed.description = "Sonuç bulunamadı."
         await self._reply(ctx, embed=embed)
 
 async def setup(bot):
