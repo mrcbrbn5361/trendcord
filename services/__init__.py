@@ -1,0 +1,1 @@
+"""Trendcord karar destek servisleri (saf hesaplama katmani)."""

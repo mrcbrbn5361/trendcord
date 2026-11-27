@@ -271,6 +271,156 @@ class Database:
             logger.error(f"[DB ERROR] get_price_index: {e}")
             return []
 
+
+    # ---- Seffaflik katmani ----
+    def save_discount_score(self, product_id, result, window_days=30):
+        try:
+            self.cursor.execute(
+                """INSERT INTO discount_scores
+                   (product_id, window_days, authenticity_score, base_price, campaign_price,
+                    markup_pct, inflated, signal, confidence, detail)
+                   VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (str(product_id), int(window_days), int(result.get("authenticity_score", 0)),
+                 result.get("base_price"), result.get("campaign_price"),
+                 result.get("markup_pct"), 1 if result.get("label") == "SISIRILMIS" else 0,
+                 result.get("label"), result.get("confidence"),
+                 json.dumps(result, ensure_ascii=False, default=str)))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_discount_score: {e}")
+            return False
+
+    def get_discount_scores(self, product_id, limit=10):
+        try:
+            self.cursor.execute(
+                "SELECT * FROM discount_scores WHERE product_id=? ORDER BY computed_at DESC LIMIT ?",
+                (str(product_id), int(limit)))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_discount_scores: {e}")
+            return []
+
+    def save_price_observation(self, product_id, data):
+        try:
+            self.cursor.execute(
+                """INSERT INTO price_observations
+                   (product_id, seller_key, seller_name, price, basket_price, shipping_cost,
+                    coupon_code, coupon_discount, net_total, sponsored, stock_qty,
+                    campaign_name, source)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (str(product_id), str(data.get("seller_key") or ""), str(data.get("seller_name") or ""),
+                 self._safe_float(data.get("price")), self._safe_float(data.get("basket_price")),
+                 self._safe_float(data.get("shipping_cost")) or 0,
+                 str(data.get("coupon_code") or ""), self._safe_float(data.get("coupon_discount")) or 0,
+                 self._safe_float(data.get("net_total")), 1 if data.get("sponsored") else 0,
+                 data.get("stock_qty"), str(data.get("campaign_name") or ""),
+                 str(data.get("source") or "scraper")))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_price_observation: {e}")
+            return False
+
+    def get_net_cart_offers(self, product_id, limit=50):
+        try:
+            self.cursor.execute(
+                """SELECT seller_key, seller_name, price, shipping_cost, coupon_code,
+                          coupon_discount, net_total, sponsored, stock_qty
+                   FROM price_observations WHERE product_id=? ORDER BY captured_at DESC LIMIT ?""",
+                (str(product_id), int(limit)))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_net_cart_offers: {e}")
+            return []
+
+    def create_glitch_event(self, product_id, old_price, new_price, drop_pct, median_7d):
+        try:
+            self.cursor.execute(
+                """INSERT INTO glitch_events (product_id, old_price, new_price, drop_pct, median_7d)
+                   VALUES (?,?,?,?,?)""",
+                (str(product_id), old_price, new_price, drop_pct, median_7d))
+            self.conn.commit()
+            return self.cursor.lastrowid
+        except Exception as e:
+            logger.error(f"[DB ERROR] create_glitch_event: {e}")
+            return None
+
+    def vote_glitch(self, event_id, user_id, vote):
+        try:
+            self.cursor.execute(
+                "INSERT OR REPLACE INTO glitch_votes (event_id, user_id, vote) VALUES (?,?,?)",
+                (int(event_id), str(user_id), int(vote)))
+            self.cursor.execute(
+                """UPDATE glitch_events SET
+                     votes_for = (SELECT COUNT(*) FROM glitch_votes WHERE event_id=? AND vote=1),
+                     votes_against = (SELECT COUNT(*) FROM glitch_votes WHERE event_id=? AND vote=0)
+                   WHERE id=?""", (int(event_id), int(event_id), int(event_id)))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] vote_glitch: {e}")
+            return False
+
+    def list_glitch_events(self, status=None, limit=20):
+        try:
+            sql = "SELECT * FROM glitch_events"
+            args = []
+            if status:
+                sql += " WHERE status=?"
+                args.append(str(status))
+            sql += " ORDER BY detected_at DESC LIMIT ?"
+            args.append(int(limit))
+            self.cursor.execute(sql, args)
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] list_glitch_events: {e}")
+            return []
+
+    def save_unit_signal(self, product_id, data):
+        try:
+            self.cursor.execute(
+                """INSERT INTO unit_price_signals
+                   (product_id, pack_size, unit, unit_price, prev_pack_size, prev_unit_price, shrink_pct)
+                   VALUES (?,?,?,?,?,?,?)""",
+                (str(product_id), data.get("pack_size"), str(data.get("unit") or "adet"),
+                 data.get("unit_price"), data.get("prev_pack_size"), data.get("prev_unit_price"),
+                 data.get("shrink_pct")))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_unit_signal: {e}")
+            return False
+
+    def save_cross_match(self, product_id, data):
+        try:
+            self.cursor.execute(
+                """INSERT INTO cross_platform_matches
+                   (product_id, match_key, marketplace, url, net_price, seller_name)
+                   VALUES (?,?,?,?,?,?)""",
+                (str(product_id), str(data.get("match_key") or ""), str(data.get("marketplace") or ""),
+                 str(data.get("url") or ""), self._safe_float(data.get("net_price")),
+                 str(data.get("seller_name") or "")))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_cross_match: {e}")
+            return False
+
+    def get_cross_matches(self, match_key, limit=20):
+        try:
+            self.cursor.execute(
+                "SELECT * FROM cross_platform_matches WHERE match_key=? ORDER BY net_price ASC LIMIT ?",
+                (str(match_key), int(limit)))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_cross_matches: {e}")
+            return []
+
     def close(self):
         with self._lock:
             try:
