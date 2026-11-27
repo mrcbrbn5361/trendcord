@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ user_data.username }} - Trendcord Kullanıcı Profili{% endblock %}
-{% block description %}{{ user_data.username }} kullanıcısının Trendyol takip ettiği ürünler ve istatistikleri.{% endblock %}
+{% block description %}{{ user_data.username }} kullanıcısının takip ettiği ürünler ve istatistikleri.{% endblock %}
 
 {% block content %}
 
@@ -136,7 +136,7 @@
                             <svg class="icon text-xs" aria-hidden="true" focusable="false"><use href="#i-dns"/></svg>
                             {{ get_guild_name(p.guild_id) }}
                         </a>
-                        <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant text-sm hover:text-primary transition-colors" aria-label="Trendyol'da aç: {{ p.name }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg></a>
+                        <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant text-sm hover:text-primary transition-colors" aria-label="Mağazada aç: {{ p.name }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg></a>
                     </div>
                     </div>
                 </div>

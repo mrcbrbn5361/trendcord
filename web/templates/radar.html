@@ -1,14 +1,14 @@
 {% extends "layout.html" %}
-{% block title %}Fiyat Radarı - Trendcord Trendyol Fiyat İstihbaratı{% endblock %}
-{% block description %}Trendyol'da en çok aranan ürünler ve fiyat düşüşleri. Trendcord fiyat radarı ile piyasayı takip edin.{% endblock %}
+{% block title %}Fiyat Radarı - Trendcord{% endblock %}
+{% block description %}En çok aranan ürünler ve fiyat düşüşleri. Trendcord fiyat radarı ile piyasayı takip edin.{% endblock %}
 
 {% block jsonld %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Trendcord Trendyol Fiyat Radarı",
-  "description": "Trendyol ürünlerinin arama popularitesi ve fiyat değişimlerini içeren kamuya açık veri seti.",
+  "name": "Trendcord Fiyat Radarı",
+  "description": "ürünlerin arama popularitesi ve fiyat değişimlerini içeren kamuya açık veri seti.",
   "url": "{{ canonical_url }}",
   "license": "https://github.com/mrcbrbn5361/trendcord/blob/main/LICENSE",
   "distribution": [
@@ -24,7 +24,7 @@
   <div class="max-w-container-max mx-auto">
     <div class="text-center mb-12 md:mb-16">
       <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">FİYAT RADARI</div>
-      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Trendyol Fiyat Radarı</h1>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Fiyat Radarı</h1>
       <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">En çok aranan ürünler ve yakalanan fiyat düşüşleri. Veriler MCP aramalarından anonim olarak toplanır.</p>
     </div>
 
@@ -45,7 +45,7 @@
         <h3 class="font-label-bold text-on-surface text-sm truncate">{{ p.name }}</h3>
         <p class="text-primary font-bold text-sm mt-1">{{ p.searches }} arama</p>
         <p class="text-on-surface-variant text-xs mt-1">{{ p.min_price }} – {{ p.max_price }} TL</p>
-        {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-xs text-primary hover:underline mt-2 inline-block">Trendyol'da gör →</a>{% endif %}
+        {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-xs text-primary hover:underline mt-2 inline-block">Mağazada gör →</a>{% endif %}
       </div>
       {% endfor %}
     </div>

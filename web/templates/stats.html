@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
-{% block title %}Canlı Veri Merkezi - Trendcord Trendyol Fiyat Takip İstatistikleri{% endblock %}
-{% block description %}Trendcord canlı istatistikleri: {{ "{:,}".format(stats.product_count) }} ürün takip ediliyor, {{ "{:,}".format(stats.guild_count ) }} sunucuda aktif. Gerçek zamanlı Trendyol fiyat takip verileri.{% endblock %}
-{% block og_title %}Canlı Veri Merkezi - Trendcord Trendyol Fiyat Takip İstatistikleri{% endblock %}
-{% block og_description %}{{ "{:,}".format(stats.product_count) }} ürün takip ediliyor, {{ "{:,}".format(stats.guild_count) }} sunucuda aktif. Gerçek zamanlı Trendyol fiyat takip verileri.{% endblock %}
+{% block title %}Canlı Veri Merkezi - Trendcord İstatistikleri{% endblock %}
+{% block description %}Trendcord canlı istatistikleri: {{ "{:,}".format(stats.product_count) }} ürün takip ediliyor, {{ "{:,}".format(stats.guild_count ) }} sunucuda aktif. Gerçek zamanlı fiyat takip verileri.{% endblock %}
+{% block og_title %}Canlı Veri Merkezi - Trendcord İstatistikleri{% endblock %}
+{% block og_description %}{{ "{:,}".format(stats.product_count) }} ürün takip ediliyor, {{ "{:,}".format(stats.guild_count) }} sunucuda aktif. Gerçek zamanlı fiyat takip verileri.{% endblock %}
 
 {% block content %}
 
@@ -22,13 +22,13 @@
         <h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero text-on-surface max-w-4xl mx-auto leading-none">
             Canlı<br><span class="text-on-surface-variant">Veri Merkezi</span>
         </h1>
-        <p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest mt-6">Trendyol fiyat takip botu gerçek zamanlı istatistikleri</p>
+        <p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest mt-6">Gerçek zamanlı istatistikler</p>
     </div>
 
     <!-- Featured Snippet -->
     <div class="max-w-3xl mx-auto mb-24 glass-card rounded-xl p-6 md:p-10">
-        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Trendyol Fiyat Takip Botu Nedir?</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-8">Trendcord, şu an dünya genelinde binlerce sunucuda aktif olarak çalışan, Trendyol ürün fiyatlarını 7/24 analiz eden ve her fiyat değişimini anında raporlayan bir Discord fiyat takip botudur.</p>
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Trendcord Nedir?</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-8">Trendcord, şu an dünya genelinde binlerce sunucuda aktif olarak çalışan, çoklu mağaza fiyatlarını 7/24 analiz eden ve her fiyat değişimini anında raporlayan bir Discord fiyat takip botudur.</p>
         <div class="overflow-x-auto">
             <table class="w-full font-body-md text-body-md text-on-surface-variant">
                 <thead>
@@ -102,7 +102,7 @@
 <footer class="ty-footer dark w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
     <div class="flex flex-col items-center md:items-start gap-4">
         <span class="font-display-hero text-headline-md italic text-on-surface">Trendcord</span>
-        <p class="text-on-surface-variant font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin en gelişmiş Trendyol fiyat takip çözümü.</p>
+        <p class="text-on-surface-variant font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin çoklu mağaza fiyat istihbarat çözümü.</p>
     </div>
     <div class="flex gap-8">
         <div class="flex flex-col gap-3">

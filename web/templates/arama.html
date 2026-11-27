@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{% if q %}"{{ q }}" Ürün Arama - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
-{% block description %}Trendcord takip edilen ürünlerde arama yapın. Trendyol fiyat takibi, fiyat alarmı ve Discord bildirimleri.{% endblock %}
+{% block description %}Trendcord takip edilen ürünlerde arama yapın. Çoklu mağaza fiyat takibi, fiyat alarmı ve Discord bildirimleri.{% endblock %}
 
 {% block jsonld %}
 <script type="application/ld+json">
@@ -46,7 +46,7 @@
       {% else %}
       <div class="glass-panel rounded-lg p-8 text-center max-w-2xl mx-auto">
         <p class="text-on-surface font-body-md">"<span class="text-primary">{{ q }}</span>" için takip edilen ürün bulunamadı.</p>
-        <p class="text-on-surface-variant font-body-md text-sm mt-3">Trendyol'da canlı arama yapmak için MCP destekli yapay zeka aracınızda <code class="px-1 rounded bg-primary/10 text-primary">trendcord_search_products</code> aracını kullanabilirsiniz.</p>
+        <p class="text-on-surface-variant font-body-md text-sm mt-3">Canlı mağaza araması yapmak için MCP destekli yapay zeka aracınızda <code class="px-1 rounded bg-primary/10 text-primary">trendcord_search_products</code> aracını kullanabilirsiniz.</p>
         <a href="/dashboard" class="inline-block mt-5 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-sm">Paneline Git</a>
       </div>
       {% endif %}

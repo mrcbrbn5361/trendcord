@@ -15,7 +15,7 @@
     "description": "{{ product.name }} fiyat takibi. Trendcord ile 7/24 fiyat takibi yapın.",
     "brand": {
         "@type": "Brand",
-        "name": "Trendyol"
+        "name": "Mağaza"
     },
     "offers": {
         "@type": "Offer",
@@ -25,7 +25,7 @@
         "availability": "https://schema.org/InStock",
         "seller": {
             "@type": "Organization",
-            "name": "Trendyol"
+            "name": "Mağaza"
         }
         {% if product.original_price and product.original_price > product.current_price %}
         ,"priceValidUntil": "2026-12-31"
@@ -136,7 +136,7 @@
 
                         <a href="{{ product.url }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-bold text-xs hover:opacity-90 active:scale-95 transition-all">
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg> Trendyol'da Aç
+                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg> Mağazada Aç
                         </a>
                     </div>
                 </div>

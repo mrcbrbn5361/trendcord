@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ guild.name }} - Trendcord Sunucu Detay{% endblock %}
-{% block description %}{{ guild.name }} sunucusundaki Trendyol ürün takip istatistikleri ve üye listesi.{% endblock %}
+{% block description %}{{ guild.name }} sunucusundaki ürün takip istatistikleri ve üye listesi.{% endblock %}
 
 {% block content %}
 
@@ -125,7 +125,7 @@
                             {% endif %}
                             <span class="text-xs text-on-surface-variant">{{ p.username }}</span>
                         </a>
-                        <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant text-sm hover:text-primary transition-colors" aria-label="Trendyol'da aç: {{ p.name }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg></a>
+                        <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant text-sm hover:text-primary transition-colors" aria-label="Mağazada aç: {{ p.name }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg></a>
                     </div>
                     </div>
                 </div>

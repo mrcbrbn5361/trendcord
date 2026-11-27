@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>{% block title %}Trendcord - Trendyol Fiyat Takip Botu{% endblock %}</title>
+    <title>{% block title %}Trendcord - Çoklu Mağaza Fiyat İstihbaratı{% endblock %}</title>
     <link rel="icon" href="/static/img/favicon.ico" sizes="48x32">
     <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
     <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
-    <meta name="description" content="{% block description %}Trendcord, Trendyol ürün fiyatlarını 7/24 kesintisiz takip eden ücretsiz Discord botudur. Fiyat düşünce anında bildirim al, indirimleri kaçırma. Kurulumu 3 adımda tamamla.{% endblock %}">
+    <meta name="description" content="{% block description %}Trendcord, çoklu mağaza fiyatlarını 7/24 kesintisiz takip eden ücretsiz Discord botudur. Fiyat düşünce anında bildirim al, indirimleri kaçırma. Kurulumu 3 adımda tamamla.{% endblock %}">
     <link rel="canonical" href="{% block canonical_url %}{{ canonical_url }}{% endblock %}">
     {% block robots_tag %}{% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{% endif %}{% endblock %}
-    <meta property="og:title" content="{% block og_title %}Trendcord - Trendyol Fiyat Takip Botu | Anlık Discord Bildirimi{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Trendyol ürün fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al, bütçeni koru. Kurulum 3 adımda biter.{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}Trendcord - Çoklu Mağaza Fiyat İstihbaratı | Anlık Discord Bildirimi{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}çoklu mağaza fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al, bütçeni koru. Kurulum 3 adımda biter.{% endblock %}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Trendcord">
     <meta property="og:url" content="{% block og_url %}{{ canonical_url }}{% endblock %}">
@@ -24,16 +24,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@trendcord">
     <meta name="twitter:image" content="https://trendcord.miracdeveloper.com.tr/static/img/og-image.png?v=3">
-    <meta name="twitter:title" content="{% block twitter_title %}Trendcord - Trendyol Fiyat Takip Botu | Anlık Discord Bildirimi{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}Trendyol ürün fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}">
+    <meta name="twitter:title" content="{% block twitter_title %}Trendcord - Çoklu Mağaza Fiyat İstihbaratı | Anlık Discord Bildirimi{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Çoklu mağaza fiyatlarını 7/24 takip eden ücretsiz platform. Fiyat düşünce anında bildirim al.{% endblock %}">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Trendcord",
-        "alternateName": "Trendyol Fiyat Takip Botu",
+        "alternateName": "Çoklu Mağaza Fiyat İstihbaratı",
         "url": "https://trendcord.miracdeveloper.com.tr",
-        "description": "Trendcord, Trendyol ürün fiyatlarını 7/24 kesintisiz takip eden ücretsiz Discord botudur. Fiyat düşünce anında Discord bildirimi gönderir. Kurulumu 3 adımda tamamla.",
+        "description": "Trendcord, çoklu mağaza fiyatlarını 7/24 kesintisiz takip eden ücretsiz Discord botudur. Fiyat düşünce anında Discord bildirimi gönderir. Kurulumu 3 adımda tamamla.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Discord",
         "offers": {
@@ -70,7 +70,7 @@
         "name": "Trendcord",
         "url": "https://trendcord.miracdeveloper.com.tr",
         "logo": "https://trendcord.miracdeveloper.com.tr/static/img/favicon.svg",
-        "description": "Trendyol fiyat takip botu ve Discord otomasyon platformu.",
+        "description": "Çoklu mağaza fiyat istihbaratı ve Discord otomasyon platformu.",
         "sameAs": [],
         "contactPoint": {
             "@type": "ContactPoint",
@@ -92,7 +92,7 @@
       "@type": "WebSite",
       "name": "Trendcord",
       "url": "https://trendcord.miracdeveloper.com.tr",
-      "description": "Trendyol fiyat takip Discord botu",
+      "description": "Çoklu mağaza fiyat takip Discord botu",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "https://trendcord.miracdeveloper.com.tr/arama?q={search_term_string}",
@@ -322,8 +322,8 @@
                 <input type="hidden" name="guild_id" value="{{ current_guild.id if current_guild else '' }}">
                 <p data-form-error role="alert" hidden
                    class="mb-3 rounded-xl bg-error/10 text-error px-4 py-3 text-sm font-label-bold"></p>
-                <label for="mobileAddUrl" class="sr-only">Trendyol ürün bağlantısı</label>
-                <input id="mobileAddUrl" type="url" name="url" placeholder="Trendyol linkini yapıştır..." required
+                <label for="mobileAddUrl" class="sr-only">Ürün bağlantısı</label>
+                <input id="mobileAddUrl" type="url" name="url" placeholder="Ürün linkini yapıştır..." required
                     class="w-full bg-surface-container-low border border-border-glass rounded-2xl p-4 text-on-surface placeholder:text-on-surface-variant mb-4 focus:outline-none focus:border-primary transition-colors font-body-md">
                 <button type="submit" class="w-full py-4 rounded-2xl bg-primary-container text-on-primary-container font-label-bold text-label-bold shadow-lg active:scale-95 transition-all">Takibi Başlat</button>
             </form>

@@ -3,9 +3,9 @@
 {% block title %}Trendcord - Çoklu Mağaza Fiyat İstihbarat Platformu | Discord Botu{% endblock %}
 {% block description %}Trendcord; Trendyol, Hepsiburada ve Akakçe fiyatlarını 7/24 takip eden ücretsiz Discord botu ve web platformudur. Fiyat düşünce anında bildirim al, indirimleri kaçırmayın. Kurulumu 3 adımda tamamla, ücretsiz kullan.{% endblock %}
 {% block og_title %}Trendcord - Çoklu Mağaza Fiyat İstihbarat Platformu{% endblock %}
-{% block og_description %}Trendyol, Hepsiburada ve Akakçe fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}
+{% block og_description %}Trendyol, Hepsiburada, Akakçe ve diğer mağazaların fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}
 {% block twitter_title %}Trendcord - Çoklu Mağaza Fiyat İstihbarat Platformu{% endblock %}
-{% block twitter_description %}Trendyol, Hepsiburada ve Akakçe fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}
+{% block twitter_description %}Trendyol, Hepsiburada, Akakçe ve diğer mağazaların fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}
 
 
 {% block content %}
@@ -20,7 +20,7 @@
             "name": "Trendcord nedir?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Trendcord, Trendyol ürün fiyatlarını 7/24 kesintisiz takip eden ücretsiz bir Discord botudur. Favori ürünlerinizin fiyatı düştüğünde size ve topluluğunuza anında Discord bildirimi gönderir. Kurulumu 3 adımda tamamlanır: Discord ile giriş yapın, Trendyol ürün linkini ekleyin, bildirimleri almaya başlayın."
+                "text": "Trendcord, çoklu mağaza ürün fiyatlarını 7/24 kesintisiz takip eden ücretsiz bir platformdur. Favori ürünlerinizin fiyatı düştüğünde size ve topluluğunuza anında Discord bildirimi gönderir. Kurulumu 3 adımda tamamlanır: Discord ile giriş yapın, ürün linkini ekleyin, bildirimleri almaya başlayın."
             }
         },
         {
@@ -28,7 +28,7 @@
             "name": "Trendcord ücretsiz mi?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Evet, Trendcord tamamen ücretsizdir. Trendyol fiyat takibi, bildirimler, fiyat geçmişi grafikleri, ürün karşılaştırma ve fiyat alarmı özellikleri ücretsiz sunulur."
+                "text": "Evet, Trendcord tamamen ücretsizdir. Fiyat takibi, bildirimler, fiyat geçmişi grafikleri, ürün karşılaştırma ve fiyat alarmı özellikleri ücretsiz sunulur."
             }
         },
         {
@@ -36,7 +36,7 @@
             "name": "Trendcord nasıl çalışır?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Trendcord 3 adımda çalışır: 1) Discord hesabınızla giriş yapın (OAuth2 ile güvenli). 2) Takip etmek istediğiniz Trendyol ürün linkini panelye yapıştırın. 3) Fiyat değişikliği olduğunda anında Discord bildirimi alın. 7/24 bulut altyapısı çalışır, bilgisayarınızı açık tutmanıza gerek yoktur."
+                "text": "Trendcord 3 adımda çalışır: 1) Discord hesabınızla giriş yapın. 2) Takip etmek istediğiniz ürün linkini panelye yapıştırın. 3) Fiyat değişikliği olduğunda anında Discord bildirimi alın. 7/24 bulut altyapısı çalışır, bilgisayarınızı açık tutmanıza gerek yoktur."
             }
         },
         {
@@ -44,20 +44,20 @@
             "name": "Trendcord hangi platformlarda çalışır?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Trendcord yalnızca Discord platformunda çalışır. Discord sunucunuza botu ekleyerek Trendyol fiyat takibine başlayabilirsiniz. Web paneli üzerinden de ürünlerinizi ve alarm tercihlerinizi yönetebilirsiniz."
+                "text": "Trendcord yalnızca Discord platformunda çalışır. Discord sunucunuza botu ekleyerek Çoklu mağaza fiyat takibine başlayabilirsiniz. Web paneli üzerinden de ürünlerinizi ve alarm tercihlerinizi yönetebilirsiniz."
             }
         }
     ]
 }
 </script>
-<!-- Hero: Trendyol Kampanya Banner Tarzı -->
+<!-- Hero Banner -->
 <section class="px-margin-mobile md:px-margin-desktop pt-6 md:pt-10 pb-10 md:pb-16 relative">
     <div class="max-w-container-max mx-auto">
         <div class="ty-banner dark rounded-lg px-6 py-12 md:px-16 md:py-20 text-center md:text-left">
             <div class="relative z-10 max-w-2xl mx-auto md:mx-0">
                 <div class="hero-enter inline-flex items-center gap-2 px-4 py-1 rounded-full bg-surface/20 text-on-surface font-label-bold text-label-bold mb-5 backdrop-blur-sm border border-outline-variant" style="--hero-delay: 40ms">
                     <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>
-                    TRENDYOL FİYAT TAKİP BOTU
+                    ÇOKLU MAĞAZA FİYAT TAKİP
                 </div>
                 {# h1 LCP öğesidir: animasyon gecikmesi ve opaklık geçişi
                    Lighthouse LCP süresini uzatır, bu yüzden burada giriş
@@ -66,7 +66,7 @@
                     İndirimleri <br>Yakala
                 </h1>
                 <p class="hero-enter text-on-surface text-base md:text-xl font-semibold mb-8 max-w-xl mx-auto md:mx-0" style="--hero-delay: 120ms">
-                    Trendyol'daki ürünlerin fiyatını 7/24 takip et, düşüş olunca Discord'a anında bildirim gelsin.
+                    Trendyol, Hepsiburada, Akakçe ve diğer mağazalardaki ürünlerin fiyatını 7/24 takip et, düşüş olunca Discord'a anında bildirim gelsin.
                 </p>
                 <div class="hero-enter flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start w-full sm:w-auto" style="--hero-delay: 200ms">
                     {% if user %}
@@ -154,7 +154,7 @@
                         <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
                     </div>
                     <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Anlık Bildirim Sistemi</h3>
-                    <p class="font-body-md text-[14px] md:text-body-lg text-on-surface-variant max-w-md">Trendyol'daki fiyat değişimlerini milisaniyeler içinde yakalar ve belirlediğiniz Discord kanalına anında göndeririz. Hiçbir fırsatı kaçırmayın.</p>
+                    <p class="font-body-md text-[14px] md:text-body-lg text-on-surface-variant max-w-md">Mağazalardaki fiyat değişimlerini milisaniyeler içinde yakalar ve belirlediğiniz Discord kanalına anında göndeririz. Hiçbir fırsatı kaçırmayın.</p>
                 </div>
             </div>
             <div class="md:col-span-4 glass-card rounded-lg p-6 md:p-12 flex flex-col justify-between">
@@ -191,15 +191,15 @@
             <div class="absolute -top-6 left-4 md:-top-8 md:left-16 px-4 py-2 md:px-6 md:py-3 bg-primary text-on-primary font-label-bold text-xs md:text-label-bold rounded-lg uppercase tracking-widest shadow-xl">
                 Sıkça Sorulan Sorular
             </div>
-            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 md:mb-8 mt-4" itemprop="name">Trendyol Fiyat Takip Botu Nedir?</h2>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 md:mb-8 mt-4" itemprop="name">Trendcord Nedir?</h2>
             <div class="space-y-4 md:space-y-6 font-body-md text-[14px] md:text-body-lg text-on-surface-variant leading-relaxed" itemprop="description">
-                <p>Trendcord, Trendyol üzerindeki milyonlarca ürünü saniyeler içerisinde tarayan profesyonel bir <span class="text-on-surface font-bold">fiyat takip motorudur</span>. Discord sunucunuz ile entegre çalışarak, favori ürünlerinizin fiyatı düştüğünde size ve topluluğunuza anında bildirim gönderir.</p>
+                <p>Trendcord, birden fazla mağazadaki ürünleri tarayan profesyonel bir <span class="text-on-surface font-bold">fiyat takip motorudur</span>. Discord sunucunuz ile entegre çalışarak, favori ürünlerinizin fiyatı düştüğünde size ve topluluğunuza anında bildirim gönderir.</p>
                 <p>Trendcord ile trend olan ürünlerin fiyat geçmişini görüntüleyebilir, fiyat alarmı kurabilir ve ürünlerinizi diğer sunucu üyeleriyle karşılaştırabilirsiniz. 7/24 kesintisiz bulut altyapısı sayesinde bilgisayarınızı açık tutmanıza gerek yoktur.</p>
             </div>
             <div class="mt-8 md:mt-12 p-4 md:p-6 rounded-2xl bg-surface-variant/30 border border-border-glass">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
                     <div><span class="font-label-bold text-xs md:text-label-bold text-primary">Platform</span><p class="text-on-surface font-bold text-sm">Discord</p></div>
-                    <div><span class="font-label-bold text-xs md:text-label-bold text-primary">Takip</span><p class="text-on-surface font-bold text-sm">Trendyol Ürünleri</p></div>
+                    <div><span class="font-label-bold text-xs md:text-label-bold text-primary">Takip</span><p class="text-on-surface font-bold text-sm">Çoklu Mağaza Ürünleri</p></div>
                     <div><span class="font-label-bold text-xs md:text-label-bold text-primary">Bildirim</span><p class="text-on-surface font-bold text-sm">Anlık + Görsel Kart</p></div>
                     <div><span class="font-label-bold text-xs md:text-label-bold text-primary">Çalışma</span><p class="text-on-surface font-bold text-sm">7/24 Kesintisiz</p></div>
                 </div>
@@ -227,7 +227,7 @@
 <footer class="ty-footer dark w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
     <div class="flex flex-col items-center md:items-start gap-4">
         <span class="font-display-hero text-headline-md italic text-on-surface">Trendcord</span>
-        <p class="text-on-surface-variant font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin en gelişmiş ve en hızlı Trendyol fiyat takip çözümü.</p>
+        <p class="text-on-surface-variant font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin çoklu mağaza fiyat istihbarat çözümü.</p>
     </div>
         <div class="flex gap-6 md:gap-8">
             <div class="flex flex-col gap-3">
