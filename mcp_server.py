@@ -98,6 +98,11 @@ def _search_products(query: str, limit: int = 10, live: bool = True,
                 except Exception:
                     live_results = []
             _live_cache[ck] = (time.time(), live_results)
+            if live_results and _db:
+                try:
+                    _db.save_search_snapshot(query, live_results)
+                except Exception:
+                    pass
         for r in live_results:
             price = float(r.get("current_price") or 0)
             if min_price and price < float(min_price):
@@ -236,6 +241,16 @@ def _stats() -> dict:
     return _db.get_system_stats() if _db else {}
 
 
+def _market_stats() -> dict:
+    """Anonim Trendyol fiyat istihbarati ozeti."""
+    if not _db:
+        return {}
+    out = _db.get_market_stats()
+    out["trending"] = _db.get_trending_products(10)
+    out["price_drops"] = _db.get_price_drops(10)
+    return out
+
+
 TOOLS = {
     "trendcord_search_products": {"fn": _search_products, "description": "Trendyol'da ve takip edilen ürünlerde arama yapar. Fiyat aralığı (min_price / max_price) ve sıralama (relevance / price_asc / price_desc) seçenekleriyle sonuçları daraltabilirsiniz. Canlı arama 5 dakika önbelleğe alınır.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}, "min_price": {"type": "number", "default": 0}, "max_price": {"type": "number", "default": 0}, "sort": {"type": "string", "enum": ["relevance", "price_asc", "price_desc"], "default": "relevance"}}, "required": ["query"]}},
     "trendcord_lookup_url": {"fn": _lookup_url, "description": "Trendyol ürün linkinden canlı ürün bilgisi getirir: ürün adı, güncel fiyat, sepet fiyatı, indirim oranı, kampanya, görsel ve ürün ID'si. En güvenilir arama yöntemidir.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
@@ -252,6 +267,7 @@ TOOLS = {
     "trendcord_favorites_add": {"fn": _fav_add, "description": "Bir ürünü token sahibinin favorilerine ekler.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_favorites_remove": {"fn": _fav_remove, "description": "Bir ürünü token sahibinin favorilerinden kaldırır.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_favorites_list": {"fn": _fav_list, "description": "Token sahibinin favori ürünlerini fiyatlarıyla birlikte listeler.", "schema": {"type": "object", "properties": {}}},
+    "trendcord_market_stats": {"fn": _market_stats, "description": "Anonim Trendyol fiyat istihbarati: arama popularitesi, fiyat araligi ve dususler.", "schema": {"type": "object", "properties": {}}},
     "trendcord_stats": {"fn": _stats, "description": "Trendcord'un genel istatistiklerini döner: toplam ürün, kullanıcı, fiyat kontrolü ve veritabanı boyutu.", "schema": {"type": "object", "properties": {}}},
 }
 

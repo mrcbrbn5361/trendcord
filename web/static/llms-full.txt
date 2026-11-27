@@ -85,3 +85,4 @@ S: Trendcord ücretli mi? C: Hayır, tüm özellikler ücretsizdir.
 S: Bilgisayarım açık olmalı mı? C: Hayır, 7/24 bulut altyapısında çalışır.
 S: Hangi platform? C: Discord botu + web paneli.
 S: Trendyol ile ilişkisi nedir? C: Trendcord bağımsız bir fiyat takip aracıdır; Trendyol ürünlerini izler.
+- trendcord_market_stats: anonim fiyat istihbaratı (popüler ürünler, fiyat düşüşleri)

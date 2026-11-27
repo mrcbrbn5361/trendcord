@@ -611,6 +611,59 @@ async def features(request: Request):
 async def how_it_works(request: Request):
     return templates.TemplateResponse("how_it_works.html", template_context(request))
 
+@app.get("/radar", response_class=HTMLResponse)
+async def radar(request: Request):
+    """Trendyol fiyat radari: en cok aranan urunler ve fiyat dususleri."""
+    _ensure_db()
+    trending = drops = stats = []
+    if db_instance:
+        trending = db_instance.get_trending_products(20)
+        drops = db_instance.get_price_drops(20)
+        stats = db_instance.get_market_stats()
+    ctx = template_context(request, {
+        "trending": trending, "drops": drops, "stats": stats,
+        "noindex": False, "active_page": "radar",
+    })
+    return templates.TemplateResponse("radar.html", ctx)
+
+
+@app.get("/analiz", response_class=HTMLResponse)
+async def analiz(request: Request):
+    """Trendyol fiyat istihbarati ozeti."""
+    _ensure_db()
+    stats = db_instance.get_market_stats() if db_instance else {}
+    trending = db_instance.get_trending_products(10) if db_instance else []
+    ctx = template_context(request, {
+        "stats": stats, "trending": trending,
+        "noindex": False, "active_page": "analiz",
+    })
+    return templates.TemplateResponse("analiz.html", ctx)
+
+
+@app.get("/export/products.csv")
+async def export_products_csv():
+    """Trend verisini CSV olarak sunar (kisisel veri icermez)."""
+    import csv, io
+    if not db_instance:
+        return Response("", media_type="text/csv")
+    rows = db_instance.get_trending_products(500)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["product_id", "name", "searches", "min_price", "max_price", "last_seen", "url"])
+    for r in rows:
+        w.writerow([r.get("product_id", ""), r.get("name", ""), r.get("searches", 0),
+                    r.get("min_price", ""), r.get("max_price", ""), r.get("last_seen", ""), r.get("url", "")])
+    return Response(buf.getvalue(), media_type="text/csv; charset=utf-8")
+
+
+@app.get("/export/products.json")
+async def export_products_json():
+    """Trend verisini JSON olarak sunar (kisisel veri icermez)."""
+    import json
+    rows = db_instance.get_trending_products(500) if db_instance else []
+    return JSONResponse(rows)
+
+
 @app.get("/arama", response_class=HTMLResponse)
 async def arama(request: Request, q: str = Query("")):
     """Herkese acik urun arama (SearchAction hedefi)."""
@@ -681,6 +734,8 @@ async def sitemap(request: Request):
     add(f"{base_url}/terms", now, "yearly", "0.3")
     add(f"{base_url}/komutlar", now, "monthly", "0.6")
     add(f"{base_url}/mcp", now, "monthly", "0.6")
+    add(f"{base_url}/radar", now, "daily", "0.7")
+    add(f"{base_url}/analiz", now, "daily", "0.6")
 
     # Dinamik: ürün detay sayfaları
     try:

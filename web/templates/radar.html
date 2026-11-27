@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block title %}Fiyat Radarı - Trendcord Trendyol Fiyat İstihbaratı{% endblock %}
+{% block description %}Trendyol'da en çok aranan ürünler ve fiyat düşüşleri. Trendcord fiyat radarı ile piyasayı takip edin.{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Trendcord Trendyol Fiyat Radarı",
+  "description": "Trendyol ürünlerinin arama popularitesi ve fiyat değişimlerini içeren kamuya açık veri seti.",
+  "url": "{{ canonical_url }}",
+  "license": "https://github.com/mrcbrbn5361/trendcord/blob/main/LICENSE",
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://trendcord.miracdeveloper.com.tr/export/products.csv"},
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://trendcord.miracdeveloper.com.tr/export/products.json"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <div class="text-center mb-12 md:mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">FİYAT RADARI</div>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Trendyol Fiyat Radarı</h1>
+      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">En çok aranan ürünler ve yakalanan fiyat düşüşleri. Veriler MCP aramalarından anonim olarak toplanır.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
+      {% for label, val in [('Arama', stats.queries or 0), ('Ürün', stats.products or 0), ('Ort. fiyat', stats.avg_price or 0), ('Kayıt', stats.snapshots or 0)] %}
+      <div class="glass-panel rounded-xl p-4 text-center">
+        <p class="text-on-surface-variant font-label-bold text-xs">{{ label }}</p>
+        <p class="text-primary font-headline-md font-bold mt-1">{{ val }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-5">En Çok Arananlar</h2>
+    {% if trending %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter mb-12">
+      {% for p in trending %}
+      <div class="glass-card rounded-xl p-4">
+        <h3 class="font-label-bold text-on-surface text-sm truncate">{{ p.name }}</h3>
+        <p class="text-primary font-bold text-sm mt-1">{{ p.searches }} arama</p>
+        <p class="text-on-surface-variant text-xs mt-1">{{ p.min_price }} – {{ p.max_price }} TL</p>
+        {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="text-xs text-primary hover:underline mt-2 inline-block">Trendyol'da gör →</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-on-surface-variant mb-12">Henüz arama verisi yok. MCP istemcinizle bir arama yaptığınızda burada görünecek.</p>
+    {% endif %}
+
+    <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-5">Fiyat Düşüşleri</h2>
+    {% if drops %}
+    <div class="glass-panel rounded-lg p-5 max-w-4xl">
+      {% for d in drops %}
+      <div class="flex justify-between gap-3 py-2 border-b border-border-glass last:border-0">
+        <span class="text-on-surface text-sm truncate">{{ d.name }}</span>
+        <span class="text-success font-bold text-sm shrink-0">-%{{ d.drop_pct }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-on-surface-variant">Henüz fiyat düşüşü tespit edilmedi.</p>
+    {% endif %}
+
+    <div class="mt-10 text-center">
+      <a href="/export/products.csv" class="px-5 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary font-label-bold text-xs hover:bg-primary/20">CSV İndir</a>
+      <a href="/export/products.json" class="px-5 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary font-label-bold text-xs hover:bg-primary/20">JSON İndir</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

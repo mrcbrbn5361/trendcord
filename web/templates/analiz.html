@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}Fiyat Analizi - Trendcord Trendyol Veri Analitiği{% endblock %}
+{% block description %}Trendyol fiyat analizi: ortalama fiyat, fiyat aralığı ve trend ürünler. Trendcord ile veriye dayalı fiyat takibi.{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Trendcord Trendyol Fiyat Analizi",
+  "description": "Trendyol ürün fiyatlarının özet istatistikleri.",
+  "url": "{{ canonical_url }}"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <div class="text-center mb-12 md:mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">VERİ ANALİTİĞİ</div>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Fiyat Analizi</h1>
+      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Trendcord'un topladığı anonim fiyat verilerinden özet istatistikler.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-4xl mx-auto mb-12">
+      {% for label, val in [('Toplam kayıt', stats.snapshots or 0), ('Benzersiz ürün', stats.products or 0), ('Arama sorgusu', stats.queries or 0), ('Ortalama fiyat', stats.avg_price or 0), ('En düşük', stats.min_price or 0), ('En yüksek', stats.max_price or 0)] %}
+      <div class="glass-panel rounded-xl p-5 text-center">
+        <p class="text-on-surface-variant font-label-bold text-xs">{{ label }}</p>
+        <p class="text-primary font-headline-md font-bold mt-2">{{ val }}{% if 'fiyat' in label|lower or label in ['En düşük','En yüksek'] %} TL{% endif %}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-5">Öne Çıkan Ürünler</h2>
+    {% if trending %}
+    <div class="glass-panel rounded-lg p-5 max-w-4xl mx-auto">
+      {% for p in trending %}
+      <div class="flex justify-between gap-3 py-2 border-b border-border-glass last:border-0">
+        <span class="text-on-surface text-sm truncate">{{ p.name }}</span>
+        <span class="text-primary font-bold text-sm shrink-0">{{ p.searches }} arama</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-on-surface-variant text-center">Analiz için henüz veri yok.</p>
+    {% endif %}
+
+    <p class="text-on-surface-variant text-center text-sm mt-8">Tüm veriler anonimdir; kullanıcı veya sunucu bilgisi içermez.</p>
+  </div>
+</section>
+{% endblock %}

@@ -2,7 +2,7 @@ import sqlite3
 import json
 import os
 import threading
-from datetime import datetime
+from datetime import datetime, timezone
 import re
 import logging
 
@@ -63,6 +63,82 @@ class Database:
         except Exception as e:
             logger.error(f"[DB ERROR] is_favorite: {e}")
             return False
+
+
+    def save_search_snapshot(self, query, results):
+        """MCP canli arama sonuclarini trend analizi icin saklar."""
+        try:
+            now = datetime.now(timezone.utc).isoformat()
+            for r in (results or []):
+                pid = str(r.get("product_id") or "")
+                if not pid:
+                    continue
+                self.cursor.execute(
+                    "INSERT INTO search_snapshots (query, product_id, name, price, image_url, url, created_at) VALUES (?,?,?,?,?,?,?)",
+                    (str(query)[:120], pid, str(r.get("name") or "")[:200],
+                     self._safe_float(r.get("current_price")),
+                     str(r.get("image_url") or "")[:500], str(r.get("url") or "")[:500], now),
+                )
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_search_snapshot: {e}")
+            return False
+
+    def get_trending_products(self, limit=20):
+        try:
+            self.cursor.execute(
+                """SELECT product_id, MAX(name) AS name, COUNT(*) AS searches,
+                          MIN(price) AS min_price, MAX(price) AS max_price,
+                          MAX(created_at) AS last_seen,
+                          MAX(image_url) AS image_url, MAX(url) AS url
+                   FROM search_snapshots
+                   GROUP BY product_id ORDER BY searches DESC, last_seen DESC LIMIT ?""",
+                (max(1, min(int(limit), 100)),),
+            )
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_trending_products: {e}")
+            return []
+
+    def get_price_drops(self, limit=20):
+        try:
+            self.cursor.execute(
+                """SELECT product_id, MAX(name) AS name, MIN(price) AS min_price,
+                          MAX(price) AS max_price, MAX(created_at) AS last_seen
+                   FROM search_snapshots WHERE price IS NOT NULL AND price > 0
+                   GROUP BY product_id HAVING max_price > min_price
+                   ORDER BY (max_price - min_price) / max_price DESC LIMIT ?""",
+                (max(1, min(int(limit), 100)),),
+            )
+            cols = [d[0] for d in self.cursor.description]
+            out = []
+            for r in self.cursor.fetchall():
+                d = dict(zip(cols, r))
+                d["drop_pct"] = round((d["max_price"] - d["min_price"]) / d["max_price"] * 100, 1)
+                out.append(d)
+            return out
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_price_drops: {e}")
+            return []
+
+    def get_market_stats(self):
+        try:
+            self.cursor.execute("SELECT COUNT(*), COUNT(DISTINCT product_id), COUNT(DISTINCT query) FROM search_snapshots")
+            row = self.cursor.fetchone() or (0, 0, 0)
+            self.cursor.execute("SELECT AVG(price), MIN(price), MAX(price) FROM search_snapshots WHERE price > 0")
+            p = self.cursor.fetchone() or (0, 0, 0)
+            return {
+                "snapshots": int(row[0] or 0), "products": int(row[1] or 0),
+                "queries": int(row[2] or 0),
+                "avg_price": round(float(p[0] or 0), 2),
+                "min_price": round(float(p[1] or 0), 2),
+                "max_price": round(float(p[2] or 0), 2),
+            }
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_market_stats: {e}")
+            return {}
 
     def close(self):
         with self._lock:
@@ -164,6 +240,23 @@ class Database:
         )''')
         try:
             self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_favorites_user ON favorites(user_id)')
+        except Exception:
+            pass
+
+        # Trend/fiyat istihbarati: MCP arama sonuclari (kisisel veri icermez)
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS search_snapshots (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            query TEXT,
+            product_id TEXT,
+            name TEXT,
+            price REAL,
+            image_url TEXT,
+            url TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
+        try:
+            self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_snapshots_product ON search_snapshots(product_id)')
+            self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_snapshots_query ON search_snapshots(query)')
         except Exception:
             pass
 

@@ -13,6 +13,10 @@
 ## Canlı İstatistikler
 - [İstatistikler](https://trendcord.miracdeveloper.com.tr/stats): Takip edilen ürün sayısı, yakalanan fiyat hareketleri ve aktif sunucu verileri
 
+## Fiyat İstihbaratı
+- [Fiyat Radarı](https://trendcord.miracdeveloper.com.tr/radar): Trendyol'da en çok aranan ürünler ve fiyat düşüşleri (CSV/JSON export)
+- [Fiyat Analizi](https://trendcord.miracdeveloper.com.tr/analiz): Ortalama fiyat, fiyat aralığı ve öne çıkan ürünler
+
 ## Topluluk
 - [Sunucular](https://trendcord.miracdeveloper.com.tr/servers): Trendcord botunun bulunduğu Discord sunucuları
 - [Kullanıcılar](https://trendcord.miracdeveloper.com.tr/users): Aktif takipçiler ve istatistikleri
