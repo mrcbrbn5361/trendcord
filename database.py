@@ -573,6 +573,32 @@ class Database:
             logger.error(f"[DB ERROR] update_product_category: {e}")
             return False
 
+
+    # ---- Karsilastirma listesi ----
+    def get_compare_list(self, user_id):
+        try:
+            self.cursor.execute("SELECT product_ids FROM compare_lists WHERE user_id=?", (str(user_id),))
+            r = self.cursor.fetchone()
+            if not r:
+                return []
+            import json
+            return json.loads(r[0] or "[]")
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_compare_list: {e}")
+            return []
+
+    def save_compare_list(self, user_id, product_ids):
+        try:
+            import json
+            self.cursor.execute(
+                "INSERT OR REPLACE INTO compare_lists (user_id, product_ids, updated_at) VALUES (?,?,datetime('now'))",
+                (str(user_id), json.dumps(product_ids or [])))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_compare_list: {e}")
+            return False
+
     def close(self):
         with self._lock:
             try:
@@ -750,6 +776,12 @@ class Database:
             self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_snapshots_query ON search_snapshots(query)')
         except Exception:
             pass
+
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS compare_lists (
+            user_id TEXT PRIMARY KEY,
+            product_ids TEXT DEFAULT '[]',
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
 
         # Kullanıcılar tablosu
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS users (

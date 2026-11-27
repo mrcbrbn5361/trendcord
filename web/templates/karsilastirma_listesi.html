@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Karşılaştırma Listesi - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Karşılaştırma Listesi</h1>
+    <p class="text-on-surface-variant font-body-md text-sm mb-8">Yerel tarayıcıda kayıtlı ve hesabınıza senkronize ürünler.</p>
+
+    {% if compare_products %}
+    <div class="glass-panel rounded-lg p-5 max-w-5xl mb-8">
+      <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Hesabınızdaki liste</h2>
+      {% for p in compare_products %}
+      <div class="flex items-center justify-between gap-3 py-2 border-b border-border-glass last:border-0">
+        <span class="text-on-surface text-sm truncate">{{ p.name }}</span>
+        <span class="text-primary font-bold text-sm">{{ p.current_price }} TL</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div id="localCompare" class="glass-panel rounded-lg p-5 max-w-5xl">
+      <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Yerel liste</h2>
+      <p class="text-on-surface-variant text-sm">Yükleniyor...</p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var box = document.getElementById('localCompare');
+    if (!box) return;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('trendcord-compare') || '[]'); } catch (e) { list = []; }
+    if (!list.length) { box.innerHTML = '<p class="text-on-surface-variant text-sm">Yerel karşılaştırma listesi boş.</p>'; return; }
+    box.innerHTML = '<h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Yerel liste</h2>' +
+        list.map(function (id) { return '<div class="py-2 border-b border-border-glass last:border-0 text-sm text-on-surface">' + id + '</div>'; }).join('');
+});
+</script>
+{% endblock %}

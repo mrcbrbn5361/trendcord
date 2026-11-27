@@ -906,6 +906,87 @@ async def sepette(request: Request):
     return templates.TemplateResponse("liste.html", ctx)
 
 
+@app.get("/karsilastirma-listesi", response_class=HTMLResponse)
+async def compare_list_page(request: Request):
+    user = request.session.get("user")
+    ids = []
+    products = []
+    if user and db_instance:
+        ids = db_instance.get_compare_list(str(user.get("id", "")))
+        for pid in ids[:50]:
+            pr = db_instance.get_product(pid)
+            if pr:
+                products.append(pr)
+    ctx = template_context(request, {
+        "compare_ids": ids, "compare_products": products,
+        "noindex": True, "active_page": "compare-list",
+    })
+    return templates.TemplateResponse("karsilastirma_listesi.html", ctx)
+
+
+@app.post("/compare-list/add")
+async def compare_list_add(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return JSONResponse({"error": "login_required"}, status_code=401)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    pid = str(body.get("product_id", "") or "")
+    uid = str(user.get("id", ""))
+    ids = db_instance.get_compare_list(uid) if db_instance else []
+    if pid and pid not in ids:
+        ids.append(pid)
+        ids = ids[-20:]
+    if db_instance:
+        db_instance.save_compare_list(uid, ids)
+    return JSONResponse({"ids": ids})
+
+
+@app.post("/compare-list/remove")
+async def compare_list_remove(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return JSONResponse({"error": "login_required"}, status_code=401)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    pid = str(body.get("product_id", "") or "")
+    uid = str(user.get("id", ""))
+    ids = db_instance.get_compare_list(uid) if db_instance else []
+    ids = [x for x in ids if x != pid]
+    if db_instance:
+        db_instance.save_compare_list(uid, ids)
+    return JSONResponse({"ids": ids})
+
+
+@app.get("/brosurler", response_class=HTMLResponse)
+async def brosurler(request: Request):
+    rows = []
+    if db_instance:
+        try:
+            db_instance.cursor.execute(
+                "SELECT campaign_name, COUNT(*) AS cnt, MIN(price) AS min_price, MAX(price) AS max_price FROM search_snapshots WHERE campaign_name IS NOT NULL AND campaign_name != '' GROUP BY campaign_name ORDER BY cnt DESC LIMIT 50"
+            )
+            cols = [d[0] for d in db_instance.cursor.description]
+            rows = [dict(zip(cols, r)) for r in db_instance.cursor.fetchall()]
+        except Exception:
+            rows = []
+    ctx = template_context(request, {"title": "Broşürler ve Aktüel", "subtitle": "Tespit edilen kampanyalar ve ürün sayıları.", "rows": rows,
+                                     "columns": [("campaign_name", "Kampanya"), ("cnt", "Ürün"), ("min_price", "En Düşük"), ("max_price", "En Yüksek")],
+                                     "noindex": False, "active_page": "brosurler"})
+    return templates.TemplateResponse("liste.html", ctx)
+
+
+@app.get("/aktuel", response_class=HTMLResponse)
+async def aktuel(request: Request):
+    ctx = template_context(request, {"title": "Aktüel Ürünler", "subtitle": "Güncel kampanya ve fırsat ürünleri.", "rows": [], "columns": [],
+                                     "noindex": False, "active_page": "aktuel"})
+    return templates.TemplateResponse("liste.html", ctx)
+
+
 @app.get("/glitch", response_class=HTMLResponse)
 async def glitch_page(request: Request):
     """Hata fiyat olaylari (topluluk onayi bekleyenler)."""

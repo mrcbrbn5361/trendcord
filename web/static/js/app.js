@@ -535,6 +535,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var list = JSON.parse(localStorage.getItem('trendcord-compare') || '[]');
             if (list.indexOf(id) === -1) list.push(id);
             localStorage.setItem('trendcord-compare', JSON.stringify(list.slice(-10)));
+            fetch('/compare-list/add', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({product_id:id})}).catch(()=>{});
             if (label) label.classList.remove('hidden');
         } catch (e) {}
     });
