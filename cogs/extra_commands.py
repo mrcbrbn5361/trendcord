@@ -11,6 +11,7 @@ from services.reviews import review_from_db
 from services.cart import simulate_cart
 from services.pricing import parse_pack_size, unit_price
 from services.cross_platform import compare_matches
+from services.akakce import fetch_akakce_product
 from glitch_view import GlitchVoteView, glitch_embed
 
 logger = logging.getLogger("Trendcord")
@@ -464,6 +465,29 @@ class ExtraCommands(commands.Cog):
                 for r in rows[:8])
         else:
             embed.description = "Barkod eşleşmesi bulunamadı."
+        await self._reply(ctx, embed=embed)
+
+
+    @commands.hybrid_command(name="akakce", description="Akakce uzerinden urun bilgisi cek")
+    @commands.cooldown(1, 10, commands.BucketType.user)
+    async def akakce(self, ctx, url: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        data = fetch_akakce_product(url)
+        if not data or not data.get("name"):
+            await self._reply(ctx, content="Akakce sayfasi okunamadi.", ephemeral=True)
+            return
+        embed = discord.Embed(title=data["name"][:80], url=url, color=self.orange)
+        if data.get("cheapest_price") is not None:
+            embed.add_field(name="En ucuz", value=f"{data['cheapest_price']} TL", inline=True)
+        if data.get("store_count") is not None:
+            embed.add_field(name="Magaza", value=str(data["store_count"]), inline=True)
+        if data.get("stock") is not None:
+            embed.add_field(name="Stok", value=str(data["stock"]), inline=True)
+        if data.get("delivery_days") is not None:
+            embed.add_field(name="Gonderi", value=f"{data['delivery_days']} is gunu", inline=True)
+        if data.get("lower_price_signal"):
+            embed.add_field(name="Sinyal", value=data["lower_price_signal"], inline=False)
         await self._reply(ctx, embed=embed)
 
 async def setup(bot):

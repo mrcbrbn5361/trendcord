@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 import time
+from services.akakce import fetch_akakce_product
 from services.transparency import das_from_db, timing_from_db
 from services.sellers import risk_from_db
 from services.reviews import review_from_db
@@ -310,7 +311,12 @@ def _cross_platform(product_id: str):
     barcode = p.get("barcode") or ""
     return {"barcode": barcode, "matches": compare_matches(_db.get_cross_matches(barcode), p.get("current_price"))}
 
+
+def _akakce_lookup(url: str):
+    return fetch_akakce_product(url) or {"error": "fetch_failed"}
+
 TOOLS = {
+    "trendcord_akakce_lookup": {"fn": _akakce_lookup, "description": "Akakce urun sayfasindan en ucuz fiyat, magaza sayisi, stok ve gonderi suresi ceker.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
     "trendcord_coupon_sim": {"fn": _coupon_sim, "description": "Kargo bedava esigi icin net sepet ve takip listesinden urun onerisi simulasyonu.", "schema": {"type": "object", "properties": {"target": {"type": "number"}}, "required": ["target"]}},
     "trendcord_unit_price": {"fn": _unit_price, "description": "Urunun birim fiyatini (TL/kg, TL/adet) hesaplar.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_cross_platform": {"fn": _cross_platform, "description": "Barkod/model eslesmesiyle diger magaza fiyatlarini karsilastirir.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
