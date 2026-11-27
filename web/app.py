@@ -643,6 +643,16 @@ async def privacy(request: Request):
 async def terms(request: Request):
     return templates.TemplateResponse("terms.html", template_context(request))
 
+@app.get("/google3fb4e7897ecc29e4.html")
+async def google_site_verification():
+    """Google Search Console domain verification file (must be at root)."""
+    from fastapi.responses import PlainTextResponse
+    return PlainTextResponse(
+        "google-site-verification: google3fb4e7897ecc29e4.html",
+        media_type="text/html",
+    )
+
+
 @app.get("/robots.txt")
 async def robots():
     content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard\nDisallow: /api/\nSitemap: https://trendcord.miracdeveloper.com.tr/sitemap.xml\n"
