@@ -38,3 +38,27 @@ def test_search_trendyol_parser():
     assert out[0]["name"] == "Sony Playstation 5"
     assert out[0]["url"].endswith("p-1030895689")
     assert out[1]["current_price"] == 62903.0
+
+def test_extract_shared_offers():
+    import json
+    from scraper import TrendyolScraper
+    prop = {"product": {"merchantListing": {
+        "merchant": {"id": 1283971, "name": "BHR TECHNOLOGY"},
+        "winnerVariant": {
+            "barcode": "6591681088540",
+            "freeCargo": True,
+            "price": {
+                "discountedPrice": {"value": 51014.05},
+                "sellingPrice": {"value": 53699},
+                "couponApplicablePrice": {"value": 51014.05},
+            },
+        },
+        "campaign": {"name": "Sepette %5"},
+    }}}
+    html = 'window["__envoy__SHARED_PROPS"]=' + json.dumps(prop) + ';'
+    s = TrendyolScraper()
+    offers, barcode = s.extract_shared_offers(html, "1030895689")
+    assert barcode == "6591681088540"
+    assert offers and offers[0]["seller_name"] == "BHR TECHNOLOGY"
+    assert offers[0]["net_total"] == 51014.05
+    assert offers[0]["shipping_cost"] == 0

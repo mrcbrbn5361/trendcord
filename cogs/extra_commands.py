@@ -3,6 +3,8 @@ import logging
 import os
 from discord.ext import commands
 from discord import app_commands
+from services.transparency import das_from_db
+from services.pricing import net_cart
 
 logger = logging.getLogger("Trendcord")
 
@@ -255,6 +257,54 @@ class ExtraCommands(commands.Cog):
         embed = discord.Embed(title=p["name"][:80], url=p.get("url"), color=self.orange)
         embed.add_field(name="Fiyat", value=f"{p.get('current_price',0)} TL", inline=True)
         embed.add_field(name="ID", value=f"`{p['product_id']}`", inline=True)
+        await self._reply(ctx, embed=embed)
+
+
+    @commands.hybrid_command(name="indirim-dogrula", description="Urunun indiriminin gercek olup olmadigini analiz eder")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def indirim_dogrula(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Urun bulunamadi.", ephemeral=True)
+            return
+        result = das_from_db(self.bot.db, product_id, p.get("current_price"))
+        if not result:
+            await self._reply(ctx, content="Yeterli fiyat gecmisi yok.", ephemeral=True)
+            return
+        color = 0x10B981 if result["label"] == "GERCEK_INDIRIM" else (0xF59E0B if result["label"] == "DIKKATLI" else 0xEF4444)
+        embed = discord.Embed(title="İndirim Doğruluk Skoru", color=color, url=p.get("url"))
+        embed.add_field(name="Urun", value=p["name"][:80], inline=False)
+        embed.add_field(name="Skor", value=f"**{result['authenticity_score']}/100** — {result['label']}", inline=True)
+        embed.add_field(name="Referans fiyat", value=f"{result['base_price']} TL", inline=True)
+        embed.add_field(name="Oncesi zam", value=f"%{result['markup_pct']}", inline=True)
+        embed.add_field(name="Gecerli fiyat", value=f"{p.get('current_price')} TL", inline=True)
+        embed.set_footer(text=f"{result['sample_count']} fiyat kaydi · guven {result['confidence']}")
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="net-sepet", description="Saticilari net toplama gore siralar")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def net_sepet(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Urun bulunamadi.", ephemeral=True)
+            return
+        offers = net_cart(self.bot.db.get_net_cart_offers(product_id))
+        embed = discord.Embed(title="Net Sepet Siralamsı", color=self.orange, url=p.get("url"))
+        if not offers:
+            embed.description = "Henuz satıcı teklifi kaydi yok. Urun bir kez tazelendiginde olusur."
+        else:
+            lines = []
+            for o in offers[:10]:
+                tag = " (Sponsorlu)" if o["sponsored"] else ""
+                lines.append(f"**{o['rank']}. {o['seller_name'] or 'Satıcı'}**{tag}\n"
+                             f"Urun {o['price']} + Kargo {o['shipping_cost'] or 0} - Kupon {o['coupon_discount']} = **{o['net_total']} TL**")
+            embed.description = "\n\n".join(lines)
         await self._reply(ctx, embed=embed)
 
 async def setup(bot):

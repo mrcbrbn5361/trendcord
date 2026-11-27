@@ -243,6 +243,49 @@ class TrendyolScraper:
                 break
         return out
 
+    def extract_shared_offers(self, html, pid):
+        """__envoy__SHARED_PROPS icinden birincil satıcı teklifini cikarir."""
+        import json
+        m = re.search(r'window\["__envoy__SHARED_PROPS"\]\s*=\s*', html or "")
+        if not m:
+            return [], ""
+        try:
+            data, _ = json.JSONDecoder().raw_decode(html[m.end():])
+            product = data.get("product") or {}
+            ml = product.get("merchantListing") or {}
+            winner = ml.get("winnerVariant") or {}
+            merchant = ml.get("merchant") or {}
+            price = winner.get("price") or {}
+
+            def val(obj):
+                if isinstance(obj, dict):
+                    return safe_float(obj.get("value"))
+                return safe_float(obj)
+
+            discounted = val(price.get("discountedPrice"))
+            selling = val(price.get("sellingPrice"))
+            coupon_price = val(price.get("couponApplicablePrice"))
+            shipping = 0 if winner.get("freeCargo") else None
+            campaign = ml.get("campaign") or {}
+            campaign_name = campaign.get("name") or ""
+            offer = {
+                "seller_key": str(merchant.get("id") or ""),
+                "seller_name": str(merchant.get("name") or ""),
+                "price": discounted or selling,
+                "basket_price": coupon_price,
+                "shipping_cost": shipping,
+                "coupon_discount": (selling - discounted) if (selling and discounted and selling > discounted) else 0,
+                "net_total": coupon_price or discounted or selling,
+                "sponsored": False,
+                "stock_qty": 1 if winner.get("isRunningOut") else None,
+                "campaign_name": str(campaign_name)[:120],
+                "source": "trendyol",
+            }
+            return ([offer] if offer.get("seller_name") else []), str(winner.get("barcode") or "")
+        except Exception as e:
+            logger.debug(f"shared offer parse error: {e}")
+            return [], ""
+
     def scrape_product(self, url):
         url = str(url).strip()
 
@@ -285,6 +328,14 @@ class TrendyolScraper:
                         result['image_url'] = img.get('contentUrl') or img.get('url', '')
                         if isinstance(result['image_url'], list):
                             result['image_url'] = result['image_url'][0] if result['image_url'] else ''
+                    try:
+                        offers, barcode = self.extract_shared_offers(html, pid)
+                        if offers:
+                            result["offers"] = offers
+                        if barcode:
+                            result["barcode"] = barcode
+                    except Exception:
+                        pass
                     logger.debug(f"Strateji '{name}' ile veri bulundu: pid={pid}, price={result.get('current_price')}")
                     return result
             except Exception as e:

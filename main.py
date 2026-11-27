@@ -194,6 +194,23 @@ async def refresh_product(p, notify=True):
     if not data or not data.get('success'):
         return False
 
+    for offer in (data.get("offers") or []):
+        try:
+            item = dict(offer)
+            item["product_id"] = p["product_id"]
+            bot.db.save_price_observation(p["product_id"], item)
+        except Exception:
+            pass
+    if data.get("barcode"):
+        try:
+            bot.db.save_cross_match(p["product_id"], {
+                "match_key": data["barcode"], "marketplace": "trendyol",
+                "url": p["url"], "net_price": data.get("current_price"),
+                "seller_name": (data.get("offers") or [{}])[0].get("seller_name", ""),
+            })
+        except Exception:
+            pass
+
     old_p = p['current_price']
     new_p = bot.db._safe_float(data.get('current_price', 0))
     orig_p = bot.db._safe_float(data.get('original_price', 0))
