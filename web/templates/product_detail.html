@@ -161,7 +161,7 @@
       {% if offers %}
       <div class="glass-panel rounded-xl p-4 md:p-6 mt-5">
         <h3 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-3">Satıcılar (Kargo Dahil Net)</h3>
-        <div class="space-y-2">
+        <div class="space-y-2 overflow-x-auto">
           {% for o in offers[:15] %}
           <div class="flex items-center justify-between gap-3 py-2 border-b border-border-glass last:border-0">
             <div class="min-w-0">
