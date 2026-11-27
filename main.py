@@ -248,6 +248,23 @@ async def refresh_product(p, notify=True):
         except Exception:
             pass
 
+    # Piyasa istihbarati: takip edilen urunleri anonim trend havuzuna yaz
+    try:
+        bot.db.save_search_snapshot(p["name"], [data])
+    except Exception:
+        pass
+    if not data.get("offers"):
+        try:
+            bot.db.save_price_observation(p["product_id"], {
+                "product_id": p["product_id"], "seller_name": "Trendyol",
+                "price": data.get("current_price"), "basket_price": data.get("basket_price"),
+                "shipping_cost": 0, "coupon_discount": 0,
+                "net_total": data.get("basket_price") or data.get("current_price"),
+                "campaign_name": data.get("campaign_name", ""), "source": "trendyol",
+            })
+        except Exception:
+            pass
+
     old_p = p['current_price']
     new_p = bot.db._safe_float(data.get('current_price', 0))
     orig_p = bot.db._safe_float(data.get('original_price', 0))

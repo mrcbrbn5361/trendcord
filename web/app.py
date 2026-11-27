@@ -982,7 +982,18 @@ async def brosurler(request: Request):
 
 @app.get("/aktuel", response_class=HTMLResponse)
 async def aktuel(request: Request):
-    ctx = template_context(request, {"title": "Aktüel Ürünler", "subtitle": "Güncel kampanya ve fırsat ürünleri.", "rows": [], "columns": [],
+    rows = []
+    if db_instance:
+        try:
+            drops = db_instance.get_price_drops(30)
+            for d in drops:
+                d["product_name"] = (db_instance.get_product(d["product_id"]) or {}).get("name", "Ürün")
+                d["campaign_name"] = "Fiyat düşüşü"
+            rows = drops
+        except Exception:
+            rows = []
+    ctx = template_context(request, {"title": "Aktüel Ürünler", "subtitle": "Yakalanan fiyat düşüşleri ve fırsatlar.", "rows": rows,
+                                     "columns": [("product_name", "Ürün"), ("drop_pct", "Düşüş %"), ("min_price", "En Düşük"), ("max_price", "En Yüksek")],
                                      "noindex": False, "active_page": "aktuel"})
     return templates.TemplateResponse("liste.html", ctx)
 
