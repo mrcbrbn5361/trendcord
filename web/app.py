@@ -820,6 +820,76 @@ async def arbitraj(request: Request):
     return templates.TemplateResponse("arbitraj.html", ctx)
 
 
+@app.get("/fark-atan", response_class=HTMLResponse)
+async def fark_atan(request: Request):
+    rows = db_instance.get_price_drops(60) if db_instance else []
+    for r in rows:
+        r["product_name"] = (db_instance.get_product(r["product_id"]) or {}).get("name", "Ürün") if db_instance else "Ürün"
+    ctx = template_context(request, {
+        "title": "Fark Atan Fiyatlar", "subtitle": "En büyük fiyat farklarını yakalayan ürünler.",
+        "rows": rows, "columns": [("product_name", "Ürün"), ("drop_pct", "Düşüş %"), ("min_price", "En Düşük"), ("max_price", "En Yüksek")],
+        "noindex": False, "active_page": "fark-atan",
+    })
+    return templates.TemplateResponse("liste.html", ctx)
+
+
+@app.get("/en-ucuzlar", response_class=HTMLResponse)
+async def en_ucuzlar(request: Request):
+    rows = db_instance.get_lowest_180d(60) if db_instance else []
+    ctx = template_context(request, {
+        "title": "6 Ayın En Ucuzları", "subtitle": "Son altı aydaki en düşük fiyatlar ve satıcı sayıları.",
+        "rows": rows, "columns": [("name", "Ürün"), ("min_price", "En Düşük"), ("max_price", "En Yüksek"), ("samples", "Veri")],
+        "noindex": False, "active_page": "en-ucuzlar",
+    })
+    return templates.TemplateResponse("liste.html", ctx)
+
+
+@app.get("/yillik", response_class=HTMLResponse)
+async def yillik(request: Request, aralik: str = Query("1y")):
+    rows = db_instance.get_yearly_changes(aralik, 60) if db_instance else []
+    ctx = template_context(request, {
+        "title": "Yıllık Fiyat Değişimleri", "subtitle": "Seçili aralıktaki fiyat değişimi.",
+        "rows": rows, "aralik": aralik,
+        "ranges": [("1y", "1 Yıl"), ("6m", "6 Ay"), ("1m", "1 Ay"), ("1w", "1 Hafta")],
+        "columns": [("name", "Ürün"), ("min_price", "En Düşük"), ("max_price", "En Yüksek"), ("change_pct", "Değişim %")],
+        "noindex": False, "active_page": "yillik",
+    })
+    return templates.TemplateResponse("liste.html", ctx)
+
+
+@app.get("/birim-fiyatlar", response_class=HTMLResponse)
+async def birim_fiyatlar(request: Request):
+    rows = []
+    if db_instance:
+        for x in (db_instance.get_all_products(limit=300) or []):
+            pack, unit = parse_pack_size(x.get("name"))
+            if not pack:
+                continue
+            up = unit_price(x.get("current_price"), pack, unit)
+            rows.append({
+                "product_id": x.get("product_id"), "name": x.get("name"),
+                "pack": f"{pack} {unit}", "unit_price": up[0] if up else None,
+            })
+        rows.sort(key=lambda r: r.get("unit_price") or 0)
+    ctx = template_context(request, {
+        "title": "Adetli Al Az Öde", "subtitle": "Paket fiyatına değil birim fiyatına bak.",
+        "rows": rows[:60], "columns": [("name", "Ürün"), ("pack", "Paket"), ("unit_price", "Birim fiyat")],
+        "noindex": False, "active_page": "birim-fiyatlar",
+    })
+    return templates.TemplateResponse("liste.html", ctx)
+
+
+@app.get("/sepette", response_class=HTMLResponse)
+async def sepette(request: Request):
+    rows = db_instance.get_basket_discounts(60) if db_instance else []
+    ctx = template_context(request, {
+        "title": "Sepette İndirimle En Ucuz", "subtitle": "Kupon ve sepet indirimleriyle net fiyatlar.",
+        "rows": rows, "columns": [("seller_name", "Satıcı"), ("coupon_discount", "Kupon"), ("net_total", "Net"), ("campaign_name", "Kampanya")],
+        "noindex": False, "active_page": "sepette",
+    })
+    return templates.TemplateResponse("liste.html", ctx)
+
+
 @app.get("/glitch", response_class=HTMLResponse)
 async def glitch_page(request: Request):
     """Hata fiyat olaylari (topluluk onayi bekleyenler)."""
@@ -904,6 +974,11 @@ async def sitemap(request: Request):
     add(f"{base_url}/radar", now, "daily", "0.7")
     add(f"{base_url}/analiz", now, "daily", "0.6")
     add(f"{base_url}/api-docs", now, "monthly", "0.6")
+    add(f"{base_url}/fark-atan", now, "daily", "0.7")
+    add(f"{base_url}/en-ucuzlar", now, "daily", "0.7")
+    add(f"{base_url}/yillik", now, "daily", "0.6")
+    add(f"{base_url}/birim-fiyatlar", now, "daily", "0.6")
+    add(f"{base_url}/sepette", now, "daily", "0.6")
     add(f"{base_url}/endeks", now, "daily", "0.7")
 
     # Dinamik: ürün detay sayfaları

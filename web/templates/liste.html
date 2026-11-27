@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}{{ title }} - Trendcord{% endblock %}
+{% block description %}{{ subtitle }} Trendcord fiyat istihbaratı ile karar destek.{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <div class="text-center mb-10 md:mb-14">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">FİYAT İSTİHBARATI</div>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">{{ title }}</h1>
+      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">{{ subtitle }}</p>
+    </div>
+
+    {% if ranges %}
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      {% for key, label in ranges %}
+      <a href="/yillik?aralik={{ key }}" class="px-4 py-2 rounded-full border text-xs font-label-bold transition-colors {{ 'bg-primary text-on-primary border-primary' if key == aralik else 'border-border-glass text-on-surface-variant hover:border-primary/40' }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if rows %}
+    <div class="glass-panel rounded-lg p-4 md:p-6 max-w-5xl mx-auto overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="text-on-surface-variant font-label-bold text-xs border-b border-border-glass">
+            {% for key, label in columns %}<th class="py-3 pr-4">{{ label }}</th>{% endfor %}
+            <th class="py-3">İşlem</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr class="border-b border-border-glass last:border-0">
+            {% for key, label in columns %}
+            <td class="py-3 pr-4 text-on-surface {{ 'font-bold text-primary' if key in ['drop_pct','unit_price','change_pct','net_total','min_price'] else '' }}">
+              {% if key == 'product_name' or key == 'name' %}{{ row[key]|string|truncate(55) }}{% else %}{{ row[key] }}{% endif %}
+            </td>
+            {% endfor %}
+            <td class="py-3 whitespace-nowrap">
+              <a href="/alerts" class="px-3 py-1 rounded-full bg-primary/10 text-primary font-label-bold text-xs hover:bg-primary/20 transition-colors">Alarm Kur</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-on-surface-variant text-center max-w-xl mx-auto">Bu liste için henüz veri yok. Ürün takibi ve MCP aramaları arttıkça burada görünecek.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -508,6 +508,60 @@ class Database:
             logger.error(f"[DB ERROR] save_cart_preferences: {e}")
             return False
 
+
+    def get_lowest_180d(self, limit=50):
+        try:
+            self.cursor.execute(
+                """SELECT product_id, MAX(name) AS name, MIN(price) AS min_price,
+                          MAX(price) AS max_price, COUNT(*) AS samples,
+                          MAX(created_at) AS last_seen
+                   FROM search_snapshots WHERE price > 0
+                   GROUP BY product_id ORDER BY samples DESC, min_price ASC LIMIT ?""",
+                (int(limit),))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_lowest_180d: {e}")
+            return []
+
+    def get_yearly_changes(self, range_key="1y", limit=50):
+        days = {"1w": 7, "1m": 30, "6m": 180, "1y": 365}.get(str(range_key), 365)
+        try:
+            self.cursor.execute(
+                """SELECT product_id, MAX(name) AS name,
+                          MIN(price) AS min_price, MAX(price) AS max_price,
+                          COUNT(*) AS samples, MAX(created_at) AS last_seen
+                   FROM search_snapshots WHERE price > 0 AND created_at >= date('now', ?)
+                   GROUP BY product_id ORDER BY samples DESC LIMIT ?""",
+                (f"-{int(days)} days", int(limit)))
+            cols = [d[0] for d in self.cursor.description]
+            out = []
+            for r in self.cursor.fetchall():
+                d = dict(zip(cols, r))
+                mn, mx = d.get("min_price") or 0, d.get("max_price") or 0
+                d["change_pct"] = round((mx - mn) / mx * 100, 1) if mx else 0
+                out.append(d)
+            return out
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_yearly_changes: {e}")
+            return []
+
+    def get_basket_discounts(self, limit=50):
+        try:
+            self.cursor.execute(
+                """SELECT product_id, MAX(seller_name) AS seller_name,
+                          MAX(coupon_discount) AS coupon_discount,
+                          MAX(net_total) AS net_total, MAX(campaign_name) AS campaign_name,
+                          COUNT(*) AS samples
+                   FROM price_observations WHERE coupon_discount > 0
+                   GROUP BY product_id ORDER BY coupon_discount DESC LIMIT ?""",
+                (int(limit),))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_basket_discounts: {e}")
+            return []
+
     def close(self):
         with self._lock:
             try:
