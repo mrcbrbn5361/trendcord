@@ -80,3 +80,51 @@ def detect_glitch(old_price, new_price, last7_prices, net_total=None):
         "median_7d": round(med7, 2),
         "new_price": new,
     }
+
+def timing_from_db(db, product_id):
+    """DB fiyat gecmisinden al/zamanla sinyali uretir."""
+    rows = db.get_product_price_history(product_id, limit=180) or []
+    series = []
+    discount_intervals = []
+    last_discount_idx = None
+    for i, r in enumerate(rows):
+        try:
+            v = float(r.get("price"))
+        except (TypeError, ValueError):
+            continue
+        series.append(v)
+        if i > 0 and rows[i - 1].get("price"):
+            try:
+                prev = float(rows[i - 1]["price"])
+                if prev > 0 and (prev - v) / prev >= 0.05:
+                    if last_discount_idx is not None:
+                        discount_intervals.append(max(1, i - last_discount_idx))
+                    last_discount_idx = i
+            except (TypeError, ValueError):
+                pass
+    if not series:
+        return None
+    days_since = max(0, len(series) - 1 - last_discount_idx) if last_discount_idx is not None else 30
+    return timing_signal(series[-1], series, discount_intervals, days_since)
+
+def das_from_db(db, product_id, campaign_price=None, pre14_max=None, duration_days=3):
+    """DB fiyat gecmisinden DAS hesaplar (bot komutlari icin)."""
+    rows = db.get_product_price_history(product_id, limit=180) or []
+    prices = []
+    for r in rows:
+        v = r.get("price") if isinstance(r, dict) else r
+        try:
+            prices.append(float(v))
+        except (TypeError, ValueError):
+            pass
+    if not prices:
+        return None
+    campaign = campaign_price if campaign_price is not None else prices[-1]
+    if pre14_max is None:
+        pre14_max = max(prices[:14]) if len(prices) >= 14 else max(prices)
+    result = discount_score(
+        prices[-30:], prices[-90:], prices[-180:],
+        pre14_max, campaign, duration_days=duration_days, sample_count=len(prices))
+    result["campaign_price"] = campaign
+    result["sample_count"] = len(prices)
+    return result

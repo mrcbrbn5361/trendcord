@@ -150,6 +150,33 @@
                 </div>
                 {% if stats.count >= 2 %}
                 <div id="chart-wrap" class="w-full"></div>
+
+      {% if das or timing %}
+      <div class="glass-panel rounded-xl p-4 md:p-6 mt-5">
+        <h3 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-3">Fiyat Şeffaflığı</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {% if das %}
+          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+            <p class="text-on-surface-variant font-label-bold text-xs">İndirim Doğruluk</p>
+            <p class="text-primary font-headline-md font-bold mt-1">{{ das.authenticity_score }}/100</p>
+            <p class="text-on-surface-variant text-xs mt-1">{{ das.label }}</p>
+          </div>
+          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+            <p class="text-on-surface-variant font-label-bold text-xs">Referans fiyat</p>
+            <p class="text-on-surface font-bold mt-1">{{ das.base_price }} TL</p>
+            <p class="text-on-surface-variant text-xs mt-1">Öncesi zam: %{{ das.markup_pct }}</p>
+          </div>
+          {% endif %}
+          {% if timing %}
+          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+            <p class="text-on-surface-variant font-label-bold text-xs">Zamanlama</p>
+            <p class="text-on-surface font-bold mt-1">{{ 'AL' if timing.signal == 'BUY' else ('BEKLE' if timing.signal == 'WAIT' else 'NÖTR') }}</p>
+            <p class="text-on-surface-variant text-xs mt-1">%{ timing.percentile } dilim</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
                 {% else %}
                 <p class="text-on-surface-variant text-sm text-center py-10">Grafik için en az 2 fiyat kontrolü bekleniyor — ilk kontrol sonrası otomatik dolar.</p>
                 {% endif %}

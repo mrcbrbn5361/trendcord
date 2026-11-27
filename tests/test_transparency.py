@@ -41,3 +41,34 @@ def test_signal_helpers():
     assert percentile_rank(10, [1, 2, 3]) == 100.0
     assert clamp(150) == 100
     assert bayes_rating(38, 10, 4.0) < 4.5
+
+def test_timing_from_db():
+    import tempfile, os
+    from database import Database
+    from services.transparency import timing_from_db
+    fd, path = tempfile.mkstemp(suffix=".sqlite")
+    os.close(fd); os.remove(path)
+    db = Database(db_name=path)
+    db.add_product({"product_id": "T1", "name": "Test", "url": "https://x/p-1", "current_price": 100}, "g", "u", "c")
+    for price in [200, 200, 200, 200, 200, 200, 200, 100, 100, 100, 100]:
+        db.update_product_price("T1", price)
+    sig = timing_from_db(db, "T1")
+    assert sig and sig["signal"] in ("BUY", "WAIT", "NEUTRAL")
+    assert 0 <= sig["percentile"] <= 100
+    db.close(); os.remove(path)
+
+
+def test_glitch_vote_flow():
+    import tempfile, os
+    from database import Database
+    fd, path = tempfile.mkstemp(suffix=".sqlite")
+    os.close(fd); os.remove(path)
+    db = Database(db_name=path)
+    eid = db.create_glitch_event("T1", 1000, 400, 60.0, 1000)
+    assert eid
+    db.vote_glitch(eid, "u1", 1)
+    db.vote_glitch(eid, "u2", 1)
+    db.vote_glitch(eid, "u3", 0)
+    ev = next(e for e in db.list_glitch_events() if e["id"] == eid)
+    assert ev["votes_for"] == 2 and ev["votes_against"] == 1
+    db.close(); os.remove(path)

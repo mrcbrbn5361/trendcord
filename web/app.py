@@ -22,6 +22,7 @@ from web.auth import get_access_token, get_user_info, get_login_url, get_user_gu
 from web.sessions import ServerSessionMiddleware
 from web.api_mobile import router as mobile_router, RateLimitMiddleware, register_api_error_handler
 import mcp_server
+from services.transparency import das_from_db, timing_from_db
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
@@ -1116,11 +1117,21 @@ async def product_detail(request: Request, pid: str):
     chart = [{"t": (h.get("timestamp") or "")[:16], "p": float(h["price"])}
              for h in chrono if h.get("price") is not None]
 
+    das = timing = None
+    if db_instance:
+        try:
+            das = das_from_db(db_instance, pid, product.get("current_price"))
+            timing = timing_from_db(db_instance, pid)
+        except Exception:
+            pass
+
     ctx = template_context(request, {
         "product": product,
         "history": history_desc[:40],
         "stats": stats,
         "chart_json": json.dumps(chart, ensure_ascii=False),
+        "das": das,
+        "timing": timing,
         "get_guild_name": get_guild_name,
     })
     return templates.TemplateResponse("product_detail.html", ctx)

@@ -11,6 +11,8 @@ import functools
 import threading
 import uvicorn
 import webhook_dispatch
+from services.transparency import detect_glitch
+from glitch_view import GlitchVoteView, glitch_embed
 from discord.ext import commands, tasks
 
 from database import Database
@@ -220,6 +222,31 @@ async def refresh_product(p, notify=True):
     camp_type = data.get('campaign_type', '')
     camp_end = data.get('campaign_end', '')
     price_changed = abs(new_p - old_p) > 0.01
+
+    if price_changed and old_p > 0:
+        try:
+            hist = bot.db.get_product_price_history(p["product_id"], limit=7) or []
+            last7 = []
+            for row in hist:
+                v = row.get("price") if isinstance(row, dict) else row
+                try:
+                    last7.append(float(v))
+                except (TypeError, ValueError):
+                    pass
+            glitch = detect_glitch(old_p, new_p, last7, net_total=basket_p or new_p)
+            if glitch.get("is_glitch"):
+                eid = bot.db.create_glitch_event(
+                    p["product_id"], old_p, new_p, glitch["drop_pct"], glitch.get("median_7d"))
+                if eid:
+                    cid = str(p.get("channel_id") or "0")
+                    ch = bot.get_channel(int(cid)) if cid.isdigit() and cid != "0" else None
+                    if ch:
+                        ev = {"product_id": p["product_id"], "old_price": old_p,
+                              "new_price": new_p, "drop_pct": glitch["drop_pct"]}
+                        await ch.send(embed=glitch_embed(ev, answer=10),
+                                      view=GlitchVoteView(eid, answer=10))
+        except Exception as e:
+            logger.warning(f"[Glitch] {p['product_id']}: {str(e)[:80]}")
 
     if new_p <= 0:
         return False

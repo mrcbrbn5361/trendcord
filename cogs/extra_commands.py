@@ -5,6 +5,8 @@ from discord.ext import commands
 from discord import app_commands
 from services.transparency import das_from_db
 from services.pricing import net_cart
+from services.transparency import timing_from_db
+from glitch_view import GlitchVoteView, glitch_embed
 
 logger = logging.getLogger("Trendcord")
 
@@ -306,6 +308,54 @@ class ExtraCommands(commands.Cog):
                              f"Urun {o['price']} + Kargo {o['shipping_cost'] or 0} - Kupon {o['coupon_discount']} = **{o['net_total']} TL**")
             embed.description = "\n\n".join(lines)
         await self._reply(ctx, embed=embed)
+
+
+    @commands.hybrid_command(name="al-zamanla", description="Simdi al veya bekle sinyalini goster")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def al_zamanla(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Urun bulunamadi.", ephemeral=True)
+            return
+        sig = timing_from_db(self.bot.db, product_id)
+        if not sig:
+            await self._reply(ctx, content="Yeterli fiyat gecmisi yok.", ephemeral=True)
+            return
+        label = {"BUY": "AL", "WAIT": "BEKLE", "NEUTRAL": "NOTR"}[sig["signal"]]
+        color = {"BUY": 0x10B981, "WAIT": 0xF59E0B, "NEUTRAL": 0x6B7280}[sig["signal"]]
+        embed = discord.Embed(title="Fiyat Zamanlaması", color=color, url=p.get("url"))
+        embed.add_field(name="Urun", value=p["name"][:80], inline=False)
+        embed.add_field(name="Sinyal", value=f"**{label}**", inline=True)
+        embed.add_field(name="Fiyat konumu", value=f"Son 180 gunun %{sig['percentile']} diliminde", inline=True)
+        embed.add_field(name="Tahmini indirim", value=(f"{sig['expected_discount_in_days']} gun" if sig["expected_discount_in_days"] is not None else "Belirsiz"), inline=True)
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="glitch-radar", description="Hata fiyat bildirimlerini goster")
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def glitch_radar(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        events = self.bot.db.list_glitch_events(status="PENDING", limit=10)
+        embed = discord.Embed(title="GlitchRadar", color=0xF59E0B)
+        if events:
+            for ev in events:
+                embed.add_field(name=f"#{ev['id']} — %{ev['drop_pct']}", value=f"{ev['old_price']} → {ev['new_price']} TL | Evet {ev['votes_for']} / Hayır {ev['votes_against']}", inline=False)
+        else:
+            embed.description = "Acik hata fiyati bildirimi yok."
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="glitch-onay", description="Hata fiyat oyunu onayla/reddet")
+    @app_commands.describe(event_id="Olay ID", choice="Evet veya Hayir")
+    @commands.cooldown(1, 10, commands.BucketType.user)
+    async def glitch_onay(self, ctx, event_id: int, choice: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer(ephemeral=True)
+        value = 1 if str(choice).lower().startswith("e") else 0
+        ok = self.bot.db.vote_glitch(event_id, str(ctx.author.id), value)
+        await self._reply(ctx, content="Oy kaydedildi." if ok else "Oy kaydedilemedi.", ephemeral=True)
 
 async def setup(bot):
     await bot.add_cog(ExtraCommands(bot))
