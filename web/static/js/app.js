@@ -84,6 +84,7 @@
         lastFocused = document.activeElement;
         openModal = el;
         el.hidden = false;
+        document.documentElement.classList.add('has-open-modal');
         lockPage(true);
         setBackgroundInert(true, el);
         requestAnimationFrame(function () {
@@ -105,6 +106,7 @@
         }, 300);
         if (openModal === el) {
             openModal = null;
+            document.documentElement.classList.remove('has-open-modal');
             lockPage(false);
             setBackgroundInert(false, el);
             if (lastFocused && document.contains(lastFocused)) lastFocused.focus();

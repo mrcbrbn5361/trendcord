@@ -136,3 +136,7 @@ html #engelsiz-accessibility-widget .engelsiz-footer a {
 html.dark #engelsiz-accessibility-widget .engelsiz-footer a {
     color: #B0410C !important;
 }
+
+/* Modal/drawer acikken erisilebilirlik butonu menu iceriginin uzerine binmesin. */
+html.has-open-modal #engelsiz-accessibility-widget { display: none !important; }
+

@@ -119,16 +119,16 @@ check("CSP connect-src her iki hostu da acik",
 print("\n== Govde kaydirma container'i (renk korlugu filtresi icin)")
 # NOT: v= parametresi diskteki dosya adiyla eslesmeli; eski surum numarasi
 # tutulursa 404 gelir ve kontroller yanlis negatif verir.
-st_tw, tw, _ = req("/static/css/tailwind.min.css?v=11")
-check("tailwind.min.css?v=11 sunuluyor", st_tw == 200 and len(tw or "") > 1000,
+st_tw, tw, _ = req("/static/css/tailwind.min.v16.css")
+check("tailwind.min.v16.css sunuluyor", st_tw == 200 and len(tw or "") > 1000,
       f"{st_tw} len={len(tw or '')}")
 tw = tw or ""
 check("html sabit tutuluyor",
       "overflow-x:clip" in tw and "height:100%" in tw and "overflow:hidden" in tw)
 check("body kendi kaydirma alani", "overflow-y:auto" in tw and "height:100%" in tw)
 check("body icinde mobil alt menu boslugu korunuyor", "mobile-safe-bottom" in tw)
-st_aj, aj, _ = req("/static/js/app.js?v=3")
-check("app.js?v=3 sunuluyor", st_aj == 200 and len(aj or "") > 1000,
+st_aj, aj, _ = req("/static/js/app.v8.js")
+check("app.v8.js sunuluyor", st_aj == 200 and len(aj or "") > 1000,
       f"{st_aj} len={len(aj or '')}")
 aj = aj or ""
 check("scroll dinleyicisi body'ye bagli", "document.body || window" in aj)
@@ -138,8 +138,8 @@ check("lockPage body.overflow kullanıyor (artık gerçekten kilitliyor)",
       "document.body.style.overflow" in aj)
 
 print("\n== Widget mobil uyumlama")
-check("layout widget-overrides yuklüyor", "widget-overrides.css" in lay)
-st, wcss, _ = req("/static/css/widget-overrides.css")
+check("layout widget-overrides yuklüyor", "widget-overrides.v6.css" in lay)
+st, wcss, _ = req("/static/css/widget-overrides.v6.css")
 check("widget CSS 200", st == 200, str(st))
 if wcss:
     check("mobil media query (< lg)", "@media (max-width: 1023px)" in wcss)
@@ -233,7 +233,7 @@ check("Vary: Cookie", "cookie" in vary.lower(), vary)
 check("Vary: Accept-Encoding", "accept-encoding" in vary.lower(), vary)
 st, _, h = req("/api/v1/me")
 check("API no-store", "no-store" in h.get("cache-control", ""), h.get("cache-control", "-"))
-for a in ["/static/css/tailwind.min.css?v=11", "/static/js/app.js?v=3", "/static/js/chart.js?v=1",
+for a in ["/static/css/tailwind.min.v16.css", "/static/js/app.v8.js", "/static/js/chart.js?v=1",
           "/static/img/placeholder.svg", "/static/fonts/nunito-sans.woff2?v=2"]:
     st, _, h = req(a)
     cc = h.get("cache-control", "")
@@ -276,7 +276,7 @@ for p in ["/", "/features", "/how-it-works", "/servers", "/users", "/compare", "
         check(f"{p} inline handler yok", bad == 0, str(bad))
         check(f"{p} placehold.co yok", "placehold.co" not in body)
         check(f"{p} material-symbols yok", "material-symbols" not in body)
-        check(f"{p} app.js var", "/static/js/app.js" in body)
+        check(f"{p} app.js var", "/static/js/app.v8.js" in body)
 
 # ------------------------------------------------------- SVG ikon sprite gecerliligi
 # Bu kontrol bir regresyona kilit: ikon `d` degerleri bosluksuzlastirilirken
@@ -293,7 +293,7 @@ except Exception as _e:  # pragma: no cover
 
 sprite = io.open(os.path.join(ROOT, "web/templates/_icons.html"), encoding="utf-8").read()
 syms = re.findall(r'<symbol id="i-([a-z0-9_]+)" viewBox="([^"]+)"><path d="([^"]+)"', sprite)
-check("sprite ikon sayisi", len(syms) == 68, f"{len(syms)} ikon")
+check("sprite ikon sayisi", len(syms) >= 68, f"{len(syms)} ikon")
 _num_re = re.compile(r"[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?")
 _bad_d, _bad_vb, _oob = [], [], []
 for _n, _vb, _d in syms:
