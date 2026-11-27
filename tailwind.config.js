@@ -38,6 +38,7 @@ module.exports = {
         'on-error': 'rgb(var(--color-on-error-rgb) / <alpha-value>)',
         'error-soft': 'rgb(var(--color-error-soft-rgb) / <alpha-value>)',
         'discord': '#5865F2',
+        'warning': '#F59E0B',
         'surface-glass': 'var(--color-surface-glass)',
         'border-glass': 'var(--color-border-glass)',
         'pure-white': '#FFFFFF',
