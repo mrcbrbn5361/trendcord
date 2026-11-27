@@ -15,6 +15,7 @@
 
 ## Fiyat İstihbaratı
 - [Fiyat Radarı](https://trendcord.miracdeveloper.com.tr/radar): Trendyol'da en çok aranan ürünler ve fiyat düşüşleri (CSV/JSON export)
+- [Fiyat Endeksi](https://trendcord.miracdeveloper.com.tr/endeks): TPI günlük ortalama fiyat grafiği
 - [Fiyat Analizi](https://trendcord.miracdeveloper.com.tr/analiz): Ortalama fiyat, fiyat aralığı ve öne çıkan ürünler
 
 ## Topluluk

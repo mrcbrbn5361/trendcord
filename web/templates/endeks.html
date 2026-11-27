@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}Trendyol Fiyat Endeksi (TPI) - Trendcord{% endblock %}
+{% block description %}Trendcord Trendyol Fiyat Endeksi: günlük ortalama fiyat grafiği, en çok aranan ürünler ve marka trendleri.{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Trendcord Trendyol Fiyat Endeksi (TPI)","description":"Günlük ortalama Trendyol fiyat endeksi ve arama trendleri.","url":"{{ canonical_url }}"}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <div class="text-center mb-10 md:mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">TPI · FİYAT ENDEKSİ</div>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Trendyol Fiyat Endeksi</h1>
+      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Anonim arama verilerinden hesaplanan günlük ortalama fiyat hareketi.</p>
+    </div>
+
+    <div class="glass-panel rounded-lg p-4 md:p-6 max-w-4xl mx-auto mb-10">
+      <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Günlük Ortalama Fiyat</h2>
+      {% if index %}
+      <div id="chart-wrap"><svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Fiyat endeksi grafiği"></svg></div>
+      <script type="application/json" id="chartData">{{ index_json|tojson }}</script>
+      <script src="/static/js/chart.js?v=1" defer></script>
+      {% else %}
+      <p class="text-on-surface-variant">Endeks için henüz yeterli veri yok. Popüler aramalar 6 saatte bir tazelenir.</p>
+      {% endif %}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-5xl mx-auto">
+      <div class="glass-panel rounded-lg p-6">
+        <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Popüler Aramalar</h2>
+        {% for q in queries %}
+        <div class="flex justify-between py-2 border-b border-border-glass last:border-0 text-sm">
+          <span class="text-on-surface">{{ q.query }}</span><span class="text-primary font-bold">{{ q.cnt }}</span>
+        </div>
+        {% else %}<p class="text-on-surface-variant">Veri yok.</p>{% endfor %}
+      </div>
+      <div class="glass-panel rounded-lg p-6">
+        <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Marka Trendleri</h2>
+        {% for b in brands %}
+        <div class="flex justify-between py-2 border-b border-border-glass last:border-0 text-sm">
+          <span class="text-on-surface">{{ b.brand }}</span><span class="text-primary font-bold">{{ b.count }}</span>
+        </div>
+        {% else %}<p class="text-on-surface-variant">Veri yok.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

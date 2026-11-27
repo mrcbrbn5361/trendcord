@@ -715,6 +715,21 @@ async def radar(request: Request):
     return templates.TemplateResponse("radar.html", ctx)
 
 
+@app.get("/endeks", response_class=HTMLResponse)
+async def endeks(request: Request):
+    """Trendyol Fiyat Endeksi (TPI) - gunluk ortalama fiyat grafigi."""
+    _ensure_db()
+    idx = db_instance.get_price_index(14) if db_instance else []
+    queries = db_instance.get_query_stats(10) if db_instance else []
+    brands = db_instance.get_brand_stats(10) if db_instance else []
+    ctx = template_context(request, {
+        "index": idx, "queries": queries, "brands": brands,
+        "index_json": json.dumps([{"t": r["day"], "p": r["avg_price"]} for r in idx], ensure_ascii=False),
+        "noindex": False, "active_page": "endeks",
+    })
+    return templates.TemplateResponse("endeks.html", ctx)
+
+
 @app.get("/analiz", response_class=HTMLResponse)
 async def analiz(request: Request):
     """Trendyol fiyat istihbarati ozeti."""
@@ -825,6 +840,7 @@ async def sitemap(request: Request):
     add(f"{base_url}/radar", now, "daily", "0.7")
     add(f"{base_url}/analiz", now, "daily", "0.6")
     add(f"{base_url}/api-docs", now, "monthly", "0.6")
+    add(f"{base_url}/endeks", now, "daily", "0.7")
 
     # Dinamik: ürün detay sayfaları
     try:

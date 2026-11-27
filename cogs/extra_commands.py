@@ -2,9 +2,18 @@ import discord
 import logging
 import os
 from discord.ext import commands
+from discord import app_commands
 
 logger = logging.getLogger("Trendcord")
 
+
+
+async def product_autocomplete(interaction: discord.Interaction, current: str):
+    db = getattr(interaction.client, "db", None)
+    if not db or not current:
+        return []
+    rows = db.search_products(current) or []
+    return [app_commands.Choice(name=str(r.get("name", ""))[:100], value=str(r.get("product_id", ""))) for r in rows[:25]]
 
 class ExtraCommands(commands.Cog):
     def __init__(self, bot):
@@ -187,6 +196,65 @@ class ExtraCommands(commands.Cog):
                 embed.add_field(name=d["name"][:45], value=f"%{d['drop_pct']} dusus | {d['min_price']} TL", inline=False)
         else:
             embed.description = "Henuz fiyat dususu yok."
+        await self._reply(ctx, embed=embed)
+
+
+    @commands.hybrid_command(name="endeks", description="Trendyol fiyat endeksini goster")
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def endeks(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        idx = self.bot.db.get_price_index(7)
+        embed = discord.Embed(title="Trendyol Fiyat Endeksi (TPI)", color=self.orange)
+        if idx:
+            embed.description = "\n".join(f"{r['day']}: {r['avg_price']} TL ({r['samples']} kayit)" for r in idx[-7:])
+        else:
+            embed.description = "Henuz endeks verisi yok."
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="trendler", description="En populer aramalari goster")
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def trendler(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        rows = self.bot.db.get_query_stats(10)
+        embed = discord.Embed(title="Arama Trendleri", color=self.orange)
+        embed.description = "\n".join(f"{r['query']} — {r['cnt']} arama" for r in rows) or "Veri yok."
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="webhook-ekle", description="Fiyat olaylari icin webhook ekle")
+    @app_commands.describe(url="HTTPS webhook URL", event="price_change | alert")
+    @commands.cooldown(1, 10, commands.BucketType.user)
+    async def webhook_ekle(self, ctx, url: str, event: str = "price_change"):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer(ephemeral=True)
+        if not url.startswith("https://"):
+            await self._reply(ctx, content="Webhook URL'i HTTPS ile baslamali.", ephemeral=True)
+            return
+        wid = self.bot.db.add_webhook(str(ctx.author.id), url, event)
+        await self._reply(ctx, content=f"Webhook eklendi (ID: {wid})." if wid else "Eklenemedi.", ephemeral=True)
+
+    @commands.hybrid_command(name="api-anahtar", description="Acik API anahtari olustur")
+    @commands.cooldown(1, 60, commands.BucketType.user)
+    async def api_anahtar(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer(ephemeral=True)
+        key = self.bot.db.create_public_api_key("Discord", str(ctx.author.id))
+        await self._reply(ctx, content=f"API anahtariniz (bir kez): `{key}`" if key else "Olusturulamadi.", ephemeral=True)
+
+
+    @commands.hybrid_command(name="urun-detay", description="Takip edilen urunun detayini goster (autocomplete)")
+    @app_commands.autocomplete(product_id=product_autocomplete)
+    async def urun_detay(self, ctx, product_id: str):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        p = self.bot.db.get_product(product_id)
+        if not p:
+            await self._reply(ctx, content="Urun bulunamadi.", ephemeral=True)
+            return
+        embed = discord.Embed(title=p["name"][:80], url=p.get("url"), color=self.orange)
+        embed.add_field(name="Fiyat", value=f"{p.get('current_price',0)} TL", inline=True)
+        embed.add_field(name="ID", value=f"`{p['product_id']}`", inline=True)
         await self._reply(ctx, embed=embed)
 
 async def setup(bot):

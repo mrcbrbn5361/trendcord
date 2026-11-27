@@ -47,3 +47,23 @@ def test_webhooks_and_api_keys():
     assert db.verify_public_api_key(key)["owner_id"] == "123"
     assert db.verify_public_api_key("short") is None
     db.close(); os.remove(path)
+
+def test_query_brand_index():
+    import tempfile, os
+    from database import Database
+    fd, path = tempfile.mkstemp(suffix=".sqlite")
+    os.close(fd); os.remove(path)
+    db = Database(db_name=path)
+    db.save_search_snapshot("ps5", [
+        {"product_id": "1", "name": "Sony PS5", "current_price": 50000.0},
+    ])
+    db.save_search_snapshot("iphone", [
+        {"product_id": "2", "name": "Apple iPhone", "current_price": 40000.0},
+    ])
+    q = db.get_query_stats()
+    assert q and q[0]["query"] in ("ps5", "iphone")
+    brands = db.get_brand_stats()
+    assert {"Sony", "Apple"} <= {b["brand"] for b in brands}
+    idx = db.get_price_index()
+    assert idx and "day" in idx[0] and "avg_price" in idx[0]
+    db.close(); os.remove(path)

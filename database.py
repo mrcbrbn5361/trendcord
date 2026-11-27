@@ -227,6 +227,50 @@ class Database:
             logger.error(f"[DB ERROR] list_public_api_keys: {e}")
             return []
 
+
+    def get_query_stats(self, limit=15):
+        try:
+            self.cursor.execute(
+                """SELECT query, COUNT(*) AS cnt, COUNT(DISTINCT product_id) AS products,
+                          MAX(created_at) AS last_seen
+                   FROM search_snapshots WHERE query IS NOT NULL AND query != ''
+                   GROUP BY query ORDER BY cnt DESC, last_seen DESC LIMIT ?""",
+                (max(1, min(int(limit), 100)),))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_query_stats: {e}")
+            return []
+
+    def get_brand_stats(self, limit=15):
+        try:
+            self.cursor.execute(
+                """SELECT name FROM search_snapshots WHERE name IS NOT NULL AND name != ''""")
+            brands = {}
+            for (name,) in self.cursor.fetchall():
+                brand = str(name).split()[0][:40]
+                brands[brand] = brands.get(brand, 0) + 1
+            return [{"brand": k, "count": v} for k, v in
+                    sorted(brands.items(), key=lambda x: x[1], reverse=True)[:limit]]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_brand_stats: {e}")
+            return []
+
+    def get_price_index(self, days=14):
+        """Gunluk ortalama fiyat endeksi (TPI)."""
+        try:
+            self.cursor.execute(
+                """SELECT substr(created_at,1,10) AS day, ROUND(AVG(price),2) AS avg_price,
+                          COUNT(*) AS samples
+                   FROM search_snapshots WHERE price > 0 AND created_at >= date('now', ?)
+                   GROUP BY day ORDER BY day""",
+                (f"-{int(days)} days",))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_price_index: {e}")
+            return []
+
     def close(self):
         with self._lock:
             try:
