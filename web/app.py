@@ -611,6 +611,94 @@ async def features(request: Request):
 async def how_it_works(request: Request):
     return templates.TemplateResponse("how_it_works.html", template_context(request))
 
+# ---- Webhook yonetimi ----
+@app.get("/webhooks", response_class=HTMLResponse)
+async def webhooks_page(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse("/login")
+    uid = str(user.get("id", ""))
+    rows = db_instance.list_webhooks(uid) if db_instance else []
+    ctx = template_context(request, {"hooks": rows, "noindex": True})
+    return templates.TemplateResponse("webhooks.html", ctx)
+
+
+@app.post("/webhooks/add")
+async def webhooks_add(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse("/login")
+    form = await request.form()
+    url = (form.get("url") or "").strip()
+    event = (form.get("event") or "price_change").strip()
+    if db_instance and url.startswith("https://"):
+        db_instance.add_webhook(user.get("id", ""), url, event)
+    return RedirectResponse("/webhooks", status_code=303)
+
+
+@app.post("/webhooks/delete/{wid}")
+async def webhooks_delete(request: Request, wid: int):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse("/login")
+    if db_instance:
+        db_instance.delete_webhook(wid, user.get("id", ""))
+    return RedirectResponse("/webhooks", status_code=303)
+
+
+# ---- Acik API ----
+def _require_public_key(request: Request):
+    raw = request.headers.get("x-api-key", "")
+    info = db_instance.verify_public_api_key(raw) if db_instance else None
+    if not info:
+        return None
+    return info
+
+
+@app.post("/api/public/key")
+async def api_public_key_create(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return JSONResponse({"error": "login_required"}, status_code=401)
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    name = (body.get("name") or "MCP istemcisi").strip()[:80]
+    raw = db_instance.create_public_api_key(name, user.get("id", "")) if db_instance else None
+    if not raw:
+        return JSONResponse({"error": "create_failed"}, status_code=500)
+    return JSONResponse({"api_key": raw, "name": name})
+
+
+@app.get("/api/public/trending")
+async def api_public_trending(request: Request, limit: int = Query(20)):
+    if not _require_public_key(request):
+        return JSONResponse({"error": "invalid_api_key"}, status_code=401)
+    rows = db_instance.get_trending_products(limit) if db_instance else []
+    return JSONResponse({"products": rows})
+
+
+@app.get("/api/public/market")
+async def api_public_market(request: Request):
+    if not _require_public_key(request):
+        return JSONResponse({"error": "invalid_api_key"}, status_code=401)
+    return JSONResponse(db_instance.get_market_stats() if db_instance else {})
+
+
+@app.get("/api/public/drops")
+async def api_public_drops(request: Request, limit: int = Query(20)):
+    if not _require_public_key(request):
+        return JSONResponse({"error": "invalid_api_key"}, status_code=401)
+    return JSONResponse({"drops": db_instance.get_price_drops(limit) if db_instance else []})
+
+
+@app.get("/api-docs", response_class=HTMLResponse)
+async def api_docs_page(request: Request):
+    ctx = template_context(request, {"noindex": False, "active_page": "api-docs"})
+    return templates.TemplateResponse("api-docs.html", ctx)
+
+
 @app.get("/radar", response_class=HTMLResponse)
 async def radar(request: Request):
     """Trendyol fiyat radari: en cok aranan urunler ve fiyat dususleri."""
