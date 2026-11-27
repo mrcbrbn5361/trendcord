@@ -140,6 +140,93 @@ class Database:
             logger.error(f"[DB ERROR] get_market_stats: {e}")
             return {}
 
+
+    # ---- Webhooks ----
+    def add_webhook(self, user_id, url, event="price_change"):
+        try:
+            url = str(url).strip()
+            if not url.startswith("https://"):
+                return None
+            self.cursor.execute(
+                "INSERT INTO webhooks (user_id, url, event) VALUES (?,?,?)",
+                (str(user_id), url[:500], str(event)[:50]))
+            self.conn.commit()
+            return self.cursor.lastrowid
+        except Exception as e:
+            logger.error(f"[DB ERROR] add_webhook: {e}")
+            return None
+
+    def list_webhooks(self, user_id):
+        try:
+            self.cursor.execute(
+                "SELECT id, url, event, active, created_at FROM webhooks WHERE user_id=? ORDER BY id DESC",
+                (str(user_id),))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] list_webhooks: {e}")
+            return []
+
+    def delete_webhook(self, wid, user_id):
+        try:
+            self.cursor.execute("DELETE FROM webhooks WHERE id=? AND user_id=?", (int(wid), str(user_id)))
+            self.conn.commit()
+            return self.cursor.rowcount > 0
+        except Exception as e:
+            logger.error(f"[DB ERROR] delete_webhook: {e}")
+            return False
+
+    def get_webhooks_for_event(self, event):
+        try:
+            self.cursor.execute("SELECT id, url, user_id, event FROM webhooks WHERE event=? AND active=1", (str(event),))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_webhooks_for_event: {e}")
+            return []
+
+    # ---- Acik API anahtarlari ----
+    def create_public_api_key(self, name, owner_id):
+        import secrets, hashlib
+        raw = secrets.token_urlsafe(32)
+        th = hashlib.sha256(raw.encode()).hexdigest()
+        try:
+            self.cursor.execute(
+                "INSERT INTO public_api_keys (key_hash, name, owner_id) VALUES (?,?,?)",
+                (th, str(name or "")[:80], str(owner_id)))
+            self.conn.commit()
+            return raw
+        except Exception as e:
+            logger.error(f"[DB ERROR] create_public_api_key: {e}")
+            return None
+
+    def verify_public_api_key(self, raw):
+        import hashlib
+        if not raw or len(raw) < 20 or len(raw) > 128:
+            return None
+        th = hashlib.sha256(raw.encode()).hexdigest()
+        try:
+            self.cursor.execute(
+                "SELECT name, owner_id, revoked FROM public_api_keys WHERE key_hash=?", (th,))
+            row = self.cursor.fetchone()
+            if not row or row[2]:
+                return None
+            return {"name": row[0], "owner_id": row[1]}
+        except Exception as e:
+            logger.error(f"[DB ERROR] verify_public_api_key: {e}")
+            return None
+
+    def list_public_api_keys(self, owner_id):
+        try:
+            self.cursor.execute(
+                "SELECT id, name, created_at, revoked FROM public_api_keys WHERE owner_id=? ORDER BY id DESC",
+                (str(owner_id),))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] list_public_api_keys: {e}")
+            return []
+
     def close(self):
         with self._lock:
             try:
@@ -242,6 +329,26 @@ class Database:
             self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_favorites_user ON favorites(user_id)')
         except Exception:
             pass
+
+        # Webhook abonelikleri (fiyat degisimi / alarm)
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS webhooks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id TEXT NOT NULL,
+            url TEXT NOT NULL,
+            event TEXT NOT NULL DEFAULT 'price_change',
+            active INTEGER DEFAULT 1,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
+
+        # Acik API anahtarlari (anahtar hash'lenir, raw bir kez gosterilir)
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS public_api_keys (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            key_hash TEXT UNIQUE NOT NULL,
+            name TEXT,
+            owner_id TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            revoked INTEGER DEFAULT 0
+        )""")
 
         # Trend/fiyat istihbarati: MCP arama sonuclari (kisisel veri icermez)
         self.cursor.execute("""CREATE TABLE IF NOT EXISTS search_snapshots (

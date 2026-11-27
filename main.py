@@ -10,6 +10,7 @@ import dotenv
 import functools
 import threading
 import uvicorn
+import webhook_dispatch
 from discord.ext import commands, tasks
 
 from database import Database
@@ -223,6 +224,12 @@ async def refresh_product(p, notify=True):
         if not triggered:
             continue
         bot.db.trigger_alert(alert['id'])
+        asyncio.create_task(webhook_dispatch.dispatch(bot.db, "alert", {
+            "event": "alert", "product_id": p["product_id"], "name": p["name"],
+            "url": p["url"], "old_price": old_p, "new_price": new_p,
+            "target_price": target, "direction": direction,
+            "user_id": alert.get("user_id"),
+        }))
         ch_id = alert.get('channel_id', '')
         if ch_id and ch_id.isdigit():
             ch = bot.get_channel(int(ch_id))
@@ -244,6 +251,14 @@ async def refresh_product(p, notify=True):
                                     disc_pct, camp_name, camp_type, camp_end)
     elif old_p <= 0:
         bot.db.update_product_price(p['product_id'], new_p)
+
+    if price_changed and old_p > 0:
+        asyncio.create_task(webhook_dispatch.dispatch(bot.db, "price_change", {
+            "event": "price_change", "product_id": p["product_id"],
+            "name": p["name"], "url": p["url"],
+            "old_price": old_p, "new_price": new_p,
+            "discount_pct": disc_pct, "campaign_name": camp_name,
+        }))
 
     if not (notify and price_changed and old_p > 0):
         return True

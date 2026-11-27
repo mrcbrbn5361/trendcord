@@ -28,3 +28,22 @@ def test_search_snapshot_and_trends():
     assert stats["products"] == 2
     db.close()
     os.remove(path)
+
+def test_webhooks_and_api_keys():
+    import tempfile, os
+    from database import Database
+    fd, path = tempfile.mkstemp(suffix=".sqlite")
+    os.close(fd); os.remove(path)
+    db = Database(db_name=path)
+    wid = db.add_webhook("123", "https://example.com/hook", "price_change")
+    assert wid
+    hooks = db.list_webhooks("123")
+    assert hooks and hooks[0]["url"].startswith("https://")
+    assert db.get_webhooks_for_event("price_change")
+    assert db.delete_webhook(wid, "123")
+    assert not db.get_webhooks_for_event("price_change")
+    key = db.create_public_api_key("Test", "123")
+    assert key and len(key) > 20
+    assert db.verify_public_api_key(key)["owner_id"] == "123"
+    assert db.verify_public_api_key("short") is None
+    db.close(); os.remove(path)

@@ -151,5 +151,43 @@ class ExtraCommands(commands.Cog):
         await self._reply(ctx, content=", ".join(roles))
 
 
+
+    @commands.hybrid_command(name="radar", description="Trendyol fiyat radarini goster")
+    async def radar(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        trending = self.bot.db.get_trending_products(10)
+        embed = discord.Embed(title="Trendyol Fiyat Radari", color=self.orange)
+        if trending:
+            for p in trending:
+                embed.add_field(name=p["name"][:45], value=f"{p['searches']} arama | {p['min_price']} - {p['max_price']} TL", inline=False)
+        else:
+            embed.description = "Henuz arama verisi yok."
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="analiz", description="Piyasa istatistiklerini goster")
+    async def analiz(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        st = self.bot.db.get_market_stats()
+        embed = discord.Embed(title="Piyasa Analizi", color=self.orange)
+        embed.add_field(name="Kayit", value=str(st.get("snapshots", 0)), inline=True)
+        embed.add_field(name="Urun", value=str(st.get("products", 0)), inline=True)
+        embed.add_field(name="Ort. fiyat", value=f"{st.get('avg_price',0)} TL", inline=True)
+        await self._reply(ctx, embed=embed)
+
+    @commands.hybrid_command(name="piyasa", description="Fiyat dususlerini goster")
+    async def piyasa(self, ctx):
+        if isinstance(ctx, discord.Interaction):
+            await ctx.response.defer()
+        drops = self.bot.db.get_price_drops(10)
+        embed = discord.Embed(title="Fiyat Dususleri", color=self.orange)
+        if drops:
+            for d in drops:
+                embed.add_field(name=d["name"][:45], value=f"%{d['drop_pct']} dusus | {d['min_price']} TL", inline=False)
+        else:
+            embed.description = "Henuz fiyat dususu yok."
+        await self._reply(ctx, embed=embed)
+
 async def setup(bot):
     await bot.add_cog(ExtraCommands(bot))

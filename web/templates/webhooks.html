@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}Webhook'lar - Trendcord{% endblock %}
+{% block content %}
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+  <div class="max-w-container-max mx-auto">
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Webhook'lar</h1>
+    <p class="text-on-surface-variant font-body-md text-sm mb-8">Fiyat değişimlerini ve alarmları kendi servisine gönder.</p>
+
+    <div class="glass-panel rounded-lg p-6 max-w-2xl mb-8">
+      <form action="/webhooks/add" method="POST" class="space-y-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+        <div>
+          <label for="hookUrl" class="block font-label-bold text-on-surface-variant text-xs mb-2">HTTPS URL</label>
+          <input id="hookUrl" name="url" type="url" required placeholder="https://ornek.com/trendcord-webhook" class="w-full bg-surface-container-low border border-border-glass rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary font-body-md">
+        </div>
+        <div>
+          <label for="hookEvent" class="block font-label-bold text-on-surface-variant text-xs mb-2">Olay</label>
+          <select id="hookEvent" name="event" class="w-full bg-surface-container-low border border-border-glass rounded-xl px-4 py-3 text-on-surface font-body-md">
+            <option value="price_change">Fiyat değişimi</option>
+            <option value="alert">Alarm tetiklendi</option>
+          </select>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-bold text-sm">Ekle</button>
+      </form>
+    </div>
+
+    {% if hooks %}
+    <div class="glass-panel rounded-lg p-6 max-w-2xl">
+      {% for h in hooks %}
+      <div class="flex items-center justify-between gap-3 py-3 border-b border-border-glass last:border-0">
+        <div class="min-w-0">
+          <p class="text-on-surface text-sm truncate">{{ h.url }}</p>
+          <p class="text-on-surface-variant text-xs">{{ h.event }}</p>
+        </div>
+        <form action="/webhooks/delete/{{ h.id }}" method="POST">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+          <button type="submit" class="px-3 py-1.5 rounded-full border border-error text-error text-xs font-label-bold">Sil</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

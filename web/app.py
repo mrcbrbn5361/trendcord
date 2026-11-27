@@ -736,6 +736,7 @@ async def sitemap(request: Request):
     add(f"{base_url}/mcp", now, "monthly", "0.6")
     add(f"{base_url}/radar", now, "daily", "0.7")
     add(f"{base_url}/analiz", now, "daily", "0.6")
+    add(f"{base_url}/api-docs", now, "monthly", "0.6")
 
     # Dinamik: ürün detay sayfaları
     try:
