@@ -147,41 +147,41 @@
         <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-[72px] flex items-center justify-between gap-3">
             <div class="flex items-center gap-4 md:gap-6 min-w-0">
                 <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter shrink-0">Trendcord</a>
-                <nav aria-label="Ana menü" class="hidden md:flex items-center gap-4 lg:gap-5 whitespace-nowrap">
-                    <a href="/features" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path == '/features' %}aria-current="page"{% endif %}>Özellikler</a>
-                    <a href="/servers" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/servers') %}aria-current="page"{% endif %}>Sunucular</a>
-                    <a href="/users" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/users') %}aria-current="page"{% endif %}>Kullanıcılar</a>
-                    <a href="/compare" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" {% if request.url.path.startswith('/compare') %}aria-current="page"{% endif %}>Karşılaştır</a>
+                <nav aria-label="Ana menü" class="hidden md:flex items-center gap-3 lg:gap-4 whitespace-nowrap min-w-0">
+                    <a href="/features" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors">Özellikler</a>
+                    <a href="/radar" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors hidden lg:inline">Radar</a>
+                    <a href="/analiz" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors hidden lg:inline">Analiz</a>
+                    <a href="/magazalar" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors hidden xl:inline">Mağazalar</a>
                     <div class="relative">
                         <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu"
-                            class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 px-1 py-1">
-                            Daha
-                            <svg class="icon text-[12px]" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg>
+                            class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 px-1 py-1">
+                            Daha <svg class="icon text-[12px]" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg>
                         </button>
-                        <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-3 w-60 glass-panel rounded-xl p-2 z-[60] shadow-xl">
-                            <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Fiyat Alarmları</a>
-                            <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Favorilerim</a>
-                            <a href="/komutlar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Bot Komutları</a>
-                            <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Karşılaştırma Listesi</a>
-                            <a href="/magazalar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Tüm Mağazalar</a>
-                            <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">MCP Sunucusu</a>
-                            <a href="/stats" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Veriler</a>
-                            <a href="/radar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Fiyat Radarı</a>
-                            <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Fiyat Analizi</a>
-                            <a href="/fark-atan" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Fark Atan Fiyatlar</a>
-                            <a href="/en-ucuzlar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">6 Ayın En Ucuzları</a>
-                            <a href="/yillik" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Yıllık Fiyat Değişimleri</a>
-                            <a href="/birim-fiyatlar" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Adetli Al Az Öde</a>
-                            <a href="/sepette" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Sepette İndirimle En Ucuz</a>
-                            <a href="/brosurler" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Broşürler & Aktüel</a>
-                            <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Karşılaştırma Listesi</a>
-                            <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Fiyat Endeksi</a>
-                            <a href="/glitch" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Glitch Radarı</a>
-                            <a href="/arbitraj" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Net Sepet</a>
-                            <a href="/api-docs" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">API Dokümanı</a>
-                            <a href="/webhooks" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Webhook'lar</a>
-                            <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Destek Sunucusu</a>
-                            {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm text-on-surface hover:bg-primary/10 hover:text-primary transition-colors">Admin Panel</a>{% endif %}
+                        <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-3 w-72 glass-panel rounded-xl p-2 z-[60] shadow-xl max-h-[70vh] overflow-y-auto">
+                            <a href="/servers" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sunucular</a>
+                            <a href="/users" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Kullanıcılar</a>
+                            <a href="/compare" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştır</a>
+                            <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Alarmları</a>
+                            <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Favorilerim</a>
+                            <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştırma Listesi</a>
+                            <a href="/radar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary lg:hidden">Fiyat Radarı</a>
+                            <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary lg:hidden">Fiyat Analizi</a>
+                            <a href="/magazalar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary xl:hidden">Tüm Mağazalar</a>
+                            <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
+                            <a href="/glitch" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Glitch Radarı</a>
+                            <a href="/arbitraj" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Net Sepet</a>
+                            <a href="/fark-atan" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fark Atan Fiyatlar</a>
+                            <a href="/en-ucuzlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">6 Ayın En Ucuzları</a>
+                            <a href="/yillik" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Yıllık Değişimler</a>
+                            <a href="/birim-fiyatlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Adetli Al Az Öde</a>
+                            <a href="/sepette" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sepette İndirim</a>
+                            <a href="/brosurler" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Broşürler & Aktüel</a>
+                            <a href="/komutlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Bot Komutları</a>
+                            <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">MCP Sunucusu</a>
+                            <a href="/api-docs" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">API Dokümanı</a>
+                            <a href="/stats" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">İstatistikler</a>
+                            <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Destek Sunucusu</a>
+                            {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Admin Panel</a>{% endif %}
                         </div>
                     </div>
                 </nav>
@@ -272,71 +272,34 @@
                 <button type="button" data-modal-close class="text-on-surface-variant hover:text-on-surface text-2xl" aria-label="Menüyü Kapat"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
             </div>
             <div class="px-6 pb-12">
-                <div class="grid grid-cols-1 gap-2">
-                    {% if user %}
-                    <a href="/dashboard" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg> Panel
-                    </a>
-                    {% if is_owner %}
-                    <a href="/admin" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-primary font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg> Admin Paneli
-                    </a>
-                    {% endif %}
-                    <div class="h-px bg-border-glass my-2"></div>
-                    {% endif %}
-                    <a href="/servers" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-tertiary" aria-hidden="true" focusable="false"><use href="#i-dns"/></svg> Sunucular
-                    </a>
-                    <a href="/users" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-group"/></svg> Kullanıcılar
-                    </a>
-                    <a href="/features" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                    <a href="/favorites" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg> Favoriler
-                    </a>
-                    <a href="/komutlar" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                    <a href="/mcp" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-code"/></svg> MCP
-                    </a>
-                    <a href="/radar" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-analytics"/></svg> Fiyat Radarı
-                    </a>
-                    <a href="/analiz" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-analytics"/></svg> Fiyat Analizi
-                    </a>
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-code"/></svg> Komutlar
-                    </a>
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg> Özellikler
-                    </a>
-                    <a href="/how-it-works" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-tertiary" aria-hidden="true" focusable="false"><use href="#i-travel_explore"/></svg> Nasıl Çalışır?
-                    </a>
-                    <a href="/privacy" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-secondary" aria-hidden="true" focusable="false"><use href="#i-security"/></svg> Gizlilik Politikası
-                    </a>
-                    <a href="/terms" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-on-surface-variant" aria-hidden="true" focusable="false"><use href="#i-description"/></svg> Hizmet Şartları
-                    </a>
-                    <div class="h-px bg-border-glass my-2"></div>
-                    <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-secondary" aria-hidden="true" focusable="false"><use href="#i-support"/></svg> Destek Sunucusu
-                    </a>
-                    <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" data-modal-close class="flex items-center gap-4 py-3 px-4 rounded-xl bg-primary-container/20 text-primary font-bold text-lg hover:bg-primary-container/30 transition-colors">
-                        <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-add_circle"/></svg> Botu Sunucuna Ekle
-                    </a>
-                    <div class="h-px bg-border-glass my-2"></div>
-                    {% if user %}
-                    <button data-modal-close data-also-theme class="flex items-center gap-4 py-3 px-4 rounded-xl text-on-surface font-bold text-lg w-full text-left hover:bg-surface-variant/30 transition-colors">
-                        <svg class="icon text-on-surface-variant" aria-hidden="true" focusable="false"><use href="#i-contrast"/></svg> <span id="themeLabel">Açık Tema</span>
-                    </button>
-                    <div class="h-px bg-border-glass my-2"></div>
-                    <form action="/logout" method="POST" class="contents" data-modal-close>
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
-                        <button type="submit" class="flex items-center gap-4 py-3 px-4 rounded-xl text-error font-bold text-lg w-full text-left hover:bg-surface-variant/30 transition-colors">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg> Çıkış Yap
-                        </button>
-                    </form>
-                    {% endif %}
+                {% if user %}
+                <a href="/dashboard" data-modal-close class="flex items-center gap-3 py-3 px-4 rounded-xl text-on-surface font-bold text-base hover:bg-surface-variant/30 transition-colors mb-1">
+                    <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg> Panel
+                </a>
+                <div class="h-px bg-border-glass my-2"></div>
+                {% endif %}
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="/features" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-bolt"/></svg> Özellikler</a>
+                    <a href="/servers" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-tertiary" aria-hidden="true"><use href="#i-dns"/></svg> Sunucular</a>
+                    <a href="/users" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-group"/></svg> Kullanıcılar</a>
+                    <a href="/compare" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-compare"/></svg> Karşılaştır</a>
+                    <a href="/radar" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-analytics"/></svg> Radar</a>
+                    <a href="/analiz" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-analytics"/></svg> Analiz</a>
+                    <a href="/endeks" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-trending_up"/></svg> Endeks</a>
+                    <a href="/glitch" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-warning"/></svg> Glitch</a>
+                    <a href="/arbitraj" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-swap_horiz"/></svg> Arbitraj</a>
+                    <a href="/magazalar" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-store"/></svg> Mağazalar</a>
+                    <a href="/komutlar" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-terminal"/></svg> Komutlar</a>
+                    <a href="/mcp" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-code"/></svg> MCP</a>
+                    <a href="/fark-atan" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-trending_down"/></svg> Fark Atan</a>
+                    <a href="/en-ucuzlar" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-sell"/></svg> En Ucuz</a>
+                    <a href="/yillik" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-calendar_month"/></svg> Yıllık</a>
+                    <a href="/birim-fiyatlar" data-modal-close class="flex items-center gap-2 py-3 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-scale"/></svg> Birim Fiyat</a>
+                </div>
+                <div class="h-px bg-border-glass my-4"></div>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="/privacy" data-modal-close class="py-2 px-3 rounded-lg text-on-surface-variant text-sm hover:bg-surface-variant/30">Gizlilik</a>
+                    <a href="/terms" data-modal-close class="py-2 px-3 rounded-lg text-on-surface-variant text-sm hover:bg-surface-variant/30">Şartlar</a>
                 </div>
             </div>
         </div>
