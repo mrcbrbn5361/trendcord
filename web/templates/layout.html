@@ -324,7 +324,7 @@
     <div id="mobileMenuDrawer" class="fixed inset-0 z-[100]" style="z-index:1000000" data-modal-open="false" hidden
          role="dialog" aria-modal="true" aria-labelledby="mobileMenuDrawerTitle">
         <div class="absolute inset-0 bg-surface-container-highest/80 backdrop-blur-sm overlay-fade" data-modal-backdrop></div>
-        <div class="relative w-full h-full bg-surface-container-high overflow-y-auto drawer-slide">
+        <div class="relative w-full h-full bg-surface-container-high overflow-y-auto drawer-slide" style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;">
             <div class="sticky top-0 z-10 bg-surface-container-high flex items-center justify-between px-6 pt-6 pb-3">
                 <h2 id="mobileMenuDrawerTitle" class="font-display-hero text-xl italic uppercase font-black text-primary tracking-tighter">Menü</h2>
                 <button type="button" data-modal-close class="text-on-surface-variant hover:text-on-surface text-2xl" aria-label="Menüyü Kapat"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
@@ -354,6 +354,20 @@
                     <a href="/yillik" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-calendar_month"/></svg> Yıllık Değişimler</a>
                     <a href="/birim-fiyatlar" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-scale"/></svg> Birim Fiyat</a>
                 </div>
+                <div class="h-px bg-border-glass my-3"></div>
+                {% if user %}
+                <a href="/users/{{ user.id }}" data-modal-close class="flex items-center gap-3 py-3 px-4 rounded-xl bg-primary/5 text-on-surface font-bold text-sm hover:bg-primary/10 transition-colors mb-2">
+                    <img src="{{ user.avatar_url }}" alt="Profil" width="32" height="32" class="w-8 h-8 rounded-full object-cover" data-fallback="avatar">
+                    <span>Profilim</span>
+                </a>
+                <a href="/logout" data-modal-close class="flex items-center gap-3 py-2 px-4 rounded-xl text-on-surface-variant font-bold text-sm hover:bg-surface-variant/30 transition-colors mb-2">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg> Çıkış Yap
+                </a>
+                {% else %}
+                <a href="/login" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-primary text-on-primary font-bold text-sm hover:opacity-90 transition-colors mb-2">
+                    Discord ile Giriş Yap
+                </a>
+                {% endif %}
                 <div class="h-px bg-border-glass my-3"></div>
                 <div class="grid grid-cols-2 gap-2">
                     <a href="/privacy" data-modal-close class="py-2 px-3 rounded-lg text-on-surface-variant text-sm hover:bg-surface-variant/30">Gizlilik</a>
