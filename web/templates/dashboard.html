@@ -5,7 +5,7 @@
 {% block og_description %}Ürün fiyat takip paneli.{% endblock %}
 
 {% block body_start %}
-<aside class="hidden lg:flex fixed left-0 top-[122px] h-[calc(100%-122px)] w-[80px] bg-surface border-r border-border-glass flex-col items-center py-5 gap-4 z-30">
+<aside class="hidden lg:flex fixed left-0 w-[80px] bg-surface border-r border-border-glass flex-col items-center py-5 gap-4 z-30" style="top:122px;height:calc(100% - 122px)">
   <a href="/" class="text-xl font-black text-primary tracking-tighter" title="Ana sayfa">TC</a>
   <div class="flex flex-col gap-2 overflow-y-auto flex-1 w-full px-2">
     <a href="/dashboard" class="w-12 h-12 rounded-2xl flex items-center justify-center transition-colors {{ 'bg-primary text-on-primary' if not current_guild else 'bg-surface-container-low text-on-surface-variant hover:text-primary' }}" title="Tümü">
