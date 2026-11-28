@@ -176,9 +176,9 @@
       </div>
     </div>
   </div>
-  <div class="mp-catbar">
-    <div class="mp-container">
-      <nav class="mp-catbar-inner" aria-label="Kategori menüsü">
+    <div class="mp-catbar">
+    <div class="mp-container" style="display:flex;align-items:center;gap:0">
+      <nav class="mp-catbar-inner" aria-label="Kategori menüsü" style="flex:1;min-width:0">
         <a href="/" class="mp-catlink {{ 'active' if request.url.path == '/' else '' }}">Ana Sayfa</a>
         <a href="/arama" class="mp-catlink {{ 'active' if '/arama' in request.url.path else '' }}">Ürün Ara</a>
         <a href="/magazalar" class="mp-catlink {{ 'active' if '/magazalar' in request.url.path else '' }}">Mağazalar</a>
@@ -186,30 +186,30 @@
         <a href="/glitch" class="mp-catlink {{ 'active' if '/glitch' in request.url.path else '' }}">Glitch Fırsat</a>
         <a href="/arbitraj" class="mp-catlink {{ 'active' if '/arbitraj' in request.url.path else '' }}">Net Sepet</a>
         <a href="/compare" class="mp-catlink {{ 'active' if '/compare' in request.url.path else '' }}">Karşılaştır</a>
-        <div class="relative" style="display:flex;align-items:center">
-          <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu" class="mp-catlink" style="background:none;border:0;cursor:pointer">Daha <svg class="icon nav-more-icon" style="font-size:12px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></button>
-          <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-1 w-72 rounded-xl p-2 z-[60] shadow-xl max-h-[70vh] overflow-y-auto" style="background:var(--mp-surface);border:1px solid var(--mp-border)">
-            <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
-            <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Analizi</a>
-            <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Alarmları</a>
-            <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Favorilerim</a>
-            <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştırma Listesi</a>
-            <a href="/fark-atan" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fark Atan Fiyatlar</a>
-            <a href="/en-ucuzlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">6 Ayın En Ucuzları</a>
-            <a href="/yillik" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Yıllık Değişimler</a>
-            <a href="/birim-fiyatlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Birim Fiyatlar</a>
-            <a href="/sepette" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sepette İndirim</a>
-            <a href="/brosurler" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Broşürler</a>
-            <a href="/servers" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sunucular</a>
-            <a href="/users" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Kullanıcılar</a>
-            <a href="/stats" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">İstatistikler</a>
-            <a href="/api-docs" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">API</a>
-            <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">MCP</a>
-            <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Destek</a>
-            {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Admin</a>{% endif %}
-          </div>
-        </div>
       </nav>
+      <div class="relative" style="display:flex;align-items:center;flex-shrink:0">
+        <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu" class="mp-catlink" style="background:none;border:0;cursor:pointer">Daha <svg class="icon nav-more-icon" style="font-size:12px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></button>
+        <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-1 w-72 rounded-xl p-2 z-[70] shadow-xl max-h-[70vh] overflow-y-auto" style="background:var(--mp-surface);border:1px solid var(--mp-border)">
+          <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
+          <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Analizi</a>
+          <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Alarmları</a>
+          <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Favorilerim</a>
+          <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştırma Listesi</a>
+          <a href="/fark-atan" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fark Atan Fiyatlar</a>
+          <a href="/en-ucuzlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">6 Ayın En Ucuzları</a>
+          <a href="/yillik" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Yıllık Değişimler</a>
+          <a href="/birim-fiyatlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Birim Fiyatlar</a>
+          <a href="/sepette" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sepette İndirim</a>
+          <a href="/brosurler" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Broşürler</a>
+          <a href="/servers" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sunucular</a>
+          <a href="/users" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Kullanıcılar</a>
+          <a href="/stats" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">İstatistikler</a>
+          <a href="/api-docs" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">API</a>
+          <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">MCP</a>
+          <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Destek</a>
+          {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Admin</a>{% endif %}
+        </div>
+      </div>
     </div>
   </div>
 </header>
