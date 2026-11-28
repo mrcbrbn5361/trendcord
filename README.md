@@ -5,7 +5,7 @@ mobil uygulama vb.) nasıl kullanılacağını açıklar.
 
 ## Genel Bakış
 
-Trendcord, Trendyol ürünlerini veritabanına kaydeder, saatte bir fiyatlarını
+Trendcord, desteklenen mağazalardan ürünleri veritabanına kaydeder, periyodik olarak fiyatlarını
 kontrol eder, fiyat değişimlerini kanala bildirir ve hedef fiyat alarmları kurar.
 Bu özelliklerin tamamı `/api/v1` REST API'si üzerinden de erişilebilir.
 

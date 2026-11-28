@@ -1,19 +1,129 @@
 {% extends "layout.html" %}
 {% block title %}Tüm Mağazalar - Trendcord{% endblock %}
+{% block description %}Trendcord destekli mağazalar: 124 adaptör, 21 aktif arama, 1000+ Akakçe satıcı dizini. Çoklu mağaza fiyat karşılaştırması.{% endblock %}
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-10 md:py-16">
   <div class="max-w-container-max mx-auto">
-    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Tüm Mağazalar</h1>
-    <p class="text-on-surface-variant font-body-md text-sm mb-8">Trendcord'un şu an desteklediği pazaryerleri ve adaptörler.</p>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl">
-      {% for s in stores %}
-      <div class="glass-card rounded-xl p-4 text-center">
-        <p class="font-label-bold text-on-surface text-sm">{{ s.label }}</p>
-        <p class="text-on-surface-variant text-xs mt-1">Aktif adaptör</p>
+    <div class="rounded-2xl border border-outline-variant/20 bg-surface-container-low/40 p-6 md:p-10 mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-bold text-xs mb-4">MAĞAZA KAPSAMI</div>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-3">Tüm Mağazalar</h1>
+      <p class="text-on-surface-variant font-body-md text-sm md:text-base max-w-3xl">Akakçe mantığıyla çoklu mağaza karşılaştırması: aktif arama adaptörleri, on-demand fetch katmanı ve 1000+ Akakçe satıcı dizini tek ekranda.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6 max-w-3xl">
+        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ adapters|length }}</div><div class="text-on-surface-variant text-xs">Adaptör</div></div>
+        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ adapters|selectattr('active_search')|list|length }}</div><div class="text-on-surface-variant text-xs">Aktif arama</div></div>
+        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ (adapters|length) - (adapters|selectattr('active_search')|list|length) }}</div><div class="text-on-surface-variant text-xs">On-demand</div></div>
+        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ akakce_stats.active or 0 }}</div><div class="text-on-surface-variant text-xs">Akakçe satıcı</div></div>
       </div>
-      {% endfor %}
     </div>
-    <p class="text-on-surface-variant text-xs mt-8 max-w-2xl">Akakçe'de listelenen 1000+ mağaza, Generic adaptör ile tek tek taranır. Yeni mağaza eklemek için adapter kaydı yeterlidir.</p>
+
+    <div class="mb-12">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-headline-md text-[24px] md:text-headline-md text-on-surface mb-1">Mağaza Adaptörleri</h2>
+          <p class="text-on-surface-variant text-sm">Aktif arama adaptörleri toplu aramada kullanılır; on-demand adaptörler ürün linki/domain geldiğinde fetch edilir.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" data-adapter-filter="all" class="adapter-filter px-3 py-1.5 rounded-full bg-primary text-on-primary text-xs font-label-bold">Tümü</button>
+          <button type="button" data-adapter-filter="active" class="adapter-filter px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-xs font-label-bold">Aktif arama</button>
+          <button type="button" data-adapter-filter="ondemand" class="adapter-filter px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-xs font-label-bold">On-demand</button>
+        </div>
+      </div>
+      <div id="adapterGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+        {% for s in adapters %}
+        <div class="adapter-card glass-card rounded-xl p-4 text-center" data-mode="{{ 'active' if s.active_search else 'ondemand' }}">
+          <p class="font-label-bold text-on-surface text-sm">{{ s.label }}</p>
+          <p class="text-[11px] mt-1 {{ 'text-primary' if s.active_search else 'text-on-surface-variant' }}">{{ 'Aktif arama' if s.active_search else 'On-demand' }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl p-6 md:p-8 mb-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-headline-sm text-on-surface mb-2">Akakçe Satıcı Dizini</h2>
+          <p class="text-on-surface-variant text-sm">Kaynak: Akakçe herkese açık "Tüm Satıcılar" dizini. Bu liste dizin senkronuyla güncellenir; her satıcı için özel scraper yerine GenericAdapter/fallback mantığı kullanılır.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 min-w-[220px]">
+          <div class="bg-surface-container rounded-lg p-3 text-center">
+            <div class="text-primary font-headline-sm">{{ akakce_stats.active or 0 }}</div>
+            <div class="text-on-surface-variant text-xs">Aktif satıcı</div>
+          </div>
+          <div class="bg-surface-container rounded-lg p-3 text-center">
+            <div class="text-on-surface font-headline-sm">{{ akakce_stats.total or 0 }}</div>
+            <div class="text-on-surface-variant text-xs">Toplam kayıt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input id="storeSearch" type="search" placeholder="Mağaza ara..." class="w-full sm:max-w-sm bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary">
+        <div class="flex items-center gap-3 self-center">
+          <div class="text-on-surface-variant text-xs">Son görülen: {{ akakce_stats.last_seen_at or 'Henüz senkronlanmadı' }}</div>
+          {% if is_owner %}
+          <button id="syncStoresBtn" type="button" data-csrf="{{ csrf_token(request) }}" class="px-3 py-1.5 rounded-lg bg-primary/15 text-primary text-xs font-label-bold hover:bg-primary/25 transition-colors">Dizini Senkronla</button>
+          {% endif %}
+        </div>
+      </div>
+      {% if is_owner %}
+      <div id="syncStoresMsg" class="text-xs text-on-surface-variant mb-3 hidden"></div>
+      {% endif %}
+
+      {% if akakce_stores %}
+      <div id="storeGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 max-h-[60vh] overflow-auto pr-1">
+        {% for st in akakce_stores %}
+        <a href="{{ st.source_url }}" target="_blank" rel="noopener noreferrer" class="store-item bg-surface-container hover:bg-surface-container-high rounded-lg px-3 py-2.5 transition-colors" data-name="{{ st.store_name|lower }}">
+          <div class="text-on-surface text-sm font-label-bold truncate" title="{{ st.store_name }}">{{ st.store_name }}</div>
+          <div class="text-on-surface-variant text-[11px] truncate">Akakçe dizini</div>
+        </a>
+        {% endfor %}
+      </div>
+      <p class="text-on-surface-variant text-xs mt-4">Listelenen mağaza sayısı Akakçe dizin senkronuna bağlıdır. Gerçek web sitesi çözümlemesi ve ürün teklif taraması best-effort/fallback olarak yapılır.</p>
+      {% else %}
+      <div class="bg-surface-container rounded-lg p-5 text-on-surface-variant text-sm">
+        Henüz Akakçe satıcı dizini senkronlanmamış. Yönetici senkronu çalıştırıldığında bu alanda 1000+ satıcı listelenir.
+      </div>
+      {% endif %}
+    </div>
   </div>
 </section>
-{% endblock %}"
+<script>
+(function(){
+  var af=document.querySelectorAll('[data-adapter-filter]');
+  var cards=document.querySelectorAll('.adapter-card');
+  af.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode=btn.getAttribute('data-adapter-filter');
+      af.forEach(function(b){ b.className='adapter-filter px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-xs font-label-bold'; });
+      btn.className='adapter-filter px-3 py-1.5 rounded-full bg-primary text-on-primary text-xs font-label-bold';
+      cards.forEach(function(c){ c.style.display = (mode==='all' || c.getAttribute('data-mode')===mode) ? '' : 'none'; });
+    });
+  });
+  var input=document.getElementById('storeSearch');
+  var grid=document.getElementById('storeGrid');
+  if(input&&grid){
+    input.addEventListener('input', function(){
+      var q=(input.value||'').toLowerCase().trim();
+      grid.querySelectorAll('.store-item').forEach(function(el){
+        var name=el.getAttribute('data-name')||'';
+        el.style.display = !q || name.indexOf(q)!==-1 ? '' : 'none';
+      });
+    });
+  }
+  var btn=document.getElementById('syncStoresBtn');
+  var msg=document.getElementById('syncStoresMsg');
+  if(btn){
+    btn.addEventListener('click', async function(){
+      btn.disabled=true; btn.textContent='Senkronlanıyor...';
+      if(msg){ msg.classList.remove('hidden'); msg.textContent='Akakçe satıcı dizini çekiliyor...'; }
+      try{
+        const r=await fetch('/admin/stores/sync',{method:'POST',headers:{'Accept':'application/json','X-CSRF-Token':btn.getAttribute('data-csrf')||''}});
+        const d=await r.json();
+        if(msg){ msg.textContent = r.ok ? (`Senkron tamam: ${d.fetched||0} çekildi, ${d.saved||0} kaydedildi, aktif toplam ${d.total_active||0}. Sayfayı yenileyin.`) : ('Hata: '+(d.error||r.status)); }
+      }catch(e){ if(msg){ msg.textContent='Hata: '+e; } }
+      btn.disabled=false; btn.textContent='Dizini Senkronla';
+    });
+  }
+})();
+</script>
+{% endblock %}

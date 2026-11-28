@@ -1,11 +1,11 @@
 {% extends "layout.html" %}
 
 {% block title %}Trendcord - Çoklu Mağaza Fiyat İstihbarat Platformu | Discord Botu{% endblock %}
-{% block description %}Trendcord; Trendyol, Hepsiburada ve Akakçe fiyatlarını 7/24 takip eden ücretsiz Discord botu ve web platformudur. Fiyat düşünce anında bildirim al, indirimleri kaçırmayın. Kurulumu 3 adımda tamamla, ücretsiz kullan.{% endblock %}
+{% block description %}Trendcord; Trendyol, Hepsiburada, Akakçe, Amazon TR, N11 ve 100+ mağazada fiyat karşılaştırması yapan, 7/24 fiyat takibi ve Discord bildirimi sunan ücretsiz platformdur.{% endblock %}
 {% block og_title %}Trendcord - Çoklu Mağaza Fiyat İstihbarat Platformu{% endblock %}
-{% block og_description %}Trendyol, Hepsiburada, Akakçe ve diğer mağazaların fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}
+{% block og_description %}100+ mağazada fiyat karşılaştır, fiyat geçmişini gör, düşünce Discord'dan anında bildirim al. Trendcord ücretsiz.{% endblock %}
 {% block twitter_title %}Trendcord - Çoklu Mağaza Fiyat İstihbarat Platformu{% endblock %}
-{% block twitter_description %}Trendyol, Hepsiburada, Akakçe ve diğer mağazaların fiyatlarını 7/24 takip eden ücretsiz Discord botu. Fiyat düşünce anında bildirim al.{% endblock %}
+{% block twitter_description %}100+ mağazada fiyat karşılaştır, fiyat geçmişini gör, düşünce Discord'dan anında bildirim al.{% endblock %}
 
 
 {% block content %}
@@ -51,61 +51,82 @@
 }
 </script>
 <!-- Hero Banner -->
-<section class="px-margin-mobile md:px-margin-desktop pt-6 md:pt-10 pb-10 md:pb-16 relative">
-    <div class="max-w-container-max mx-auto">
-        <div class="ty-banner dark rounded-lg px-6 py-12 md:px-16 md:py-20 text-center md:text-left">
-            <div class="relative z-10 max-w-2xl mx-auto md:mx-0">
-                <div class="hero-enter inline-flex items-center gap-2 px-4 py-1 rounded-full bg-surface/20 text-on-surface font-label-bold text-label-bold mb-5 backdrop-blur-sm border border-outline-variant" style="--hero-delay: 40ms">
-                    <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>
-                    ÇOKLU MAĞAZA FİYAT TAKİP
-                </div>
-                {# h1 LCP öğesidir: animasyon gecikmesi ve opaklık geçişi
-                   Lighthouse LCP süresini uzatır, bu yüzden burada giriş
-                   animasyonu yok — metin ilk boyamada görünür. #}
-                <h1 class="font-display-hero italic uppercase font-black text-on-surface tracking-tighter leading-[0.95] mb-5" style="font-size: clamp(2.2rem, 7vw, 4.5rem);">
-                    İndirimleri <br>Yakala
-                </h1>
-                <p class="hero-enter text-on-surface text-base md:text-xl font-semibold mb-8 max-w-xl mx-auto md:mx-0" style="--hero-delay: 120ms">
-                    Trendyol, Hepsiburada, Akakçe ve diğer mağazalardaki ürünlerin fiyatını 7/24 takip et, düşüş olunca Discord'a anında bildirim gelsin.
-                </p>
-                <div class="hero-enter flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start w-full sm:w-auto" style="--hero-delay: 200ms">
-                    {% if user %}
-                    <a href="/dashboard" class="px-6 md:px-8 py-4 rounded-lg bg-surface text-primary font-black text-sm md:text-base uppercase tracking-wide hover:bg-surface/90 active:scale-95 transition-transform duration-200 shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap shrink-0">
-                        <svg class="icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg>
-                        Panele Git
-                    </a>
-                    {% else %}
-                    <a href="/login" class="px-6 md:px-8 py-4 rounded-lg bg-surface text-primary font-black text-sm md:text-base uppercase tracking-wide hover:bg-surface/90 active:scale-95 transition-transform duration-200 shadow-lg flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap shrink-0">
-                        <svg class="icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-add_circle"/></svg>
-                        Discord ile Başla
-                    </a>
-                    {% endif %}
-                    <a href="/how-it-works" class="px-6 md:px-8 py-4 rounded-lg bg-surface-container-highest/30 border border-outline-variant text-on-surface font-black text-sm md:text-base uppercase tracking-wide hover:bg-black/25 active:scale-95 transition-transform duration-200 flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap shrink-0">
-                        <svg class="icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-travel_explore"/></svg>
-                        Nasıl Çalışır?
-                    </a>
-                </div>
+<section class="px-margin-mobile md:px-margin-desktop pt-5 md:pt-8 pb-8 md:pb-12">
+  <div class="max-w-container-max mx-auto">
+    <div class="ty-banner dark rounded-[28px] px-6 py-10 md:px-12 md:py-14 lg:px-16 lg:py-16 overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+        <div class="xl:col-span-7">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/15 border border-white/15 text-white text-xs font-label-bold mb-5 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            ÇOKLU MAĞAZA FİYAT İSTİHBARATI
+          </div>
+          <h1 class="text-white font-black tracking-tighter leading-[0.92] uppercase" style="font-size:clamp(2.6rem,7vw,5.4rem);">
+            Fiyatı<br><span style="color:#FFE1C7">Karşılaştır.</span><br>Düşünce Yakala.
+          </h1>
+          <p class="mt-5 text-white/90 text-base md:text-lg max-w-2xl font-medium">
+            Trendyol, Hepsiburada, Akakçe, Amazon TR, N11 ve 100+ mağazadaki fiyatları tek ekranda gör. Trendcord fiyat geçmişi, alarm ve Discord bildirimiyle alışverişi istihbarata çevirir.
+          </p>
+
+          <form action="/arama" method="GET" class="mt-7 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <label class="sr-only" for="heroSearch">Ürün ara</label>
+            <div class="flex-1 relative">
+              <svg class="icon absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+              <input id="heroSearch" type="search" name="q" placeholder="Ürün adı, model veya link yapıştır..." 
+                class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/95 text-[#131313] placeholder:text-[#666] border border-white/30 focus:outline-none focus:border-white font-body-md shadow-lg">
             </div>
-            <!-- Dekoratif fiyat etiketi -->
-            <div class="hidden xl:block absolute right-16 top-1/2 -translate-y-1/2 hero-enter" style="--hero-delay: 400ms">
-                <div class="bg-surface rounded-lg shadow-2xl p-5 w-64 rotate-3">
-                    <div class="flex items-start gap-3">
-                        <div class="w-14 h-14 rounded-md bg-surface-container-high flex items-center justify-center shrink-0">
-                            <svg class="icon text-on-surface-variant text-2xl" aria-hidden="true" focusable="false"><use href="#i-watch"/></svg>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-xs text-on-surface-variant truncate">Akıllı Saat Pro Max</p>
-                            <div class="flex items-baseline gap-2 mt-0.5">
-                                <span class="ty-badge-discount">%37</span>
-                                <span class="font-black text-on-surface">₺1.249</span>
-                            </div>
-                            <p class="ty-price-old mt-0.5">₺1.999</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <button type="submit" class="tc-btn tc-btn-primary !rounded-2xl !px-7 !py-4 !text-sm uppercase tracking-wide">Karşılaştır</button>
+          </form>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="tc-chip !bg-black/15 !border-white/15 !text-white">124 adaptör</span>
+            <span class="tc-chip !bg-black/15 !border-white/15 !text-white">21 aktif arama</span>
+            <span class="tc-chip !bg-black/15 !border-white/15 !text-white">1000+ Akakçe satıcısı</span>
+            <span class="tc-chip !bg-black/15 !border-white/15 !text-white">7/24 takip</span>
+          </div>
+
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            {% if user %}
+            <a href="/dashboard" class="tc-btn !bg-white !text-[#131313] !rounded-2xl shadow-xl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg>Panele Git</a>
+            {% else %}
+            <a href="/login" class="tc-btn !bg-white !text-[#131313] !rounded-2xl shadow-xl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-add_circle"/></svg>Discord ile Başla</a>
+            {% endif %}
+            <a href="/magazalar" class="tc-btn !bg-black/15 !border !border-white/20 !text-white !rounded-2xl backdrop-blur-sm"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-store"/></svg>Mağazaları Gör</a>
+          </div>
         </div>
+
+        <div class="xl:col-span-5">
+          <div class="bg-white/95 text-[#131313] rounded-[24px] p-5 md:p-6 shadow-2xl border border-white/40">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-[11px] font-label-bold uppercase tracking-widest text-[#666]">Canlı Karşılaştırma</p>
+                <h2 class="text-lg font-black mt-1">iPhone 15 128 GB</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#F27A1A]/12 text-[#C4580A] text-xs font-black">En iyi fiyat</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-[#F27A1A]/8 border border-[#F27A1A]/15">
+                <div><p class="font-bold text-sm">Amazon TR</p><p class="text-[11px] text-[#666]">Net toplam · son görülen: az önce</p></div>
+                <div class="text-right"><p class="font-black text-[#C4580A]">₺52.999</p></div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-[#f5f5f5]">
+                <div><p class="font-bold text-sm">Trendyol</p><p class="text-[11px] text-[#666]">Ücretsiz kargo</p></div>
+                <p class="font-bold">₺53.499</p>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-[#f5f5f5]">
+                <div><p class="font-bold text-sm">Hepsiburada</p><p class="text-[11px] text-[#666]">Satıcı: mağaza</p></div>
+                <p class="font-bold">₺54.199</p>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-lg bg-[#f5f5f5] p-2"><p class="text-[10px] text-[#666] font-bold uppercase">Fark</p><p class="font-black text-sm text-[#C4580A]">₺1.200</p></div>
+              <div class="rounded-lg bg-[#f5f5f5] p-2"><p class="text-[10px] text-[#666] font-bold uppercase">Mağaza</p><p class="font-black text-sm">3</p></div>
+              <div class="rounded-lg bg-[#f5f5f5] p-2"><p class="text-[10px] text-[#666] font-bold uppercase">Alarm</p><p class="font-black text-sm">Hazır</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
 <!-- Güven Şeridi -->
@@ -145,39 +166,39 @@
 <section class="py-16 md:py-32 px-margin-mobile md:px-margin-desktop">
     <div class="max-w-container-max mx-auto">
         <div class="text-left mb-8 md:mb-16">
-            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Güçlü Özellikler, <br><span class="text-primary">Maksimum Verim.</span></h2>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Tek Panelde <br><span class="text-primary">Tüm Mağazalar.</span></h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-            <div class="md:col-span-8 glass-card rounded-lg p-6 md:p-12 relative overflow-hidden group md:min-h-[400px]">
+            <div class="md:col-span-8 glass-card rounded-lg p-6 md:p-12 relative overflow-hidden group md:min-h-[360px]">
                 <div class="relative z-10">
                     <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 md:mb-8">
-                        <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
+                        <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-store"/></svg>
                     </div>
-                    <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Anlık Bildirim Sistemi</h3>
-                    <p class="font-body-md text-[14px] md:text-body-lg text-on-surface-variant max-w-md">Mağazalardaki fiyat değişimlerini milisaniyeler içinde yakalar ve belirlediğiniz Discord kanalına anında göndeririz. Hiçbir fırsatı kaçırmayın.</p>
+                    <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Çoklu Mağaza Karşılaştırma</h3>
+                    <p class="font-body-md text-[14px] md:text-body-lg text-on-surface-variant max-w-xl">Aynı ürünü Trendyol, Hepsiburada, Akakçe, Amazon TR, N11 ve diğer mağazalarda karşılaştır. Net fiyat, satıcı ve kaynak bilgisini tek ekranda gör.</p>
                 </div>
             </div>
             <div class="md:col-span-4 glass-card rounded-lg p-6 md:p-12 flex flex-col justify-between">
                 <div>
                     <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 md:mb-8">
-                        <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-cloud_done"/></svg>
+                        <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
                     </div>
-                    <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Bulut Altyapısı</h3>
+                    <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Fiyat Alarmı</h3>
                 </div>
-                <p class="font-body-md text-[14px] md:text-body-md text-on-surface-variant">7/24 kesintisiz çalışma garantisi sunan yüksek performanslı sunucular. Kendi bilgisayarınızı açık tutmanıza gerek yok.</p>
+                <p class="font-body-md text-[14px] md:text-body-md text-on-surface-variant">Fiyat düştüğünde Discord kanalına anında bildirim gelsin. Takip 7/24 bulutta çalışır.</p>
             </div>
             <div class="md:col-span-4 glass-card rounded-lg p-6 md:p-12">
                 <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 md:mb-8">
                     <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-analytics"/></svg>
                 </div>
                 <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Fiyat Geçmişi</h3>
-                <p class="font-body-md text-[14px] md:text-body-md text-on-surface-variant">Ürünlerin sadece güncel fiyatını değil, son 30 günlük fiyat değişim grafiğini de takip edin.</p>
+                <p class="font-body-md text-[14px] md:text-body-md text-on-surface-variant">Ürünün geçmiş fiyatını, düşüşlerini ve gerçek indirim sinyalini gör.</p>
             </div>
             <div class="md:col-span-8 glass-card rounded-lg p-6 md:p-12 flex flex-col md:flex-row items-center gap-6 md:gap-12">
                 <div class="flex-1">
-                    <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Üyelere Özel Roller</h3>
-                    <p class="font-body-md text-[14px] md:text-body-md text-on-surface-variant mb-4 md:mb-6">İndirimleri sadece belirli üye rollerine bildirebilir, sunucunuzdaki hiyerarşiyi koruyarak topluluğunuzu yönetebilirsiniz.</p>
-                    <a href="/features" class="group/link inline-flex px-5 py-2.5 md:px-6 md:py-3 rounded-full border border-primary/50 text-primary font-label-bold text-xs md:text-label-bold hover:bg-primary/10 transition-all items-center gap-2">Daha Fazla Bilgi <svg class="icon text-sm md:text-[18px] transition-transform duration-200 group-hover/link:translate-x-1" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg></a>
+                    <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3 md:mb-4">Akakçe Dizin + Trendcord İstihbaratı</h3>
+                    <p class="font-body-md text-[14px] md:text-body-md text-on-surface-variant mb-4 md:mb-6">Akakçe satıcı dizini, mağaza adaptörleri ve on-demand fetch katmanı ile geniş kapsam; Trendcord skoru ile daha akıllı karar.</p>
+                    <a href="/magazalar" class="group/link inline-flex px-5 py-2.5 md:px-6 md:py-3 rounded-full border border-primary/50 text-primary font-label-bold text-xs md:text-label-bold hover:bg-primary/10 transition-all items-center gap-2">Mağazaları Gör <svg class="icon text-sm md:text-[18px] transition-transform duration-200 group-hover/link:translate-x-1" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg></a>
                 </div>
             </div>
         </div>
@@ -223,36 +244,4 @@
     {% endif %}
 </section>
 
-<!-- Footer -->
-<footer class="ty-footer dark w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
-    <div class="flex flex-col items-center md:items-start gap-4">
-        <span class="font-display-hero text-headline-md italic text-on-surface">Trendcord</span>
-        <p class="text-on-surface-variant font-body-md text-body-md max-w-xs text-center md:text-left">Türkiye'nin çoklu mağaza fiyat istihbarat çözümü.</p>
-    </div>
-        <div class="flex gap-6 md:gap-8">
-            <div class="flex flex-col gap-3">
-                <span class="font-label-bold text-label-bold text-on-surface uppercase">Sayfalar</span>
-                <a href="/features" class="text-on-surface font-body-md">Özellikler</a>
-                <a href="/servers" class="text-on-surface font-body-md">Sunucular</a>
-                <a href="/users" class="text-on-surface font-body-md">Kullanıcılar</a>
-                <a href="/compare" class="text-on-surface font-body-md">Karşılaştırma</a>
-                <a href="/alerts" class="text-on-surface font-body-md">Fiyat Alarmı</a>
-                <a href="/how-it-works" class="text-on-surface font-body-md">Nasıl Çalışır?</a>
-                <a href="/stats" class="text-on-surface font-body-md">Veriler</a>
-            </div>
-            <div class="flex flex-col gap-3">
-                <span class="font-label-bold text-label-bold text-on-surface uppercase">Bağlantılar</span>
-                <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="text-on-surface font-body-md">Destek Sunucusu</a>
-                <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="text-on-surface font-body-md">Botu Ekle</a>
-            </div>
-            <div class="flex flex-col gap-3">
-                <span class="font-label-bold text-label-bold text-on-surface uppercase">Kurumsal</span>
-                <a href="/privacy" class="text-on-surface font-body-md">Gizlilik</a>
-                <a href="/terms" class="text-on-surface font-body-md">Şartlar</a>
-            </div>
-        </div>
-    <div class="text-on-surface-variant font-body-md text-body-md text-center md:text-right">
-        © 2025-2026 Trendcord. Tüm hakları saklıdır.
-    </div>
-</footer>
 {% endblock %}

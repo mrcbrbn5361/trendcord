@@ -1,10 +1,10 @@
 {% extends "layout.html" %}
 {% block title %}Karşılaştırma Listesi - Trendcord{% endblock %}
+{% block description %}Karşılaştırmak istediğiniz ürünleri tek listede toplayın, fiyat ve mağaza farklarını izleyin.{% endblock %}
 {% block content %}
 <section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
   <div class="max-w-container-max mx-auto">
-    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Karşılaştırma Listesi</h1>
-    <p class="text-on-surface-variant font-body-md text-sm mb-8">Yerel tarayıcıda kayıtlı ve hesabınıza senkronize ürünler.</p>
+    <div class="mb-10 md:mb-14"><div class="tc-page-hero"><span class="tc-chip tc-chip-primary mb-4">TRENDCORD</span><h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Karşılaştırma Listesi</h1><p class="tc-sub mt-5 text-base md:text-lg">Yerel tarayıcıda kayıtlı ve hesabınıza senkronize ürünler.</p></div></div>
 
     {% if compare_products %}
     <div class="glass-panel rounded-lg p-5 max-w-5xl mb-8">

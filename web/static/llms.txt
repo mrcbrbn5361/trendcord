@@ -1,14 +1,14 @@
 # Trendcord
-> Coklu magaza fiyat istihbarat platformu. Discord sunucularında 7/24 fiyat takibi yapar, indirimleri anında bildirir.
+> Çoklu mağaza fiyat istihbarat platformu. Discord sunucularında 7/24 fiyat takibi yapar, indirimleri anında bildirir.
 
 ## Ana Sayfa
-- [Trendcord](https://trendcord.miracdeveloper.com.tr): Türkiye'nin en gelişmiş coklu magaza fiyat istihbarati çözümü
+- [Trendcord](https://trendcord.miracdeveloper.com.tr): Türkiye'nin çoklu mağaza fiyat karşılaştırma ve takip platformu
 
 ## Özellikler
-- [Özellikler](https://trendcord.miracdeveloper.com.tr/features): Gerçek zamanlı fiyat bildirimi, görsel web paneli, sınırsız ürün takibi, ürün karşılaştırma ve fiyat alarmı
+- [Özellikler](https://trendcord.miracdeveloper.com.tr/features): Çoklu mağaza karşılaştırma, gerçek zamanlı bildirim, görsel web paneli, sınırsız ürün takibi, fiyat alarmı
 
 ## Nasıl Çalışır?
-- [Nasıl Çalışır?](https://trendcord.miracdeveloper.com.tr/how-it-works): 3 adımda Trendyol fiyat takibi: Discord ile giriş yap, ürün linkini ekle, bildirimleri al
+- [Nasıl Çalışır?](https://trendcord.miracdeveloper.com.tr/how-it-works): Ürün ara veya link ekle, mağazalar arasında karşılaştır, fiyat düşünce bildirim al
 
 ## Canlı İstatistikler
 - [İstatistikler](https://trendcord.miracdeveloper.com.tr/stats): Takip edilen ürün sayısı, yakalanan fiyat hareketleri ve aktif sunucu verileri
@@ -16,39 +16,30 @@
 ## Fiyat İstihbaratı
 - [Fark Atan Fiyatlar](https://trendcord.miracdeveloper.com.tr/fark-atan): En büyük fiyat farkları
 - [6 Ayın En Ucuzları](https://trendcord.miracdeveloper.com.tr/en-ucuzlar): Son altı aydaki en düşük fiyatlar
-- [Yıllık Fiyat Değişimleri](https://trendcord.miracdeveloper.com.tr/yillik): 1Y/6A/1A/1H aralık seçici
-- [Adetli Al Az Öde](https://trendcord.miracdeveloper.com.tr/birim-fiyatlar): Birim fiyat karşılaştırması
-- [Sepette İndirimle En Ucuz](https://trendcord.miracdeveloper.com.tr/sepette): Kupon ve sepet indirimleri
-- [Fiyat Radarı](https://trendcord.miracdeveloper.com.tr/radar): Trendyol'da en çok aranan ürünler ve fiyat düşüşleri (CSV/JSON export)
-- [Fiyat Endeksi](https://trendcord.miracdeveloper.com.tr/endeks): TPI günlük ortalama fiyat grafiği
-- [Fiyat Analizi](https://trendcord.miracdeveloper.com.tr/analiz): Ortalama fiyat, fiyat aralığı ve öne çıkan ürünler
+- [Yıllık Fiyat Değişimleri](https://trendcord.miracdeveloper.com.tr/yillik): Yıllık bazda fiyat değişimleri
+- [Glitch Radarı](https://trendcord.miracdeveloper.com.tr/glitch): Şüpheli fiyat düşüşleri
+- [Net Sepet](https://trendcord.miracdeveloper.com.tr/arbitraj): Net toplam/kargo dahil karşılaştırma
 
-## Topluluk
-- [Sunucular](https://trendcord.miracdeveloper.com.tr/servers): Trendcord botunun bulunduğu Discord sunucuları
-- [Kullanıcılar](https://trendcord.miracdeveloper.com.tr/users): Aktif takipçiler ve istatistikleri
+## Mağazalar
+- [Tüm Mağazalar](https://trendcord.miracdeveloper.com.tr/magazalar): 124 adaptör, 21 aktif arama, 1000+ Akakçe satıcı dizini
 
-## Kurumsal
-- [Gizlilik Politikası](https://trendcord.miracdeveloper.com.tr/privacy): KVKK ve GDPR uyumlu veri koruma politikası
-- [Hizmet Şartları](https://trendcord.miracdeveloper.com.tr/terms): Kullanım koşulları ve sorumluluk reddi
-- [Discord Destek](https://discord.gg/XwyPpCbMA8): Resmi Discord destek sunucusu
+## Bot Kurulumu
+- [Discord'a Ekle](https://discord.com/oauth2/authorize?client_id=1379031501868367943): Trendcord botunu Discord sunucuna ekle
 
-## Temel Bilgiler
-- Platform: Discord (bot) + Web paneli
-- Fiyat: Ücretsiz
-- Kategori: E-ticaret fiyat takibi, Trendyol
+## Hakkında
+- [Gizlilik Politikası](https://trendcord.miracdeveloper.com.tr/privacy): Kullanıcı verilerinin nasıl işlendiği
+- [Kullanım Şartları](https://trendcord.miracdeveloper.com.tr/terms): Hizmet kullanım koşulları
+
+## MCP Sunucusu
+- [MCP](https://trendcord.miracdeveloper.com.tr/mcp): Yapay zeka araçları için Trendcord MCP endpoint'i
+
+## İletişim
+- Web: https://trendcord.miracdeveloper.com.tr
+- Destek: Discord üzerinden
+
+## Teknik Bilgiler
+- Platform: Discord Botu + Web Dashboard + MCP
 - Dil: Türkçe
-- Lisans: MIT
-- Kaynak: https://github.com/mrcbrbn5361/trendcord
-
-## Sık Sorulan Sorular (Özet)
-- Trendcord nedir? Trendyol ürün fiyatlarını 7/24 takip eden ücretsiz Discord botudur.
-- Ücretli mi? Hayır, tüm özellikler ücretsizdir.
-- Nasıl başlarım? Discord ile giriş yap, Trendyol linkini ekle, bildirimleri al.
-- Bilgisayarım açık kalmalı mı? Hayır, 7/24 bulut altyapısı çalışır.
-
-## Alıntılanabilir kısa cevaplar
-- Trendcord, Trendyol fiyatlarını 7/24 izleyen ücretsiz bir Discord botu ve web panelidir.
-- Fiyat düştüğünde veya hedef fiyata ulaşıldığında Discord kanalına otomatik bildirim gönderir.
-- Kurulum: Discord ile giriş yapın, Trendyol ürün linkini ekleyin, bildirimleri alın. Bilgisayar açık kalmasına gerek yoktur.
-- Web paneli: https://trendcord.miracdeveloper.com.tr
-- MCP sunucusu: https://trendcord.miracdeveloper.com.tr/mcp (JSON-RPC 2.0, Bearer token)
+- Fiyat: Ücretsiz
+- Kapsam: Trendyol, Hepsiburada, Akakçe, Amazon TR, N11 ve 100+ mağaza adaptörü
+- Özellikler: Fiyat takibi, karşılaştırma, fiyat geçmişi, alarm, Discord bildirimleri

@@ -1,10 +1,10 @@
 {% extends "layout.html" %}
 {% block title %}Glitch Radar - Trendcord{% endblock %}
+{% block description %}Şüpheli fiyat düşüşlerini ve hata fiyat sinyallerini Trendcord Glitch Radarı ile takip edin.{% endblock %}
 {% block content %}
 <section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
   <div class="max-w-container-max mx-auto">
-    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Hata Fiyat Radarı</h1>
-    <p class="text-on-surface-variant font-body-md text-sm mb-8">Topluluk onayı bekleyen ani fiyat sapmaları.</p>
+    <div class="mb-10 md:mb-14"><div class="tc-page-hero"><span class="tc-chip tc-chip-primary mb-4">TRENDCORD</span><h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Hata Fiyat Radarı</h1><p class="tc-sub mt-5 text-base md:text-lg">Topluluk onayı bekleyen ani fiyat sapmaları.</p></div></div>
     {% if events %}
     <div class="glass-panel rounded-lg p-5 max-w-4xl">
       {% for e in events %}

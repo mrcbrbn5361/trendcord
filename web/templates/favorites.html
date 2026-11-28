@@ -6,14 +6,13 @@
 <section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
     <div class="max-w-container-max mx-auto">
         <!-- Header -->
-        <div class="text-center mb-12 md:mb-20">
-            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">
-                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg>
-                FAVORİ ÜRÜNLERİM
-            </div>
-            <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Favorilerim</h1>
-            <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Takip ettiğiniz ürünleri buradan hızlıca görüntüleyin ve fiyat değişimlerini kaçırmayın.</p>
-        </div>
+        <div class="mb-10 md:mb-14">
+      <div class="tc-page-hero text-center">
+        <span class="tc-chip tc-chip-primary mb-4">FAVORİ ÜRÜNLERİM</span>
+        <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Favorilerim</h1>
+        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Takip ettiğiniz ürünleri buradan hızlıca görüntüleyin ve fiyat değişimlerini kaçırmayın.</p>
+      </div>
+    </div>
 
         {% if favorites %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
@@ -60,7 +59,7 @@
                 <svg class="icon text-primary text-[60px] md:text-[80px] relative z-10" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg>
             </div>
             <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-2">Henüz favori ürününüz yok</h3>
-            <p class="text-on-surface-variant font-body-md text-[13px] md:text-body-md max-w-md text-center mb-6 px-4">Discord'da <code class="px-1.5 py-0.5 rounded bg-primary/10 text-primary">/favori &lt;ürün-id&gt;</code> komutu ile ürünleri favorilerinize ekleyebilirsiniz.</p>
+            <p class="text-on-surface-variant font-body-md text-[13px] md:text-body-md max-w-md text-center mb-6 px-4">Ürün detayından favorilere ekleyebilir veya Discord'da <code class="px-1.5 py-0.5 rounded bg-primary/10 text-primary">/favori &lt;ürün-id&gt;</code> komutunu kullanabilirsiniz.</p>
             <a href="/dashboard" class="px-8 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs md:text-label-bold orange-glow hover:scale-[1.03] active:scale-95 transition-transform">
                 Ürünlerime Git
             </a>

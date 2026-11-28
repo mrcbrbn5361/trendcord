@@ -1001,12 +1001,75 @@ async def aktuel(request: Request):
 @app.get("/magazalar", response_class=HTMLResponse)
 async def magazalar(request: Request):
     from services.marketplace import ADAPTERS
-    stores = [{"name": k, "label": k.capitalize()} for k in ADAPTERS.keys()]
+    adapters = [{"name": k, "label": getattr(a, "label", k.replace("_", " ").title()), "active_search": (k in {"trendyol","akakce","hepsiburada","generic"} or getattr(a, "active_search", False))} for k, a in ADAPTERS.items()]
+    akakce_stats = db_instance.get_marketplace_store_stats("akakce") if db_instance else {"total": 0, "active": 0, "last_seen_at": None}
+    akakce_stores = db_instance.list_marketplace_stores(source="akakce", limit=1200, offset=0, active_only=True) if db_instance else []
     ctx = template_context(request, {
         "title": "Tüm Mağazalar", "subtitle": "Trendcord'un desteklediği pazaryerleri ve mağazalar.",
-        "stores": stores, "noindex": False, "active_page": "magazalar",
+        "stores": adapters, "adapters": adapters,
+        "akakce_stats": akakce_stats, "akakce_stores": akakce_stores,
+        "noindex": False, "active_page": "magazalar",
     })
     return templates.TemplateResponse("magazalar.html", ctx)
+
+
+@app.get("/api/marketplace/stores")
+async def api_marketplace_stores(source: str = "akakce", limit: int = 2000, offset: int = 0):
+    if not db_instance:
+        return JSONResponse({"stores": [], "total": 0})
+    stores = db_instance.list_marketplace_stores(source=source, limit=limit, offset=offset, active_only=True)
+    total = db_instance.count_marketplace_stores(source=source, active_only=True)
+    stats = db_instance.get_marketplace_store_stats(source=source)
+    return JSONResponse({"source": source, "total": total, "stats": stats, "stores": stores})
+
+
+@app.get("/api/marketplace/stores/stats")
+async def api_marketplace_stores_stats(source: str = "akakce"):
+    if not db_instance:
+        return JSONResponse({"source": source, "total": 0, "active": 0, "last_seen_at": None})
+    return JSONResponse(db_instance.get_marketplace_store_stats(source=source))
+
+
+@app.get("/api/marketplace/search")
+async def api_marketplace_search(q: str, limit: int = 5):
+    from services.marketplace import search_all
+    rows = search_all(q, limit=max(1, min(int(limit), 10)))
+    return JSONResponse({"query": q, "count": len(rows), "results": rows})
+
+
+@app.post("/admin/stores/sync")
+async def admin_stores_sync(request: Request):
+    redirect = await owner_redirect(request)
+    if redirect:
+        return redirect
+    from services.store_directory import sync_akakce_sellers
+    result = sync_akakce_sellers(db_instance)
+    return JSONResponse(result)
+
+
+@app.post("/admin/stores/enrich")
+async def admin_stores_enrich(request: Request, limit: int = 30, delay: float = 1.5):
+    redirect = await owner_redirect(request)
+    if redirect:
+        return redirect
+    limit = max(1, min(int(limit), 100))
+    delay = max(0.5, min(float(delay), 5.0))
+    from services.store_directory import enrich_store_websites
+    result = enrich_store_websites(db_instance, source="akakce", limit=limit, delay=delay)
+    return JSONResponse(result)
+
+
+@app.get("/api/akakce/product")
+async def api_akakce_product(url: str, product_id: str = "", persist: int = 0):
+    """Akakçe ürün sayfasını parse eder; persist=1 ise teklifleri DB'ye yazar."""
+    from services.akakce import fetch_akakce_product, persist_akakce_offers
+    data = fetch_akakce_product(url)
+    if not data:
+        return JSONResponse({"error": "fetch_failed"}, status_code=404)
+    result = {"ok": True, "product": data}
+    if persist and db_instance and product_id:
+        result["persist"] = persist_akakce_offers(db_instance, product_id, data)
+    return JSONResponse(result)
 
 
 @app.get("/glitch", response_class=HTMLResponse)

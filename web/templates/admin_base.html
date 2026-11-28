@@ -48,4 +48,6 @@
 <div class="{% if is_owner %}lg:ml-64{% endif %} min-h-screen">
     {% block admin_content %}{% endblock %}
 </div>
+{
+{% block footer_class %}lg:ml-[88px]{% endblock %}
 {% endblock %}

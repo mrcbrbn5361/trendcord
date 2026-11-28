@@ -1,19 +1,18 @@
 {% extends "layout.html" %}
 {% block title %}Fiyat Alarmı - Trendcord{% endblock %}
-{% block description %}Ürünler için fiyat alarmı kurun kurun. Fiyat düştüğünde veya yükseldiğinde Discord bildirimi alın.{% endblock %}
+{% block description %}Ürünler için fiyat alarmı kurun. Fiyat düştüğünde veya yükseldiğinde Discord bildirimi alın.{% endblock %}
 
 {% block content %}
 <section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
     <div class="max-w-container-max mx-auto">
         <!-- Header -->
-        <div class="text-center mb-12 md:mb-20">
-            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">
-                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
-                FİYAT ALARMLARI
-            </div>
-            <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Fiyat Alarmı</h1>
-            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Ürünleriniz belirli bir fiyata ulaştığında Discord bildirimi alın.</p>
-        </div>
+        <div class="mb-10 md:mb-14">
+      <div class="tc-page-hero text-center">
+        <span class="tc-chip tc-chip-primary mb-4">FİYAT ALARMLARI</span>
+        <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Fiyat Alarmı</h1>
+        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Ürünleriniz belirli bir fiyata ulaştığında Discord bildirimi alın.</p>
+      </div>
+    </div>
 
         <!-- Yeni Alarm Formu -->
         <div class="glass-panel rounded-lg p-6 md:p-10 mb-8 md:mb-12 max-w-2xl mx-auto">
@@ -99,15 +98,4 @@
     </div>
 </section>
 
-<!-- Footer -->
-<footer class="ty-footer dark dark px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
-    <div class="font-display-hero text-headline-md italic text-on-surface">Trendcord</div>
-    <div class="flex gap-6">
-        <a href="/features" class="font-label-bold text-label-bold text-on-surface">Özellikler</a>
-        <a href="/servers" class="font-label-bold text-label-bold text-on-surface">Sunucular</a>
-        <a href="/privacy" class="font-label-bold text-label-bold text-on-surface">Gizlilik</a>
-        <a href="/terms" class="font-label-bold text-label-bold text-on-surface">Şartlar</a>
-    </div>
-    <div class="font-body-md text-body-md text-on-surface-variant">© 2025-2026 Trendcord</div>
-</footer>
 {% endblock %}

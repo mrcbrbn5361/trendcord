@@ -46,12 +46,36 @@ class MarketplaceAdapter:
 
 class TrendyolAdapter(MarketplaceAdapter):
     name = "trendyol"
+    label = "Trendyol"
 
     def search(self, query, limit=10):
         try:
             from scraper import TrendyolScraper
             rows = TrendyolScraper().search_trendyol(query, limit=limit) or []
-            return [{"url": r.get("url"), "name": r.get("name"), "price": r.get("current_price")} for r in rows]
+            out = [{"url": r.get("url"), "name": r.get("name"), "price": r.get("current_price")} for r in rows]
+            if out:
+                return out
+        except Exception:
+            pass
+        # Playwright/httpx fallback
+        try:
+            from services.fetcher import fetch_html
+            from urllib.parse import quote_plus, urljoin
+            res = fetch_html(f"https://www.trendyol.com/sr?q={quote_plus(str(query))}", timeout=20, allow_playwright=True)
+            html = res.get("html") or ""
+            out = []
+            for m in re.finditer(r'href="([^"]+-p-\d+[^"]*)"', html, re.I):
+                href = m.group(1).split('?')[0]
+                full = urljoin("https://www.trendyol.com", href)
+                out.append({"url": full, "name": href.split('/')[-1][:100]})
+                if len(out) >= limit:
+                    break
+            # dedupe
+            seen=set(); uniq=[]
+            for o in out:
+                if o["url"] in seen: continue
+                seen.add(o["url"]); uniq.append(o)
+            return uniq[:limit]
         except Exception:
             return []
 
@@ -73,6 +97,7 @@ class TrendyolAdapter(MarketplaceAdapter):
 
 class AkakceAdapter(MarketplaceAdapter):
     name = "akakce"
+    label = "Akakçe"
 
     def search(self, query, limit=10):
         try:
@@ -112,6 +137,7 @@ class AkakceAdapter(MarketplaceAdapter):
 
 class HepsiburadaAdapter(MarketplaceAdapter):
     name = "hepsiburada"
+    label = "Hepsiburada"
 
     def fetch_product(self, url):
         try:
@@ -164,15 +190,17 @@ class HepsiburadaAdapter(MarketplaceAdapter):
 
 class GenericAdapter(MarketplaceAdapter):
     name = "generic"
+    label = "Diğer Mağaza (URL)"
 
     def fetch_product(self, url):
         try:
-            import httpx
             from bs4 import BeautifulSoup
-            r = httpx.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
-            if r.status_code != 200:
+            from services.fetcher import fetch_html
+            res = fetch_html(url, timeout=20, allow_playwright=True)
+            html = res.get("html") or ""
+            if int(res.get("status") or 0) >= 400 or not html:
                 return None
-            soup = BeautifulSoup(r.text, "html.parser")
+            soup = BeautifulSoup(html, "html.parser")
             name = ""
             for sel in ["meta[property='og:title']", "meta[name='title']", "h1"]:
                 el = soup.select_one(sel)
@@ -198,7 +226,7 @@ class GenericAdapter(MarketplaceAdapter):
                 if price:
                     break
             if price is None:
-                m = __import__("re").search(r"([\d\.]+,\d{2})\s*TL", r.text)
+                m = __import__("re").search(r"([\d\.]+,\d{2})\s*TL", html)
                 if m:
                     from scraper import safe_float
                     price = safe_float(m.group(1) + " TL")
@@ -219,20 +247,279 @@ class GenericAdapter(MarketplaceAdapter):
             image_url=raw.get("image_url", ""),
         )
 
+class SimpleMarketplaceAdapter(GenericAdapter):
+    """JSON-LD/fiyat regex tabanlı hafif adaptör; domain bazlı kayıt için."""
+    name = "simple"
+    label = "Simple"
+    search_url = ""
+    search_param = "q"
+    domains = ()
+
+    def search(self, query, limit=10):
+        if not self.search_url:
+            return []
+        try:
+            from services.fetcher import fetch_html
+            if "{query}" in self.search_url:
+                from urllib.parse import quote_plus
+                url = self.search_url.replace("{query}", quote_plus(str(query)))
+                res = fetch_html(url, timeout=20, allow_playwright=True)
+            else:
+                res = fetch_html(self.search_url, params={self.search_param: query}, timeout=20, allow_playwright=True)
+            html = res.get("html") or ""
+            status = int(res.get("status") or 0)
+            final_url = res.get("url") or self.search_url
+            if status >= 400 or not html:
+                return []
+            from urllib.parse import urljoin, urlparse
+            base = f"{urlparse(final_url).scheme}://{urlparse(final_url).netloc}"
+            out = []
+            for m in re.finditer(r'href="([^"]+)"', html, re.I):
+                href = m.group(1)
+                hl = href.lower()
+                if any(x in hl for x in ["/arama", "/search", "/kategori", "javascript:", "#", "yardim", "iletisim", "/blog", "/kampanya"]):
+                    continue
+                if any(hl.endswith(ext) for ext in ['.jpg','.jpeg','.png','.webp','.gif','.svg','.css','.js']):
+                    continue
+                if 'cdn' in hl.split('/')[2] if len(hl.split('/'))>2 else False:
+                    continue
+                # kategori/landing ele
+                if re.search(r"urunleri-k-|/k-[a-z0-9]+|category|kategori|/kampanya|/blog|/yardim|/iletisim", hl):
+                    continue
+                is_product = any(x in hl for x in ["-p-", "/pd/", "/p/", "/urun/", "/product/", "/dp/"])
+                is_product = is_product or bool(re.search(r"-\d{5,}(?:[/?#]|$)", hl))
+                is_product = is_product or bool(re.search(r"-kcm\d+", hl))
+                is_product = is_product or (hl.endswith('.html') and '/' in hl.lstrip('/'))
+                if not is_product:
+                    continue
+                # cok genel .html'leri ele
+                if hl.endswith('.html') and '/' not in hl.lstrip('/'):
+                    continue
+                full = urljoin(base, href)
+                if urlparse(full).netloc.endswith(urlparse(base).netloc.replace("www.", "")):
+                    out.append({"url": full, "name": full.split("/")[-1][:100]})
+                if len(out) >= limit * 3:
+                    break
+            seen=set(); uniq=[]
+            for o in out:
+                if o["url"] in seen: continue
+                seen.add(o["url"]); uniq.append(o)
+            return uniq[:limit]
+        except Exception:
+            return []
+
+
+LABEL_OVERRIDES = {
+    "amazon_tr": "Amazon TR", "pttavm": "PTTAVM", "lcw": "LC Waikiki", "hm": "H&M",
+    "dr": "D&R", "bim": "BİM", "a101": "A101", "sok": "ŞOK", "mrdiy": "MR.DIY",
+    "ebebek": "ebebek", "ciceksepeti": "ÇiçekSepeti", "koctas": "Koçtaş",
+    "bauhaus": "Bauhaus", "teknosa": "Teknosa", "vatan": "Vatan Bilgisayar",
+    "mediamarkt": "MediaMarkt", "carrefoursa": "CarrefourSA", "file_market": "File Market",
+    "macrocenter": "Macro Center", "hakmar": "Hakmar Express", "mopas": "Mopaş",
+    "cagri_market": "Çağrı Market", "happycenter": "Happy Center", "tekzen": "Tekzen",
+    "praktiker": "Praktiker", "defacto": "DeFacto", "boyner": "Boyner", "koton": "Koton",
+    "mavi": "Mavi", "flo": "FLO", "civil": "Civil", "decathlon": "Decathlon",
+    "ikea": "IKEA", "vivense": "Vivense", "bellona": "Bellona", "gratis": "Gratis",
+    "watsons": "Watsons", "rossmann": "Rossmann", "sephora": "Sephora",
+    "kitapyurdu": "Kitapyurdu", "idefix": "İdefix", "petlebi": "Petlebi",
+    "evkur": "Evkur", "vestel": "Vestel", "arcelik": "Arçelik", "n11": "N11",
+    "pazarama": "Pazarama", "trendyol": "Trendyol", "akakce": "Akakçe",
+    "hepsiburada": "Hepsiburada", "generic": "Diğer Mağaza (URL)",
+    "toyzzshop": "Toyzz Shop", "lego": "LEGO", "eveshop": "Eve Shop",
+    "yvesrocher": "Yves Rocher", "yatas": "Yataş", "kelebek": "Kelebek",
+    "linens": "Linens", "chakra": "Chakra", "macka": "Maçka", "zara": "Zara",
+    "mango": "Mango", "beymen": "Beymen", "vakko": "Vakko", "penti": "Penti",
+    "massimodutti": "Massimo Dutti", "flormar": "Flormar", "dyo": "DYO",
+    "nike": "Nike", "adidas": "Adidas", "puma": "Puma", "skechers": "Skechers",
+    "superstep": "SuperStep", "intersport": "Intersport", "sportive": "Sportive",
+}
+
+def _nice_label(name: str) -> str:
+    if name in LABEL_OVERRIDES:
+        return LABEL_OVERRIDES[name]
+    return name.replace('_', ' ').strip().title()
+
+
+def _mk_simple(name, search_url="", search_param="q", domains=(), active_search=False, label=None):
+    cls = type(f"{name.title().replace('_','')}Adapter", (SimpleMarketplaceAdapter,), {})
+    inst = cls()
+    inst.name = name
+    inst.label = label or _nice_label(name)
+    inst.search_url = search_url
+    inst.search_param = search_param
+    inst.domains = tuple(domains)
+    inst.active_search = bool(active_search)
+    return inst
+
+
+# (name, search_url, search_param, domains, active_search)
+# active_search=True: search_all'a dahil (dusuk sayi tutulur). False: sadece on-demand fetch/URL.
+SIMPLE_STORE_CONFIGS = [
+    # Aktif arama (ilk 20) - yuksek hacimli pazaryerler
+    ("n11", "https://www.n11.com/arama", "q", ("n11.com",), True),
+    ("amazon_tr", "https://www.amazon.com.tr/s", "k", ("amazon.com.tr",), True),
+    ("pazarama", "https://www.pazarama.com/arama", "q", ("pazarama.com",), True),
+    ("ciceksepeti", "https://www.ciceksepeti.com/arama", "query", ("ciceksepeti.com",), True),
+    ("pttavm", "https://www.pttavm.com/arama", "q", ("pttavm.com",), True),
+    ("teknosa", "https://www.teknosa.com/arama/", "q", ("teknosa.com",), True),
+    ("vatan", "https://www.vatanbilgisayar.com/arama/{query}/", "q", ("vatanbilgisayar.com",), True),
+    ("mediamarkt", "https://www.mediamarkt.com.tr/tr/search.html", "query", ("mediamarkt.com.tr",), True),
+    ("migros", "https://www.migros.com.tr/arama", "q", ("migros.com.tr",), True),
+    ("carrefoursa", "https://www.carrefoursa.com/search/", "q", ("carrefoursa.com",), True),
+    ("lcw", "https://www.lcw.com/arama", "q", ("lcw.com", "lcwaikiki.com"), False),  # degraded: 403 bot korumasi
+    ("boyner", "https://www.boyner.com.tr/search", "q", ("boyner.com.tr",), True),
+    ("defacto", "https://www.defacto.com.tr/arama", "q", ("defacto.com.tr",), True),
+    ("koctas", "https://www.koctas.com.tr/search", "q", ("koctas.com.tr",), True),
+    ("evkur", "https://www.evkur.com.tr/arama", "q", ("evkur.com.tr",), True),
+    ("ebebek", "https://www.e-bebek.com/search", "text", ("e-bebek.com",), True),
+    ("gratis", "https://www.gratis.com/search", "q", ("gratis.com",), True),
+    # On-demand / fallback (arama varsayilan kapali)
+    ("incehesap", "https://www.incehesap.com/arama/", "q", ("incehesap.com",), False),
+    ("itopya", "https://www.itopya.com/Arama", "s", ("itopya.com",), False),
+    ("gamegaraj", "https://www.gamegaraj.com/arama", "q", ("gamegaraj.com",), False),
+    ("sinerji", "https://www.sinerji.gen.tr/arama", "q", ("sinerji.gen.tr",), False),
+    ("a101", "https://www.a101.com.tr/arama/", "q", ("a101.com.tr",), False),
+    ("bim", "", "q", ("bim.com.tr",), False),
+    ("sok", "", "q", ("sokmarket.com.tr",), False),
+    ("koton", "https://www.koton.com/arama", "q", ("koton.com",), False),
+    ("mavi", "https://www.mavi.com/search", "q", ("mavi.com",), False),
+    ("flo", "https://www.flo.com.tr/arama", "q", ("flo.com.tr",), False),
+    ("civil", "https://www.civilim.com/arama", "q", ("civilim.com",), False),
+    ("decathlon", "https://www.decathlon.com.tr/search", "Ntt", ("decathlon.com.tr",), False),
+    ("ikea", "https://www.ikea.com.tr/arama", "q", ("ikea.com.tr",), False),
+    ("bauhaus", "https://www.bauhaus.com.tr/arama", "q", ("bauhaus.com.tr",), False),
+    ("vivense", "https://www.vivense.com/arama", "q", ("vivense.com",), False),
+    ("bellona", "https://www.bellona.com.tr/arama", "q", ("bellona.com.tr",), False),
+    ("watsons", "https://www.watsons.com.tr/search", "text", ("watsons.com.tr",), False),
+    ("rossmann", "https://www.rossmann.com.tr/arama", "q", ("rossmann.com.tr",), False),
+    ("sephora", "https://www.sephora.com.tr/search", "q", ("sephora.com.tr",), False),
+    ("trendyolmilla", "", "q", ("trendyol-milla.com",), False),
+    ("civilbebek", "", "q", ("civil.com.tr",), False),
+    ("toysrus", "", "q", ("toysrus.com.tr",), False),
+    ("dr", "https://www.dr.com.tr/search", "q", ("dr.com.tr",), False),
+    ("kitapyurdu", "https://www.kitapyurdu.com/index.php", "route=product/search&filter_name", ("kitapyurdu.com",), False),
+    ("idefix", "https://www.idefix.com/search", "q", ("idefix.com",), False),
+    ("petlebi", "https://www.petlebi.com/arama", "q", ("petlebi.com",), False),
+    ("kopeksepeti", "", "q", ("kopeksepeti.com",), False),
+    ("autodoc", "", "q", ("autodoc.com.tr",), False),
+    ("vestel", "https://www.vestel.com.tr/arama", "q", ("vestel.com.tr",), False),
+    ("arcelik", "https://www.arcelik.com.tr/arama", "q", ("arcelik.com.tr",), False),
+    # Ek 49 kayit (100'e tamamlamak icin) - on-demand fetch/fallback
+    ("network", "https://www.network.com.tr/search", "q", ("network.com.tr",), False),
+    ("bershka", "https://www.bershka.com/tr/arama", "q", ("bershka.com",), False),
+    ("pullbear", "https://www.pullandbear.com/tr/arama", "q", ("pullandbear.com",), False),
+    ("stradivarius", "https://www.stradivarius.com/tr/arama", "q", ("stradivarius.com",), False),
+    ("hm", "https://www2.hm.com/tr_tr/search-results.html", "q", ("hm.com",), False),
+    ("adidas", "https://www.adidas.com.tr/search", "q", ("adidas.com.tr",), False),
+    ("nike", "https://www.nike.com/tr/w", "q", ("nike.com",), False),
+    ("puma", "https://tr.puma.com/arama", "q", ("puma.com",), False),
+    ("skechers", "https://www.skechers.com.tr/arama", "q", ("skechers.com.tr",), False),
+    ("colins", "https://www.colins.com.tr/arama", "q", ("colins.com.tr",), False),
+    ("englishhome", "https://www.englishhome.com/arama", "q", ("englishhome.com",), False),
+    ("madamecoco", "https://www.madamecoco.com/arama", "q", ("madamecoco.com",), False),
+    ("karaca", "https://www.karaca.com/arama", "q", ("karaca.com",), False),
+    ("bernardo", "https://www.bernardo.com.tr/arama", "q", ("bernardo.com.tr",), False),
+    ("yatsan", "https://www.yatsan.com/arama", "q", ("yatsan.com",), False),
+    ("istikbal", "https://www.istikbal.com.tr/arama", "q", ("istikbal.com.tr",), False),
+    ("mondi", "https://www.mondi.com.tr/arama", "q", ("mondi.com.tr",), False),
+    ("enzahome", "https://www.enzahome.com.tr/arama", "q", ("enzahome.com.tr",), False),
+    ("dogtas", "https://www.dogtas.com/arama", "q", ("dogtas.com",), False),
+    ("modalife", "https://www.modalife.com/arama", "q", ("modalife.com",), False),
+    ("tepehome", "https://www.tepehome.com.tr/arama", "q", ("tepehome.com.tr",), False),
+    ("mediamarkt_outlet", "", "q", ("mediamarkt.com.tr",), False),
+    ("turkcellpasaj", "https://www.turkcell.com.tr/pasaj/arama", "q", ("turkcell.com.tr",), False),
+    ("vodafonehersey", "https://hersey.vodafone.com.tr/arama", "q", ("vodafone.com.tr",), False),
+    ("samsung_tr", "https://www.samsung.com/tr/search/", "searchvalue", ("samsung.com",), False),
+    ("apple_tr", "", "q", ("apple.com",), False),
+    ("xiaomi_tr", "", "q", ("mi.com",), False),
+    ("hp_tr", "https://www.hp.com/tr-tr/shop/search.aspx", "q", ("hp.com",), False),
+    ("lenovo_tr", "https://www.lenovo.com/tr/tr/search", "fq", ("lenovo.com",), False),
+    ("monster", "https://www.monsternotebook.com.tr/arama", "q", ("monsternotebook.com.tr",), False),
+    ("casper", "https://www.casper.com.tr/arama", "q", ("casper.com.tr",), False),
+    ("canon_tr", "", "q", ("canon.com.tr",), False),
+    ("epson_tr", "", "q", ("epson.com.tr",), False),
+    ("dyson_tr", "", "q", ("dyson.com.tr",), False),
+    ("philips_tr", "", "q", ("philips.com.tr",), False),
+    ("bosch_tr", "", "q", ("bosch-home.com.tr",), False),
+    ("profilo", "", "q", ("profilo.com",), False),
+    ("fakir", "", "q", ("fakir.com.tr",), False),
+    ("karaca_home", "https://www.karaca.com/arama", "q", ("karaca-home.com",), False),
+    ("mudo", "https://www.mudo.com.tr/arama", "q", ("mudo.com.tr",), False),
+    ("yargici", "https://www.yargici.com/arama", "q", ("yargici.com",), False),
+    ("uspolo", "https://tr.uspoloassn.com/arama", "q", ("uspoloassn.com",), False),
+    ("lacoste_tr", "https://www.lacoste.com.tr/arama", "q", ("lacoste.com.tr",), False),
+    ("superstep", "https://www.superstep.com.tr/arama", "q", ("superstep.com.tr",), False),
+    ("intersport", "https://www.intersport.com.tr/arama", "q", ("intersport.com.tr",), False),
+    ("sportive", "https://www.sportive.com.tr/arama", "q", ("sportive.com.tr",), False),
+    ("macrocenter", "https://www.macrocenter.com.tr/arama", "q", ("macrocenter.com.tr",), False),
+    ("happycenter", "", "q", ("happycenter.com.tr",), False),
+    ("filemarket", "", "q", ("file.com.tr",), False),
+
+    ("file_market", "https://www.file.com.tr/arama", "q", ("file.com.tr",), False),
+    ("hakmar", "https://www.hakmarexpress.com.tr/arama", "q", ("hakmarexpress.com.tr",), False),
+    ("mopas", "https://www.mopas.com.tr/arama", "q", ("mopas.com.tr",), False),
+    ("cagri_market", "https://www.cagri.com.tr/arama", "q", ("cagri.com.tr",), False),
+    ("tekzen", "https://www.tekzen.com.tr/arama", "q", ("tekzen.com.tr",), False),
+    ("praktiker", "https://www.praktiker.com.tr/arama", "q", ("praktiker.com.tr",), False),
+    ("penti", "https://www.penti.com/arama", "q", ("penti.com",), False),
+    ("zara", "https://www.zara.com/tr/tr/search", "searchTerm", ("zara.com",), False),
+    ("massimodutti", "https://www.massimodutti.com/tr/arama", "q", ("massimodutti.com",), False),
+    ("mango", "https://shop.mango.com/tr/tr/search", "q", ("mango.com",), False),
+    ("beymen", "https://www.beymen.com/search", "q", ("beymen.com",), False),
+    ("vakko", "https://www.vakko.com/search", "q", ("vakko.com",), False),
+    ("toyzzshop", "https://www.toyzzshop.com.tr/arama", "q", ("toyzzshop.com.tr",), False),
+    ("lego", "https://www.lego.com/tr-tr/search", "q", ("lego.com",), False),
+    ("dyo", "", "q", ("dyo.com.tr",), False),
+    ("eveshop", "https://www.eveshop.com.tr/arama", "q", ("eveshop.com.tr",), False),
+    ("yvesrocher", "https://www.yvesrocher.com.tr/arama", "q", ("yvesrocher.com.tr",), False),
+    ("flormar", "https://www.flormar.com/arama", "q", ("flormar.com",), False),
+    ("mrdiy", "https://www.mrdiy.com/tr/search", "q", ("mrdiy.com",), False),
+    ("yatas", "https://www.yatsan.com/arama", "q", ("yatsan.com",), False),
+    ("kelebek", "https://www.kelebek.com/arama", "q", ("kelebek.com",), False),
+    ("linens", "https://www.linens.com.tr/arama", "q", ("linens.com.tr",), False),
+    ("chakra", "https://www.chakra.com.tr/arama", "q", ("chakra.com.tr",), False),
+    ("macka", "", "q", ("macka.com.tr",), False),
+]
+
+
 ADAPTERS = {
     "trendyol": TrendyolAdapter(),
     "akakce": AkakceAdapter(),
     "hepsiburada": HepsiburadaAdapter(),
-    "generic": GenericAdapter(),
 }
+for _cfg in SIMPLE_STORE_CONFIGS:
+    _name, _url, _param, _domains, _active = _cfg
+    ADAPTERS[_name] = _mk_simple(_name, _url, _param, _domains, _active)
+ADAPTERS["generic"] = GenericAdapter()
+
+# search_all icin aktif arama seti (hedef siteleri yormamak icin sinirli)
+ACTIVE_SEARCH_ADAPTERS = [k for k, v in ADAPTERS.items() if k in {"trendyol","akakce","hepsiburada","generic"} or getattr(v, "active_search", False)]
 
 
 
-def search_all(query, limit=5):
-    """Tum adaptörlerde arama yapar ve sonuclari birlestirir."""
+def get_active_search_adapters():
+    """Aktif arama adaptörleri; yoksa tüm ADAPTERS."""
+    names = globals().get("ACTIVE_SEARCH_ADAPTERS")
+    if not names:
+        return list(ADAPTERS.keys())
+    # test/mocking uyumu: ADAPTERS degistiyse kesişim al, bos kalirsa ADAPTERS'i kullan
+    active = [n for n in names if n in ADAPTERS]
+    return active or list(ADAPTERS.keys())
+
+
+def search_all(query, limit=5, active_only=True):
+    """Adaptörlerde arama yapar ve sonuclari birlestirir.
+
+    active_only=True varsayılanı hedef siteleri yormamak için sadece aktif arama
+    adaptörlerini kullanır. active_only=False verilirse tüm kayıtlı adaptörler denenir.
+    """
     out = []
     seen = set()
-    for name, adapter in ADAPTERS.items():
+    names = get_active_search_adapters() if active_only else list(ADAPTERS.keys())
+    for name in names:
+        adapter = ADAPTERS.get(name)
+        if not adapter:
+            continue
         try:
             for item in (adapter.search(query, limit=limit) or []):
                 key = item.get("url") or item.get("name")

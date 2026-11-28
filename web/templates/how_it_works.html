@@ -55,33 +55,12 @@
     <div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/10 blur-[100px] rounded-full pointer-events-none"></div>
 
     <!-- Hero -->
-    <div class="relative pt-16 pb-16 text-center">
-        <h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero mb-6">
-            Nasıl <span class="text-primary italic">Çalışır?</span>
-        </h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Fiyat takibi hiç bu kadar kolay olmamıştı. 3 adımda hemen başlayın.</p>
-    </div>
-
-    <!-- Featured Snippet -->
-    <div class="mb-24 max-w-3xl mx-auto glass-card rounded-xl p-6 md:p-10">
-        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Trendcord Nedir?</h2>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-8">Trendcord, Discord sunucunuzda çalışan, çoklu mağaza ürün fiyatlarını 7/24 analiz eden ve anında bildirim gönderen bir fiyat istihbarat botudur. Kullanımı için mühendis olmanıza gerek yok.</p>
-        <div class="overflow-x-auto">
-            <table class="w-full font-body-md text-body-md text-on-surface-variant">
-                <thead>
-                    <tr class="border-b border-border-glass">
-                        <th class="text-left py-3 pr-6 font-label-bold text-label-bold text-on-surface uppercase">Özellik</th>
-                        <th class="text-left py-3 font-label-bold text-label-bold text-on-surface uppercase">Detay</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="border-b border-border-glass"><td class="py-3 pr-6">Kurulum</td><td class="py-3 text-on-surface font-bold">3 Adım</td></tr>
-                    <tr class="border-b border-border-glass"><td class="py-3 pr-6">Giriş</td><td class="py-3 text-on-surface font-bold">Discord OAuth2</td></tr>
-                    <tr class="border-b border-border-glass"><td class="py-3 pr-6">Takip</td><td class="py-3 text-on-surface font-bold">Ürün Linkleri</td></tr>
-                    <tr><td class="py-3 pr-6">Bildirim</td><td class="py-3 text-on-surface font-bold">Anlık Kart</td></tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="max-w-container-max mx-auto mb-12 md:mb-16">
+      <div class="tc-page-hero text-center">
+        <span class="tc-chip tc-chip-primary mb-4">NASIL ÇALIŞIR</span>
+        <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2.2rem,6vw,4.5rem);">3 Adımda <span class="text-primary">Akıllı Takip</span></h1>
+        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Ürün ara, mağazalar arasında karşılaştır, fiyat düşünce Discord'dan anında haber al.</p>
+      </div>
     </div>
 
     <!-- 3-Step Bento Grid -->
@@ -222,15 +201,4 @@
     </section>
 </section>
 
-<!-- Footer -->
-<footer class="ty-footer dark dark px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
-    <div class="font-display-hero text-headline-md italic text-on-surface">Trendcord</div>
-    <div class="flex gap-6">
-        <a href="/servers" class="font-label-bold text-label-bold text-on-surface">Sunucular</a>
-        <a href="/users" class="font-label-bold text-label-bold text-on-surface">Kullanıcılar</a>
-        <a href="/privacy" class="font-label-bold text-label-bold text-on-surface">Gizlilik</a>
-        <a href="/terms" class="font-label-bold text-label-bold text-on-surface">Şartlar</a>
-    </div>
-    <div class="font-body-md text-body-md text-on-surface-variant">© 2025-2026 Trendcord</div>
-</footer>
 {% endblock %}

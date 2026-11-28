@@ -122,6 +122,10 @@ class TrendcordBot(commands.Bot):
             logger.info(f"Bayat fiyat döngüsü aktif ({STALE_LOOP_MINUTES} dk, "
                         f"eşik {STALE_MINUTES} dk).")
 
+        if not sync_marketplace_stores_loop.is_running():
+            sync_marketplace_stores_loop.start()
+            logger.info("Akakçe mağaza dizini senkron döngüsü aktif (24 saat).")
+
     async def on_ready(self):
         self.start_time = __import__('time').time()
         if not self._synced:
@@ -241,6 +245,17 @@ async def refresh_product(p, notify=True):
             })
         except Exception:
             pass
+
+    # Akakce coklu satici teklifi (best-effort, dusuk siklik)
+    try:
+        akakce_url = str(p.get("akakce_url") or "").strip()
+        if akakce_url and "akakce.com" in akakce_url:
+            from services.akakce import fetch_akakce_product, persist_akakce_offers
+            ak_data = await loop.run_in_executor(None, functools.partial(fetch_akakce_product, akakce_url))
+            if ak_data:
+                persist_akakce_offers(bot.db, p["product_id"], ak_data, match_key=data.get("barcode") or p.get("product_id"))
+    except Exception:
+        pass
 
     if data.get("category"):
         try:
@@ -448,6 +463,22 @@ async def refresh_stale_prices():
             except Exception as e:
                 logger.error(f"Bayat yenileme hatası "
                              f"({p.get('product_id', '?')}): {e}")
+
+
+@tasks.loop(hours=24)
+async def sync_marketplace_stores_loop():
+    """Akakce satici dizinini dusuk siklikla senkronlar (hedef siteyi yormadan)."""
+    try:
+        from services.store_directory import sync_akakce_sellers
+        result = await asyncio.get_running_loop().run_in_executor(None, functools.partial(sync_akakce_sellers, bot.db))
+        logger.info(f"[StoreSync] akakce sync: {result}")
+    except Exception as e:
+        logger.error(f"[StoreSync] hata: {e}")
+
+
+@sync_marketplace_stores_loop.before_loop
+async def before_sync_marketplace_stores():
+    await bot.wait_until_ready()
 
 
 @check_prices.before_loop

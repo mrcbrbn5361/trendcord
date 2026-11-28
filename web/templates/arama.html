@@ -18,10 +18,10 @@
   <div class="max-w-container-max mx-auto">
     <div class="text-center mb-10 md:mb-16">
       <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary font-label-bold text-label-bold mb-6">
-        ÜRÜN ARAMA
+        ÇOKLU MAĞAZA ARAMA
       </div>
-      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Ürün Ara</h1>
-      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Trendcord'un takip ettiği ürünlerde isim veya ürün ID'sine göre arayın.</p>
+      <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Ürün Ara & Karşılaştır</h1>
+      <p class="font-body-lg text-body-lg text-on-surface max-w-2xl mx-auto">Takip edilen ürünlerde ara, fiyat geçmişini gör; canlı mağaza karşılaştırması için ürün linkini panele ekle.</p>
     </div>
 
     <form action="/arama" method="GET" class="max-w-2xl mx-auto flex gap-2 mb-10">
@@ -46,8 +46,11 @@
       {% else %}
       <div class="glass-panel rounded-lg p-8 text-center max-w-2xl mx-auto">
         <p class="text-on-surface font-body-md">"<span class="text-primary">{{ q }}</span>" için takip edilen ürün bulunamadı.</p>
-        <p class="text-on-surface-variant font-body-md text-sm mt-3">Canlı mağaza araması yapmak için MCP destekli yapay zeka aracınızda <code class="px-1 rounded bg-primary/10 text-primary">trendcord_search_products</code> aracını kullanabilirsiniz.</p>
-        <a href="/dashboard" class="inline-block mt-5 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-sm">Paneline Git</a>
+        <p class="text-on-surface-variant font-body-md text-sm mt-3">Canlı karşılaştırma için ürün linkini panele ekleyebilir veya desteklenen mağazalarda arama yapabilirsiniz.</p>
+        <div class="flex flex-wrap gap-3 justify-center mt-5">
+          <a href="/dashboard" class="inline-block px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-sm">Paneline Git</a>
+          <a href="/magazalar" class="inline-block px-6 py-3 rounded-full border border-primary/40 text-primary font-label-bold text-sm">Mağazaları Gör</a>
+        </div>
       </div>
       {% endif %}
     {% endif %}

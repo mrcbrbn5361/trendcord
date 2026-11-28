@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon-32.png">
     <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
-    <meta name="description" content="{% block description %}Trendcord, çoklu mağaza fiyatlarını 7/24 kesintisiz takip eden ücretsiz Discord botudur. Fiyat düşünce anında bildirim al, indirimleri kaçırma. Kurulumu 3 adımda tamamla.{% endblock %}">
+    <meta name="description" content="{% block description %}Trendcord; çoklu mağaza fiyatlarını karşılaştıran, 7/24 takip eden ve fiyat düşünce Discord'dan bildiren ücretsiz fiyat istihbarat platformudur.{% endblock %}">
     <link rel="canonical" href="{% block canonical_url %}{{ canonical_url }}{% endblock %}">
     {% block robots_tag %}{% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{% endif %}{% endblock %}
     <meta property="og:title" content="{% block og_title %}Trendcord - Çoklu Mağaza Fiyat İstihbaratı | Anlık Discord Bildirimi{% endblock %}">
@@ -33,7 +33,7 @@
         "name": "Trendcord",
         "alternateName": "Çoklu Mağaza Fiyat İstihbaratı",
         "url": "https://trendcord.miracdeveloper.com.tr",
-        "description": "Trendcord, çoklu mağaza fiyatlarını 7/24 kesintisiz takip eden ücretsiz Discord botudur. Fiyat düşünce anında Discord bildirimi gönderir. Kurulumu 3 adımda tamamla.",
+        "description": "Trendcord; çoklu mağaza fiyatlarını karşılaştıran, 7/24 takip eden ve fiyat düşünce Discord'dan bildiren ücretsiz fiyat istihbarat platformudur.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Discord",
         "offers": {
@@ -42,11 +42,13 @@
             "priceCurrency": "TRY"
         },
         "featureList": [
+            "Çoklu mağaza fiyat karşılaştırması",
             "Gerçek zamanlı fiyat bildirimi",
             "7/24 kesintisiz bulut altyapısı",
             "Fiyat geçmişi grafikleri",
             "Ürün karşılaştırma",
             "Fiyat alarm sistemi",
+            "124+ mağaza adaptörü ve Akakçe satıcı dizini",
             "Discord sunucu entegrasyonu"
         ],
         "screenshot": "https://trendcord.miracdeveloper.com.tr/static/img/og-image.png?v=3",
@@ -83,6 +85,7 @@
     <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
     <link rel="preload" href="/static/fonts/plus-jakarta-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/static/css/tailwind.min.v16.css">
+    <link rel="stylesheet" href="/static/css/ui-refresh.v1.css">
     <!-- EngelsizForum widget'i mobilde alt menu cubugunun altinda kaliyordu -->
     <link rel="stylesheet" href="/static/css/widget-overrides.v6.css">
     <link rel="preconnect" href="https://cdn.discordapp.com">
@@ -232,9 +235,61 @@
     </div>
 
     <!-- Ana İçerik -->
-    <main id="main-content" tabindex="-1" class="lg:pt-0 pt-16 mobile-safe-bottom min-h-screen focus:outline-none">
+    <main id="main-content" tabindex="-1" class="lg:pt-0 pt-16 min-h-screen focus:outline-none">
         {% block content %}{% endblock %}
     </main>
+
+    {% block page_footer %}
+    <footer class="mt-16 border-t border-outline-variant/20 bg-surface-container-lowest/40 {% block footer_class %}{% endblock %}">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16 pb-28 md:pb-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+                <div class="md:col-span-4">
+                    <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter">Trendcord</a>
+                    <p class="text-on-surface-variant text-sm mt-3 max-w-sm">Çoklu mağaza fiyat karşılaştırma, fiyat geçmişi ve Discord bildirimleri. Akakçe mantığı, Trendcord istihbaratı.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-label-bold">124 adaptör</span>
+                        <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-label-bold">1000+ satıcı dizini</span>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant mb-3">Ürün</p>
+                    <div class="flex flex-col gap-2 text-sm">
+                        <a href="/features" class="text-on-surface hover:text-primary transition-colors">Özellikler</a>
+                        <a href="/magazalar" class="text-on-surface hover:text-primary transition-colors">Mağazalar</a>
+                        <a href="/radar" class="text-on-surface hover:text-primary transition-colors">Radar</a>
+                        <a href="/analiz" class="text-on-surface hover:text-primary transition-colors">Analiz</a>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant mb-3">Platform</p>
+                    <div class="flex flex-col gap-2 text-sm">
+                        <a href="/dashboard" class="text-on-surface hover:text-primary transition-colors">Panel</a>
+                        <a href="/alerts" class="text-on-surface hover:text-primary transition-colors">Alarmlar</a>
+                        <a href="/mcp" class="text-on-surface hover:text-primary transition-colors">MCP</a>
+                        <a href="/api-docs" class="text-on-surface hover:text-primary transition-colors">API</a>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant mb-3">Kurumsal</p>
+                    <div class="flex flex-col gap-2 text-sm">
+                        <a href="/privacy" class="text-on-surface hover:text-primary transition-colors">Gizlilik</a>
+                        <a href="/terms" class="text-on-surface hover:text-primary transition-colors">Şartlar</a>
+                        <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="text-on-surface hover:text-primary transition-colors">Destek</a>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant mb-3">Başla</p>
+                    <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-bold text-xs hover:opacity-90 transition-all">Botu Ekle</a>
+                    <a href="/login" class="inline-flex items-center justify-center w-full mt-2 px-4 py-2.5 rounded-lg border border-outline-variant/30 text-on-surface font-label-bold text-xs hover:border-primary/40 transition-all">Giriş Yap</a>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-outline-variant/15 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+                <p>© 2025-2026 Trendcord. Tüm hakları saklıdır.</p>
+                <p>Fiyatlar kaynak sitelerdeki son görülen verilere göre best-effort gösterilir.</p>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
 
     <!-- [MOBİL] Alt Menü (App-style Bottom Bar) -->
     <nav aria-label="Alt menü" class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-background border-t border-outline-variant" style="padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -2px 12px rgba(0,0,0,0.05);">

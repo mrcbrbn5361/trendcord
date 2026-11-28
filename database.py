@@ -141,6 +141,95 @@ class Database:
             return {}
 
 
+    # ---- Marketplace store directory ----
+    def upsert_marketplace_stores(self, stores, source="akakce"):
+        """Akakce vb. dizinlerden gelen satici listesini idempotent kaydeder."""
+        import json
+        now = datetime.now(timezone.utc).isoformat()
+        saved = 0
+        try:
+            for s in (stores or []):
+                name = str(s.get("store_name") or s.get("name") or "").strip()
+                slug = str(s.get("store_slug") or s.get("slug") or "").strip()
+                if not name or not slug:
+                    continue
+                self.cursor.execute(
+                    """INSERT INTO marketplace_stores
+                       (source, store_name, store_slug, source_url, website_url, logo_url, is_active, metadata_json, first_seen_at, last_seen_at)
+                       VALUES (?,?,?,?,?,?,1,?,?,?)
+                       ON CONFLICT(source, store_slug) DO UPDATE SET
+                         store_name=excluded.store_name,
+                         source_url=COALESCE(excluded.source_url, marketplace_stores.source_url),
+                         website_url=COALESCE(excluded.website_url, marketplace_stores.website_url),
+                         logo_url=COALESCE(excluded.logo_url, marketplace_stores.logo_url),
+                         is_active=1,
+                         metadata_json=excluded.metadata_json,
+                         last_seen_at=excluded.last_seen_at""",
+                    (
+                        str(source)[:40], name[:200], slug[:200],
+                        str(s.get("source_url") or s.get("href") or "")[:1000] or None,
+                        str(s.get("website_url") or "")[:1000] or None,
+                        str(s.get("logo_url") or "")[:1000] or None,
+                        json.dumps(s.get("metadata") or {}, ensure_ascii=False)[:4000],
+                        now, now,
+                    ),
+                )
+                saved += 1
+            self.conn.commit()
+            return saved
+        except Exception as e:
+            logger.error(f"[DB ERROR] upsert_marketplace_stores: {e}")
+            try:
+                self.conn.rollback()
+            except Exception:
+                pass
+            return 0
+
+    def list_marketplace_stores(self, source="akakce", limit=2000, offset=0, active_only=True):
+        try:
+            q = "SELECT id, source, store_name, store_slug, source_url, website_url, is_active, last_seen_at FROM marketplace_stores WHERE source=?"
+            params = [str(source)]
+            if active_only:
+                q += " AND is_active=1"
+            q += " ORDER BY store_name COLLATE NOCASE LIMIT ? OFFSET ?"
+            params.extend([max(1, min(int(limit), 5000)), max(0, int(offset))])
+            self.cursor.execute(q, tuple(params))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] list_marketplace_stores: {e}")
+            return []
+
+    def count_marketplace_stores(self, source="akakce", active_only=True):
+        try:
+            q = "SELECT COUNT(*) FROM marketplace_stores WHERE source=?"
+            params = [str(source)]
+            if active_only:
+                q += " AND is_active=1"
+            self.cursor.execute(q, tuple(params))
+            row = self.cursor.fetchone()
+            return int(row[0] or 0)
+        except Exception as e:
+            logger.error(f"[DB ERROR] count_marketplace_stores: {e}")
+            return 0
+
+    def get_marketplace_store_stats(self, source="akakce"):
+        try:
+            self.cursor.execute(
+                "SELECT COUNT(*), SUM(CASE WHEN is_active=1 THEN 1 ELSE 0 END), MAX(last_seen_at) FROM marketplace_stores WHERE source=?",
+                (str(source),),
+            )
+            row = self.cursor.fetchone() or (0, 0, None)
+            return {
+                "source": str(source),
+                "total": int(row[0] or 0),
+                "active": int(row[1] or 0),
+                "last_seen_at": row[2],
+            }
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_marketplace_store_stats: {e}")
+            return {"source": str(source), "total": 0, "active": 0, "last_seen_at": None}
+
     # ---- Webhooks ----
     def add_webhook(self, user_id, url, event="price_change"):
         try:
@@ -782,6 +871,27 @@ class Database:
             product_ids TEXT DEFAULT '[]',
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )""")
+
+        # Akakce/marketplace satici dizini (public directory sync)
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS marketplace_stores (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            source TEXT NOT NULL DEFAULT 'akakce',
+            store_name TEXT NOT NULL,
+            store_slug TEXT NOT NULL,
+            source_url TEXT,
+            website_url TEXT,
+            logo_url TEXT,
+            is_active INTEGER DEFAULT 1,
+            metadata_json TEXT DEFAULT '{}',
+            first_seen_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            last_seen_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(source, store_slug)
+        )""")
+        try:
+            self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_marketplace_stores_source ON marketplace_stores(source)')
+            self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_marketplace_stores_name ON marketplace_stores(store_name)')
+        except Exception:
+            pass
 
         # Kullanıcılar tablosu
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS users (
