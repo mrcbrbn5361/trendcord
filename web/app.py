@@ -1107,18 +1107,33 @@ async def glitch_page(request: Request):
 
 @app.get("/arama", response_class=HTMLResponse)
 async def arama(request: Request, q: str = Query("")):
-    """Herkese acik urun arama (SearchAction hedefi)."""
+    """Herkese acik urun arama: once takip edilen urunler, sonra canli magaza aramasi."""
     _ensure_db()
     q = (q or "").strip()
     results = []
+    tracked = []
     if q and db_instance:
         try:
-            results = db_instance.search_products(q) or []
+            tracked = db_instance.search_products(q) or []
         except Exception:
-            results = []
+            tracked = []
+        # Canli magaza aramasi (aktif adaptorler, throttle/cache fetcher tarafinda)
+        try:
+            from services.marketplace import search_all
+            live = search_all(q, limit=12) or []
+        except Exception:
+            live = []
+        seen = set()
+        for item in list(tracked) + list(live):
+            key = item.get("url") or item.get("product_id") or item.get("name")
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            results.append(item)
     ctx = template_context(request, {
         "q": q,
-        "results": results[:50],
+        "results": results[:60],
+        "tracked_count": len(tracked),
         "noindex": not bool(q),
         "active_page": "search",
     })

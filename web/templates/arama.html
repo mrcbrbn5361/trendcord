@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{% if q %}"{{ q }}" Arama Sonuçları - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
-{% block description %}Trendcord'da ürün ara, fiyatları karşılaştır, alarm kur.{% endblock %}
+{% block description %}Trendcord'da ürün ara, çoklu mağaza fiyatlarını karşılaştır, alarm kur.{% endblock %}
 
 {% block content %}
 <section class="mp-section">
@@ -26,18 +26,25 @@
       </div>
       <div class="mp-grid">
         {% for p in results %}
-        <a href="/product/{{ p.product_id }}" class="mp-product">
+        {% set is_tracked = p.product_id is defined %}
+        {% set link = ('/product/' ~ p.product_id) if is_tracked else p.url %}
+        <a href="{{ link }}" class="mp-product" {% if not is_tracked %}target="_blank" rel="noopener noreferrer"{% endif %}>
           <div class="mp-product-img">
             {% if p.image_url %}
             <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300">
             {% else %}
-            <div style="color:var(--mp-muted);font-size:12px">Görsel yok</div>
+            <div style="color:var(--mp-muted);font-size:12px;display:flex;align-items:center;justify-content:center;height:100%">Görsel yok</div>
             {% endif %}
           </div>
           <div class="mp-product-body">
             <div class="mp-product-name">{{ p.name }}</div>
-            <div class="mp-price">{{ p.current_price }} TL</div>
-            <div class="mp-store-count">Takip edilen ürün • Detayları gör</div>
+            <div class="mp-price">
+              {% if p.current_price is defined %}{{ p.current_price }}{% elif p.price is defined %}{{ p.price }}{% else %}-{% endif %} TL
+            </div>
+            <div class="mp-store-count">
+              {% if p.marketplace %}{{ p.marketplace|capitalize }} mağazasında{% else %}Takip edilen ürün{% endif %}
+              {% if is_tracked %} · Detayları gör{% endif %}
+            </div>
             <div style="margin-top:auto;padding-top:8px"><span class="mp-btn mp-btn-primary" style="width:100%">İncele</span></div>
           </div>
         </a>
@@ -46,7 +53,7 @@
       {% else %}
       <div class="mp-card mp-card-pad" style="text-align:center;padding:40px 20px">
         <div style="font-size:18px;font-weight:800;margin-bottom:8px">Sonuç bulunamadı</div>
-        <p style="color:var(--mp-muted);margin:0 0 16px">"{{ q }}" için takip edilen ürün bulunamadı. Farklı bir arama deneyin veya ürünü panele ekleyin.</p>
+        <p style="color:var(--mp-muted);margin:0 0 16px">"{{ q }}" için sonuç bulunamadı. Farklı bir arama deneyin.</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           <a href="/dashboard" class="mp-btn mp-btn-primary">Panele Git</a>
           <a href="/magazalar" class="mp-btn mp-btn-outline">Mağazalar</a>
