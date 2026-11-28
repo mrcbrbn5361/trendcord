@@ -1132,14 +1132,22 @@ async def arama(request: Request, q: str = Query("")):
         except Exception:
             live = []
         # Canli sonuclari takip edilen urunle eslestir: gorsel/kampanya/sepet fiyati
+        import re as _re
         by_url = {}
+        by_pid = {}
         for t in tracked:
             if t.get("url"):
                 by_url[t["url"].strip()] = t
+            if t.get("product_id"):
+                by_pid[str(t["product_id"])] = t
         seen = set()
         for item in live:
             url = (item.get("url") or "").strip()
             t = by_url.get(url)
+            if not t:
+                m = _re.search(r"-p-(\d+)", url)
+                if m:
+                    t = by_pid.get(m.group(1))
             if t:
                 for k in ("image_url", "current_price", "original_price", "basket_price", "campaign_name", "discount_pct"):
                     if not item.get(k) and t.get(k):
