@@ -278,7 +278,14 @@
                 <div class="md:col-span-2">
                     <p class="font-label-bold text-xs uppercase tracking-widest text-on-surface-variant mb-3">Başla</p>
                     <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-bold text-xs hover:opacity-90 transition-all">Botu Ekle</a>
+                    {% if user %}
+                    <a href="/dashboard" class="inline-flex items-center justify-center w-full mt-2 px-4 py-2.5 rounded-lg border border-outline-variant/30 text-on-surface font-label-bold text-xs hover:border-primary/40 transition-all">Panelim</a>
+                    <a href="/users/{{ user.id }}" class="inline-flex items-center gap-2 justify-center w-full mt-2 px-4 py-2.5 rounded-lg border border-outline-variant/30 text-on-surface font-label-bold text-xs hover:border-primary/40 transition-all">
+                        <img src="{{ user.avatar_url }}" alt="" width="20" height="20" class="w-5 h-5 rounded-full object-cover" data-fallback="avatar"> Profilim
+                    </a>
+                    {% else %}
                     <a href="/login" class="inline-flex items-center justify-center w-full mt-2 px-4 py-2.5 rounded-lg border border-outline-variant/30 text-on-surface font-label-bold text-xs hover:border-primary/40 transition-all">Giriş Yap</a>
+                    {% endif %}
                 </div>
             </div>
             <div class="mt-10 pt-6 border-t border-outline-variant/15 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
