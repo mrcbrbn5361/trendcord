@@ -13,7 +13,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Product Info -->
         <div class="lg:col-span-2 space-y-6">
-            <div class="glass-panel rounded-lg p-5 md:p-8">
+            <div class="mp-card p-5 md:p-8">
                 <div class="flex flex-col md:flex-row gap-6">
                     {% if product.image_url %}
                     <img src="{{ product.image_url }}" alt="{{ product.name }}" width="192" height="192" class="w-full md:w-48 h-48 rounded-2xl object-cover border border-border-glass" data-fallback="product">
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Price History -->
-            <div class="glass-panel rounded-lg p-5 md:p-6">
+            <div class="mp-card p-5 md:p-6">
                 <h2 class="font-headline-md text-lg text-on-surface mb-4">Fiyat Geçmişi</h2>
                 {% if price_history %}
                 <div class="space-y-2">
@@ -75,7 +75,7 @@
 
         <!-- Sidebar Info -->
         <div class="space-y-4">
-            <div class="glass-panel rounded-lg p-5 md:p-6">
+            <div class="mp-card p-5 md:p-6">
                 <h3 class="font-label-bold text-xs text-on-surface-variant uppercase tracking-widest mb-4">Ürün Bilgileri</h3>
                 <div class="space-y-3 text-sm">
                     <div class="flex justify-between">
@@ -103,7 +103,7 @@
         </div>
     </div>
     {% else %}
-    <div class="flex flex-col items-center justify-center py-16 glass-panel rounded-lg">
+    <div class="flex flex-col items-center justify-center py-16 mp-card">
         <svg class="icon text-primary text-6xl mb-4" aria-hidden="true" focusable="false"><use href="#i-inventory_2"/></svg>
         <h3 class="font-headline-md text-on-surface mb-2">Ürün bulunamadı</h3>
     </div>

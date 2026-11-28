@@ -3,18 +3,18 @@
 {% block description %}Trendcord MCP sunucusu: yapay zeka araçlarından ürün takibi ve arama.{% endblock %}
 
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-    <div class="max-w-container-max mx-auto">
+<section class="mp-section">
+    <div class="mp-container">
         <div class="mb-10 md:mb-14">
-      <div class="tc-page-hero text-center">
-        <span class="tc-chip tc-chip-primary mb-4">MCP SUNUCUSU</span>
+      <div class="mp-card mp-card-pad text-center" style="margin-bottom:20px">
+        <span class="mp-pill mp-pill-ok mb-4">MCP SUNUCUSU</span>
         <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Trendcord MCP</h1>
-        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">MCP destekli yapay zeka araçlarına Trendcord'u bağlayın; ürün arayın, takibe alın, alarm kurun.</p>
+        <p class="mt-5 text-base md:text-lg mx-auto">MCP destekli yapay zeka araçlarına Trendcord'u bağlayın; ürün arayın, takibe alın, alarm kurun.</p>
       </div>
     </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter max-w-5xl mx-auto">
-            <div class="glass-panel rounded-lg p-6 md:p-8">
+            <div class="mp-card p-6 md:p-8">
                 <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Bağlantı</h2>
                 <p class="text-on-surface-variant font-body-md text-[14px] mb-3">Endpoint:</p>
                 <code class="block px-4 py-3 rounded-xl bg-surface-container-low border border-border-glass text-primary font-mono text-sm break-all">https://trendcord.miracdeveloper.com.tr/mcp</code>
@@ -28,7 +28,7 @@
   }
 }</pre>
             </div>
-            <div class="glass-panel rounded-lg p-6 md:p-8">
+            <div class="mp-card p-6 md:p-8">
                 <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Token alma</h2>
                 {% if user %}
                 <p class="text-on-surface-variant font-body-md text-[14px] mb-4">Discord hesabınızla giriş yaptınız. Aşağıdan MCP/API token'ınızı oluşturabilirsiniz.</p>
@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        <div class="glass-panel rounded-lg p-6 md:p-8 max-w-5xl mx-auto mt-gutter">
+        <div class="mp-card p-6 md:p-8 max-w-5xl mx-auto mt-gutter">
             <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-2">Kullanılabilir araçlar</h2>
             <p class="text-on-surface-variant font-body-md text-[13px] md:text-sm mb-6">MCP istemciniz bu araçları doğrudan çağırabilir. Her araç, token sahibi kullanıcıya scope'lanır.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">

@@ -9,17 +9,17 @@
 {% endblock %}
 
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-  <div class="max-w-container-max mx-auto">
+<section class="mp-section">
+  <div class="mp-container">
     <div class="mb-10 md:mb-14">
-      <div class="tc-page-hero text-center">
-        <span class="tc-chip tc-chip-primary mb-4">TPI · FİYAT ENDEKSİ</span>
+      <div class="mp-card mp-card-pad text-center" style="margin-bottom:20px">
+        <span class="mp-pill mp-pill-ok mb-4">TPI · FİYAT ENDEKSİ</span>
         <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Fiyat Endeksi</h1>
-        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Anonim arama verilerinden hesaplanan günlük ortalama fiyat hareketi.</p>
+        <p class="mt-5 text-base md:text-lg mx-auto">Anonim arama verilerinden hesaplanan günlük ortalama fiyat hareketi.</p>
       </div>
     </div>
 
-    <div class="glass-panel rounded-lg p-4 md:p-6 max-w-4xl mx-auto mb-10">
+    <div class="mp-card p-4 md:p-6 max-w-4xl mx-auto mb-10">
       <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Günlük Ortalama Fiyat</h2>
       {% if index %}
       <div id="chart-wrap"><svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Fiyat endeksi grafiği"></svg></div>
@@ -31,7 +31,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-5xl mx-auto">
-      <div class="glass-panel rounded-lg p-6">
+      <div class="mp-card p-6">
         <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Popüler Aramalar</h2>
         {% for q in queries %}
         <div class="flex justify-between py-2 border-b border-border-glass last:border-0 text-sm">
@@ -39,7 +39,7 @@
         </div>
         {% else %}<p class="text-on-surface-variant">Veri yok.</p>{% endfor %}
       </div>
-      <div class="glass-panel rounded-lg p-6">
+      <div class="mp-card p-6">
         <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Marka Trendleri</h2>
         {% for b in brands %}
         <div class="flex justify-between py-2 border-b border-border-glass last:border-0 text-sm">

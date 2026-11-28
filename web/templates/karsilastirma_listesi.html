@@ -2,12 +2,12 @@
 {% block title %}Karşılaştırma Listesi - Trendcord{% endblock %}
 {% block description %}Karşılaştırmak istediğiniz ürünleri tek listede toplayın, fiyat ve mağaza farklarını izleyin.{% endblock %}
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-  <div class="max-w-container-max mx-auto">
-    <div class="mb-10 md:mb-14"><div class="tc-page-hero"><span class="tc-chip tc-chip-primary mb-4">TRENDCORD</span><h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Karşılaştırma Listesi</h1><p class="tc-sub mt-5 text-base md:text-lg">Yerel tarayıcıda kayıtlı ve hesabınıza senkronize ürünler.</p></div></div>
+<section class="mp-section">
+  <div class="mp-container">
+    <div class="mb-10 md:mb-14"><div class="mp-card mp-card-pad" style="margin-bottom:20px"><span class="mp-pill mp-pill-ok mb-4">TRENDCORD</span><h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Karşılaştırma Listesi</h1><p class="mt-5 text-base md:text-lg">Yerel tarayıcıda kayıtlı ve hesabınıza senkronize ürünler.</p></div></div>
 
     {% if compare_products %}
-    <div class="glass-panel rounded-lg p-5 max-w-5xl mb-8">
+    <div class="mp-card p-5 max-w-5xl mb-8">
       <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Hesabınızdaki liste</h2>
       {% for p in compare_products %}
       <div class="flex items-center justify-between gap-3 py-2 border-b border-border-glass last:border-0">
@@ -18,7 +18,7 @@
     </div>
     {% endif %}
 
-    <div id="localCompare" class="glass-panel rounded-lg p-5 max-w-5xl">
+    <div id="localCompare" class="mp-card p-5 max-w-5xl">
       <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Yerel liste</h2>
       <p class="text-on-surface-variant text-sm">Yükleniyor...</p>
     </div>

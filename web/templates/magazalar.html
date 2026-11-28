@@ -3,16 +3,16 @@
 {% block description %}Trendcord destekli mağazalar: 124 adaptör, 21 aktif arama, 1000+ Akakçe satıcı dizini. Çoklu mağaza fiyat karşılaştırması.{% endblock %}
 {% block content %}
 <section class="min-h-screen px-margin-mobile md:px-margin-desktop py-10 md:py-16">
-  <div class="max-w-container-max mx-auto">
+  <div class="mp-container">
     <div class="rounded-2xl border border-outline-variant/20 bg-surface-container-low/40 p-6 md:p-10 mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-bold text-xs mb-4">MAĞAZA KAPSAMI</div>
       <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-3">Tüm Mağazalar</h1>
       <p class="text-on-surface-variant font-body-md text-sm md:text-base max-w-3xl">Akakçe mantığıyla çoklu mağaza karşılaştırması: aktif arama adaptörleri, on-demand fetch katmanı ve 1000+ Akakçe satıcı dizini tek ekranda.</p>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6 max-w-3xl">
-        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ adapters|length }}</div><div class="text-on-surface-variant text-xs">Adaptör</div></div>
-        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ adapters|selectattr('active_search')|list|length }}</div><div class="text-on-surface-variant text-xs">Aktif arama</div></div>
-        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ (adapters|length) - (adapters|selectattr('active_search')|list|length) }}</div><div class="text-on-surface-variant text-xs">On-demand</div></div>
-        <div class="glass-panel rounded-xl p-3 text-center"><div class="text-primary font-black text-xl">{{ akakce_stats.active or 0 }}</div><div class="text-on-surface-variant text-xs">Akakçe satıcı</div></div>
+        <div class="mp-card p-3 text-center"><div class="text-primary font-black text-xl">{{ adapters|length }}</div><div class="text-on-surface-variant text-xs">Adaptör</div></div>
+        <div class="mp-card p-3 text-center"><div class="text-primary font-black text-xl">{{ adapters|selectattr('active_search')|list|length }}</div><div class="text-on-surface-variant text-xs">Aktif arama</div></div>
+        <div class="mp-card p-3 text-center"><div class="text-primary font-black text-xl">{{ (adapters|length) - (adapters|selectattr('active_search')|list|length) }}</div><div class="text-on-surface-variant text-xs">On-demand</div></div>
+        <div class="mp-card p-3 text-center"><div class="text-primary font-black text-xl">{{ akakce_stats.active or 0 }}</div><div class="text-on-surface-variant text-xs">Akakçe satıcı</div></div>
       </div>
     </div>
 
@@ -31,7 +31,7 @@
       </div>
       <div id="adapterGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
         {% for s in adapters %}
-        <div class="adapter-card glass-card rounded-xl p-4 text-center" data-mode="{{ 'active' if s.active_search else ('degraded' if s.degraded else 'ondemand') }}">
+        <div class="adapter-card mp-card p-4 text-center" data-mode="{{ 'active' if s.active_search else ('degraded' if s.degraded else 'ondemand') }}">
           <p class="font-label-bold text-on-surface text-sm">{{ s.label }}</p>
           {% if s.degraded %}
           <p class="text-[11px] mt-1 text-amber-400" title="{{ s.degraded_reason }}">Degraded</p>
@@ -43,7 +43,7 @@
       </div>
     </div>
 
-    <div class="glass-card rounded-xl p-6 md:p-8 mb-8">
+    <div class="mp-card p-6 md:p-8 mb-8">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
         <div>
           <h2 class="font-headline-sm text-on-surface mb-2">Akakçe Satıcı Dizini</h2>

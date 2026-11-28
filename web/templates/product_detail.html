@@ -70,16 +70,9 @@
     ]
 }
 </script>
-<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 md:py-10">
+<section class="mp-section"><div class="mp-container">
 
-    <!-- Breadcrumb -->
-    <div class="flex items-center gap-2 text-xs text-on-surface-variant mb-6">
-        <a href="/dashboard" class="hover:text-primary transition-colors flex items-center gap-1">
-            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Takip Listesi
-        </a>
-        <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chevron_right"/></svg>
-        <span class="text-on-surface truncate max-w-[200px] md:max-w-md">{{ product.name }}</span>
-    </div>
+    <div class="mp-breadcrumb"><a href="/">Ana Sayfa</a> / <a href="/dashboard">Takip</a> / <span>{{ product.name[:60] }}</span></div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -87,7 +80,7 @@
         <div class="lg:col-span-2 space-y-6">
 
             <!-- Urun karti -->
-            <div class="glass-panel rounded-lg p-4 md:p-8">
+            <div class="mp-card mp-card-pad">
                 <div class="flex flex-col md:flex-row gap-6">
                     <a href="{{ product.url }}" target="_blank" rel="noopener noreferrer"
                        class="relative w-full md:w-52 h-52 shrink-0 rounded-xl overflow-hidden border border-border-glass bg-surface-container-low block group">
@@ -135,7 +128,7 @@
                         </div>
 
                         <a href="{{ product.url }}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-bold text-xs hover:opacity-90 active:scale-95 transition-all">
+                           class="mp-btn mp-btn-primary">
                             <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg> Mağazada Aç
                         </a>
                     </div>
@@ -143,7 +136,7 @@
             </div>
 
             <!-- Grafik -->
-            <div class="glass-panel rounded-lg p-4 md:p-6">
+            <div class="mp-card mp-card-pad">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="font-headline-md text-lg text-on-surface">Fiyat Grafiği</h2>
                     <span class="text-xs text-on-surface-variant">{{ stats.count }} kayıt</span>
@@ -190,26 +183,26 @@
         <h3 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-3">Fiyat Şeffaflığı</h3>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           {% if das %}
-          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+          <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
             <p class="text-on-surface-variant font-label-bold text-xs">İndirim Doğruluk</p>
             <p class="text-primary font-headline-md font-bold mt-1">{{ das.authenticity_score }}/100</p>
             <p class="text-on-surface-variant text-xs mt-1">{{ das.label }}</p>
           </div>
-          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+          <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
             <p class="text-on-surface-variant font-label-bold text-xs">Referans fiyat</p>
             <p class="text-on-surface font-bold mt-1">{{ das.base_price }} TL</p>
             <p class="text-on-surface-variant text-xs mt-1">Öncesi zam: %{{ das.markup_pct }}</p>
           </div>
           {% endif %}
           {% if timing %}
-          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+          <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
             <p class="text-on-surface-variant font-label-bold text-xs">Zamanlama</p>
             <p class="text-on-surface font-bold mt-1">{{ 'AL' if timing.signal == 'BUY' else ('BEKLE' if timing.signal == 'WAIT' else 'NÖTR') }}</p>
             <p class="text-on-surface-variant text-xs mt-1">%{ timing.percentile } dilim</p>
           </div>
           {% endif %}
           {% if unit %}
-          <div class="rounded-xl bg-surface-container-low border border-border-glass p-3">
+          <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
             <p class="text-on-surface-variant font-label-bold text-xs">Birim fiyat</p>
             <p class="text-on-surface font-bold mt-1">{{ unit.price }} TL / {{ unit.unit }}</p>
             <p class="text-on-surface-variant text-xs mt-1">{{ unit.pack }} {{ unit.unit }} paket</p>
@@ -224,12 +217,12 @@
             </div>
 
             <!-- Gecmis tablosu -->
-            <div class="glass-panel rounded-lg p-4 md:p-6">
+            <div class="mp-card mp-card-pad">
                 <h2 class="font-headline-md text-lg text-on-surface mb-4">Fiyat Geçmişi</h2>
                 {% if history %}
                 <div class="space-y-1.5 max-h-96 overflow-y-auto pr-1">
                     {% for h in history %}
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs text-on-surface-variant">{{ h.timestamp[:16] if h.timestamp else '-' }}</span>
                         <span class="flex items-center gap-3">
                             {% set older = history[loop.index0 + 1] if loop.index0 + 1 < history|length else none %}
@@ -253,22 +246,22 @@
 
         <!-- Sag: Istatistikler -->
         <div class="space-y-4">
-            <div class="glass-panel rounded-lg p-5">
+            <div class="mp-card mp-card-pad">
                 <h3 class="font-label-bold text-xs text-on-surface-variant uppercase tracking-widest mb-4">Fiyat Analizi</h3>
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="rounded-xl bg-surface-container-low p-3">
+                    <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">En Düşük</span>
                         <div class="text-lg font-black text-success">{% if stats.min %}₺{{ "{:,.0f}".format(stats.min) }}{% else %}-{% endif %}</div>
                     </div>
-                    <div class="rounded-xl bg-surface-container-low p-3">
+                    <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">En Yüksek</span>
                         <div class="text-lg font-black text-error">{% if stats.max %}₺{{ "{:,.0f}".format(stats.max) }}{% else %}-{% endif %}</div>
                     </div>
-                    <div class="rounded-xl bg-surface-container-low p-3">
+                    <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">Ortalama</span>
                         <div class="text-lg font-black text-on-surface">{% if stats.avg %}₺{{ "{:,.0f}".format(stats.avg) }}{% else %}-{% endif %}</div>
                     </div>
-                    <div class="rounded-xl bg-surface-container-low p-3">
+                    <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">Değişim</span>
                         {% if stats.change_pct is not none %}
                             {% if stats.change_pct < 0 %}
@@ -289,12 +282,12 @@
             </div>
 
             <div class="glass-panel rounded-lg p-5 flex flex-wrap gap-3 items-center">
-                <a href="/alerts" class="px-5 py-2 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs hover:opacity-90 transition-all">Alarm Kur</a>
-                <button type="button" data-compare-add="{{ product.product_id }}" class="px-5 py-2 rounded-full border border-primary/40 text-primary font-label-bold text-xs hover:bg-primary/10 transition-all">Karşılaştırmaya Ekle</button>
+                <a href="/alerts" class="mp-btn mp-btn-primary">Alarm Kur</a>
+                <button type="button" data-compare-add="{{ product.product_id }}" class="mp-btn mp-btn-outline">Karşılaştırmaya Ekle</button>
                 <span id="compareAdded" class="text-success text-xs font-label-bold hidden">Eklendi ✓</span>
             </div>
 
-            <div class="glass-panel rounded-lg p-5">
+            <div class="mp-card mp-card-pad">
                 <h3 class="font-label-bold text-xs text-on-surface-variant uppercase tracking-widest mb-4">Takip Bilgisi</h3>
                 <div class="space-y-3 text-sm">
                     <div class="flex justify-between gap-3">
@@ -321,7 +314,7 @@
             </div>
         </div>
     </div>
-</section>
+</div></section>
 
 <script type="application/json" id="chartData">{{ chart_json|tojson }}</script>
 <script src="/static/js/chart.js?v=1" defer></script>

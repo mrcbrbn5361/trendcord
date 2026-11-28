@@ -12,19 +12,19 @@
 
     <!-- Stats Summary -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
-        <div class="glass-panel p-4 rounded-lg text-center">
+        <div class="mp-card p-4 rounded-lg text-center">
             <div class="font-stat-giant text-primary text-2xl md:text-3xl italic">{{ servers|length }}</div>
             <div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Toplam Sunucu</div>
         </div>
-        <div class="glass-panel p-4 rounded-lg text-center">
+        <div class="mp-card p-4 rounded-lg text-center">
             <div class="font-stat-giant text-on-surface text-2xl md:text-3xl italic">{{ "{:,}".format(total_members) }}</div>
             <div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Toplam Üye</div>
         </div>
-        <div class="glass-panel p-4 rounded-lg text-center">
+        <div class="mp-card p-4 rounded-lg text-center">
             <div class="font-stat-giant text-primary-container text-2xl md:text-3xl italic">{{ total_products }}</div>
             <div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Takip Edilen</div>
         </div>
-        <div class="glass-panel p-4 rounded-lg text-center">
+        <div class="mp-card p-4 rounded-lg text-center">
             <div class="font-stat-giant text-tertiary text-2xl md:text-3xl italic">{{ servers|selectattr('product_count', 'gt', 0)|list|length }}</div>
             <div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Aktif Sunucu</div>
         </div>
@@ -39,7 +39,7 @@
     </div>
 
     <!-- Servers Table -->
-    <div class="glass-panel rounded-lg overflow-hidden">
+    <div class="mp-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left" id="serversTable">
                 <thead class="bg-surface-container-low">
@@ -101,7 +101,7 @@
     </div>
 
     {% if not servers %}
-    <div class="flex flex-col items-center justify-center py-16 glass-panel rounded-lg mt-6">
+    <div class="flex flex-col items-center justify-center py-16 mp-card mt-6">
         <svg class="icon text-primary text-6xl mb-4" aria-hidden="true" focusable="false"><use href="#i-dns"/></svg>
         <h3 class="font-headline-md text-on-surface mb-2">Henüz sunucu yok</h3>
         <p class="text-on-surface-variant text-sm">Bot hiçbir sunucuya eklenmemiş.</p>

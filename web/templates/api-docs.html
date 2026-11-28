@@ -3,18 +3,18 @@
 {% block description %}Trendcord açık API'si: Fiyat radarı, trend ürünler ve piyasa istatistikleri.{% endblock %}
 
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-  <div class="max-w-container-max mx-auto">
+<section class="mp-section">
+  <div class="mp-container">
     <div class="mb-10 md:mb-14">
-      <div class="tc-page-hero text-center">
-        <span class="tc-chip tc-chip-primary mb-4">AÇIK API</span>
+      <div class="mp-card mp-card-pad text-center" style="margin-bottom:20px">
+        <span class="mp-pill mp-pill-ok mb-4">AÇIK API</span>
         <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">API Dokümanı</h1>
-        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Çoklu mağaza fiyat istihbaratını kendi uygulamanıza entegre edin.</p>
+        <p class="mt-5 text-base md:text-lg mx-auto">Çoklu mağaza fiyat istihbaratını kendi uygulamanıza entegre edin.</p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter max-w-5xl mx-auto">
-      <div class="glass-panel rounded-lg p-6">
+      <div class="mp-card p-6">
         <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">1. API anahtarı oluştur</h2>
         <p class="text-on-surface-variant font-body-md text-sm mb-4">Discord ile giriş yaptıktan sonra POST /api/public/key çağırın.</p>
         <pre class="bg-surface-container-low border border-border-glass rounded-xl p-4 text-on-surface font-mono text-xs overflow-x-auto">curl -X POST https://trendcord.miracdeveloper.com.tr/api/public/key \
@@ -22,7 +22,7 @@
   -d '{"name":"Uygulamam"}'</pre>
       </div>
 
-      <div class="glass-panel rounded-lg p-6">
+      <div class="mp-card p-6">
         <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">2. Endpoint'ler</h2>
         <ul class="space-y-2 text-on-surface text-sm">
           <li><code class="text-primary">GET /api/public/trending</code> — en çok aranan ürünler</li>
@@ -34,7 +34,7 @@
       </div>
     </div>
 
-    <div class="glass-panel rounded-lg p-6 max-w-5xl mx-auto mt-gutter">
+    <div class="mp-card p-6 max-w-5xl mx-auto mt-gutter">
       <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-3">MCP ve webhook</h2>
       <p class="text-on-surface font-body-md text-sm">AI araçları için MCP sunucusu: <code class="text-primary">/mcp</code>. Fiyat olaylarını kendi servisinize göndermek için <a href="/webhooks" class="text-primary hover:underline">webhook'ları</a> kullanın.</p>
     </div>

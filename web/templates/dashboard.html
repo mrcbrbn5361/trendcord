@@ -9,12 +9,12 @@
 <aside class="hidden lg:flex fixed left-0 top-0 h-full w-[88px] bg-surface-container-lowest border-r border-border-glass flex-col items-center py-6 gap-6 z-50">
     <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary mb-2 tracking-tighter">TC</a>
     <div class="flex flex-col gap-4 overflow-y-auto custom-scrollbar flex-grow px-2">
-        <a href="/dashboard" class="w-14 h-14 rounded-2xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center {{ 'bg-primary-container text-on-primary-container' if not current_guild else 'glass-panel text-on-surface-variant hover:border-primary/50' }}" title="Tümü">
+        <a href="/dashboard" class="w-14 h-14 rounded-2xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center {{ 'bg-primary-container text-on-primary-container' if not current_guild else 'mp-card text-on-surface-variant hover:border-primary/50' }}" title="Tümü">
             <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-grid_view"/></svg>
         </a>
         <div class="w-10 h-px bg-border-glass mx-auto my-2"></div>
         {% for g in guilds %}
-        <a href="/dashboard?guild_id={{ g.id }}" class="w-14 h-14 rounded-2xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center {{ 'bg-primary-container text-on-primary-container' if current_guild and current_guild.id == g.id else 'glass-panel text-on-surface-variant hover:border-primary/50' }}" title="{{ g.name }}">
+        <a href="/dashboard?guild_id={{ g.id }}" class="w-14 h-14 rounded-2xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center {{ 'bg-primary-container text-on-primary-container' if current_guild and current_guild.id == g.id else 'mp-card text-on-surface-variant hover:border-primary/50' }}" title="{{ g.name }}">
             {% if g.icon_url %}
                 <img src="{{ g.icon_url }}" alt="{{ g.name }} ikonu" width="32" height="32" class="w-8 h-8 rounded-lg object-cover" data-hide-on-error data-show-next="block">
                 <span class="font-label-bold text-sm hidden">{{ g.name[:2] }}</span>
@@ -58,11 +58,11 @@
         <!-- Mobile: sunucu secim seridi (yatay kaydirmali) -->
         {% if guilds %}
         <div class="flex md:hidden gap-2.5 w-full overflow-x-auto pt-2.5 pb-0.5" style="scrollbar-width:none;-ms-overflow-style:none;">
-            <a href="/dashboard" aria-label="Tüm sunucular" class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center transition-all active:scale-90 {{ 'bg-primary-container text-on-primary-container ring-2 ring-primary/50' if not current_guild else 'glass-panel text-on-surface-variant' }}" title="Tümü">
+            <a href="/dashboard" aria-label="Tüm sunucular" class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center transition-all active:scale-90 {{ 'bg-primary-container text-on-primary-container ring-2 ring-primary/50' if not current_guild else 'mp-card text-on-surface-variant' }}" title="Tümü">
                 <svg class="icon text-lg" aria-hidden="true" focusable="false"><use href="#i-grid_view"/></svg>
             </a>
             {% for g in guilds %}
-            <a href="/dashboard?guild_id={{ g.id }}" aria-label="{{ g.name }}" class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center transition-all active:scale-90 {{ 'bg-primary-container text-on-primary-container ring-2 ring-primary/50' if current_guild and current_guild.id == g.id else 'glass-panel text-on-surface-variant' }}" title="{{ g.name }}">
+            <a href="/dashboard?guild_id={{ g.id }}" aria-label="{{ g.name }}" class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center transition-all active:scale-90 {{ 'bg-primary-container text-on-primary-container ring-2 ring-primary/50' if current_guild and current_guild.id == g.id else 'mp-card text-on-surface-variant' }}" title="{{ g.name }}">
                 {% if g.icon_url %}
                     <img src="{{ g.icon_url }}" alt="{{ g.name }} ikonu" width="28" height="28" class="w-7 h-7 rounded-lg object-cover" data-hide-on-error data-show-next="block">
                     <span class="font-label-bold text-xs hidden">{{ g.name[:2] }}</span>
@@ -97,7 +97,7 @@
 
         <!-- Fiyat tazeleme şeridi -->
         {% if products %}
-        <div class="glass-panel rounded-lg px-4 py-3 flex flex-wrap items-center gap-3 mt-4">
+        <div class="mp-card px-4 py-3 flex flex-wrap items-center gap-3 mt-4">
             <p class="text-sm text-on-surface-variant">
                 {% set stale = products|selectattr('last_checked', 'none')|list %}
                 {% if products|length %}
@@ -136,7 +136,7 @@
 
         <!-- Dashboard Stats -->
         <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-gutter">
-            <div class="glass-panel p-4 md:p-8 rounded-lg orange-glow flex flex-col justify-between">
+            <div class="mp-card p-4 md:p-8 rounded-lg orange-glow flex flex-col justify-between">
                 <div class="flex items-center justify-between">
                     <svg class="icon text-primary hidden md:block" aria-hidden="true" focusable="false"><use href="#i-monitoring"/></svg>
                     <span class="font-label-bold text-xs md:text-sm text-on-surface-variant">AKTİF</span>
@@ -146,7 +146,7 @@
                     <div class="font-label-bold text-xs md:text-sm text-on-surface-variant uppercase mt-1">Takip</div>
                 </div>
             </div>
-            <div class="glass-panel p-4 md:p-8 rounded-lg flex flex-col justify-between {% if total_savings_val.value > 0 %}orange-glow border-primary/30{% endif %}">
+            <div class="mp-card p-4 md:p-8 rounded-lg flex flex-col justify-between {% if total_savings_val.value > 0 %}orange-glow border-primary/30{% endif %}">
                 <div class="flex items-center justify-between">
                     <svg class="icon text-primary-container hidden md:block" aria-hidden="true" focusable="false"><use href="#i-savings"/></svg>
                     <span class="font-label-bold text-xs md:text-sm text-on-surface-variant">TASARRUF</span>
@@ -156,7 +156,7 @@
                     <div class="font-label-bold text-xs md:text-sm text-on-surface-variant uppercase mt-1">Kazanç</div>
                 </div>
             </div>
-            <button type="button" class="hidden md:flex glass-panel p-8 rounded-lg border-dashed border-primary/30 flex-col items-center justify-center gap-3 cursor-pointer hover:bg-primary/5 hover:border-primary/60 transition-all col-span-1 w-full" data-modal-open-btn="addProductModal" aria-haspopup="dialog" aria-controls="addProductModal" aria-expanded="false">
+            <button type="button" class="hidden md:flex mp-card p-8 rounded-lg border-dashed border-primary/30 flex-col items-center justify-center gap-3 cursor-pointer hover:bg-primary/5 hover:border-primary/60 transition-all col-span-1 w-full" data-modal-open-btn="addProductModal" aria-haspopup="dialog" aria-controls="addProductModal" aria-expanded="false">
                 <svg class="icon text-primary text-4xl" aria-hidden="true" focusable="false"><use href="#i-add_circle"/></svg>
                 <span class="font-label-bold text-primary">YENİ ÜRÜN EKLE</span>
             </button>
@@ -164,7 +164,7 @@
 
         <!-- Mobile: Price Alert Banner -->
         {% if products %}
-        <section class="md:hidden glass-panel p-3 rounded-lg flex items-center gap-3 bg-primary/5">
+        <section class="md:hidden mp-card p-3 rounded-lg flex items-center gap-3 bg-primary/5">
             <div class="bg-primary p-2 rounded-full flex items-center justify-center">
                 <svg class="icon text-on-primary text-lg" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
             </div>
@@ -190,7 +190,7 @@
 
         <!-- Toplu silme çubuğu -->
         {% if products %}
-        <div data-bulk-bar hidden class="sticky top-2 z-30 mt-3 flex flex-wrap items-center gap-3 glass-panel rounded-lg px-4 py-3 border border-border-glass">
+        <div data-bulk-bar hidden class="sticky top-2 z-30 mt-3 flex flex-wrap items-center gap-3 mp-card px-4 py-3 border border-border-glass">
             <span class="text-sm text-on-surface"><b data-bulk-count>0</b> ürün seçildi</span>
             <form action="/product/delete-bulk" method="POST" data-bulk-form class="ml-auto flex items-center gap-2"
                   data-confirm="Seçili ürünler ve bağlı alarmları silinsin mi? Bu işlem geri alınamaz.">
@@ -207,7 +207,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter" id="product-grid">
             {% for p in products %}
             <!-- Mobile: horizontal card | Desktop: vertical card -->
-            <div class="flex md:flex-col gap-4 glass-panel p-3 md:p-4 rounded-lg group touch-scale relative" data-filter-row data-filter-show="flex" data-name="{{ p.name|lower }}">
+            <div class="flex md:flex-col gap-4 mp-card p-3 md:p-4 rounded-lg group touch-scale relative" data-filter-row data-filter-show="flex" data-name="{{ p.name|lower }}">
                 <label class="absolute top-2 left-2 z-10 w-6 h-6 rounded-md bg-surface-container-highest/80 backdrop-blur-sm border border-outline-variant flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer">
                     <input type="checkbox" data-bulk-check value="{{ p.product_id }}" class="w-3.5 h-3.5 accent-primary cursor-pointer" aria-label="{{ p.name }} ürününü seç">
                 </label>
@@ -280,7 +280,7 @@
 
         <!-- Empty State -->
         {% if not products %}
-        <div class="flex flex-col items-center justify-center py-16 md:py-24 glass-panel rounded-lg border-dashed border-border-glass">
+        <div class="flex flex-col items-center justify-center py-16 md:py-24 mp-card border-dashed border-border-glass">
             <div class="w-32 h-32 md:w-64 md:h-64 relative mb-6 md:mb-8">
                 <div class="absolute inset-0 bg-primary/20 blur-[60px] md:blur-[80px] rounded-full"></div>
                 <svg class="icon text-primary text-[60px] md:text-[120px] relative z-10 block text-center" aria-hidden="true" focusable="false"><use href="#i-shopping_cart_off"/></svg>
@@ -299,17 +299,17 @@
         <!-- Nasıl Çalışır -->
         <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface text-center pt-12 md:pt-16 pb-6 md:pb-8">Fiyat Takip Nasıl Çalışır?</h2>
         <div class="flex flex-wrap justify-center gap-3 md:gap-4 pb-16">
-            <div class="glass-card rounded-2xl p-4 md:p-6 text-center flex-1 min-w-[140px] md:min-w-[200px] max-w-[280px]">
+            <div class="mp-card rounded-2xl p-4 md:p-6 text-center flex-1 min-w-[140px] md:min-w-[200px] max-w-[280px]">
                 <svg class="icon text-primary text-2xl md:text-3xl mb-2 md:mb-3" aria-hidden="true" focusable="false"><use href="#i-add_link"/></svg>
                 <p class="font-label-bold text-xs md:text-label-bold text-on-surface-variant uppercase tracking-widest mb-1 md:mb-2">1. Adım</p>
                 <p class="font-body-md text-[13px] md:text-body-md text-on-surface">Link ekleyin</p>
             </div>
-            <div class="glass-card rounded-2xl p-4 md:p-6 text-center flex-1 min-w-[140px] md:min-w-[200px] max-w-[280px]">
+            <div class="mp-card rounded-2xl p-4 md:p-6 text-center flex-1 min-w-[140px] md:min-w-[200px] max-w-[280px]">
                 <svg class="icon text-primary text-2xl md:text-3xl mb-2 md:mb-3" aria-hidden="true" focusable="false"><use href="#i-sync"/></svg>
                 <p class="font-label-bold text-xs md:text-label-bold text-on-surface-variant uppercase tracking-widest mb-1 md:mb-2">2. Adım</p>
                 <p class="font-body-md text-[13px] md:text-body-md text-on-surface">Takip başlasın</p>
             </div>
-            <div class="glass-card rounded-2xl p-4 md:p-6 text-center flex-1 min-w-[140px] md:min-w-[200px] max-w-[280px]">
+            <div class="mp-card rounded-2xl p-4 md:p-6 text-center flex-1 min-w-[140px] md:min-w-[200px] max-w-[280px]">
                 <svg class="icon text-primary text-2xl md:text-3xl mb-2 md:mb-3" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
                 <p class="font-label-bold text-xs md:text-label-bold text-on-surface-variant uppercase tracking-widest mb-1 md:mb-2">3. Adım</p>
                 <p class="font-body-md text-[13px] md:text-body-md text-on-surface">Haber alın</p>

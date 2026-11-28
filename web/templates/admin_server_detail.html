@@ -10,7 +10,7 @@
     </div>
 
     <!-- Server Header -->
-    <div class="glass-panel rounded-lg p-5 md:p-8 mb-6 md:mb-8">
+    <div class="mp-card p-5 md:p-8 mb-6 md:mb-8">
         <div class="flex flex-col md:flex-row items-center md:items-start gap-5">
             {% if guild.icon_url %}
             <img src="{{ guild.icon_url }}" alt="{{ guild.name }} ikonu" width="80" height="80" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border-[3px] border-border-glass" data-hide-on-error data-show-next="flex">
@@ -39,7 +39,7 @@
 
     <!-- Invite Link: yalnizca POST ile uretilir, sayfa goruntulemesi yan etki yaratmaz -->
     {% if invite_link %}
-    <div class="glass-panel p-4 rounded-lg mb-6 flex items-center gap-3 bg-success/5 border-success/20" role="status">
+    <div class="mp-card p-4 rounded-lg mb-6 flex items-center gap-3 bg-success/5 border-success/20" role="status">
         <svg class="icon text-success" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>
         <span class="flex-1 font-label-bold text-sm text-on-surface break-all">Davet Linki: {{ invite_link }}</span>
         <button type="button" data-copy="{{ invite_link }}" aria-label="Davet linkini kopyala" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-bold text-xs shrink-0">Kopyala</button>
@@ -54,7 +54,7 @@
     {% endif %}
 
     <!-- Products Section -->
-    <div class="glass-panel rounded-lg p-5 md:p-6 mb-6">
+    <div class="mp-card p-5 md:p-6 mb-6">
         <h2 class="font-headline-md text-lg text-on-surface mb-4">Takip Edilen Ürünler</h2>
         {% if products %}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -79,7 +79,7 @@
 
     <!-- Members, Roles, Channels tabs would need Discord API member fetch -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-        <div class="glass-panel p-5 md:p-6 rounded-lg">
+        <div class="mp-card p-5 md:p-6 rounded-lg">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="font-headline-md text-lg text-on-surface">Roller</h2>
                 <span class="text-on-surface-variant font-label-bold text-xs">{{ roles|length }} rol</span>
@@ -96,7 +96,7 @@
                 {% endfor %}
             </div>
         </div>
-        <div class="glass-panel p-5 md:p-6 rounded-lg">
+        <div class="mp-card p-5 md:p-6 rounded-lg">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="font-headline-md text-lg text-on-surface">Kanallar</h2>
                 <span class="text-on-surface-variant font-label-bold text-xs">{{ channels|length }} kanal</span>

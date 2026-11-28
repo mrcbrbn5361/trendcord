@@ -3,19 +3,19 @@
 {% block description %}Ürünler için fiyat alarmı kurun. Fiyat düştüğünde veya yükseldiğinde Discord bildirimi alın.{% endblock %}
 
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-    <div class="max-w-container-max mx-auto">
+<section class="mp-section">
+    <div class="mp-container">
         <!-- Header -->
         <div class="mb-10 md:mb-14">
-      <div class="tc-page-hero text-center">
-        <span class="tc-chip tc-chip-primary mb-4">FİYAT ALARMLARI</span>
+      <div class="mp-card mp-card-pad text-center" style="margin-bottom:20px">
+        <span class="mp-pill mp-pill-ok mb-4">FİYAT ALARMLARI</span>
         <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Fiyat Alarmı</h1>
-        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Ürünleriniz belirli bir fiyata ulaştığında Discord bildirimi alın.</p>
+        <p class="mt-5 text-base md:text-lg mx-auto">Ürünleriniz belirli bir fiyata ulaştığında Discord bildirimi alın.</p>
       </div>
     </div>
 
         <!-- Yeni Alarm Formu -->
-        <div class="glass-panel rounded-lg p-6 md:p-10 mb-8 md:mb-12 max-w-2xl mx-auto">
+        <div class="mp-card p-6 md:p-10 mb-8 md:mb-12 max-w-2xl mx-auto">
             <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-6">Yeni Alarm Ekle</h2>
             <form action="/alert/add" method="POST" class="space-y-4">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
@@ -58,12 +58,12 @@
         </div>
 
         <!-- Aktif Alarmlar -->
-        <div class="max-w-2xl mx-auto">
+        <div class="mp-container" style="max-width:680px">
             <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-6">Aktif Alarmlarım</h2>
             {% if alerts %}
             <div class="space-y-3">
                 {% for a in alerts %}
-                <div class="glass-card rounded-lg p-4 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="mp-card p-4 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     <div class="flex-1 min-w-0">
                         <h3 class="font-label-bold text-on-surface text-sm truncate">{{ a.product_name or 'Ürün' }}</h3>
                         <div class="flex flex-wrap gap-2 mt-2">
@@ -88,7 +88,7 @@
                 {% endfor %}
             </div>
             {% else %}
-            <div class="flex flex-col items-center justify-center py-16 glass-panel rounded-lg border-dashed border-border-glass">
+            <div class="flex flex-col items-center justify-center py-16 mp-card border-dashed border-border-glass">
                 <svg class="icon text-primary text-[60px] md:text-[80px] mb-4" aria-hidden="true" focusable="false"><use href="#i-notifications_off"/></svg>
                 <h3 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-2">Henüz alarm yok</h3>
                 <p class="text-on-surface-variant font-body-md text-[13px] md:text-body-md max-w-md text-center mb-6 px-4">Yukarıdaki formu kullanarak fiyat alarmı kurabilirsiniz.</p>

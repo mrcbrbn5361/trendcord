@@ -29,8 +29,8 @@
     ]
 }
 </script>
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-    <div class="max-w-container-max mx-auto">
+<section class="mp-section">
+    <div class="mp-container">
         <!-- Breadcrumb -->
         <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6 md:mb-8">
             <a href="/users" class="hover:text-primary transition-colors">Kullanıcılar</a>
@@ -39,7 +39,7 @@
         </div>
 
         <!-- User Header -->
-        <div class="glass-panel rounded-lg p-6 md:p-10 mb-8 md:mb-12">
+        <div class="mp-card p-6 md:p-10 mb-8 md:mb-12">
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
                 {% if user_data.avatar_url %}
                     <img src="{{ user_data.avatar_url }}" alt="{{ user_data.username }} avatarı" width="112" height="112" class="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-[3px] border-primary/20 shadow-xl" data-hide-on-error data-show-next="flex">
@@ -52,7 +52,7 @@
                     </div>
                 {% endif %}
                 <div class="flex-1 text-center md:text-left">
-                    <div class="mb-10 md:mb-14"><div class="tc-page-hero text-center"><h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">{{ user_data.username }}</h1></div></div><div class="flex flex-wrap justify-center md:justify-start gap-3 md:gap-4">
+                    <div class="mb-10 md:mb-14"><div class="mp-card mp-card-pad text-center" style="margin-bottom:20px"><h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">{{ user_data.username }}</h1></div></div><div class="flex flex-wrap justify-center md:justify-start gap-3 md:gap-4">
                         <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-bold text-xs">
                             <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-inventory_2"/></svg>
                             {{ products|length }} Takip
@@ -78,7 +78,7 @@
             <h2 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-4 md:mb-6">Sunucular</h2>
             <div class="flex flex-wrap gap-3">
                 {% for g in guilds %}
-                <a href="/servers/{{ g.id }}" class="glass-card rounded-lg px-4 py-3 flex items-center gap-3 touch-scale block">
+                <a href="/servers/{{ g.id }}" class="mp-card px-4 py-3 flex items-center gap-3 touch-scale block">
                     {% if g.icon_url %}
                         <img src="{{ g.icon_url }}" alt="{{ g.name }} ikonu" width="32" height="32" class="w-8 h-8 rounded-lg object-cover" data-hide-on-error data-show-next="flex">
                         <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container items-center justify-center font-label-bold text-xs hidden">
@@ -102,7 +102,7 @@
             {% if products %}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
                 {% for p in products %}
-                <div class="flex md:flex-col gap-4 glass-card rounded-lg p-3 md:p-4 group touch-scale">
+                <div class="flex md:flex-col gap-4 mp-card p-3 md:p-4 group touch-scale">
                     <div class="relative w-24 h-24 md:w-full md:aspect-square rounded-xl overflow-hidden shrink-0 border border-border-glass bg-surface-container-low">
                         <a href="/product/{{ p.product_id }}" class="block w-full h-full" aria-label="Ürün detayına git">
                         <img src="{{ p.image_url }}" alt="{{ p.name }}" width="400" height="400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-fallback="product">
@@ -142,7 +142,7 @@
                 {% endfor %}
             </div>
             {% else %}
-            <div class="flex flex-col items-center justify-center py-16 glass-panel rounded-lg border-dashed border-border-glass">
+            <div class="flex flex-col items-center justify-center py-16 mp-card border-dashed border-border-glass">
                 <svg class="icon text-primary text-[60px] mb-4" aria-hidden="true" focusable="false"><use href="#i-inventory_2"/></svg>
                 <h3 class="font-headline-md text-on-surface mb-2">Henüz ürün yok</h3>
                 <p class="text-on-surface-variant font-body-md text-sm">Bu kullanıcı henüz ürün takip etmiyor.</p>

@@ -52,10 +52,10 @@
 
     <!-- Hero -->
     <div class="mb-12 md:mb-20">
-      <div class="tc-page-hero">
-        <span class="tc-chip tc-chip-primary mb-4">ÖZELLİKLER</span>
+      <div class="mp-card mp-card-pad" style="margin-bottom:20px">
+        <span class="mp-pill mp-pill-ok mb-4">ÖZELLİKLER</span>
         <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2.2rem,6vw,4.8rem);">Çoklu Mağaza<br><span class="text-primary">Fiyat İstihbaratı</span></h1>
-        <p class="tc-sub mt-5 text-base md:text-lg">Karşılaştır, takip et, alarm kur. Trendcord; mağaza adaptörleri, Akakçe satıcı dizini, fiyat geçmişi ve Discord bildirimlerini tek platformda birleştirir.</p>
+        <p class="mt-5 text-base md:text-lg">Karşılaştır, takip et, alarm kur. Trendcord; mağaza adaptörleri, Akakçe satıcı dizini, fiyat geçmişi ve Discord bildirimlerini tek platformda birleştirir.</p>
         <div class="tc-metric-strip mt-7 max-w-4xl">
           <div class="tc-kpi"><div class="v">124</div><div class="l">Adaptör</div></div>
           <div class="tc-kpi"><div class="v">21</div><div class="l">Aktif Arama</div></div>
@@ -66,7 +66,7 @@
     </div>
 
     <!-- Featured Snippet -->
-    <div class="mb-20 max-w-3xl mx-auto glass-card rounded-xl p-6 md:p-10">
+    <div class="mb-20 max-w-3xl mx-auto mp-card p-6 md:p-10">
         <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Trendcord Nedir?</h2>
         <p class="font-body-md text-body-md text-on-surface-variant mb-8">Trendcord, Discord altyapısı üzerinde çalışan, çoklu mağazadaki ürün fiyatlarını 7/24 kesintisiz analiz eden ve her fiyat değişimini anında görsel rapor olarak ileten bir otomasyon botudur.</p>
         <div class="overflow-x-auto">
@@ -91,7 +91,7 @@
     <section class="mb-32">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Large: Real-time -->
-            <div class="lg:col-span-8 group relative overflow-hidden glass-card p-6 md:p-12 rounded-lg flex flex-col justify-between md:min-h-[400px]">
+            <div class="lg:col-span-8 group relative overflow-hidden mp-card p-6 md:p-12 rounded-lg flex flex-col justify-between md:min-h-[400px]">
                 <div class="hidden md:block absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-[100px] group-hover:bg-primary/30 transition-all"></div>
                 <div class="relative z-10">
                     <svg class="icon text-primary text-4xl mb-6" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
@@ -105,7 +105,7 @@
             </div>
 
             <!-- Cloud -->
-            <div class="lg:col-span-4 glass-card p-8 rounded-lg flex flex-col justify-between group hover:border-primary/50 transition-all">
+            <div class="lg:col-span-4 mp-card p-8 rounded-lg flex flex-col justify-between group hover:border-primary/50 transition-all">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center mb-6">
                         <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-cloud_done"/></svg>
@@ -123,7 +123,7 @@
             </div>
 
             <!-- Panel -->
-            <div class="lg:col-span-4 glass-card p-8 rounded-lg flex flex-col justify-between group">
+            <div class="lg:col-span-4 mp-card p-8 rounded-lg flex flex-col justify-between group">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center mb-6">
                         <svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg>
@@ -134,7 +134,7 @@
             </div>
 
             <!-- Large: Async -->
-            <div class="lg:col-span-8 glass-card p-8 md:p-12 rounded-lg relative overflow-hidden flex flex-col justify-center orange-glow">
+            <div class="lg:col-span-8 mp-card p-8 md:p-12 rounded-lg relative overflow-hidden flex flex-col justify-center orange-glow">
                 <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center">
                     <div class="flex-1">
                         <svg class="icon text-primary text-4xl mb-6" aria-hidden="true" focusable="false"><use href="#i-dynamic_feed"/></svg>
@@ -166,27 +166,27 @@
 
     <!-- New Features: Alarms, Compare, Notifications -->
     <section class="py-16 md:py-32">
-        <div class="max-w-container-max mx-auto">
+        <div class="mp-container">
             <div class="text-center mb-12 md:mb-16">
                 <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">Yeni <span class="text-primary">Özellikler</span></h2>
                 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Daha akıllı takip, daha güçlü kontrol.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-                <a href="/alerts" class="glass-card rounded-lg p-6 md:p-8 group block">
+                <a href="/alerts" class="mp-card p-6 md:p-8 group block">
                     <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 md:mb-6">
                         <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg>
                     </div>
                     <h3 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-3">Fiyat Alarmı</h3>
                     <p class="font-body-md text-[13px] md:text-body-md text-on-surface-variant">Ürünleriniz belirli bir fiyata ulaştığında Discord bildirimi alın. Hem düşüş hem yükseliş için alarm kurabilirsiniz.</p>
                 </a>
-                <a href="/compare" class="glass-card rounded-lg p-6 md:p-8 group block">
+                <a href="/compare" class="mp-card p-6 md:p-8 group block">
                     <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary mb-4 md:mb-6">
                         <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg>
                     </div>
                     <h3 class="font-headline-md text-[18px] md:text-headline-md text-on-surface mb-3">Ürün Karşılaştırma</h3>
                     <p class="font-body-md text-[13px] md:text-body-md text-on-surface-variant">Sunucunuzdaki ürünleri fiyat, indirim oranı ve tasarruf açısından karşılaştırın.</p>
                 </a>
-                <a href="/notifications" class="glass-card rounded-lg p-6 md:p-8 group block">
+                <a href="/notifications" class="mp-card p-6 md:p-8 group block">
                     <div class="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-4 md:mb-6">
                         <svg class="icon text-2xl md:text-[32px]" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg>
                     </div>
