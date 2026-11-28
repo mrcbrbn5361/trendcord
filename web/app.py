@@ -1122,7 +1122,7 @@ async def arama(request: Request, q: str = Query("")):
     tracked = []
     if q and db_instance:
         try:
-            tracked = db_instance.search_products(q) or []
+            tracked = db_instance.search_products(query=q, limit=50) or []
         except Exception:
             tracked = []
         # Canli magaza aramasi (aktif adaptorler, throttle/cache fetcher tarafinda)
