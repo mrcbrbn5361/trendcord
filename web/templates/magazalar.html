@@ -26,13 +26,18 @@
           <button type="button" data-adapter-filter="all" class="adapter-filter px-3 py-1.5 rounded-full bg-primary text-on-primary text-xs font-label-bold">Tümü</button>
           <button type="button" data-adapter-filter="active" class="adapter-filter px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-xs font-label-bold">Aktif arama</button>
           <button type="button" data-adapter-filter="ondemand" class="adapter-filter px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-xs font-label-bold">On-demand</button>
+          <button type="button" data-adapter-filter="degraded" class="adapter-filter px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-xs font-label-bold">Degraded</button>
         </div>
       </div>
       <div id="adapterGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
         {% for s in adapters %}
-        <div class="adapter-card glass-card rounded-xl p-4 text-center" data-mode="{{ 'active' if s.active_search else 'ondemand' }}">
+        <div class="adapter-card glass-card rounded-xl p-4 text-center" data-mode="{{ 'active' if s.active_search else ('degraded' if s.degraded else 'ondemand') }}">
           <p class="font-label-bold text-on-surface text-sm">{{ s.label }}</p>
+          {% if s.degraded %}
+          <p class="text-[11px] mt-1 text-amber-400" title="{{ s.degraded_reason }}">Degraded</p>
+          {% else %}
           <p class="text-[11px] mt-1 {{ 'text-primary' if s.active_search else 'text-on-surface-variant' }}">{{ 'Aktif arama' if s.active_search else 'On-demand' }}</p>
+          {% endif %}
         </div>
         {% endfor %}
       </div>

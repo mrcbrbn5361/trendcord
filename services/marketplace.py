@@ -428,7 +428,7 @@ def _nice_label(name: str) -> str:
     return name.replace('_', ' ').strip().title()
 
 
-def _mk_simple(name, search_url="", search_param="q", domains=(), active_search=False, label=None):
+def _mk_simple(name, search_url="", search_param="q", domains=(), active_search=False, label=None, degraded=False, degraded_reason=""):
     cls = type(f"{name.title().replace('_','')}Adapter", (SimpleMarketplaceAdapter,), {})
     inst = cls()
     inst.name = name
@@ -437,6 +437,8 @@ def _mk_simple(name, search_url="", search_param="q", domains=(), active_search=
     inst.search_param = search_param
     inst.domains = tuple(domains)
     inst.active_search = bool(active_search)
+    inst.degraded = bool(degraded)
+    inst.degraded_reason = str(degraded_reason or "")
     return inst
 
 
@@ -454,7 +456,7 @@ SIMPLE_STORE_CONFIGS = [
     ("mediamarkt", "https://www.mediamarkt.com.tr/tr/search.html", "query", ("mediamarkt.com.tr",), True),
     ("migros", "https://www.migros.com.tr/arama", "q", ("migros.com.tr",), True),
     ("carrefoursa", "https://www.carrefoursa.com/search/", "q", ("carrefoursa.com",), True),
-    ("lcw", "https://www.lcw.com/arama", "q", ("lcw.com", "lcwaikiki.com"), False),  # degraded: 403 bot korumasi
+    ("lcw", "https://www.lcw.com/arama", "q", ("lcw.com", "lcwaikiki.com"), False, False, "Cloudflare/403 bot korumasi"),
     ("boyner", "https://www.boyner.com.tr/search", "q", ("boyner.com.tr",), True),
     ("defacto", "https://www.defacto.com.tr/arama", "q", ("defacto.com.tr",), True),
     ("koctas", "https://www.koctas.com.tr/search", "q", ("koctas.com.tr",), True),
@@ -462,10 +464,10 @@ SIMPLE_STORE_CONFIGS = [
     ("ebebek", "https://www.e-bebek.com/search", "text", ("e-bebek.com",), True),
     ("gratis", "https://www.gratis.com/search", "q", ("gratis.com",), True),
     # On-demand / fallback (arama varsayilan kapali)
-    ("incehesap", "https://www.incehesap.com/ara", "q", ("incehesap.com",), False),
-    ("itopya", "https://www.itopya.com/Arama", "s", ("itopya.com",), False),
+    ("incehesap", "https://www.incehesap.com/ara", "q", ("incehesap.com",), False, False, "Arama sonuclari JS/XHR; urun linki parse edilemiyor"),
+    ("itopya", "https://www.itopya.com/Arama", "s", ("itopya.com",), False, False, "Arama endpointi 404/dinamik; site-ozel adapter gerekli"),
     ("gamegaraj", "https://www.gamegaraj.com/arama", "q", ("gamegaraj.com",), False),
-    ("sinerji", "https://www.sinerji.gen.tr/arama", "q", ("sinerji.gen.tr","sinerji.com.tr"), False),
+    ("sinerji", "https://www.sinerji.gen.tr/arama", "q", ("sinerji.gen.tr","sinerji.com.tr"), False, False, "Arama sonucu urun link paterni uyumsuz"),
     ("a101", "https://www.a101.com.tr/arama/", "q", ("a101.com.tr",), False),
     ("bim", "", "q", ("bim.com.tr",), False),
     ("sok", "", "q", ("sokmarket.com.tr",), False),
@@ -473,7 +475,7 @@ SIMPLE_STORE_CONFIGS = [
     ("mavi", "https://www.mavi.com/search", "q", ("mavi.com",), False),
     ("flo", "https://www.flo.com.tr/search", "q", ("flo.com.tr",), False),
     ("civil", "https://www.civilim.com/search", "q", ("civilim.com","civil.com.tr"), False),
-    ("decathlon", "https://www.decathlon.com.tr/search", "Ntt", ("decathlon.com.tr",), False),
+    ("decathlon", "https://www.decathlon.com.tr/search", "Ntt", ("decathlon.com.tr",), False, False, "Cloudflare/403 bot korumasi"),
     ("ikea", "https://www.ikea.com.tr/arama", "q", ("ikea.com.tr",), False),
     ("bauhaus", "https://www.bauhaus.com.tr/search", "q", ("bauhaus.com.tr",), False),
     ("vivense", "https://www.vivense.com/arama", "q", ("vivense.com",), False),
@@ -576,8 +578,10 @@ ADAPTERS = {
     "hepsiburada": HepsiburadaAdapter(),
 }
 for _cfg in SIMPLE_STORE_CONFIGS:
-    _name, _url, _param, _domains, _active = _cfg
-    ADAPTERS[_name] = _mk_simple(_name, _url, _param, _domains, _active)
+    _name, _url, _param, _domains, _active = _cfg[:5]
+    _degraded = bool(_cfg[5]) if len(_cfg) > 5 else False
+    _reason = str(_cfg[6]) if len(_cfg) > 6 else ""
+    ADAPTERS[_name] = _mk_simple(_name, _url, _param, _domains, _active, degraded=_degraded, degraded_reason=_reason)
 ADAPTERS["generic"] = GenericAdapter()
 
 # search_all icin aktif arama seti (hedef siteleri yormamak icin sinirli)

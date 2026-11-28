@@ -1001,7 +1001,7 @@ async def aktuel(request: Request):
 @app.get("/magazalar", response_class=HTMLResponse)
 async def magazalar(request: Request):
     from services.marketplace import ADAPTERS
-    adapters = [{"name": k, "label": getattr(a, "label", k.replace("_", " ").title()), "active_search": (k in {"trendyol","akakce","hepsiburada","generic"} or getattr(a, "active_search", False))} for k, a in ADAPTERS.items()]
+    adapters = [{"name": k, "label": getattr(a, "label", k.replace("_", " ").title()), "active_search": (k in {"trendyol","akakce","hepsiburada","generic"} or getattr(a, "active_search", False)), "degraded": bool(getattr(a, "degraded", False)), "degraded_reason": str(getattr(a, "degraded_reason", "") or "")} for k, a in ADAPTERS.items()]
     akakce_stats = db_instance.get_marketplace_store_stats("akakce") if db_instance else {"total": 0, "active": 0, "last_seen_at": None}
     akakce_stores = db_instance.list_marketplace_stores(source="akakce", limit=1200, offset=0, active_only=True) if db_instance else []
     ctx = template_context(request, {
