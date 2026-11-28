@@ -145,7 +145,7 @@ img,video,canvas,svg{max-width:100%;}
 .mp-product-name,.line-clamp-2,.truncate{overflow-wrap:anywhere;word-break:break-word;}
 .card-stretched-link{max-width:100%;overflow:hidden;text-overflow:ellipsis;}
 table{max-width:100%;}
-.mp-table-wrap,.overflow-x-auto{max-width:100%;width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch;display:block;}
+.mp-table-wrap,.overflow-x-auto{max-width:100%;width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch;}
 pre,code{white-space:pre-wrap;word-break:break-word;}
 @media(max-width:767px){
   .mp-section{padding:16px 0;}
@@ -153,3 +153,6 @@ pre,code{white-space:pre-wrap;word-break:break-word;}
   .mp-compare{font-size:13px;}
   .mp-compare td,.mp-compare th{padding:10px 8px;}
 }
+
+@media(min-width:768px){.md\:hidden{display:none!important}.md\:flex{display:flex!important}.md\:block{display:block!important}.md\:inline-flex{display:inline-flex!important}.md\:grid{display:grid!important}}
+@media(max-width:767px){.md\:flex{}.md\:block{}.md\:grid{}.md\:inline-flex{}}
