@@ -209,7 +209,7 @@
             <!-- Mobile: horizontal card | Desktop: vertical card -->
             <div class="flex md:flex-col gap-4 mp-card p-3 md:p-4 rounded-lg group touch-scale relative" data-filter-row data-filter-show="flex" data-name="{{ p.name|lower }}">
                 <label class="absolute top-2 left-2 z-10 w-6 h-6 rounded-md bg-surface-container-highest/80 backdrop-blur-sm border border-outline-variant flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer">
-                    <input type="checkbox" data-bulk-check value="{{ p.product_id }}" class="w-3.5 h-3.5 accent-primary cursor-pointer" aria-label="{{ p.name }} ürününü seç">
+                    <input type="checkbox" data-bulk-check value="{{ p.product_id }}" class="w-5 h-5 accent-primary cursor-pointer" aria-label="{{ p.name }} ürününü seç">
                 </label>
                 <div class="relative w-24 h-24 md:w-full md:aspect-square rounded-xl overflow-hidden shrink-0 border border-border-glass bg-surface-container-low">
                     <a href="/product/{{ p.product_id }}" class="block w-full h-full group/det" aria-label="Ürün detayına git">

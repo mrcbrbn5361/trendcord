@@ -84,7 +84,7 @@
                         <td class="px-4 md:px-6 py-4 text-xs text-on-surface-variant hidden lg:table-cell">{{ s.last_activity[:10] if s.last_activity else '-' }}</td>
                         <td class="px-4 md:px-6 py-4">
                             <div class="flex items-center gap-2">
-                                <a href="/admin/servers/{{ s.id }}" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-bold text-xs hover:opacity-90 transition-all">Detay</a>
+                                <a href="/admin/servers/{{ s.id }}" class="px-3 py-2 min-h-[36px] inline-flex items-center rounded-full bg-primary text-on-primary font-label-bold text-xs hover:opacity-90 transition-all">Detay</a>
                                 <form action="/admin/servers/{{ s.id }}/invite" method="POST" class="inline">
                                     <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
                                     <button type="submit" aria-label="{{ s.name }} sunucusu için davet oluştur" class="px-3 py-1.5 rounded-full border border-border-glass text-on-surface-variant font-label-bold text-xs hover:bg-surface-container-high transition-all">

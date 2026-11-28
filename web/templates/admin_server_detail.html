@@ -42,7 +42,7 @@
     <div class="mp-card p-4 rounded-lg mb-6 flex items-center gap-3 bg-success/5 border-success/20" role="status">
         <svg class="icon text-success" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>
         <span class="flex-1 font-label-bold text-sm text-on-surface break-all">Davet Linki: {{ invite_link }}</span>
-        <button type="button" data-copy="{{ invite_link }}" aria-label="Davet linkini kopyala" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-bold text-xs shrink-0">Kopyala</button>
+        <button type="button" data-copy="{{ invite_link }}" aria-label="Davet linkini kopyala" class="px-3 py-2 min-h-[36px] inline-flex items-center rounded-full bg-primary text-on-primary font-label-bold text-xs shrink-0">Kopyala</button>
     </div>
     {% else %}
     <form action="/admin/servers/{{ guild.id }}/invite" method="POST" class="mb-6">
