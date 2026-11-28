@@ -1,53 +1,41 @@
 {% extends "layout.html" %}
 {% block robots_tag %}<meta name="robots" content="noindex, nofollow">{% endblock %}
-{% block body_start %}
-{% if is_owner %}
-<!-- Admin Sidebar -->
-<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 z-40 bg-surface border-r border-border-glass shadow-lg pt-0 flex-col">
-    <div class="h-20 flex items-center px-6 border-b border-border-glass bg-surface-glass backdrop-blur-md">
-        <div>
-            <h2 class="font-headline-md text-headline-md font-black text-primary tracking-tighter">Admin</h2>
-            <p class="text-on-surface-variant font-label-bold text-xs uppercase tracking-widest">Sistem Yönetimi</p>
-        </div>
-    </div>
-    <nav class="flex flex-col gap-1 px-3 py-4 flex-1 overflow-y-auto">
-        <a href="/admin" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-bold text-label-bold transition-all {{ 'bg-primary-container text-on-primary-container' if active_page == 'dashboard' else 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1' }}">
-            <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg> Genel Bakış
-        </a>
-        <a href="/admin/servers" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-bold text-label-bold transition-all {{ 'bg-primary-container text-on-primary-container' if active_page == 'servers' else 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1' }}">
-            <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-dns"/></svg> Sunucular
-        </a>
-        <a href="/admin/users" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-bold text-label-bold transition-all {{ 'bg-primary-container text-on-primary-container' if active_page == 'users' else 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1' }}">
-            <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-group"/></svg> Kullanıcılar
-        </a>
-        <a href="/admin/products" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-bold text-label-bold transition-all {{ 'bg-primary-container text-on-primary-container' if active_page == 'products' else 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1' }}">
-            <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-inventory_2"/></svg> Ürünler
-        </a>
-        <a href="/admin/logs" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-bold text-label-bold transition-all {{ 'bg-primary-container text-on-primary-container' if active_page == 'logs' else 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1' }}">
-            <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-receipt_long"/></svg> Günlükler
-        </a>
-        <a href="/admin/system" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-bold text-label-bold transition-all {{ 'bg-primary-container text-on-primary-container' if active_page == 'system' else 'text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1' }}">
-            <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-monitoring"/></svg> Sistem
-        </a>
-    </nav>
-    <div class="px-4 py-4 border-t border-border-glass">
-        <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-full font-label-bold text-label-bold hover:bg-surface-container-high transition-all">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Ana Paneli Dön
-        </a>
-    </div>
-</aside>
-
-<!-- Mobile: Admin bottom bar indicator -->
-<div class="lg:hidden fixed bottom-20 right-4 z-50">
-    <span class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs uppercase shadow-lg">Admin</span>
-</div>
-{% endif %}
-{% endblock %}
 
 {% block content %}
-<div class="{% if is_owner %}lg:ml-64{% endif %} min-h-screen">
-    {% block admin_content %}{% endblock %}
+<div class="mp-container mp-section">
+  {% if is_owner %}
+  <div class="mb-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-primary mb-1">Trendcord Admin</p>
+        <h1 class="text-2xl md:text-3xl font-black text-on-surface tracking-tight">{% block admin_title %}Yönetim Paneli{% endblock %}</h1>
+        <p class="text-sm text-on-surface-variant mt-1">{% block admin_subtitle %}Sistem yönetimi ve izleme.{% endblock %}</p>
+      </div>
+      <a href="/dashboard" class="mp-btn mp-btn-outline text-sm" style="width:fit-content">Kullanıcı Paneli</a>
+    </div>
+    <nav class="mt-5 flex gap-2 overflow-x-auto pb-1" aria-label="Admin menüsü" style="scrollbar-width:none">
+      <a href="/admin" class="mp-pill {{ 'active' if active_page == 'dashboard' else '' }}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashboard"/></svg> Genel Bakış
+      </a>
+      <a href="/admin/servers" class="mp-pill {{ 'active' if active_page == 'servers' else '' }}" {% if active_page == 'servers' %}aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dns"/></svg> Sunucular
+      </a>
+      <a href="/admin/users" class="mp-pill {{ 'active' if active_page == 'users' else '' }}" {% if active_page == 'users' %}aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-group"/></svg> Kullanıcılar
+      </a>
+      <a href="/admin/products" class="mp-pill {{ 'active' if active_page == 'products' else '' }}" {% if active_page == 'products' %}aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inventory_2"/></svg> Ürünler
+      </a>
+      <a href="/admin/logs" class="mp-pill {{ 'active' if active_page == 'logs' else '' }}" {% if active_page == 'logs' %}aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-receipt_long"/></svg> Günlükler
+      </a>
+      <a href="/admin/system" class="mp-pill {{ 'active' if active_page == 'system' else '' }}" {% if active_page == 'system' %}aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-monitoring"/></svg> Sistem
+      </a>
+    </nav>
+  </div>
+  {% endif %}
+
+  {% block admin_content %}{% endblock %}
 </div>
-{
-{% block footer_class %}lg:ml-[88px]{% endblock %}
 {% endblock %}
