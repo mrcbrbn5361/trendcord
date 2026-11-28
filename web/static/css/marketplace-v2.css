@@ -106,6 +106,8 @@ html.dark .mp-badge-drop{background:rgba(22,163,74,.18);color:#4ade80;}
 /* Responsive table wrapper */
 .mp-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;}
 /* Mobile adjustments */
+main#main-content{padding-top:112px!important;}
+@media(min-width:768px){main#main-content{padding-top:0!important;}}
 @media(max-width:767px){
   .mp-header-top{flex-wrap:wrap;gap:10px;padding:10px 0;}
   .mp-logo{font-size:1.4rem;}
