@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
 {% block title %}{{ product.name[:50] }} Fiyat Takibi | Trendcord{% endblock %}
-{% block description %}{{ product.name[:80] }} fiyat takibi: güncel fiyat ₺{{ "{:,.0f}".format(product.current_price) if product.current_price else '-' }}{% if stats.min %}, en düşük ₺{{ "{:,.0f}".format(stats.min) }}{% endif %}. Fiyat geçmişi ve indirim analizi.{% endblock %}
-{% block og_title %}{{ product.name[:60] }} — ₺{{ "{:,.0f}".format(product.current_price) if product.current_price else 'Fiyat Takibi' }}{% endblock %}
-{% block og_description %}Trendcord ile takip ediliyor. Güncel fiyat: ₺{{ "{:,.0f}".format(product.current_price) if product.current_price else '-' }}{% if stats.min %}, en düşük: ₺{{ "{:,.0f}".format(stats.min) }}{% endif %}.{% endblock %}
+{% block description %}{{ product.name[:80] }} fiyat takibi: güncel fiyat ₺{{ product.current_price|tl if product.current_price else '-' }}{% if stats.min %}, en düşük ₺{{ stats.min|tl }}{% endif %}. Fiyat geçmişi ve indirim analizi.{% endblock %}
+{% block og_title %}{{ product.name[:60] }} — {{ product.current_price|tl if product.current_price else 'Fiyat Takibi' }} TL{% endblock %}
+{% block og_description %}Trendcord ile takip ediliyor. Güncel fiyat: ₺{{ product.current_price|tl if product.current_price else '-' }}{% if stats.min %}, en düşük: ₺{{ stats.min|tl }}{% endif %}.{% endblock %}
 
 {% block content %}
 
@@ -98,18 +98,18 @@
                         <div class="flex flex-wrap items-start gap-x-6 gap-y-4 mb-5">
                             <div>
                                 <span class="block text-on-surface-variant font-label-bold text-xs uppercase tracking-widest mb-0.5">Güncel Fiyat</span>
-                                <span class="text-4xl font-black text-on-surface">₺{{ "{:,.0f}".format(product.current_price) if product.current_price else '-' }}</span>
+                                <span class="text-4xl font-black text-on-surface">₺{{ product.current_price|tl if product.current_price else '-' }}</span>
                             </div>
                             {% if product.basket_price and product.basket_price < product.current_price %}
                             <div>
                                 <span class="block text-on-surface-variant font-label-bold text-xs uppercase tracking-widest mb-0.5">Sepette</span>
-                                <span class="text-2xl font-black text-success">₺{{ "{:,.0f}".format(product.basket_price) }}</span>
+                                <span class="text-2xl font-black text-success">₺{{ product.basket_price|tl }}</span>
                             </div>
                             {% endif %}
                             {% if product.original_price and product.current_price and product.original_price > product.current_price %}
                             <div>
                                 <span class="block text-on-surface-variant font-label-bold text-xs uppercase tracking-widest mb-0.5">İndirim</span>
-                                <span class="text-xl font-bold"><span class="ty-price-old mr-2">₺{{ "{:,.0f}".format(product.original_price) }}</span><span class="text-success">-%{{ (((product.original_price - product.current_price) / product.original_price) * 100)|int }}</span></span>
+                                <span class="text-xl font-bold"><span class="ty-price-old mr-2">₺{{ product.original_price|tl }}</span><span class="text-success">-%{{ (((product.original_price - product.current_price) / product.original_price) * 100)|int }}</span></span>
                             </div>
                             {% endif %}
                         </div>
@@ -233,7 +233,7 @@
                                 <svg class="icon text-error text-sm" aria-hidden="true" focusable="false"><use href="#i-arrow_upward"/></svg>
                                 {% endif %}
                             {% endif %}
-                            <span class="font-label-bold text-sm text-on-surface">₺{{ "{:,.0f}".format(h.price) }}</span>
+                            <span class="font-label-bold text-sm text-on-surface">₺{{ h.price|tl }}</span>
                         </span>
                     </div>
                     {% endfor %}
@@ -251,15 +251,15 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">En Düşük</span>
-                        <div class="text-lg font-black text-success">{% if stats.min %}₺{{ "{:,.0f}".format(stats.min) }}{% else %}-{% endif %}</div>
+                        <div class="text-lg font-black text-success">{% if stats.min %}₺{{ stats.min|tl }}{% else %}-{% endif %}</div>
                     </div>
                     <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">En Yüksek</span>
-                        <div class="text-lg font-black text-error">{% if stats.max %}₺{{ "{:,.0f}".format(stats.max) }}{% else %}-{% endif %}</div>
+                        <div class="text-lg font-black text-error">{% if stats.max %}₺{{ stats.max|tl }}{% else %}-{% endif %}</div>
                     </div>
                     <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">Ortalama</span>
-                        <div class="text-lg font-black text-on-surface">{% if stats.avg %}₺{{ "{:,.0f}".format(stats.avg) }}{% else %}-{% endif %}</div>
+                        <div class="text-lg font-black text-on-surface">{% if stats.avg %}₺{{ stats.avg|tl }}{% else %}-{% endif %}</div>
                     </div>
                     <div class="rounded-xl p-3" style="background:var(--mp-surface-2);border:1px solid var(--mp-border)">
                         <span class="text-xs uppercase tracking-wider text-on-surface-variant font-label-bold">Değişim</span>
@@ -314,7 +314,58 @@
             </div>
         </div>
     </div>
-</div></section>
+</div>
+    <!-- Puan ve Yorumlar -->
+    <div class="mp-card mp-card-pad" style="margin-top:24px" id="reviews">
+      <h2 class="mp-section-title" style="font-size:18px;margin-bottom:12px">Puan ve Yorumlar</h2>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <div style="font-size:32px;font-weight:900;color:var(--mp-primary)">{% if review_stats.avg %}{{ review_stats.avg }}{% else %}-{% endif %}<span style="font-size:16px;color:var(--mp-muted)"> / 5</span></div>
+        <div style="font-size:13px;color:var(--mp-muted)">{{ review_stats.count }} değerlendirme</div>
+      </div>
+      {% if request.query_params.get('reviewed') %}
+      <div style="background:rgba(22,163,74,.12);color:#16a34a;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px">Yorumun kaydedildi, teşekkürler.</div>
+      {% endif %}
+      {% if request.query_params.get('review_error') %}
+      <div style="background:rgba(220,38,38,.12);color:#dc2626;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px">Puan 1-5 arasında olmalı.</div>
+      {% endif %}
+      {% if user %}
+      <form action="/product/{{ product.product_id }}/review" method="POST" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;max-width:520px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
+        <label for="rating" style="font-size:13px;font-weight:700">Puanın</label>
+        <select id="rating" name="rating" required style="padding:10px;border-radius:8px;border:1px solid var(--mp-border);background:var(--mp-surface);color:var(--mp-text)">
+          <option value="5">★★★★★ 5 - Mükemmel</option>
+          <option value="4">★★★★ 4 - İyi</option>
+          <option value="3">★★★ 3 - Orta</option>
+          <option value="2">★★ 2 - Kötü</option>
+          <option value="1">★ 1 - Çok kötü</option>
+        </select>
+        <label for="comment" style="font-size:13px;font-weight:700">Yorumun (isteğe bağlı)</label>
+        <textarea id="comment" name="comment" rows="3" maxlength="1000" placeholder="Bu ürün hakkında ne düşünüyorsun?" style="padding:10px;border-radius:8px;border:1px solid var(--mp-border);background:var(--mp-surface);color:var(--mp-text)"></textarea>
+        <button type="submit" class="mp-btn mp-btn-primary" style="width:fit-content">Yorumu Gönder</button>
+      </form>
+      {% else %}
+      <p style="font-size:13px;color:var(--mp-muted);margin-bottom:18px">Puan ve yorum bırakmak için <a href="/login" style="color:var(--mp-primary);font-weight:700">giriş yap</a>.</p>
+      {% endif %}
+      {% if reviews %}
+      <div style="display:flex;flex-direction:column;gap:12px">
+        {% for r in reviews %}
+        <div style="border-top:1px solid var(--mp-border);padding-top:12px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            {% if r.avatar_url %}<img src="{{ r.avatar_url }}" alt="" width="26" height="26" style="width:26px;height:26px;border-radius:50%;object-fit:cover" data-fallback="avatar">{% endif %}
+            <strong style="font-size:13px">{{ r.username }}</strong>
+            <span style="color:var(--mp-primary);font-size:13px">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</span>
+            <span style="font-size:11px;color:var(--mp-muted);margin-left:auto">{{ r.created_at[:10] if r.created_at else '' }}</span>
+          </div>
+          {% if r.comment %}<p style="font-size:13px;color:var(--mp-text);margin:0">{{ r.comment }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p style="font-size:13px;color:var(--mp-muted)">Henüz yorum yok. İlk sen yaz.</p>
+      {% endif %}
+    </div>
+
+</section>
 
 <script type="application/json" id="chartData">{{ chart_json|tojson }}</script>
 <script src="/static/js/chart.js?v=1" defer></script>

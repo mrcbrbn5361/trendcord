@@ -418,6 +418,14 @@ CSRF_ERROR_HTML = (
 )
 
 templates.env.globals["csrf_token"] = csrf_token
+
+def _tl(value):
+    try:
+        return f"{float(value):,.0f}".replace(",", ".")
+    except (TypeError, ValueError):
+        return "-"
+
+templates.env.filters["tl"] = _tl
 app.add_middleware(CSRFMiddleware)
 
 app.add_middleware(ServerSessionMiddleware,
@@ -1123,13 +1131,28 @@ async def arama(request: Request, q: str = Query("")):
             live = search_all(q, limit=12) or []
         except Exception:
             live = []
+        # Canli sonuclari takip edilen urunle eslestir: gorsel/kampanya/sepet fiyati
+        by_url = {}
+        for t in tracked:
+            if t.get("url"):
+                by_url[t["url"].strip()] = t
         seen = set()
-        for item in list(tracked) + list(live):
+        for item in live:
+            url = (item.get("url") or "").strip()
+            t = by_url.get(url)
+            if t:
+                for k in ("image_url", "current_price", "original_price", "basket_price", "campaign_name", "discount_pct"):
+                    if not item.get(k) and t.get(k):
+                        item[k] = t[k]
+            key = url or item.get("name")
+            if key and key not in seen:
+                seen.add(key)
+                results.append(item)
+        for item in tracked:
             key = item.get("url") or item.get("product_id") or item.get("name")
-            if not key or key in seen:
-                continue
-            seen.add(key)
-            results.append(item)
+            if key and key not in seen:
+                seen.add(key)
+                results.append(item)
     ctx = template_context(request, {
         "q": q,
         "results": results[:60],
@@ -1500,8 +1523,19 @@ async def product_detail(request: Request, pid: str):
         except Exception:
             pass
 
+    reviews = []
+    review_stats = {"count": 0, "avg": None}
+    if db_instance:
+        try:
+            reviews = db_instance.get_product_reviews(pid, limit=50) or []
+            review_stats = db_instance.get_product_review_stats(pid) or review_stats
+        except Exception:
+            pass
+
     ctx = template_context(request, {
         "product": product,
+        "reviews": reviews,
+        "review_stats": review_stats,
         "history": history_desc[:40],
         "stats": stats,
         "chart_json": json.dumps(chart, ensure_ascii=False),
@@ -1513,6 +1547,36 @@ async def product_detail(request: Request, pid: str):
         "get_guild_name": get_guild_name,
     })
     return templates.TemplateResponse("product_detail.html", ctx)
+
+@app.post("/product/{pid}/review")
+async def product_review_add(request: Request, pid: str):
+    """Kullanici urune puan ve yorum birakir (login + CSRF zorunlu)."""
+    user = request.session.get("user") or {}
+    if not user:
+        return RedirectResponse("/login", status_code=302)
+    form = await request.form()
+    rating_raw = str(form.get("rating") or "").strip()
+    comment = str(form.get("comment") or "").strip()[:1000]
+    try:
+        rating = int(rating_raw)
+    except ValueError:
+        rating = 0
+    if rating < 1 or rating > 5:
+        return RedirectResponse(f"/product/{pid}?review_error=1", status_code=302)
+    if db_instance:
+        try:
+            db_instance.add_product_review(
+                pid,
+                str(user.get("id") or user.get("user_id") or ""),
+                str(user.get("username") or "Kullanıcı"),
+                str(user.get("avatar_url") or ""),
+                rating,
+                comment,
+            )
+        except Exception:
+            return RedirectResponse(f"/product/{pid}?review_error=1", status_code=302)
+    return RedirectResponse(f"/product/{pid}?reviewed=1", status_code=302)
+
 
 @app.get("/login")
 async def login(request: Request):

@@ -849,6 +849,23 @@ class Database:
         except Exception:
             pass
 
+        # Urun puan ve yorumlari
+        self.cursor.execute('''CREATE TABLE IF NOT EXISTS product_reviews (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            product_id TEXT NOT NULL,
+            user_id TEXT NOT NULL,
+            username TEXT DEFAULT '',
+            avatar_url TEXT DEFAULT '',
+            rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+            comment TEXT DEFAULT '',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (product_id, user_id)
+        )''')
+        try:
+            self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_product_reviews_product ON product_reviews(product_id)')
+        except Exception:
+            pass
+
         # Webhook abonelikleri (fiyat degisimi / alarm)
         self.cursor.execute("""CREATE TABLE IF NOT EXISTS webhooks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1237,6 +1254,45 @@ class Database:
         except Exception as e:
             logger.error(f"[DB ERROR] search_products: {e}")
             return []
+
+    def add_product_review(self, product_id, user_id, username, avatar_url, rating, comment):
+        """Bir urune puan/yorum ekle veya guncelle (kullanici basina tek yorum)."""
+        try:
+            self.cursor.execute('''
+                INSERT INTO product_reviews (product_id, user_id, username, avatar_url, rating, comment, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(product_id, user_id) DO UPDATE SET
+                    username=excluded.username, avatar_url=excluded.avatar_url,
+                    rating=excluded.rating, comment=excluded.comment,
+                    created_at=excluded.created_at
+            ''', (str(product_id), str(user_id), str(username), str(avatar_url), int(rating), str(comment), __import__('datetime').datetime.now().isoformat()))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] add_product_review: {e}")
+            return False
+
+    def get_product_reviews(self, product_id, limit=50):
+        try:
+            self.cursor.execute(
+                "SELECT * FROM product_reviews WHERE product_id=? ORDER BY created_at DESC LIMIT ?",
+                (str(product_id), int(limit)))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_product_reviews: {e}")
+            return []
+
+    def get_product_review_stats(self, product_id):
+        try:
+            self.cursor.execute(
+                "SELECT COUNT(*) AS cnt, AVG(rating) AS avg FROM product_reviews WHERE product_id=?",
+                (str(product_id),))
+            r = self.cursor.fetchone()
+            return {"count": int(r[0] or 0), "avg": round(float(r[1]), 1) if r[1] else None}
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_product_review_stats: {e}")
+            return {"count": 0, "avg": None}
 
     def add_user(self, user_id, username, avatar_url=''):
         """Kullanıcıyı kaydet veya güncelle."""

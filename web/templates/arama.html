@@ -31,16 +31,26 @@
         <a href="{{ link }}" class="mp-product" {% if not is_tracked %}target="_blank" rel="noopener noreferrer"{% endif %}>
           <div class="mp-product-img">
             {% if p.image_url %}
-            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300" data-fallback="product">
             {% else %}
-            <div style="color:var(--mp-muted);font-size:12px;display:flex;align-items:center;justify-content:center;height:100%">Görsel yok</div>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--mp-muted)">
+              <svg class="icon" style="font-size:34px;opacity:.5" aria-hidden="true"><use href="#i-inventory_2"/></svg>
+              <span style="font-size:11px">{{ (p.marketplace or 'Ürün')|capitalize }}</span>
+            </div>
             {% endif %}
           </div>
           <div class="mp-product-body">
             <div class="mp-product-name">{{ p.name }}</div>
             <div class="mp-price">
-              {% if p.current_price is defined %}{{ p.current_price }}{% elif p.price is defined %}{{ p.price }}{% else %}-{% endif %} TL
+              {% set price = p.current_price if p.current_price is defined and p.current_price else (p.price if p.price is defined and p.price else None) %}
+              {% if price %}{{ price|tl }} TL{% else %}<span style="color:var(--mp-muted);font-size:13px">Fiyat alınamadı</span>{% endif %}
             </div>
+            {% if p.basket_price and p.basket_price < (p.current_price or p.price or p.basket_price) %}
+            <div class="mp-store-count" style="color:#16a34a;font-weight:700">Sepette {{ p.basket_price|tl }} TL</div>
+            {% endif %}
+            {% if p.campaign_name %}
+            <div class="mp-store-count" style="color:#16a34a">🎁 {{ p.campaign_name }}</div>
+            {% endif %}
             <div class="mp-store-count">
               {% if p.marketplace %}{{ p.marketplace|capitalize }} mağazasında{% else %}Takip edilen ürün{% endif %}
               {% if is_tracked %} · Detayları gör{% endif %}

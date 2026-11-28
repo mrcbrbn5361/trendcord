@@ -52,7 +52,9 @@ class TrendyolAdapter(MarketplaceAdapter):
         try:
             from scraper import TrendyolScraper
             rows = TrendyolScraper().search_trendyol(query, limit=limit) or []
-            out = [{"url": r.get("url"), "name": r.get("name"), "price": r.get("current_price")} for r in rows]
+            out = [{"url": r.get("url"), "name": r.get("name"),
+                    "price": r.get("current_price"),
+                    "image_url": r.get("image_url") or ""} for r in rows]
             if out:
                 return out
         except Exception:
