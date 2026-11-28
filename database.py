@@ -230,6 +230,63 @@ class Database:
             logger.error(f"[DB ERROR] get_marketplace_store_stats: {e}")
             return {"source": str(source), "total": 0, "active": 0, "last_seen_at": None}
 
+    # ---- Scraper Health ----
+    def upsert_scraper_health(self, adapter_name, ok, ms=0, error=""):
+        try:
+            name = str(adapter_name)[:100]
+            now = "CURRENT_TIMESTAMP"
+            if ok:
+                self.cursor.execute(f"""
+                    INSERT INTO scraper_health(adapter_name,status,last_ok_at,last_error,avg_ms,sample_count,success_count,updated_at)
+                    VALUES(?,?,?,?,?,?,?,{now})
+                    ON CONFLICT(adapter_name) DO UPDATE SET
+                      status='ok', last_ok_at={now}, last_error='',
+                      avg_ms=CASE WHEN scraper_health.sample_count<=0 THEN excluded.avg_ms ELSE ((scraper_health.avg_ms*scraper_health.sample_count)+excluded.avg_ms)/(scraper_health.sample_count+1) END,
+                      sample_count=scraper_health.sample_count+1,
+                      success_count=scraper_health.success_count+1,
+                      updated_at={now}
+                """, (name, 'ok', None, int(ms or 0), int(ms or 0), 1, 1))
+                # fix last_ok_at/avg tricky with params; simpler update below
+                self.cursor.execute(f"""
+                    UPDATE scraper_health SET status='ok', last_ok_at={now}, last_error='',
+                      avg_ms=CASE WHEN sample_count<=1 THEN ? ELSE ((avg_ms*(sample_count-1))+?)/sample_count END,
+                      updated_at={now}
+                    WHERE adapter_name=?
+                """, (int(ms or 0), int(ms or 0), name))
+            else:
+                self.cursor.execute(f"""
+                    INSERT INTO scraper_health(adapter_name,status,last_fail_at,last_error,avg_ms,sample_count,success_count,updated_at)
+                    VALUES(?,?,?,?,?,?,0,{now})
+                    ON CONFLICT(adapter_name) DO UPDATE SET
+                      status='degraded', last_fail_at={now}, last_error=excluded.last_error,
+                      avg_ms=CASE WHEN scraper_health.sample_count<=0 THEN excluded.avg_ms ELSE ((scraper_health.avg_ms*scraper_health.sample_count)+excluded.avg_ms)/(scraper_health.sample_count+1) END,
+                      sample_count=scraper_health.sample_count+1,
+                      updated_at={now}
+                """, (name, 'degraded', None, str(error or '')[:300], int(ms or 0), 1))
+                self.cursor.execute(f"""
+                    UPDATE scraper_health SET status='degraded', last_fail_at={now}, last_error=?,
+                      avg_ms=CASE WHEN sample_count<=1 THEN ? ELSE ((avg_ms*(sample_count-1))+?)/sample_count END,
+                      updated_at={now}
+                    WHERE adapter_name=?
+                """, (str(error or '')[:300], int(ms or 0), int(ms or 0), name))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] upsert_scraper_health: {e}")
+            return False
+
+    def list_scraper_health(self, limit=500):
+        try:
+            self.cursor.execute("SELECT adapter_name,status,last_ok_at,last_fail_at,last_error,avg_ms,sample_count,success_count,updated_at FROM scraper_health ORDER BY adapter_name LIMIT ?", (int(limit),))
+            rows = self.cursor.fetchall() or []
+            out=[]
+            for r in rows:
+                out.append({"adapter_name":r[0],"status":r[1],"last_ok_at":r[2],"last_fail_at":r[3],"last_error":r[4],"avg_ms":r[5],"sample_count":r[6],"success_count":r[7],"updated_at":r[8]})
+            return out
+        except Exception as e:
+            logger.error(f"[DB ERROR] list_scraper_health: {e}")
+            return []
+
     # ---- Webhooks ----
     def add_webhook(self, user_id, url, event="price_change"):
         try:
@@ -892,6 +949,19 @@ class Database:
             self.cursor.execute('CREATE INDEX IF NOT EXISTS idx_marketplace_stores_name ON marketplace_stores(store_name)')
         except Exception:
             pass
+
+        # Scraper/adapter sağlık takibi
+        self.cursor.execute("""CREATE TABLE IF NOT EXISTS scraper_health (
+            adapter_name TEXT PRIMARY KEY,
+            status TEXT DEFAULT 'unknown',
+            last_ok_at TIMESTAMP,
+            last_fail_at TIMESTAMP,
+            last_error TEXT DEFAULT '',
+            avg_ms INTEGER DEFAULT 0,
+            sample_count INTEGER DEFAULT 0,
+            success_count INTEGER DEFAULT 0,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )""")
 
         # Kullanıcılar tablosu
         self.cursor.execute('''CREATE TABLE IF NOT EXISTS users (

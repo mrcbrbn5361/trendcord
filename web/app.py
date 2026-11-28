@@ -1059,6 +1059,28 @@ async def admin_stores_enrich(request: Request, limit: int = 30, delay: float = 
     return JSONResponse(result)
 
 
+@app.get("/admin/scraper/health")
+async def admin_scraper_health(request: Request, limit: int = 500):
+    redirect = await owner_redirect(request)
+    if redirect:
+        return redirect
+    limit = max(1, min(int(limit), 1000))
+    rows = db_instance.list_scraper_health(limit=limit) if db_instance and hasattr(db_instance, "list_scraper_health") else []
+    return JSONResponse({"count": len(rows), "items": rows})
+
+
+@app.post("/admin/scraper/smoke")
+async def admin_scraper_smoke(request: Request, limit: int = 20, delay: float = 1.5):
+    redirect = await owner_redirect(request)
+    if redirect:
+        return redirect
+    limit = max(1, min(int(limit), 50))
+    delay = max(0.5, min(float(delay), 5.0))
+    from services.scraper_smoke import smoke_adapters
+    result = smoke_adapters(db_instance, limit=limit, delay=delay)
+    return JSONResponse(result)
+
+
 @app.get("/api/akakce/product")
 async def api_akakce_product(url: str, product_id: str = "", persist: int = 0):
     """Akakçe ürün sayfasını parse eder; persist=1 ise teklifleri DB'ye yazar."""

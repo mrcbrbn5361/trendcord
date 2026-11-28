@@ -75,45 +75,6 @@ class TrendyolAdapter(MarketplaceAdapter):
             for o in out:
                 if o["url"] in seen: continue
                 seen.add(o["url"]); uniq.append(o)
-            # JS render gerekebilen sayfalarda: httpx sonucu boşsa Playwright dene
-            if not uniq and res.get("method") == "httpx" and status == 200:
-                try:
-                    from services.fetcher import fetch_html_playwright
-                    pw_html, pw_status, pw_url = fetch_html_playwright(final_url, timeout_ms=25000, wait_ms=2000)
-                    if pw_html and len(pw_html) > len(html) * 0.5:
-                        html2 = pw_html
-                        base2 = f"{urlparse(pw_url or final_url).scheme}://{urlparse(pw_url or final_url).netloc}"
-                        out2=[]
-                        for m in re.finditer(r'href="([^"]+)"', html2, re.I):
-                            href=m.group(1); hl=href.lower()
-                            if any(x in hl for x in ["/arama","/search","/kategori","javascript:","#","yardim","iletisim","/blog","/kampanya","/hesabim","/account","/login","/sepet","/cart","/favori","/wishlist","/karsilastir","/uyelik","/pages/","/page/","/icerik/","/destek","/musteri-hizmetleri"]):
-                                continue
-                            po=urlparse(href).path.lower() if '://' in href or href.startswith('/') else href.lower().split('?')[0]
-                            if any(po.endswith(ext) for ext in ['.jpg','.jpeg','.png','.webp','.gif','.svg','.css','.js','.ico','.woff','.woff2','.ttf']):
-                                continue
-                            if 'cdn' in hl.split('/')[2] if len(hl.split('/'))>2 else False:
-                                continue
-                            is_product = any(x in hl for x in ["-p-", "/pd/", "/p/", "/urun/", "/product/", "/dp/"])
-                            is_product = is_product or bool(re.search(r"-\d{5,}(?:[/?#]|$)", hl))
-                            is_product = is_product or bool(re.search(r"-kcm\d+", hl))
-                            is_product = is_product or bool(re.search(r"[?&](?:productid|pid|sku|id)=\d+", hl))
-                            is_product = is_product or (hl.endswith('.html') and '/' in hl.lstrip('/'))
-                            if not is_product:
-                                path2 = urlparse(href).path if '://' in href else href
-                                segs=[x for x in path2.split('/') if x]
-                                last=segs[-1] if segs else ''
-                                if len(segs)>=2 and len(last)>=25 and last.count('-')>=3 and not re.search(r'(kategori|category|blog|yardim|iletisim|kampanya|marka|liste)',hl):
-                                    is_product=True
-                            if not is_product: continue
-                            full=urljoin(base2, href)
-                            if urlparse(full).netloc.endswith(urlparse(base2).netloc.replace("www.","")):
-                                out2.append({"url":full,"name":full.split("/")[-1][:100]})
-                            if len(out2)>=limit*3: break
-                        for o in out2:
-                            if o["url"] in seen: continue
-                            seen.add(o["url"]); uniq.append(o)
-                except Exception:
-                    pass
             return uniq[:limit]
         except Exception:
             return []
