@@ -37,8 +37,20 @@ def fetch_html_playwright(url: str, timeout_ms: int = 25000, wait_ms: int = 1500
         return "", 0, str(url)
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            context = browser.new_context(user_agent=random.choice(USER_AGENTS), locale="tr-TR")
+            browser = p.chromium.launch(headless=True, args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ])
+            context = browser.new_context(
+                user_agent=random.choice(USER_AGENTS),
+                locale="tr-TR",
+                viewport={"width": 1366, "height": 768},
+                extra_http_headers={"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"},
+            )
+            try:
+                context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            except Exception:
+                pass
             page = context.new_page()
             status = 0
             try:
@@ -48,6 +60,9 @@ def fetch_html_playwright(url: str, timeout_ms: int = 25000, wait_ms: int = 1500
                 status = 0
             try:
                 page.wait_for_timeout(wait_ms)
+                # küçük scroll bazı lazy içerikleri tetikler
+                page.mouse.wheel(0, 1200)
+                page.wait_for_timeout(500)
             except Exception:
                 pass
             html = page.content()
