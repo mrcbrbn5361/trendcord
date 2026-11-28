@@ -86,6 +86,7 @@
     <link rel="preload" href="/static/fonts/plus-jakarta-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/static/css/tailwind.min.v16.css">
     <link rel="stylesheet" href="/static/css/ui-refresh.v1.css">
+    <link rel="stylesheet" href="/static/css/marketplace-v2.css">
     <!-- EngelsizForum widget'i mobilde alt menu cubugunun altinda kaliyordu -->
     <link rel="stylesheet" href="/static/css/widget-overrides.v6.css">
     <link rel="preconnect" href="https://cdn.discordapp.com">
@@ -148,94 +149,91 @@
 
     {% block body_start %}{% endblock %}
 
-    <!-- [MASAÜSTÜ] Üst Header -->
-    <header data-site-header class="hidden md:block sticky top-0 z-50 bg-background border-b border-outline-variant">
-        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-[72px] flex items-center justify-between gap-3">
-            <div class="flex items-center gap-4 md:gap-6 min-w-0">
-                <a href="/" class="font-display-hero text-headline-md italic uppercase font-black text-primary tracking-tighter shrink-0">Trendcord</a>
-                <nav aria-label="Ana menü" class="hidden md:flex items-center gap-3 lg:gap-4 whitespace-nowrap min-w-0">
-                    <a href="/features" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors">Özellikler</a>
-                    <a href="/radar" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors hidden lg:inline">Radar</a>
-                    <a href="/analiz" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors hidden lg:inline">Analiz</a>
-                    <a href="/magazalar" class="nav-link font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors hidden xl:inline">Mağazalar</a>
-                    <div class="relative">
-                        <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu"
-                            class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 px-1 py-1">
-                            Daha <svg class="icon nav-more-icon text-[12px]" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg>
-                        </button>
-                        <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-6 w-72 xl:w-[560px] glass-panel rounded-xl p-2 z-[60] shadow-xl max-h-[70vh] overflow-y-auto">
-                            <div class="grid grid-cols-1 xl:grid-cols-2 gap-x-2">
-                            <a href="/servers" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sunucular</a>
-                            <a href="/users" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Kullanıcılar</a>
-                            <a href="/compare" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştır</a>
-                            <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Alarmları</a>
-                            <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Favorilerim</a>
-                            <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştırma Listesi</a>
-                            <a href="/radar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary lg:hidden">Fiyat Radarı</a>
-                            <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary lg:hidden">Fiyat Analizi</a>
-                            <a href="/magazalar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary xl:hidden">Tüm Mağazalar</a>
-                            <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
-                            <a href="/glitch" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Glitch Radarı</a>
-                            <a href="/arbitraj" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Net Sepet</a>
-                            <a href="/fark-atan" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fark Atan Fiyatlar</a>
-                            <a href="/en-ucuzlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">6 Ayın En Ucuzları</a>
-                            <a href="/yillik" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Yıllık Değişimler</a>
-                            <a href="/birim-fiyatlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Adetli Al Az Öde</a>
-                            <a href="/sepette" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sepette İndirim</a>
-                            <a href="/brosurler" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Broşürler & Aktüel</a>
-                            <a href="/komutlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Bot Komutları</a>
-                            <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">MCP Sunucusu</a>
-                            <a href="/api-docs" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">API Dokümanı</a>
-                            <a href="/stats" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">İstatistikler</a>
-                            <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Destek Sunucusu</a>
-                            {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Admin Panel</a>{% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-            <div class="flex items-center gap-2 md:gap-3 shrink-0">
-                <a href="{{ bot_invite_url }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block px-3 md:px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs md:text-label-bold hover:opacity-90 active:scale-95 transition-all whitespace-nowrap">Botu Ekle</a>
-                <button type="button" data-theme-toggle class="w-9 h-9 md:w-10 md:h-10 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-all hover:border-primary/30 shrink-0" title="Temayı Değiştir" aria-label="Temayı Değiştir">
-                    <svg class="icon text-on-surface-variant theme-toggle-icon text-lg md:text-xl" aria-hidden="true" focusable="false"><use href="#i-light_mode"/></svg>
-                </button>
-                {% if user %}
-                    <a href="/users/{{ user.id }}" class="w-9 h-9 md:w-10 md:h-10 rounded-full glass-panel border-2 border-primary/20 overflow-hidden shrink-0 block" aria-label="Profilim">
-                        <img src="{{ user.avatar_url }}" alt="Profil fotoğrafınız" width="400" height="400" class="w-full h-full object-cover" data-fallback="avatar">
-                    </a>
-                    <form action="/logout" method="POST" class="contents">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token(request) }}">
-                        <button type="submit" class="text-on-surface-variant hover:text-error transition-colors shrink-0" title="Çıkış" aria-label="Çıkış Yap"><svg class="icon text-on-surface-variant hover:text-error transition-colors" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg></button>
-                    </form>
-                {% else %}
-                    <a href="/login" class="px-3 md:px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs hover:opacity-90 transition-all active:scale-95 whitespace-nowrap"><span class="hidden lg:inline">Discord ile Bağlan</span><span class="lg:hidden">Giriş</span></a>
-                {% endif %}
-            </div>
-        </div>
-    </header>
-
-    <!-- [MOBİL] Üst Header -->
-    <div data-site-header class="md:hidden fixed top-0 w-full z-50 bg-background border-b border-outline-variant">
-        <div class="flex items-center justify-between px-margin-mobile h-16">
-            <a href="/" class="font-display-hero text-xl italic uppercase font-black text-primary tracking-tighter">Trendcord</a>
-            <div class="flex items-center gap-2">
-                <button type="button" data-theme-toggle class="w-8 h-8 rounded-full glass-panel flex items-center justify-center active:scale-90 transition-all" title="Temayı Değiştir" aria-label="Temayı Değiştir">
-                    <svg class="icon text-on-surface-variant theme-toggle-icon text-lg" aria-hidden="true" focusable="false"><use href="#i-light_mode"/></svg>
-                </button>
-                {% if user %}
-                    <div class="w-8 h-8 rounded-full glass-panel border border-primary/20 overflow-hidden">
-                        <img src="{{ user.avatar_url }}" alt="Profil fotoğrafınız" width="400" height="400" class="w-full h-full object-cover" data-fallback="avatar">
-                    </div>
-                {% else %}
-                    <a href="/login" class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-bold text-xs">Giriş</a>
-                {% endif %}
-                <button type="button" data-modal-open-btn="mobileMenuDrawer" class="text-on-surface-variant" aria-haspopup="dialog" aria-controls="mobileMenuDrawer" aria-expanded="false" aria-label="Menüyü Aç"><svg class="icon text-on-surface-variant" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
-            </div>
-        </div>
+    <!-- [MASAÜSTÜ] Marketplace Header -->
+<header data-site-header class="mp-header hidden md:block">
+  <div class="mp-container">
+    <div class="mp-header-top">
+      <a href="/" class="mp-logo">Trendcord</a>
+      <form action="/arama" method="GET" class="mp-search" role="search">
+        <label class="sr-only" for="globalSearch">Ürün, marka veya kategori ara</label>
+        <svg class="icon" style="margin-left:12px;color:var(--mp-muted)" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" name="q" placeholder="Ürün, marka veya model ara..." value="{{ request.query_params.get('q','') if request and request.query_params else '' }}">
+        <button type="submit">Ara</button>
+      </form>
+      <div class="mp-header-actions">
+        <button type="button" data-theme-toggle class="mp-icon-btn" title="Temayı Değiştir" aria-label="Temayı Değiştir">
+          <svg class="icon theme-toggle-icon" aria-hidden="true" focusable="false"><use href="#i-light_mode"/></svg>
+        </button>
+        <a href="/alerts" class="mp-icon-btn" title="Alarmlar" aria-label="Alarmlar"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-notifications_active"/></svg></a>
+        {% if user %}
+        <a href="/dashboard" class="mp-btn mp-btn-outline mp-hide-mobile">Panel</a>
+        <a href="/users/{{ user.id }}" class="mp-icon-btn" aria-label="Profilim" style="overflow:hidden;padding:0">
+          <img src="{{ user.avatar_url }}" alt="Profil" width="40" height="40" style="width:100%;height:100%;object-fit:cover" data-fallback="avatar">
+        </a>
+        {% else %}
+        <a href="/login" class="mp-btn mp-btn-primary">Giriş Yap</a>
+        {% endif %}
+      </div>
     </div>
+  </div>
+  <div class="mp-catbar">
+    <div class="mp-container">
+      <nav class="mp-catbar-inner" aria-label="Kategori menüsü">
+        <a href="/" class="mp-catlink {{ 'active' if request.url.path == '/' else '' }}">Ana Sayfa</a>
+        <a href="/arama" class="mp-catlink {{ 'active' if '/arama' in request.url.path else '' }}">Ürün Ara</a>
+        <a href="/magazalar" class="mp-catlink {{ 'active' if '/magazalar' in request.url.path else '' }}">Mağazalar</a>
+        <a href="/radar" class="mp-catlink {{ 'active' if '/radar' in request.url.path else '' }}">Fiyat Radar</a>
+        <a href="/glitch" class="mp-catlink {{ 'active' if '/glitch' in request.url.path else '' }}">Glitch Fırsat</a>
+        <a href="/arbitraj" class="mp-catlink {{ 'active' if '/arbitraj' in request.url.path else '' }}">Net Sepet</a>
+        <a href="/compare" class="mp-catlink {{ 'active' if '/compare' in request.url.path else '' }}">Karşılaştır</a>
+        <div class="relative" style="display:flex;align-items:center">
+          <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu" class="mp-catlink" style="background:none;border:0;cursor:pointer">Daha <svg class="icon nav-more-icon" style="font-size:12px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></button>
+          <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-1 w-72 rounded-xl p-2 z-[60] shadow-xl max-h-[70vh] overflow-y-auto" style="background:var(--mp-surface);border:1px solid var(--mp-border)">
+            <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
+            <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Analizi</a>
+            <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Alarmları</a>
+            <a href="/favorites" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Favorilerim</a>
+            <a href="/karsilastirma-listesi" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştırma Listesi</a>
+            <a href="/fark-atan" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fark Atan Fiyatlar</a>
+            <a href="/en-ucuzlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">6 Ayın En Ucuzları</a>
+            <a href="/yillik" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Yıllık Değişimler</a>
+            <a href="/birim-fiyatlar" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Birim Fiyatlar</a>
+            <a href="/sepette" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sepette İndirim</a>
+            <a href="/brosurler" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Broşürler</a>
+            <a href="/servers" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Sunucular</a>
+            <a href="/users" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Kullanıcılar</a>
+            <a href="/stats" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">İstatistikler</a>
+            <a href="/api-docs" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">API</a>
+            <a href="/mcp" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">MCP</a>
+            <a href="{{ support_server }}" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Destek</a>
+            {% if is_owner %}<a href="/admin" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Admin</a>{% endif %}
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
 
-    <!-- Ana İçerik -->
-    <main id="main-content" tabindex="-1" class="lg:pt-0 pt-16 min-h-screen focus:outline-none">
+<!-- [MOBİL] Marketplace Header -->
+<div data-site-header class="md:hidden fixed top-0 w-full z-50" style="background:var(--mp-surface);border-bottom:1px solid var(--mp-border)">
+  <div class="flex items-center justify-between px-4 h-14">
+    <a href="/" class="mp-logo" style="font-size:1.4rem">Trendcord</a>
+    <div class="flex items-center gap-2">
+      <button type="button" data-theme-toggle class="mp-icon-btn" style="width:36px;height:36px" aria-label="Temayı Değiştir"><svg class="icon theme-toggle-icon" aria-hidden="true" focusable="false"><use href="#i-light_mode"/></svg></button>
+      <button type="button" data-modal-open-btn="mobileMenuDrawer" class="mp-icon-btn" style="width:36px;height:36px" aria-haspopup="dialog" aria-controls="mobileMenuDrawer" aria-expanded="false" aria-label="Menüyü Aç"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="px-4 pb-3">
+    <form action="/arama" method="GET" class="mp-search" role="search">
+      <label class="sr-only" for="mGlobalSearch">Ara</label>
+      <input id="mGlobalSearch" type="search" name="q" placeholder="Ürün, marka veya model ara..." style="padding:10px 12px">
+      <button type="submit" style="padding:10px 14px">Ara</button>
+    </form>
+  </div>
+</div>
+
+<!-- Ana İçerik --><!-- Ana İçerik -->
+    <main id="main-content" tabindex="-1" class="pt-[112px] md:pt-0 min-h-screen focus:outline-none">
         {% block content %}{% endblock %}
     </main>
 

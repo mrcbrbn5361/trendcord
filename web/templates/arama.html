@@ -1,58 +1,68 @@
 {% extends "layout.html" %}
-{% block title %}{% if q %}"{{ q }}" Ürün Arama - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
-{% block description %}Trendcord takip edilen ürünlerde arama yapın. Çoklu mağaza fiyat takibi, fiyat alarmı ve Discord bildirimleri.{% endblock %}
-
-{% block jsonld %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SearchResultsPage",
-  "name": "Trendcord Ürün Arama",
-  "url": "{{ canonical_url }}"
-}
-</script>
-{% endblock %}
+{% block title %}{% if q %}"{{ q }}" Arama Sonuçları - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
+{% block description %}Trendcord'da ürün ara, fiyatları karşılaştır, alarm kur.{% endblock %}
 
 {% block content %}
-<section class="min-h-screen px-margin-mobile md:px-margin-desktop py-12 md:py-24">
-  <div class="max-w-container-max mx-auto">
-    <div class="mb-10 md:mb-14">
-      <div class="tc-page-hero text-center">
-        <span class="tc-chip tc-chip-primary mb-4">ÇOKLU MAĞAZA ARAMA</span>
-        <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Ürün Ara &amp; Karşılaştır</h1>
-        <p class="tc-sub mt-5 text-base md:text-lg mx-auto">Takip edilen ürünlerde ara, fiyat geçmişini gör; canlı mağaza karşılaştırması için ürün linkini panele ekle.</p>
-      </div>
+<section class="mp-section">
+  <div class="mp-container">
+    <div class="mp-breadcrumb"><a href="/">Ana Sayfa</a> / <span>Arama</span>{% if q %} / <strong>{{ q }}</strong>{% endif %}</div>
+    <div class="mp-card mp-card-pad" style="margin-bottom:16px">
+      <h1 class="mp-section-title" style="margin-bottom:12px">{% if q %}"{{ q }}" için sonuçlar{% else %}Ürün Ara{% endif %}</h1>
+      <form action="/arama" method="GET" class="mp-hero-search" style="max-width:100%" role="search">
+        <label class="sr-only" for="q">Ara</label>
+        <input id="q" type="search" name="q" value="{{ q }}" placeholder="Ürün, marka veya model ara...">
+        <button type="submit">Ara</button>
+      </form>
     </div>
-
-    <form action="/arama" method="GET" class="max-w-2xl mx-auto flex gap-2 mb-10">
-      <input type="search" name="q" value="{{ q }}" placeholder="Ürün adı veya ID" aria-label="Ürün ara"
-        class="flex-1 bg-surface-container-low border border-border-glass rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary font-body-md">
-      <button type="submit" class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-bold text-sm hover:opacity-90 transition-all">Ara</button>
-    </form>
 
     {% if q %}
       {% if results %}
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter max-w-5xl mx-auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+        <div style="font-size:14px;color:var(--mp-muted)"><strong style="color:var(--mp-text)">{{ results|length }}</strong> ürün bulundu</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="mp-pill">Fiyat karşılaştır</span>
+          <span class="mp-pill">Alarm kur</span>
+        </div>
+      </div>
+      <div class="mp-grid">
         {% for p in results %}
-        <a href="/product/{{ p.product_id }}" class="glass-card rounded-xl p-4 flex gap-3 hover:border-primary/40 transition-colors">
-          {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" width="80" height="80" class="w-20 h-20 rounded-lg object-cover shrink-0" loading="lazy">{% endif %}
-          <div class="min-w-0">
-            <h2 class="font-label-bold text-on-surface text-sm truncate">{{ p.name }}</h2>
-            <p class="text-primary font-bold text-sm mt-1">{{ p.current_price }} TL</p>
+        <a href="/product/{{ p.product_id }}" class="mp-product">
+          <div class="mp-product-img">
+            {% if p.image_url %}
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300">
+            {% else %}
+            <div style="color:var(--mp-muted);font-size:12px">Görsel yok</div>
+            {% endif %}
+          </div>
+          <div class="mp-product-body">
+            <div class="mp-product-name">{{ p.name }}</div>
+            <div class="mp-price">{{ p.current_price }} TL</div>
+            <div class="mp-store-count">Takip edilen ürün • Detayları gör</div>
+            <div style="margin-top:auto;padding-top:8px"><span class="mp-btn mp-btn-primary" style="width:100%">İncele</span></div>
           </div>
         </a>
         {% endfor %}
       </div>
       {% else %}
-      <div class="glass-panel rounded-lg p-8 text-center max-w-2xl mx-auto">
-        <p class="text-on-surface font-body-md">"<span class="text-primary">{{ q }}</span>" için takip edilen ürün bulunamadı.</p>
-        <p class="text-on-surface-variant font-body-md text-sm mt-3">Canlı karşılaştırma için ürün linkini panele ekleyebilir veya desteklenen mağazalarda arama yapabilirsiniz.</p>
-        <div class="flex flex-wrap gap-3 justify-center mt-5">
-          <a href="/dashboard" class="inline-block px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-sm">Paneline Git</a>
-          <a href="/magazalar" class="inline-block px-6 py-3 rounded-full border border-primary/40 text-primary font-label-bold text-sm">Mağazaları Gör</a>
+      <div class="mp-card mp-card-pad" style="text-align:center;padding:40px 20px">
+        <div style="font-size:18px;font-weight:800;margin-bottom:8px">Sonuç bulunamadı</div>
+        <p style="color:var(--mp-muted);margin:0 0 16px">"{{ q }}" için takip edilen ürün bulunamadı. Farklı bir arama deneyin veya ürünü panele ekleyin.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a href="/dashboard" class="mp-btn mp-btn-primary">Panele Git</a>
+          <a href="/magazalar" class="mp-btn mp-btn-outline">Mağazalar</a>
         </div>
       </div>
       {% endif %}
+    {% else %}
+      <div class="mp-card mp-card-pad">
+        <div style="font-weight:800;margin-bottom:8px">Popüler aramalar</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="mp-pill" href="/arama?q=iphone">iPhone</a>
+          <a class="mp-pill" href="/arama?q=airfryer">Airfryer</a>
+          <a class="mp-pill" href="/arama?q=laptop">Laptop</a>
+          <a class="mp-pill" href="/arama?q=kulakl%C4%B1k">Kulaklık</a>
+        </div>
+      </div>
     {% endif %}
   </div>
 </section>

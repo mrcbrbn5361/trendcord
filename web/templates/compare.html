@@ -67,9 +67,9 @@
         </div>
 
         <!-- [MASAÜSTÜ] Karşılaştırma Tablosu -->
-        <div class="hidden md:block glass-panel rounded-lg overflow-hidden mb-8">
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[680px]">
+        <div class="hidden md:block mp-card overflow-hidden mb-8">
+            <div class="mp-table-wrap">
+                <table class="mp-compare w-full min-w-[680px]">
                     <thead>
                         <tr class="border-b border-border-glass">
                             <th class="text-left p-4 font-label-bold text-label-bold text-on-surface-variant text-xs">#</th>
@@ -134,19 +134,19 @@
                     {% if total_savings.append(p.original_price - p.current_price) %}{% endif %}
                 {% endif %}
             {% endfor %}
-            <div class="glass-panel p-4 md:p-6 rounded-lg text-center">
+            <div class="mp-card p-4 md:p-6 text-center">
                 <div class="font-stat-giant text-primary text-3xl md:text-4xl italic">{{ total_products }}</div>
                 <div class="font-label-bold text-xs md:text-xs text-on-surface-variant uppercase mt-1">Toplam Ürün</div>
             </div>
-            <div class="glass-panel p-4 md:p-6 rounded-lg text-center">
+            <div class="mp-card p-4 md:p-6 text-center">
                 <div class="font-stat-giant text-success text-3xl md:text-4xl italic">{{ discounted }}</div>
                 <div class="font-label-bold text-xs md:text-xs text-on-surface-variant uppercase mt-1">İndirimli</div>
             </div>
-            <div class="glass-panel p-4 md:p-6 rounded-lg text-center">
+            <div class="mp-card p-4 md:p-6 text-center">
                 <div class="font-stat-giant text-tertiary text-3xl md:text-4xl italic">%{{ "%.0f"|format(max_discount) }}</div>
                 <div class="font-label-bold text-xs md:text-xs text-on-surface-variant uppercase mt-1">Maks İndirim</div>
             </div>
-            <div class="glass-panel p-4 md:p-6 rounded-lg text-center">
+            <div class="mp-card p-4 md:p-6 text-center">
                 <div class="font-stat-giant text-error text-3xl md:text-4xl italic">₺{{ "{:,.0f}".format(total_savings|sum if total_savings else 0) }}</div>
                 <div class="font-label-bold text-xs md:text-xs text-on-surface-variant uppercase mt-1">Toplam Tasarruf</div>
             </div>
