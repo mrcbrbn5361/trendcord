@@ -1,29 +1,46 @@
 {% extends "layout.html" %}
 {% block title %}Kategoriler - Trendcord{% endblock %}
-{% block description %}Tüm ürün kategorileri ve alt kategoriler; çoklu mağaza fiyat karşılaştırması.{% endblock %}
+{% block description %}Başarılı API'lerin canlı kategorileri ve Trendcord resmi kategorileri; çoklu mağaza fiyat karşılaştırması.{% endblock %}
 {% block content %}
 <section class="mp-section">
   <div class="mp-container">
-    <div style="margin-bottom:20px">
-      <h1 class="mp-section-title">Kategoriler</h1>
-      <p class="mp-section-sub">Kanonical kategoriler ve alt kategoriler · {{ data.categories|length }} ana kategori</p>
+
+    <!-- ÜST: sadece başarılı API'lerin kategorileri, yan yana ve düz -->
+    <div style="margin-bottom:14px">
+      <h1 class="mp-section-title">Canlı Mağaza Kategorileri</h1>
+      <p class="mp-section-sub">API'si çalışan {{ stores|length }} mağaza · kategoriler yan yana, iç içe değil</p>
+    </div>
+    <div class="mp-grid" style="margin-bottom:34px">
+      {% for s in stores %}
+      <div class="mp-card mp-card-pad">
+        <div style="font-size:16px;font-weight:800;color:var(--mp-text);margin-bottom:6px">{{ s.label }}</div>
+        <div style="font-size:12px;color:var(--mp-muted);margin-bottom:10px">{{ s.category_links|length }} kategori</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          {% for c in s.category_links %}
+          <a href="{{ c.url }}" class="mp-pill" style="font-size:11px">{{ c.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- ALT: projenin resmi kanonik kategorileri -->
+    <div style="margin-bottom:14px;border-top:1px solid var(--mp-border);padding-top:24px">
+      <h2 class="mp-section-title" style="font-size:22px">Resmi Kategoriler</h2>
+      <p class="mp-section-sub">Trendcord kanonik taksonomisi · {{ data.categories|length }} ana kategori</p>
     </div>
     <div class="mp-grid">
       {% for c in data.categories %}
-      <a href="{{ c.url }}" class="mp-product" style="min-height:180px">
+      <a href="{{ c.url }}" class="mp-product" style="min-height:160px">
         <div class="mp-product-body" style="padding:18px;gap:8px">
-          <div style="font-size:17px;font-weight:800;color:var(--mp-text)">{{ c.name }}</div>
+          <div style="font-size:16px;font-weight:800;color:var(--mp-text)">{{ c.name }}</div>
           <div style="font-size:12px;color:var(--mp-muted)">{{ c.site_count }} mağaza · {{ c.subcategories|length }} alt kategori</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
-            {% for sub in c.subcategories[:4] %}
-            <span class="mp-pill" style="font-size:11px">{{ sub }}</span>
-            {% endfor %}
-          </div>
           <div style="margin-top:auto;padding-top:8px;color:var(--mp-primary);font-weight:700;font-size:13px">Ürünleri gör →</div>
         </div>
       </a>
       {% endfor %}
     </div>
+
   </div>
 </section>
 {% endblock %}

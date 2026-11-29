@@ -26,7 +26,8 @@ from services.transparency import das_from_db, timing_from_db
 from services.cart import simulate_cart
 from services.cross_platform import compare_matches
 from services.pricing import parse_pack_size, unit_price
-from services.category_feed import category_overview, fetch_category_products, deal_score
+from services.category_feed import (category_overview, fetch_category_products,
+                                    deal_score, api_store_categories)
 from services.site_profiles import detect_category
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
@@ -873,8 +874,13 @@ async def kategoriler(request: Request):
     data = category_overview()
     for c in data["categories"]:
         c["url"] = "/kategoriler/" + quote_plus(c["name"])
+    stores = api_store_categories()
+    for s in stores:
+        s["category_links"] = [
+            {"name": c, "url": "/kategoriler/" + quote_plus(c)} for c in s["categories"]
+        ]
     return templates.TemplateResponse("kategoriler.html", template_context(request, {
-        "data": data, "noindex": False, "active_page": "kategoriler",
+        "data": data, "stores": stores, "noindex": False, "active_page": "kategoriler",
     }))
 
 

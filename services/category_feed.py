@@ -35,6 +35,37 @@ CATEGORY_QUERIES: Dict[str, List[str]] = {
 }
 
 
+API_STORES = (
+    "trendyol", "hepsiburada", "n11", "ciceksepeti",
+    "pttavm", "vatan", "mediamarkt", "teknosa",
+)
+
+
+def api_store_categories() -> list:
+    """Basarili API'leri olan magazalarin kanonik kategorileri (duz liste)."""
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parent / "data" / "site_category_registry.json"
+    if not path.exists():
+        path = Path(__file__).resolve().parent / "data" / "site_taxonomy.json"
+    try:
+        site_cats = json.loads(path.read_text(encoding="utf-8")).get("site_categories", {})
+    except Exception:
+        site_cats = {}
+    return [
+        {"name": site, "label": STORE_LABELS.get(site, site.title()),
+         "categories": list(site_cats.get(site, []))}
+        for site in API_STORES
+    ]
+
+
+STORE_LABELS = {
+    "trendyol": "Trendyol", "hepsiburada": "Hepsiburada", "n11": "N11",
+    "ciceksepeti": "ÇiçekSepeti", "pttavm": "PTT AVM", "vatan": "Vatan Bilgisayar",
+    "mediamarkt": "MediaMarkt", "teknosa": "Teknosa",
+}
+
+
 def category_overview() -> dict:
     tax = load_taxonomy()
     cats = tax.get("canonical_categories", [])
