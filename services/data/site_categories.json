@@ -1,0 +1,2544 @@
+{
+  "trendyol": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Hakkımızda",
+        "url": "https://www.trendyol.com/s/meet-us"
+      },
+      {
+        "name": "Kadın",
+        "url": "https://www.trendyol.com/butik/liste/1/kadin"
+      },
+      {
+        "name": "Erkek",
+        "url": "https://www.trendyol.com/butik/liste/2/erkek"
+      },
+      {
+        "name": "Anne & Çocuk",
+        "url": "https://www.trendyol.com/butik/liste/3/anne-cocuk"
+      },
+      {
+        "name": "Ev & Yaşam",
+        "url": "https://www.trendyol.com/butik/liste/12/ev-yasam"
+      },
+      {
+        "name": "Süpermarket",
+        "url": "https://www.trendyol.com/butik/liste/16/supermarket"
+      },
+      {
+        "name": "Kozmetik",
+        "url": "https://www.trendyol.com/butik/liste/11/kozmetik"
+      },
+      {
+        "name": "Ayakkabı & Çanta",
+        "url": "https://www.trendyol.com/butik/liste/9/ayakkabi-canta"
+      },
+      {
+        "name": "Elektronik",
+        "url": "https://www.trendyol.com/butik/liste/5/elektronik"
+      },
+      {
+        "name": "Saat & Aksesuar",
+        "url": "https://www.trendyol.com/butik/liste/10/saat-aksesuar"
+      },
+      {
+        "name": "Spor & Outdoor",
+        "url": "https://www.trendyol.com/butik/liste/22/spor-outdoor"
+      },
+      {
+        "name": "Flaş Ürünler Yeni",
+        "url": "https://www.trendyol.com/flas-indirimler"
+      },
+      {
+        "name": "Çok Satanlar Yeni",
+        "url": "https://www.trendyol.com/cok-satanlar?type=bestSeller&webGenderId=1"
+      },
+      {
+        "name": "Ürünleri Keşfet",
+        "url": "https://www.trendyol.com/sr?tag=kooperatif_urunleri"
+      },
+      {
+        "name": "Bugün Fiyatı Düşenler",
+        "url": "https://www.trendyol.com/sr?lpd=10%2C14%2C30%2C90&tag=daily_discount"
+      },
+      {
+        "name": "Ayrıcalıkları Keşfet",
+        "url": "https://www.trendyol.com/sr?typ=true"
+      },
+      {
+        "name": "Sanat Eserleri",
+        "url": "https://www.trendyol.com/sr?gtd=3776174b-9b60-4730-a370-fb4e9859a84d&sst=BEST_SELLER"
+      },
+      {
+        "name": "İyi Fiyatlı Ürünler",
+        "url": "https://www.trendyol.com/sr?tag=hesapli_urunler"
+      },
+      {
+        "name": "Sen De Al!",
+        "url": "https://www.trendyol.com/sr/?fl=encoksatanurunler"
+      },
+      {
+        "name": "Yeni Gelen Ürünler",
+        "url": "https://www.trendyol.com/sr?wg=1&np=true"
+      },
+      {
+        "name": "Tümü",
+        "url": "https://www.trendyol.com/sanaozel/1?versionKey=jfyWomanNew&SectionId=1&feedingSource=RECO_ENGINE"
+      },
+      {
+        "name": "Tümünü gör",
+        "url": "https://www.trendyol.com/sanaozel/1?versionKey=jfyWomanNew&SectionId=1&feedingSource=RECO_ENGINE"
+      },
+      {
+        "name": "Trendyol'da Güvenlik",
+        "url": "https://www.trendyol.com/guvenli_alisveris"
+      },
+      {
+        "name": "Geri Çağrılan Ürünler",
+        "url": "https://www.trendyol.com/urun-guvenligi-ve-geri-cagirmalar"
+      },
+      {
+        "name": "Alışveriş Kredisi",
+        "url": "https://www.trendyol.com/s/trendyol-alisveris-kredisi"
+      },
+      {
+        "name": "Hediye Fikirleri",
+        "url": "https://www.trendyol.com/s/hediye-rehberi"
+      },
+      {
+        "name": "Ülke Değiştir",
+        "url": "https://www.trendyol.com/en"
+      },
+      {
+        "name": "Ülke Seç",
+        "url": "https://www.trendyol.com/en"
+      },
+      {
+        "name": "Çerez Tercihleri",
+        "url": "https://www.trendyol.com"
+      },
+      {
+        "name": "Kullanım Koşulları",
+        "url": "https://www.trendyol.com/kullanim_kosullari"
+      },
+      {
+        "name": "Kişisel Verilerin Korunması",
+        "url": "https://www.trendyol.com/kisisel_verilerin_korunmasi"
+      }
+    ]
+  },
+  "akakce": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "Kategoriler",
+        "url": "https://www.akakce.com/tum-kategoriler/"
+      },
+      {
+        "name": "GTA 6 Standart Edition",
+        "url": "https://www.akakce.com/ps5-oyunlari/en-ucuz-grand-theft-auto-6-ps5-oyunu-fiyati,953349264.html"
+      },
+      {
+        "name": "GTA 6 Ultimate Edition",
+        "url": "https://www.akakce.com/ps5-oyunlari/en-ucuz-grand-theft-auto-6-ultimate-edition-ps5-oyunu-fiyati,1624828623.html"
+      },
+      {
+        "name": "GTA 6 Xbox Standart Edition",
+        "url": "https://www.akakce.com/xbox-series-oyunlari/en-ucuz-grand-theft-auto-6-xbox-series-oyunu-fiyati,1624828639.html"
+      },
+      {
+        "name": "GTA 6 Xbox Ultimate Edition",
+        "url": "https://www.akakce.com/xbox-series-oyunlari/en-ucuz-grand-theft-auto-6-ultimate-edition-xbox-series-oyunu-fiyati,1624828648.html"
+      },
+      {
+        "name": "Elektronik",
+        "url": "https://www.akakce.com/elektronik.html"
+      },
+      {
+        "name": "Ev, Ofis, Yaşam",
+        "url": "https://www.akakce.com/ev-ofis-yasam.html"
+      },
+      {
+        "name": "Anne, Bebek, Oyuncak",
+        "url": "https://www.akakce.com/anne-bebek-oyuncak.html"
+      },
+      {
+        "name": "Kozmetik, Bakım",
+        "url": "https://www.akakce.com/kozmetik-kisisel-bakim.html"
+      },
+      {
+        "name": "Süpermarket",
+        "url": "https://www.akakce.com/supermarket.html"
+      },
+      {
+        "name": "Spor, Outdoor",
+        "url": "https://www.akakce.com/spor-outdoor.html"
+      },
+      {
+        "name": "Yapı Market, Oto, Bahçe",
+        "url": "https://www.akakce.com/yapi-market-oto-bahce.html"
+      },
+      {
+        "name": "Saat, Giyim, Aksesuar",
+        "url": "https://www.akakce.com/saat-giyim-aksesuar.html"
+      },
+      {
+        "name": "Market Broşürleri",
+        "url": "https://www.akakce.com/brosurler/"
+      },
+      {
+        "name": "Tüm Kategoriler",
+        "url": "https://www.akakce.com/tum-kategoriler/"
+      },
+      {
+        "name": "A101 Aldın Aldın Perşembe başlıyor",
+        "url": "https://www.akakce.com/brosurler/a101--aktuel-katalogu-aldin-aldin-66440"
+      },
+      {
+        "name": "Bim İndirim Broşürü Cuma başlıyor",
+        "url": "https://www.akakce.com/brosurler/bim--aktuel-katalogu-indirim-brosuru-66382"
+      },
+      {
+        "name": "Gratis Instagram Post'u Yarın son",
+        "url": "https://www.akakce.com/brosurler/gratis--aktuel-katalogu-instagram-postu-66316"
+      },
+      {
+        "name": "Watsons İndirim Broşürü Bugün son",
+        "url": "https://www.akakce.com/brosurler/watsons--aktuel-katalogu-indirim-brosuru-64705"
+      },
+      {
+        "name": "Tekzen İndirim Broşürü 1 ay kaldı",
+        "url": "https://www.akakce.com/brosurler/tekzen--aktuel-katalogu-indirim-brosuru-65354"
+      },
+      {
+        "name": "Samsung Telefon",
+        "url": "https://www.akakce.com/cep-telefonu/samsung.html"
+      },
+      {
+        "name": "Samsung Tablet",
+        "url": "https://www.akakce.com/tablet/samsung.html"
+      },
+      {
+        "name": "Samsung Buzdolabı",
+        "url": "https://www.akakce.com/buzdolabi/samsung.html"
+      },
+      {
+        "name": "Xiaomi Telefon",
+        "url": "https://www.akakce.com/cep-telefonu/xiaomi.html"
+      },
+      {
+        "name": "Xiaomi Robot Süpürge",
+        "url": "https://www.akakce.com/robot-supurge/xiaomi.html"
+      },
+      {
+        "name": "Xiaomi Akıllı Saat",
+        "url": "https://www.akakce.com/akilli-saat/xiaomi.html"
+      },
+      {
+        "name": "Dyson Saç Şekillendirici Set",
+        "url": "https://www.akakce.com/sac-sekillendirme-seti/dyson.html"
+      },
+      {
+        "name": "Dyson Hava Temizleyici",
+        "url": "https://www.akakce.com/hava-temizleyici/dyson.html"
+      },
+      {
+        "name": "Dyson Saç Düzleştirici",
+        "url": "https://www.akakce.com/sac-duzlestirici/dyson.html"
+      },
+      {
+        "name": "Nike Eşofman Takımı",
+        "url": "https://www.akakce.com/esofman-takimi/nike.html"
+      },
+      {
+        "name": "Nike Spor Ayakkabı",
+        "url": "https://www.akakce.com/spor-ayakkabi/nike.html"
+      },
+      {
+        "name": "Nike Mont",
+        "url": "https://www.akakce.com/mont/nike.html"
+      },
+      {
+        "name": "Arçelik Çamaşır Makinesi",
+        "url": "https://www.akakce.com/camasir-makinesi/arcelik.html"
+      },
+      {
+        "name": "Arçelik Buzdolabı",
+        "url": "https://www.akakce.com/buzdolabi/arcelik.html"
+      },
+      {
+        "name": "Arçelik Kurutma Makinesi",
+        "url": "https://www.akakce.com/camasir-kurutma-makinesi/arcelik.html"
+      },
+      {
+        "name": "BİM aktüel",
+        "url": "https://www.akakce.com/brosurler/bim"
+      },
+      {
+        "name": "Black Friday",
+        "url": "https://www.akakce.com/black-friday-indirimleri/"
+      },
+      {
+        "name": "İşlem Rehberi",
+        "url": "https://www.akakce.com/islem-rehberi/"
+      },
+      {
+        "name": "İade Politikası",
+        "url": "https://www.akakce.com/iade-politikasi/"
+      },
+      {
+        "name": "Akakçe Felsefesi",
+        "url": "https://www.akakce.com/akakce-felsefesi/"
+      }
+    ]
+  },
+  "n11": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Üye Ol",
+        "url": "https://www.n11.com/uye-ol"
+      },
+      {
+        "name": "Moda",
+        "url": "https://www.n11.com/giyim-ayakkabi"
+      },
+      {
+        "name": "Ayakkabı & Çanta",
+        "url": "https://www.n11.com/ayakkabi-ve-canta"
+      },
+      {
+        "name": "Kadın Giyim & Aksesuar",
+        "url": "https://www.n11.com/kadin-giyim-aksesuar"
+      },
+      {
+        "name": "Erkek Giyim & Aksesuar",
+        "url": "https://www.n11.com/erkek-giyim-aksesuar"
+      },
+      {
+        "name": "Çocuk Giyim & Aksesuar",
+        "url": "https://www.n11.com/cocuk-giyim-aksesuar"
+      },
+      {
+        "name": "Elektronik",
+        "url": "https://www.n11.com/elektronik"
+      },
+      {
+        "name": "Telefon & Aksesuarları",
+        "url": "https://www.n11.com/telefon-ve-aksesuarlari"
+      },
+      {
+        "name": "Bilgisayar",
+        "url": "https://www.n11.com/bilgisayar"
+      },
+      {
+        "name": "Televizyon & Ses Sistemleri",
+        "url": "https://www.n11.com/televizyon-ve-ses-sistemleri"
+      },
+      {
+        "name": "Elektrikli Ev Aletleri",
+        "url": "https://www.n11.com/elektrikli-ev-aletleri"
+      },
+      {
+        "name": "Beyaz Eşya",
+        "url": "https://www.n11.com/beyaz-esya"
+      },
+      {
+        "name": "Fotoğraf & Kamera",
+        "url": "https://www.n11.com/fotograf-ve-kamera"
+      },
+      {
+        "name": "Video Oyun & Konsol",
+        "url": "https://www.n11.com/video-oyun-konsol"
+      },
+      {
+        "name": "Ev & Yaşam",
+        "url": "https://www.n11.com/ev-yasam"
+      },
+      {
+        "name": "Mobilya",
+        "url": "https://www.n11.com/mobilya"
+      },
+      {
+        "name": "Ev Tekstili",
+        "url": "https://www.n11.com/ev-tekstili"
+      },
+      {
+        "name": "Dekorasyon & Aydınlatma",
+        "url": "https://www.n11.com/dekorasyon-ve-aydinlatma"
+      },
+      {
+        "name": "Mutfak Gereçleri",
+        "url": "https://www.n11.com/mutfak-gerecleri"
+      },
+      {
+        "name": "Banyo & Ev Gereçleri",
+        "url": "https://www.n11.com/banyo-ve-ev-gerecleri"
+      },
+      {
+        "name": "Yapı Market & Bahçe",
+        "url": "https://www.n11.com/yapi-market-ve-bahce"
+      },
+      {
+        "name": "Evcil Hayvan Ürünleri",
+        "url": "https://www.n11.com/evcil-hayvan-urunleri"
+      },
+      {
+        "name": "Kırtasiye & Ofis",
+        "url": "https://www.n11.com/kirtasiye-ve-ofis"
+      },
+      {
+        "name": "Süpermarket",
+        "url": "https://www.n11.com/supermarket"
+      },
+      {
+        "name": "Anne & Bebek",
+        "url": "https://www.n11.com/anne-bebek"
+      },
+      {
+        "name": "Bebek Bezi & Islak Mendil",
+        "url": "https://www.n11.com/bebek-bezi-ve-islak-mendil"
+      },
+      {
+        "name": "Bebek Giyim",
+        "url": "https://www.n11.com/bebek-giyim"
+      },
+      {
+        "name": "Hamile Giyim",
+        "url": "https://www.n11.com/hamile-giyim"
+      },
+      {
+        "name": "Bebek Arabaları",
+        "url": "https://www.n11.com/bebek-arabalari"
+      },
+      {
+        "name": "Oto Koltuğu & Ana Kucağı",
+        "url": "https://www.n11.com/oto-koltugu-ve-ana-kucagi"
+      },
+      {
+        "name": "Beslenme & Mama Sandalyesi",
+        "url": "https://www.n11.com/beslenme-ve-mama-sandalyesi"
+      },
+      {
+        "name": "Biberon ve Aksesuarları",
+        "url": "https://www.n11.com/biberon-ve-aksesuarlari"
+      },
+      {
+        "name": "Emzirme Ürünleri",
+        "url": "https://www.n11.com/emzirme-urunleri"
+      },
+      {
+        "name": "Bebek Odası & Park Yatak",
+        "url": "https://www.n11.com/bebek-odasi-ve-park-yatak"
+      },
+      {
+        "name": "Bebek Bakım & Sağlık",
+        "url": "https://www.n11.com/bebek-bakim-ve-saglik"
+      },
+      {
+        "name": "Bebek Güvenlik",
+        "url": "https://www.n11.com/bebek-guvenlik"
+      },
+      {
+        "name": "Bebek Oyuncakları",
+        "url": "https://www.n11.com/bebek-oyuncaklari"
+      },
+      {
+        "name": "Banyo & Tuvalet",
+        "url": "https://www.n11.com/banyo-ve-tuvalet"
+      },
+      {
+        "name": "Çocuk Oyuncakları & Parti",
+        "url": "https://www.n11.com/cocuk-oyuncaklari-ve-parti"
+      },
+      {
+        "name": "Kozmetik & Kişisel Bakım",
+        "url": "https://www.n11.com/kozmetik-kisisel-bakim"
+      }
+    ]
+  },
+  "pazarama": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "Plus'ı Keşfet YENİ",
+        "url": "https://www.pazarama.com/pazarama-plus"
+      },
+      {
+        "name": "Fırsatlar",
+        "url": "https://www.pazarama.com/firsatlar"
+      },
+      {
+        "name": "Pazarama Fullfilment",
+        "url": "https://www.pazarama.com/fullfilment"
+      },
+      {
+        "name": "Pazarama Plus",
+        "url": "https://www.pazarama.com/pazarama-plus"
+      },
+      {
+        "name": "Alışverişe Başla",
+        "url": "https://www.pazarama.com/"
+      },
+      {
+        "name": "Elektronik",
+        "url": "https://www.pazarama.com/elektronik-k-K04"
+      },
+      {
+        "name": "Ev, Yaşam, Yapı Market",
+        "url": "https://www.pazarama.com/ev-yasam-yapi-market-k-K05"
+      },
+      {
+        "name": "Anne Bebek",
+        "url": "https://www.pazarama.com/anne-bebek-k-K01"
+      },
+      {
+        "name": "Cep Telefonu ve Aksesuar",
+        "url": "https://www.pazarama.com/cep-telefonu-ve-aksesuar-k-K03"
+      },
+      {
+        "name": "Ayakkabı, Çanta",
+        "url": "https://www.pazarama.com/ayakkabi-canta-ve-aksesuar-k-K02"
+      },
+      {
+        "name": "Kitap, Kırtasiye, Hobi, Oyuncak",
+        "url": "https://www.pazarama.com/kitap-kirtasiye-hobi-oyuncak-k-K06"
+      },
+      {
+        "name": "Kişisel Bakım ve Kozmetik",
+        "url": "https://www.pazarama.com/kisisel-bakim-ve-kozmetik-k-K07"
+      },
+      {
+        "name": "Moda",
+        "url": "https://www.pazarama.com/moda-k-K08"
+      },
+      {
+        "name": "Oyun, Konsol ve Dijital Servisler",
+        "url": "https://www.pazarama.com/oyun-konsol-ve-dijital-servisler-k-K09"
+      },
+      {
+        "name": "Spor ve Outdoor",
+        "url": "https://www.pazarama.com/spor-ve-outdoor-k-K10"
+      },
+      {
+        "name": "Süpermarket",
+        "url": "https://www.pazarama.com/supermarket-k-K11"
+      },
+      {
+        "name": "Pet Shop",
+        "url": "https://www.pazarama.com/pet-shop-k-K11228"
+      },
+      {
+        "name": "Bilgisayar ve Tablet",
+        "url": "https://www.pazarama.com/bilgisayar-ve-tablet-k-K04016"
+      },
+      {
+        "name": "Bilgisayar Outlet ve Teşhir Ürünleri",
+        "url": "https://www.pazarama.com/bilgisayar-outlet-ve-teshir-urunleri-k-K04260"
+      },
+      {
+        "name": "Dizüstü Bilgisayar",
+        "url": "https://www.pazarama.com/dizustu-bilgisayar-k-K04078"
+      },
+      {
+        "name": "Tabletler",
+        "url": "https://www.pazarama.com/tabletler-k-K04096"
+      },
+      {
+        "name": "Masaüstü Bilgisayar",
+        "url": "https://www.pazarama.com/masaustu-bilgisayar-k-K04079"
+      },
+      {
+        "name": "All In One Bilgisayar",
+        "url": "https://www.pazarama.com/all-in-one-bilgisayar-k-K04043"
+      },
+      {
+        "name": "Mini Masaüstü",
+        "url": "https://www.pazarama.com/mini-masaustu-k-K04080"
+      },
+      {
+        "name": "Bilgisayar Aksesuarları",
+        "url": "https://www.pazarama.com/bilgisayar-aksesuarlari-k-K04029"
+      },
+      {
+        "name": "Tablet Aksesuarları",
+        "url": "https://www.pazarama.com/tablet-aksesuarlari-k-K04088"
+      },
+      {
+        "name": "Monitör",
+        "url": "https://www.pazarama.com/bilgisayar-monitor-k-K04081"
+      },
+      {
+        "name": "Ağ, Modem",
+        "url": "https://www.pazarama.com/ag-modem-k-K04017"
+      },
+      {
+        "name": "Yazıcılar",
+        "url": "https://www.pazarama.com/yazicilar-k-K04214"
+      },
+      {
+        "name": "Bilgisayar Bileşenleri",
+        "url": "https://www.pazarama.com/bilgisayar-bilesenleri-k-K04044"
+      },
+      {
+        "name": "Bilgisayar Mikrofonu",
+        "url": "https://www.pazarama.com/bilgisayar-mikrofonu-k-K04073"
+      },
+      {
+        "name": "Çevre Birimleri",
+        "url": "https://www.pazarama.com/cevre-birimleri-k-K04062"
+      },
+      {
+        "name": "Yazılım",
+        "url": "https://www.pazarama.com/yazilim-k-K04097"
+      },
+      {
+        "name": "Projeksiyon",
+        "url": "https://www.pazarama.com/projeksiyon-k-K04164"
+      },
+      {
+        "name": "Fotoğraf Makinesi",
+        "url": "https://www.pazarama.com/fotograf-makinesi-k-K04140"
+      },
+      {
+        "name": "Yenilenmiş Tablet",
+        "url": "https://www.pazarama.com/yenilenmis-tablet-k-K04256"
+      },
+      {
+        "name": "Yenilenmiş Bilgisayar (Dizüstü, Masaüstü)",
+        "url": "https://www.pazarama.com/yenilenmis-dizustu-bilgisayar-k-K04257"
+      },
+      {
+        "name": "Beyaz Eşyalar",
+        "url": "https://www.pazarama.com/beyaz-esyalar-k-K04003"
+      },
+      {
+        "name": "Kurutma Makinesi",
+        "url": "https://www.pazarama.com/kurutma-makinesi-k-K04012"
+      },
+      {
+        "name": "Çamaşır Makinesi",
+        "url": "https://www.pazarama.com/camasir-makinesi-k-K04008"
+      }
+    ]
+  },
+  "ciceksepeti": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Kurumsal Hediye",
+        "url": "https://www.ciceksepeti.com/s/kurumsal-hediyeler"
+      },
+      {
+        "name": "Çiçek",
+        "url": "https://www.ciceksepeti.com/d/cicek"
+      },
+      {
+        "name": "Tüm Ürünleri Gör",
+        "url": "https://www.ciceksepeti.com/d/cicek"
+      },
+      {
+        "name": "Çiçek Buketleri",
+        "url": "https://www.ciceksepeti.com/d/cicek-buketleri"
+      },
+      {
+        "name": "Kasımpatı",
+        "url": "https://www.ciceksepeti.com/d/kasimpati"
+      },
+      {
+        "name": "Trend Tasarım Çiçekler",
+        "url": "https://www.ciceksepeti.com/d/via-bonte"
+      },
+      {
+        "name": "Çiçek & Gurme Lezzetler",
+        "url": "https://www.ciceksepeti.com/d/cicek-cikolata"
+      },
+      {
+        "name": "Saksı Çiçekleri",
+        "url": "https://www.ciceksepeti.com/d/saksi-cicekleri"
+      },
+      {
+        "name": "Güller",
+        "url": "https://www.ciceksepeti.com/d/guller"
+      },
+      {
+        "name": "Orkide",
+        "url": "https://www.ciceksepeti.com/d/orkide"
+      },
+      {
+        "name": "Vazoda Çiçek",
+        "url": "https://www.ciceksepeti.com/d/vazoda-cicek"
+      },
+      {
+        "name": "Lilyum & Zambak",
+        "url": "https://www.ciceksepeti.com/d/lilyum-zambak"
+      },
+      {
+        "name": "Renge Göre Çiçekler",
+        "url": "https://www.ciceksepeti.com/d/renkli-cicekler"
+      },
+      {
+        "name": "Kişiye Özel Çiçekler",
+        "url": "https://www.ciceksepeti.com/d/kisiye-ozel-cicekler"
+      },
+      {
+        "name": "Çiçek & Hediye",
+        "url": "https://www.ciceksepeti.com/d/cicek-hediye"
+      },
+      {
+        "name": "Çelenkler",
+        "url": "https://www.ciceksepeti.com/d/celenk"
+      },
+      {
+        "name": "Gül Buketleri",
+        "url": "https://www.ciceksepeti.com/d/gul-buketleri"
+      },
+      {
+        "name": "Papatya Buketi",
+        "url": "https://www.ciceksepeti.com/d/papatya-buketleri"
+      },
+      {
+        "name": "Saksı Bitkileri",
+        "url": "https://www.ciceksepeti.com/d/viabonte-saksi-bitkileri"
+      },
+      {
+        "name": "Papatya & Gerbera",
+        "url": "https://www.ciceksepeti.com/d/viabonte-papatya-gerbera"
+      },
+      {
+        "name": "Salon Çiçekleri",
+        "url": "https://www.ciceksepeti.com/d/salon-bitkileri"
+      },
+      {
+        "name": "Sukulent",
+        "url": "https://www.ciceksepeti.com/d/sukulentler"
+      },
+      {
+        "name": "Atatürk Çiçeği - Ponsetya",
+        "url": "https://www.ciceksepeti.com/d/ataturk-cicegi"
+      },
+      {
+        "name": "Antoryum",
+        "url": "https://www.ciceksepeti.com/d/antoryum"
+      },
+      {
+        "name": "Para Ağacı",
+        "url": "https://www.ciceksepeti.com/d/para-agaci"
+      },
+      {
+        "name": "Bonsai",
+        "url": "https://www.ciceksepeti.com/d/bonsai"
+      },
+      {
+        "name": "Barış Çiçeği",
+        "url": "https://www.ciceksepeti.com/d/spatifilyum-cicegi"
+      },
+      {
+        "name": "Starliçe",
+        "url": "https://www.ciceksepeti.com/d/starlice"
+      },
+      {
+        "name": "Kaktüs",
+        "url": "https://www.ciceksepeti.com/d/kaktus"
+      },
+      {
+        "name": "Kalanchoe",
+        "url": "https://www.ciceksepeti.com/d/kalanso"
+      },
+      {
+        "name": "Yuka (Yucca)",
+        "url": "https://www.ciceksepeti.com/d/yucca-cicegi"
+      },
+      {
+        "name": "Dağ Palmiyesi",
+        "url": "https://www.ciceksepeti.com/d/dag-palmiyesi"
+      },
+      {
+        "name": "Deve Tabanı",
+        "url": "https://www.ciceksepeti.com/d/deve-tabani"
+      },
+      {
+        "name": "Zeytin Ağacı",
+        "url": "https://www.ciceksepeti.com/d/zeytin-agaci"
+      },
+      {
+        "name": "Guzmanya",
+        "url": "https://www.ciceksepeti.com/d/guzmania-cicegi"
+      },
+      {
+        "name": "Difenbahya",
+        "url": "https://www.ciceksepeti.com/d/difenbahya-cicegi"
+      },
+      {
+        "name": "Haworthia",
+        "url": "https://www.ciceksepeti.com/d/haworthia"
+      },
+      {
+        "name": "Şeflera",
+        "url": "https://www.ciceksepeti.com/d/schefflera-cicegi"
+      },
+      {
+        "name": "Kırmızı Gül",
+        "url": "https://www.ciceksepeti.com/d/kirmizi-gul"
+      },
+      {
+        "name": "Beyaz Gül",
+        "url": "https://www.ciceksepeti.com/d/beyaz-gul"
+      }
+    ]
+  },
+  "pttavm": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "TMO Ayçiçek Yağı Pet 5 lt x 4 Adet 1.776 TL",
+        "url": "https://www.pttavm.com/tmo-aycicek-yagi-pet-5-lt-x-4-adet-p-191347495"
+      },
+      {
+        "name": "TMO Kuru Üzüm 500 g 80 ,50 TL",
+        "url": "https://www.pttavm.com/tmo-kuru-uzum-500-g-p-579946262"
+      },
+      {
+        "name": "TMO Sütlü Fındık Kreması 400 g 95 TL",
+        "url": "https://www.pttavm.com/tmo-sutlu-findik-kremasi-400-g-p-176273601"
+      }
+    ]
+  },
+  "teknosa": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Sipariş Takibi",
+        "url": "https://www.teknosa.com/kargom-nerede"
+      },
+      {
+        "name": "Alışveriş Kredisi",
+        "url": "https://www.teknosa.com/alisveris-kredisi"
+      },
+      {
+        "name": "Kurumsal Satış",
+        "url": "https://www.teknosa.com/kurumsal-hizmet-cozumleri"
+      },
+      {
+        "name": "Pazaryeri Satıcı Ol / Satıcı Girişi",
+        "url": "https://www.teknosa.com/pazaryeri-saticisi-ol"
+      },
+      {
+        "name": "TeknoClub üyeliğini keşfet",
+        "url": "https://www.teknosa.com/teknoclub"
+      },
+      {
+        "name": "Telefon & Aksesuar",
+        "url": "https://www.teknosa.com/telefon-c-100"
+      },
+      {
+        "name": "İklimlendirme",
+        "url": "https://www.teknosa.com/klima-c-117007002"
+      },
+      {
+        "name": "Bilgisayar & Tablet",
+        "url": "https://www.teknosa.com/bilgisayar-tablet-c-116"
+      },
+      {
+        "name": "TV, Ses ve Görüntü",
+        "url": "https://www.teknosa.com/tv-ses-goruntu-sistemleri-c-101"
+      },
+      {
+        "name": "Beyaz Eşya",
+        "url": "https://www.teknosa.com/beyaz-esya-ankastre-c-103"
+      },
+      {
+        "name": "Elektrikli Ev Aletleri",
+        "url": "https://www.teknosa.com/elektrikli-ev-aletleri-c-117"
+      },
+      {
+        "name": "Yenilenmiş Ürünler",
+        "url": "https://www.teknosa.com/teknosada-yenilenmis-urun-deneyimi"
+      },
+      {
+        "name": "Outlet",
+        "url": "https://www.teknosa.com/outlet?sort=bestSellerPoint-desc"
+      },
+      {
+        "name": "İptal & İade",
+        "url": "https://www.teknosa.com/iptal-iade"
+      },
+      {
+        "name": "Arıza ve Onarım Hizmetleri",
+        "url": "https://www.teknosa.com/ariza-onarim-hizmetleri"
+      },
+      {
+        "name": "Kurulum Hizmetleri",
+        "url": "https://www.teknosa.com/kurulum-hizmetleri"
+      },
+      {
+        "name": "Teknoloji Destek Paketleri",
+        "url": "https://www.teknosa.com/teknoloji-destek-paketleri"
+      },
+      {
+        "name": "Kişiselleştirilmiş Ürünler",
+        "url": "https://www.teknosa.com/kisisel-urunler"
+      },
+      {
+        "name": "Hizmet Üyelik Paketleri",
+        "url": "https://www.teknosa.com/hizmet-uyelik-paketleri"
+      },
+      {
+        "name": "Ek Garanti ve Koruma",
+        "url": "https://www.teknosa.com/ek-garanti-ve-koruma"
+      },
+      {
+        "name": "Eskisini Getir Yenisini Götür",
+        "url": "https://www.teknosa.com/eskisini-getir-yeniyi-gotur"
+      },
+      {
+        "name": "İncele",
+        "url": "https://www.teknosa.com/depolari-bosaltiyoruz"
+      },
+      {
+        "name": "iPhone 18 Pro",
+        "url": "https://www.teknosa.com/iphone-18-pro-c-100001001041"
+      },
+      {
+        "name": "iPhone 18 Pro Max",
+        "url": "https://www.teknosa.com/iphone-18-pro-max-c-100001001042"
+      },
+      {
+        "name": "iPhone 17",
+        "url": "https://www.teknosa.com/iphone-17-c-100001001034"
+      },
+      {
+        "name": "iPhone 17 Pro",
+        "url": "https://www.teknosa.com/iphone-17-pro-c-100001001036"
+      },
+      {
+        "name": "iPhone 17 Pro Max",
+        "url": "https://www.teknosa.com/iphone-17-pro-max-c-100001001037"
+      },
+      {
+        "name": "iPhone Air",
+        "url": "https://www.teknosa.com/iphone-17-air-c-100001001035"
+      },
+      {
+        "name": "iPhone 16",
+        "url": "https://www.teknosa.com/iphone-16-c-100001001029"
+      },
+      {
+        "name": "iPhone 16 Pro Max",
+        "url": "https://www.teknosa.com/iphone-16-pro-max-c-100001001032"
+      },
+      {
+        "name": "iPhone 16 Plus",
+        "url": "https://www.teknosa.com/iphone-16-plus-c-100001001030"
+      },
+      {
+        "name": "iPhone 16E",
+        "url": "https://www.teknosa.com/iphone-16e-c-5471"
+      },
+      {
+        "name": "iPhone 15",
+        "url": "https://www.teknosa.com/iphone-15-c-100001001025"
+      },
+      {
+        "name": "iPhone 13",
+        "url": "https://www.teknosa.com/iphone-13-c-100001001017"
+      },
+      {
+        "name": "Samsung Galaxy S26",
+        "url": "https://www.teknosa.com/samsung-galaxy-s26-5g-c-5935"
+      },
+      {
+        "name": "Samsung Galaxy S25",
+        "url": "https://www.teknosa.com/samsung-galaxy-s25-c-5432"
+      },
+      {
+        "name": "Samsung Galaxy S24",
+        "url": "https://www.teknosa.com/samsung-galaxy-s24-c-5154"
+      },
+      {
+        "name": "iPad",
+        "url": "https://www.teknosa.com/ipad-c-5157"
+      },
+      {
+        "name": "Playstation 5",
+        "url": "https://www.teknosa.com/playstation-oyun-konsolu-c-119007001"
+      },
+      {
+        "name": "Dyson Airwrap",
+        "url": "https://www.teknosa.com/dyson-airwrap-c-5643"
+      }
+    ]
+  },
+  "vatan": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "Web'e Özel",
+        "url": "https://www.vatanbilgisayar.com/webeozel-urunler"
+      },
+      {
+        "name": "Fırsat",
+        "url": "https://www.vatanbilgisayar.com/firsat-urunler"
+      },
+      {
+        "name": "Online Hediye Kartı",
+        "url": "https://www.vatanbilgisayar.com/hediye-karti"
+      },
+      {
+        "name": "Yeni Ürünler",
+        "url": "https://www.vatanbilgisayar.com/yeni-urunler"
+      },
+      {
+        "name": "OEM Paketler",
+        "url": "https://www.vatanbilgisayar.com/oem-paketler"
+      },
+      {
+        "name": "OEM Uyumluluk",
+        "url": "https://www.vatanbilgisayar.com/pc-toplama"
+      },
+      {
+        "name": "Outlet",
+        "url": "https://www.vatanbilgisayar.com/outlet"
+      },
+      {
+        "name": "Sipariş Takibi",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/siparistakip"
+      },
+      {
+        "name": "İade",
+        "url": "https://www.vatanbilgisayar.com/iade-iptal"
+      },
+      {
+        "name": "Servis Takip Formu",
+        "url": "https://www.vatanbilgisayar.com/servis-takip-formu"
+      },
+      {
+        "name": "İşe Alım",
+        "url": "https://www.vatanbilgisayar.com/ise-alim-surecleri"
+      },
+      {
+        "name": "Üyeliğim",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/uyeBilgi"
+      },
+      {
+        "name": "Siparişlerim",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/siparistakip"
+      },
+      {
+        "name": "Favori Ürünlerim",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/favorilistem"
+      },
+      {
+        "name": "Adres Bilgilerim",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/uyeAdres"
+      },
+      {
+        "name": "Mesajlarım",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/mesaj"
+      },
+      {
+        "name": "Çıkış Yap",
+        "url": "https://www.vatanbilgisayar.com/MemberTransaction/Logout?returnUrl=%2F&logtab=signup"
+      },
+      {
+        "name": "Favorilerim",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/favorilistem"
+      },
+      {
+        "name": "Üyelik Bilgilerim",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/uyeBilgi/"
+      },
+      {
+        "name": "Şifre Değiştirme",
+        "url": "https://www.vatanbilgisayar.com/uyeBilgi/uyeSifre"
+      },
+      {
+        "name": "Telefon",
+        "url": "https://www.vatanbilgisayar.com/cep-telefonu-modelleri/"
+      },
+      {
+        "name": "Bilgisayar",
+        "url": "https://www.vatanbilgisayar.com/bilgisayar/"
+      },
+      {
+        "name": "Tv, Görüntü ve Ses",
+        "url": "https://www.vatanbilgisayar.com/televizyon"
+      },
+      {
+        "name": "Bilgisayar Bileşenleri",
+        "url": "https://www.vatanbilgisayar.com/bilgisayar-bilesenleri/"
+      },
+      {
+        "name": "Ev Aletleri",
+        "url": "https://www.vatanbilgisayar.com/ev-mutfak/"
+      },
+      {
+        "name": "Kişisel Bakım",
+        "url": "https://www.vatanbilgisayar.com/kisisel-bakim-urunleri/"
+      },
+      {
+        "name": "Fotoğraf & Kamera",
+        "url": "https://www.vatanbilgisayar.com/fotograf-makinesi-video-kamera"
+      },
+      {
+        "name": "Ofis, Kırtasiye",
+        "url": "https://www.vatanbilgisayar.com/ofis-malzemeleri/"
+      },
+      {
+        "name": "Aksesuar",
+        "url": "https://www.vatanbilgisayar.com/aksesuarlar/"
+      },
+      {
+        "name": "Oyun, Hobi",
+        "url": "https://www.vatanbilgisayar.com/oyun-hobi"
+      },
+      {
+        "name": "Soğutma, Isıtma",
+        "url": "https://www.vatanbilgisayar.com/sogutma-ve-isitma"
+      },
+      {
+        "name": "TÜMÜNÜ GÖR",
+        "url": "https://www.vatanbilgisayar.com/vitrin-urunler"
+      },
+      {
+        "name": "Notebook",
+        "url": "https://www.vatanbilgisayar.com/notebook/"
+      },
+      {
+        "name": "Televizyon",
+        "url": "https://www.vatanbilgisayar.com/televizyon/"
+      },
+      {
+        "name": "Süpürge",
+        "url": "https://www.vatanbilgisayar.com/elektrikli-supurgeler/"
+      },
+      {
+        "name": "Bilgisayar Parçaları",
+        "url": "https://www.vatanbilgisayar.com/bilgisayar-bilesenleri/"
+      },
+      {
+        "name": "Yazıcı",
+        "url": "https://www.vatanbilgisayar.com/yazici/"
+      },
+      {
+        "name": "Kahve Makinesi",
+        "url": "https://www.vatanbilgisayar.com/kahve-makinesi/"
+      },
+      {
+        "name": "Ev Ürünleri",
+        "url": "https://www.vatanbilgisayar.com/elektrikli-ev-aletleri/"
+      },
+      {
+        "name": "Hakkımızda",
+        "url": "https://www.vatanbilgisayar.com/hakkimizda/"
+      }
+    ]
+  },
+  "mediamarkt": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/telefon-465595.html"
+      },
+      {
+        "name": "Bilgisayar",
+        "url": "https://www.mediamarkt.com.tr/tr/category/bilgisayar-504925.html"
+      },
+      {
+        "name": "Beyaz Eşya",
+        "url": "https://www.mediamarkt.com.tr/tr/category/beyaz-esya-465707.html"
+      },
+      {
+        "name": "Ev Aletleri & Yaşam",
+        "url": "https://www.mediamarkt.com.tr/tr/category/ev-aletleri-yasam-465737.html"
+      },
+      {
+        "name": "Kişisel Bakım",
+        "url": "https://www.mediamarkt.com.tr/tr/category/kisisel-bakim-465820.html"
+      },
+      {
+        "name": "TV, Görüntü ve Ses",
+        "url": "https://www.mediamarkt.com.tr/tr/category/tv-goruntu-ve-ses-678536.html"
+      },
+      {
+        "name": "Sigorta ve Artı Hizmetler",
+        "url": "https://www.mediamarkt.com.tr/tr/service/hizmetler"
+      },
+      {
+        "name": "Markalarımız",
+        "url": "https://www.mediamarkt.com.tr/tr/specials/markalarimiz"
+      },
+      {
+        "name": "Kurumsal Satış",
+        "url": "https://www.mediamarkt.com.tr/tr/specials/kurumsal-satis"
+      },
+      {
+        "name": "iPhone 16",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-16-903528.html"
+      },
+      {
+        "name": "iPhone 16 Plus",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-16-plus-903529.html"
+      },
+      {
+        "name": "iPhone 16 Pro",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-16-pro-903530.html"
+      },
+      {
+        "name": "iPhone 16 Pro Max",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-16-pro-max-903531.html"
+      },
+      {
+        "name": "iPhone 16e",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-16e-90363.html"
+      },
+      {
+        "name": "iPhone 15",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-15-878045.html"
+      },
+      {
+        "name": "iPhone 13",
+        "url": "https://www.mediamarkt.com.tr/tr/category/iphone-13-801528.html"
+      },
+      {
+        "name": "Android Telefonlar",
+        "url": "https://www.mediamarkt.com.tr/tr/category/android-telefonlar-675172.html"
+      },
+      {
+        "name": "Xiaomi Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/xiaomi-telefon-796045.html"
+      },
+      {
+        "name": "Huawei Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/huawei-telefon-796046.html"
+      },
+      {
+        "name": "Oppo Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/oppo-telefon-796044.html"
+      },
+      {
+        "name": "Realme Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/realme-telefon-810539.html"
+      },
+      {
+        "name": "Vivo Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/vivo-telefon-838510.html"
+      },
+      {
+        "name": "Casper Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/casper-telefon-810537.html"
+      },
+      {
+        "name": "Tecno Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/tecno-telefon-858515.html"
+      },
+      {
+        "name": "Omix Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/omix-telefon-858581.html"
+      },
+      {
+        "name": "Infinix Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/infinix-telefon-858580.html"
+      },
+      {
+        "name": "Honor Telefon",
+        "url": "https://www.mediamarkt.com.tr/tr/category/android-telefonlar-675172.html?brand=HONOR"
+      },
+      {
+        "name": "Akıllı Saat",
+        "url": "https://www.mediamarkt.com.tr/tr/category/akilli-saatler-862018.html"
+      },
+      {
+        "name": "Samsung Akıllı Saatler",
+        "url": "https://www.mediamarkt.com.tr/tr/category/samsung-akilli-saatler-862022.html"
+      },
+      {
+        "name": "Huawei Akıllı Saatler",
+        "url": "https://www.mediamarkt.com.tr/tr/category/huawei-akilli-saatler-862019.html"
+      },
+      {
+        "name": "Xiaomi Akıllı Saatler",
+        "url": "https://www.mediamarkt.com.tr/tr/category/xiaomi-akilli-saatler-862023.html"
+      },
+      {
+        "name": "Akıllı Çocuk Saati",
+        "url": "https://www.mediamarkt.com.tr/tr/category/akilli-cocuk-saati-90413.html"
+      },
+      {
+        "name": "Samsung Akıllı Yüzükler",
+        "url": "https://www.mediamarkt.com.tr/tr/category/akilli-yuzukler-90358.html"
+      },
+      {
+        "name": "Akıllı Bileklik",
+        "url": "https://www.mediamarkt.com.tr/tr/category/akilli-bileklik-644040.html"
+      },
+      {
+        "name": "Kulaklıklar",
+        "url": "https://www.mediamarkt.com.tr/tr/category/kulakliklar-795538.html"
+      },
+      {
+        "name": "Kulak İçi Kulaklık",
+        "url": "https://www.mediamarkt.com.tr/tr/category/kulak-i̇ci-kulakliklar-795546.html"
+      },
+      {
+        "name": "Kulak Üstü Kulaklık",
+        "url": "https://www.mediamarkt.com.tr/tr/category/kulak-ustu-kulaklik-795551.html"
+      },
+      {
+        "name": "Bluetooth Kulaklık",
+        "url": "https://www.mediamarkt.com.tr/tr/category/bluetooth-kulakliklar-795539.html"
+      },
+      {
+        "name": "Samsung Kulaklık",
+        "url": "https://www.mediamarkt.com.tr/tr/category/samsung-kulaklik-851511.html"
+      },
+      {
+        "name": "Yapay Zeka Destekli Telefonlar",
+        "url": "https://www.mediamarkt.com.tr/tr/category/yapay-zeka-destekli-telefonlar-876008.html"
+      }
+    ]
+  },
+  "migros": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "MİGROSKOP",
+        "url": "https://www.migros.com.tr/migroskop-urunleri-dt-3"
+      },
+      {
+        "name": "ŞANSLI SAATLER",
+        "url": "https://www.migros.com.tr/migros-sanal-markete-ozel-sansli-saatler-l-33d2357"
+      },
+      {
+        "name": "MONEY İNDİRİMLİ",
+        "url": "https://www.migros.com.tr/money-indirimli-market-urunleri-dt-5"
+      },
+      {
+        "name": "GÖR İNAN",
+        "url": "https://www.migros.com.tr/gordugunuze-inanin-dt-2"
+      },
+      {
+        "name": "Hakkımızda",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=8"
+      },
+      {
+        "name": "İşlem Rehberi",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=1"
+      },
+      {
+        "name": "Müşteri Hizmetleri",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=5"
+      },
+      {
+        "name": "İletişim",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=7"
+      },
+      {
+        "name": "Çerez Aydınlatma Metni",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=777"
+      },
+      {
+        "name": "E-Arşiv Bilgilendirme",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=12"
+      },
+      {
+        "name": "Güvenli Alışveriş",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=11"
+      },
+      {
+        "name": "Markalar",
+        "url": "https://www.migros.com.tr/markalar"
+      },
+      {
+        "name": "Ürün Güvenliği Bildirimleri",
+        "url": "https://www.migros.com.tr/islem-rehberi?id=869"
+      },
+      {
+        "name": "Mevsim Sebzeleri",
+        "url": "https://www.migros.com.tr/mevsim-sebzeleri-c-3f4"
+      },
+      {
+        "name": "Dondurma",
+        "url": "https://www.migros.com.tr/dondurma-c-41b"
+      },
+      {
+        "name": "Dana Eti",
+        "url": "https://www.migros.com.tr/dana-eti-c-3fa"
+      },
+      {
+        "name": "İçecek",
+        "url": "https://www.migros.com.tr/icecek-c-6"
+      },
+      {
+        "name": "Uzun Ömürlü Süt",
+        "url": "https://www.migros.com.tr/uzun-omurlu-sut-c-40a"
+      },
+      {
+        "name": "Çikolata",
+        "url": "https://www.migros.com.tr/cikolata-c-439"
+      },
+      {
+        "name": "Egzotik Meyveler",
+        "url": "https://www.migros.com.tr/egzotik-meyveler-c-3ea"
+      },
+      {
+        "name": "Yumurta",
+        "url": "https://www.migros.com.tr/yumurta-c-70"
+      },
+      {
+        "name": "Saç Bakım",
+        "url": "https://www.migros.com.tr/sac-bakim-c-8f"
+      },
+      {
+        "name": "Kağıt Havlu",
+        "url": "https://www.migros.com.tr/kagit-havlu-c-49d"
+      },
+      {
+        "name": "Tıraş Malzemeleri",
+        "url": "https://www.migros.com.tr/tiras-malzemeleri-c-90"
+      },
+      {
+        "name": "Tuvalet Kağıdı",
+        "url": "https://www.migros.com.tr/tuvalet-kagidi-c-49c"
+      },
+      {
+        "name": "Zeytinyağı",
+        "url": "https://www.migros.com.tr/zeytinyagi-c-433"
+      },
+      {
+        "name": "Cips",
+        "url": "https://www.migros.com.tr/cips-c-440"
+      },
+      {
+        "name": "Türk Kahvesi",
+        "url": "https://www.migros.com.tr/turk-kahvesi-c-28c4"
+      },
+      {
+        "name": "Taze Kaşar",
+        "url": "https://www.migros.com.tr/taze-kasar-c-273b"
+      },
+      {
+        "name": "Diş Macunu",
+        "url": "https://www.migros.com.tr/dis-macunu-c-4a1"
+      },
+      {
+        "name": "Piliç",
+        "url": "https://www.migros.com.tr/pilic-c-3fe"
+      },
+      {
+        "name": "Jel Çamaşır Suyu",
+        "url": "https://www.migros.com.tr/jel-camasir-suyu-c-28d7"
+      },
+      {
+        "name": "Ayçiçek Yağı",
+        "url": "https://www.migros.com.tr/aycicek-yagi-c-433"
+      },
+      {
+        "name": "Kuzu Eti",
+        "url": "https://www.migros.com.tr/kuzu-eti-c-3fb"
+      },
+      {
+        "name": "Atıştırmalık",
+        "url": "https://www.migros.com.tr/atistirmalik-c-113fb"
+      },
+      {
+        "name": "Şampuan",
+        "url": "https://www.migros.com.tr/sampuan-c-4a4"
+      },
+      {
+        "name": "Balık & Deniz Ürünleri",
+        "url": "https://www.migros.com.tr/balik-deniz-urunleri-c-6a"
+      },
+      {
+        "name": "Demlik Poşet Çay",
+        "url": "https://www.migros.com.tr/demlik-poset-cay-c-1121e"
+      },
+      {
+        "name": "Bebek Bezi",
+        "url": "https://www.migros.com.tr/bebek-bezi-c-ab"
+      },
+      {
+        "name": "Baldo Pirinç",
+        "url": "https://www.migros.com.tr/baldo-pirincler-c-2788"
+      }
+    ]
+  },
+  "carrefoursa": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Sizi Dinliyoruz",
+        "url": "https://www.carrefoursa.com/sizidinliyoruz"
+      },
+      {
+        "name": "Meyve, Sebze",
+        "url": "https://www.carrefoursa.com/meyve-sebze/c/1014"
+      },
+      {
+        "name": "Tüm Ürünleri Gör",
+        "url": "https://www.carrefoursa.com/meyve-sebze/c/1014"
+      },
+      {
+        "name": "Meyve",
+        "url": "https://www.carrefoursa.com/meyve/c/1015"
+      },
+      {
+        "name": "Sebze",
+        "url": "https://www.carrefoursa.com/sebze/c/1025"
+      },
+      {
+        "name": "Et, Tavuk, Balık",
+        "url": "https://www.carrefoursa.com/et-tavuk-balik/c/1044"
+      },
+      {
+        "name": "Kırmızı Et",
+        "url": "https://www.carrefoursa.com/kirmizi-et/c/1045"
+      },
+      {
+        "name": "Şarküteri",
+        "url": "https://www.carrefoursa.com/sarkuteri/c/1070"
+      },
+      {
+        "name": "Balık ve Deniz Mahsülleri",
+        "url": "https://www.carrefoursa.com/balik-ve-deniz-mahsulleri/c/1098"
+      },
+      {
+        "name": "Beyaz Et",
+        "url": "https://www.carrefoursa.com/beyaz-et/c/1076"
+      },
+      {
+        "name": "Süt Ürünleri",
+        "url": "https://www.carrefoursa.com/sut-urunleri/c/1310"
+      },
+      {
+        "name": "Süt",
+        "url": "https://www.carrefoursa.com/sut/c/1311"
+      },
+      {
+        "name": "Peynir",
+        "url": "https://www.carrefoursa.com/peynir/c/1318"
+      },
+      {
+        "name": "Yoğurt",
+        "url": "https://www.carrefoursa.com/yogurt/c/1389"
+      },
+      {
+        "name": "Tereyağ ve Margarin",
+        "url": "https://www.carrefoursa.com/tereyag-ve-margarin/c/1348"
+      },
+      {
+        "name": "Krema ve Kaymak",
+        "url": "https://www.carrefoursa.com/krema-ve-kaymak/c/1385"
+      },
+      {
+        "name": "Sütlü Tatlı,Puding",
+        "url": "https://www.carrefoursa.com/sutlu-tatli-puding/c/1962"
+      },
+      {
+        "name": "Kahvaltılık Ürünler",
+        "url": "https://www.carrefoursa.com/kahvaltilik-urunler/c/1363"
+      },
+      {
+        "name": "Kahvaltılıklar",
+        "url": "https://www.carrefoursa.com/kahvaltiliklar/c/1390"
+      },
+      {
+        "name": "Zeytin",
+        "url": "https://www.carrefoursa.com/zeytin/c/1356"
+      },
+      {
+        "name": "Yumurtalar",
+        "url": "https://www.carrefoursa.com/yumurtalar/c/1349"
+      },
+      {
+        "name": "Kahvaltılık Gevrek",
+        "url": "https://www.carrefoursa.com/kahvaltilik-gevrek/c/1378"
+      },
+      {
+        "name": "Temel Gıda",
+        "url": "https://www.carrefoursa.com/temel-gida/c/1110"
+      },
+      {
+        "name": "Bakliyat",
+        "url": "https://www.carrefoursa.com/bakliyat/c/1121"
+      },
+      {
+        "name": "Makarna ve Erişte",
+        "url": "https://www.carrefoursa.com/makarna-ve-eriste/c/1122"
+      },
+      {
+        "name": "Sıvı Yağlar",
+        "url": "https://www.carrefoursa.com/sivi-yaglar/c/1111"
+      },
+      {
+        "name": "Un ve İrmik",
+        "url": "https://www.carrefoursa.com/un-ve-irmik/c/1276"
+      },
+      {
+        "name": "Şeker",
+        "url": "https://www.carrefoursa.com/seker/c/1495"
+      },
+      {
+        "name": "Pasta Malzemeleri",
+        "url": "https://www.carrefoursa.com/pasta-malzemeleri/c/2391"
+      },
+      {
+        "name": "Konserve",
+        "url": "https://www.carrefoursa.com/konserve/c/1186"
+      },
+      {
+        "name": "Tuz ve Baharat",
+        "url": "https://www.carrefoursa.com/tuz-ve-baharat/c/1159"
+      },
+      {
+        "name": "Soslar",
+        "url": "https://www.carrefoursa.com/soslar/c/1209"
+      },
+      {
+        "name": "Atıştırmalık",
+        "url": "https://www.carrefoursa.com/atistirmalik/c/1493"
+      },
+      {
+        "name": "Sakızlar",
+        "url": "https://www.carrefoursa.com/sakizlar/c/1501"
+      },
+      {
+        "name": "Kuruyemiş",
+        "url": "https://www.carrefoursa.com/kuruyemis/c/1519"
+      },
+      {
+        "name": "Cipsler",
+        "url": "https://www.carrefoursa.com/cipsler/c/1552"
+      },
+      {
+        "name": "Bar ve Gofret",
+        "url": "https://www.carrefoursa.com/bar-ve-gofret/c/1505"
+      },
+      {
+        "name": "Bisküvi",
+        "url": "https://www.carrefoursa.com/biskuvi/c/1529"
+      },
+      {
+        "name": "Kuru Meyve",
+        "url": "https://www.carrefoursa.com/kuru-meyve/c/1528"
+      },
+      {
+        "name": "Şekerleme",
+        "url": "https://www.carrefoursa.com/sekerleme/c/1494"
+      }
+    ]
+  },
+  "boyner": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Kadın",
+        "url": "https://www.boyner.com.tr/kadin-x-c1"
+      },
+      {
+        "name": "Erkek",
+        "url": "https://www.boyner.com.tr/erkek-x-c2"
+      },
+      {
+        "name": "Ayakkabı & Çanta",
+        "url": "https://www.boyner.com.tr/ayakkabi-canta-x-c343"
+      },
+      {
+        "name": "Kozmetik",
+        "url": "https://www.boyner.com.tr/kozmetik-x-c4"
+      },
+      {
+        "name": "Saat & Aksesuar",
+        "url": "https://www.boyner.com.tr/saat-aksesuar-x-c340"
+      },
+      {
+        "name": "Spor & Outdoor",
+        "url": "https://www.boyner.com.tr/spor-outdoor-x-c5"
+      },
+      {
+        "name": "Çocuk",
+        "url": "https://www.boyner.com.tr/cocuk-x-c3"
+      },
+      {
+        "name": "Ev & Yaşam & Elektronik",
+        "url": "https://www.boyner.com.tr/ev-x-c6"
+      },
+      {
+        "name": "Yılın Olayı",
+        "url": "https://www.boyner.com.tr/content/olaykasimindirimleri"
+      },
+      {
+        "name": "Outlet",
+        "url": "https://www.boyner.com.tr/outlet-x-c3357225"
+      },
+      {
+        "name": "Markalar",
+        "url": "https://www.boyner.com.tr/content/unlu-markalar"
+      },
+      {
+        "name": "Giyim",
+        "url": "https://www.boyner.com.tr/kadin-giyim-x-g3731-c23896580"
+      },
+      {
+        "name": "Kazak",
+        "url": "https://www.boyner.com.tr/kadin-kazak-x-g3731-c23896614"
+      },
+      {
+        "name": "Hırka",
+        "url": "https://www.boyner.com.tr/kadin-hirka-x-g3731-c23896613"
+      },
+      {
+        "name": "Sweatshirt",
+        "url": "https://www.boyner.com.tr/kadin-sweatshirt-x-g3731-c23896616"
+      },
+      {
+        "name": "Elbise",
+        "url": "https://www.boyner.com.tr/kadin-elbise-x-g3731-c23896624"
+      },
+      {
+        "name": "T-Shirt",
+        "url": "https://www.boyner.com.tr/kadin-t-shirt-x-g3731-c23896620"
+      },
+      {
+        "name": "Pantolon",
+        "url": "https://www.boyner.com.tr/kadin-pantolon-x-g3731-c23896593"
+      },
+      {
+        "name": "Denim Pantolon",
+        "url": "https://www.boyner.com.tr/kadin-denim-pantolon-x-g3731-c23896596"
+      },
+      {
+        "name": "Eşofman Takımı",
+        "url": "https://www.boyner.com.tr/kadin-esofman-takimi-x-g3731-c23896618"
+      },
+      {
+        "name": "Abiye Elbise",
+        "url": "https://www.boyner.com.tr/kadin-abiye-elbise-x-g3731-c23896625"
+      },
+      {
+        "name": "Gömlek",
+        "url": "https://www.boyner.com.tr/kadin-gomlek-x-g3731-c23896609"
+      },
+      {
+        "name": "Bluz",
+        "url": "https://www.boyner.com.tr/kadin-bluz-x-g3731-c23896628"
+      },
+      {
+        "name": "Etek",
+        "url": "https://www.boyner.com.tr/kadin-etek-x-g3731-c23896589"
+      },
+      {
+        "name": "Blazer Ceket",
+        "url": "https://www.boyner.com.tr/kadin-blazer-x-g3731-c23896549"
+      },
+      {
+        "name": "Polo T-shirt",
+        "url": "https://www.boyner.com.tr/kadin-polo-t-shirt-x-g3731-c23896622"
+      },
+      {
+        "name": "Şort",
+        "url": "https://www.boyner.com.tr/kadin-sort-x-g3731-c23896582"
+      },
+      {
+        "name": "Tayt",
+        "url": "https://www.boyner.com.tr/kadin-tayt-x-g3731-c23896608"
+      },
+      {
+        "name": "Büyük Beden",
+        "url": "https://www.boyner.com.tr/kadin-buyuk-beden-x-g3731-c23896517"
+      },
+      {
+        "name": "Hamile Giyim",
+        "url": "https://www.boyner.com.tr/hamile-giyim-x-c4107"
+      },
+      {
+        "name": "Dış Giyim",
+        "url": "https://www.boyner.com.tr/kadin-dis-giyim-x-g3731-c23896546"
+      },
+      {
+        "name": "Mont",
+        "url": "https://www.boyner.com.tr/kadin-mont-x-g3731-c23896554"
+      },
+      {
+        "name": "Kaban",
+        "url": "https://www.boyner.com.tr/kadin-kaban-x-g3731-c23896552"
+      },
+      {
+        "name": "Şişme Mont",
+        "url": "https://www.boyner.com.tr/kadin-sisme-mont-x-g3731-c23896555"
+      },
+      {
+        "name": "Ceket",
+        "url": "https://www.boyner.com.tr/kadin-ceket-x-g3731-c23896547"
+      },
+      {
+        "name": "Trençkot",
+        "url": "https://www.boyner.com.tr/kadin-trenckot-x-g3731-c23896565"
+      },
+      {
+        "name": "Yelek",
+        "url": "https://www.boyner.com.tr/kadin-yelek-x-g3731-c23896567"
+      },
+      {
+        "name": "Deri Ceket",
+        "url": "https://www.boyner.com.tr/kadin-deri-ceket-x-g3731-c23896551"
+      },
+      {
+        "name": "Yağmurluk",
+        "url": "https://www.boyner.com.tr/kadin-yagmurluk-x-g3731-c23896566"
+      },
+      {
+        "name": "Ayakkabı",
+        "url": "https://www.boyner.com.tr/kadin-ayakkabi-x-g3731-c648"
+      }
+    ]
+  },
+  "defacto": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "KADIN",
+        "url": "https://www.defacto.com.tr/kadin"
+      },
+      {
+        "name": "ERKEK",
+        "url": "https://www.defacto.com.tr/erkek"
+      },
+      {
+        "name": "ÇOCUK",
+        "url": "https://www.defacto.com.tr/cocuk"
+      },
+      {
+        "name": "SPOR | TEKNİK",
+        "url": "https://www.defacto.com.tr/defacto-fit"
+      },
+      {
+        "name": "Favorilerim",
+        "url": "https://www.defacto.com.tr/Customer/Wishlist"
+      },
+      {
+        "name": "Siparişlerim",
+        "url": "https://www.defacto.com.tr/ziyaretci/siparisler"
+      },
+      {
+        "name": "DeFacto Gift Club",
+        "url": "https://www.defacto.com.tr/giftclub"
+      },
+      {
+        "name": "Kurumsal Satış",
+        "url": "https://www.defacto.com.tr/statik/hediye-cekleri"
+      },
+      {
+        "name": "Wholesale",
+        "url": "https://www.defacto.com.tr/statik/wholesale"
+      },
+      {
+        "name": "Sitemap",
+        "url": "https://www.defacto.com.tr/statik/sitemap"
+      },
+      {
+        "name": "Kargo ve Teslimat",
+        "url": "https://www.defacto.com.tr/statik/kargo-teslimat"
+      },
+      {
+        "name": "Kapıda Ödeme",
+        "url": "https://www.defacto.com.tr/statik/kapida-nakit-odeme"
+      },
+      {
+        "name": "İade ve Değişim",
+        "url": "https://www.defacto.com.tr/statik/iade-degisim-islemleri"
+      },
+      {
+        "name": "İşlem Rehberi",
+        "url": "https://www.defacto.com.tr/statik/islem-rehberi"
+      },
+      {
+        "name": "%70'E VARAN İNDİRİM AŞAĞI KAYDIRIN",
+        "url": "https://www.defacto.com.tr/kadin-tum-urunler"
+      },
+      {
+        "name": "Çerez Tercihleri",
+        "url": "https://www.defacto.com.tr/customer/cookiesetting"
+      }
+    ]
+  },
+  "koctas": {
+    "status": 200,
+    "method": "playwright",
+    "categories": [
+      {
+        "name": "Toptan Satış",
+        "url": "https://www.koctas.com.tr/toptan-satis"
+      },
+      {
+        "name": "Hizmetlerimiz",
+        "url": "https://www.koctas.com.tr/hizmetlerimiz"
+      },
+      {
+        "name": "Koçtaş'ta Satıcı Ol",
+        "url": "https://www.koctas.com.tr/koctasta-satici-ol"
+      },
+      {
+        "name": "Üye Ol",
+        "url": "https://www.koctas.com.tr/sregister/register"
+      },
+      {
+        "name": "E-Arşiv",
+        "url": "https://www.koctas.com.tr/e-arsiv"
+      },
+      {
+        "name": "MOBİLYA",
+        "url": "https://www.koctas.com.tr/mobilya/c/109"
+      },
+      {
+        "name": "Salon ve Oturma Odası",
+        "url": "https://www.koctas.com.tr/mobilya/salon-ve-oturma-odasi/c/109028"
+      },
+      {
+        "name": "TV Ünitesi ve Sehpası,",
+        "url": "https://www.koctas.com.tr/salon-ve-oturma-odasi/tv-unitesi-ve-sehpasi/c/109010"
+      },
+      {
+        "name": "Oturma Grupları",
+        "url": "https://www.koctas.com.tr/salon-ve-oturma-odasi/oturma-gruplari/c/109015"
+      },
+      {
+        "name": "Koltuk ve Kanepeler,",
+        "url": "https://www.koctas.com.tr/oturma-gruplari/koltuk-ve-kanepeler/c/109015001"
+      },
+      {
+        "name": "Koltuk Takımları,",
+        "url": "https://www.koctas.com.tr/oturma-gruplari/koltuk-takimlari/c/109015008"
+      },
+      {
+        "name": "Köşe Koltuklar,",
+        "url": "https://www.koctas.com.tr/oturma-gruplari/kose-koltuklar/c/109015005"
+      },
+      {
+        "name": "Tekli Koltuk ve Berjerler,",
+        "url": "https://www.koctas.com.tr/oturma-gruplari/tekli-koltuk-ve-berjerler/c/109015002"
+      },
+      {
+        "name": "Çekyat,",
+        "url": "https://www.koctas.com.tr/oturma-gruplari/cekyat/c/109015009"
+      },
+      {
+        "name": "Armut Koltuklar",
+        "url": "https://www.koctas.com.tr/oturma-gruplari/armut-koltuklar/c/109015006"
+      },
+      {
+        "name": "Tümünü Gör",
+        "url": "https://www.koctas.com.tr/salon-ve-oturma-odasi/oturma-gruplari/c/109015"
+      },
+      {
+        "name": "Kitaplık,",
+        "url": "https://www.koctas.com.tr/salon-ve-oturma-odasi/kitaplik/c/109017"
+      },
+      {
+        "name": "Sehpalar",
+        "url": "https://www.koctas.com.tr/salon-ve-oturma-odasi/sehpalar/c/109013"
+      },
+      {
+        "name": "Zigon Sehpalar,",
+        "url": "https://www.koctas.com.tr/sehpalar/zigon-sehpalar/c/109013003"
+      },
+      {
+        "name": "Orta Sehpalar,",
+        "url": "https://www.koctas.com.tr/sehpalar/orta-sehpalar/c/109013002"
+      },
+      {
+        "name": "Yan Sehpalar",
+        "url": "https://www.koctas.com.tr/sehpalar/yan-sehpalar/c/109013001"
+      },
+      {
+        "name": "Gazetelik",
+        "url": "https://www.koctas.com.tr/salon-ve-oturma-odasi/gazetelik/c/109028001"
+      },
+      {
+        "name": "Antre ve Hol",
+        "url": "https://www.koctas.com.tr/mobilya/antre-ve-hol/c/109008"
+      },
+      {
+        "name": "Çok Amaçlı Dolap,",
+        "url": "https://www.koctas.com.tr/mutfak-dolaplari/cok-amacli-dolap/c/110010001"
+      },
+      {
+        "name": "Portmantolar,",
+        "url": "https://www.koctas.com.tr/antre-ve-hol/portmantolar/c/109008002"
+      },
+      {
+        "name": "Askılıklar",
+        "url": "https://www.koctas.com.tr/antre-ve-hol/askiliklar/c/109008001"
+      },
+      {
+        "name": "Kapı Askısı,",
+        "url": "https://www.koctas.com.tr/askiliklar/kapi-askisi/c/109008003"
+      },
+      {
+        "name": "Duvar Askısı,",
+        "url": "https://www.koctas.com.tr/askiliklar/duvar-askisi/c/109008004"
+      },
+      {
+        "name": "Ayaklı Askılıklar",
+        "url": "https://www.koctas.com.tr/askiliklar/ayakli-askiliklar/c/109008005"
+      },
+      {
+        "name": "Dresuar,",
+        "url": "https://www.koctas.com.tr/antre-ve-hol/dresuar/c/109013004"
+      },
+      {
+        "name": "Ayakkabılık",
+        "url": "https://www.koctas.com.tr/antre-ve-hol/ayakkabilik/c/109005"
+      },
+      {
+        "name": "Yatak Odası",
+        "url": "https://www.koctas.com.tr/mobilya/yatak-odasi/c/109027"
+      },
+      {
+        "name": "Gardırop",
+        "url": "https://www.koctas.com.tr/yatak-odasi/gardirop/c/109011"
+      },
+      {
+        "name": "Kapaklı Gardırop,",
+        "url": "https://www.koctas.com.tr/gardirop/kapakli-gardirop/c/109011002"
+      },
+      {
+        "name": "Sürgülü Gardırop,",
+        "url": "https://www.koctas.com.tr/gardirop/surgulu-gardirop/c/109011003"
+      },
+      {
+        "name": "Bez Gardırop,",
+        "url": "https://www.koctas.com.tr/gardirop/bez-gardirop/c/109011001"
+      },
+      {
+        "name": "Açık Dolap,",
+        "url": "https://www.koctas.com.tr/gardirop/acik-dolap/c/109011004"
+      },
+      {
+        "name": "Köşe Gardırop,",
+        "url": "https://www.koctas.com.tr/gardirop/kose-gardirop/c/109011005"
+      },
+      {
+        "name": "Yüklük",
+        "url": "https://www.koctas.com.tr/gardirop/yukluk/c/109011006"
+      },
+      {
+        "name": "Baza",
+        "url": "https://www.koctas.com.tr/yatak-odasi/baza/c/109019004"
+      }
+    ]
+  },
+  "evkur": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "TELEFON",
+        "url": "https://www.evkur.com.tr/telefon"
+      },
+      {
+        "name": "CEP TELEFONLARI",
+        "url": "https://www.evkur.com.tr/cep-telefonlari"
+      },
+      {
+        "name": "KULAKLIKLAR",
+        "url": "https://www.evkur.com.tr/kulakliklar-3"
+      },
+      {
+        "name": "ŞARJ ALETLERİ / KABLOLAR",
+        "url": "https://www.evkur.com.tr/sarj-aletleri-ve-kablolar"
+      },
+      {
+        "name": "GİYİLEBİLİR TEKNOLOJİ",
+        "url": "https://www.evkur.com.tr/giyilebilir-aksesuarlar"
+      },
+      {
+        "name": "TAŞINABİLİR BLUETOOTHLU HOPARLÖRLER",
+        "url": "https://www.evkur.com.tr/tasinabilir-ve-bluetoothlu-hoparlorler"
+      },
+      {
+        "name": "KILIFLAR / EKRAN KORUYUCULAR",
+        "url": "https://www.evkur.com.tr/kiliflar-ve-ekran-koruyucular"
+      },
+      {
+        "name": "BİLGİSAYAR",
+        "url": "https://www.evkur.com.tr/bilgisayar"
+      },
+      {
+        "name": "DİZÜSTÜ BİLGİSAYAR",
+        "url": "https://www.evkur.com.tr/dizustu-bilgisayarlar"
+      },
+      {
+        "name": "MONİTÖRLER",
+        "url": "https://www.evkur.com.tr/monitorler"
+      },
+      {
+        "name": "AKSESUARLAR",
+        "url": "https://www.evkur.com.tr/cevre-birimleri-ve-aksesuarlar"
+      },
+      {
+        "name": "OYUNCULARA ÖZEL(GAMİNG)",
+        "url": "https://www.evkur.com.tr/oyuncularaozel"
+      },
+      {
+        "name": "MASAÜSTÜ BİLGİSAYARLAR",
+        "url": "https://www.evkur.com.tr/masaustu-bilgisayarlar"
+      },
+      {
+        "name": "TABLETLER",
+        "url": "https://www.evkur.com.tr/tabletler"
+      },
+      {
+        "name": "YAZICILAR",
+        "url": "https://www.evkur.com.tr/yazicilar-ve-sarf-malzemeleri"
+      },
+      {
+        "name": "OEM ÜRÜNLERİ",
+        "url": "https://www.evkur.com.tr/oem-urunleri"
+      },
+      {
+        "name": "ELEKTRONİK",
+        "url": "https://www.evkur.com.tr/elektronik"
+      },
+      {
+        "name": "TELEVİZYON",
+        "url": "https://www.evkur.com.tr/televizyon-ve-goruntu-sistemleri"
+      },
+      {
+        "name": "KAMERA / FOTOĞRAF",
+        "url": "https://www.evkur.com.tr/kamera-ve-fotograf"
+      },
+      {
+        "name": "OTO SES / GÖRÜNTÜ SİSTEMLERİ",
+        "url": "https://www.evkur.com.tr/oto-ses-ve-goruntu-sistemleri-5"
+      },
+      {
+        "name": "OYUN KONSOLLARI VE EĞLENCE",
+        "url": "https://www.evkur.com.tr/eglence"
+      },
+      {
+        "name": "SES SİSTEMLERİ",
+        "url": "https://www.evkur.com.tr/ev-sinema-sistemleri"
+      },
+      {
+        "name": "GÜVENLİK SİSTEMLERİ",
+        "url": "https://www.evkur.com.tr/guvenlik-sistemleri"
+      },
+      {
+        "name": "BEYAZ EŞYALAR",
+        "url": "https://www.evkur.com.tr/beyaz-esyalar"
+      },
+      {
+        "name": "BUZDOLABI",
+        "url": "https://www.evkur.com.tr/buzdolabi"
+      },
+      {
+        "name": "FIRIN",
+        "url": "https://www.evkur.com.tr/firin"
+      },
+      {
+        "name": "ASPİRATÖRLER",
+        "url": "https://www.evkur.com.tr/aspiratorler-3"
+      },
+      {
+        "name": "ÇAMAŞIR / KURUTMA MAKİNELERİ",
+        "url": "https://www.evkur.com.tr/camasir-ve-kurutma-makineleri"
+      },
+      {
+        "name": "DERİN DONDURUCU",
+        "url": "https://www.evkur.com.tr/derin-dondurucu"
+      },
+      {
+        "name": "OCAKLAR",
+        "url": "https://www.evkur.com.tr/ocaklar"
+      },
+      {
+        "name": "KLİMA VE İKLİMLENDİRME",
+        "url": "https://www.evkur.com.tr/isitma-sogutma"
+      },
+      {
+        "name": "KÜÇÜK EV ALETLERİ",
+        "url": "https://www.evkur.com.tr/kucuk-ev-aletleri"
+      },
+      {
+        "name": "SÜPÜRGELER",
+        "url": "https://www.evkur.com.tr/elektrikli-supurgeler-2"
+      },
+      {
+        "name": "ÇAY / KAHVE MAKİNELERİ",
+        "url": "https://www.evkur.com.tr/cay-kahve-mak-ve-kettle"
+      },
+      {
+        "name": "HAVA TEMİZLEME / NEMLENDİRİCİLER",
+        "url": "https://www.evkur.com.tr/hava-nemlendiriciler"
+      },
+      {
+        "name": "KİŞİSEL BAKIM",
+        "url": "https://www.evkur.com.tr/kisisel-bakim-2"
+      },
+      {
+        "name": "ÇEYİZ SETLERİ",
+        "url": "https://www.evkur.com.tr/ceyiz-seti"
+      },
+      {
+        "name": "ÜTÜLER",
+        "url": "https://www.evkur.com.tr/utuler"
+      },
+      {
+        "name": "GIDA HAZIRLAMA",
+        "url": "https://www.evkur.com.tr/gida-hazirlama-cihazlari"
+      },
+      {
+        "name": "BUHARLI TEMİZLEYİCİLER",
+        "url": "https://www.evkur.com.tr/buharli-temizleyiciler"
+      }
+    ]
+  },
+  "ebebek": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "Siparişim Nerede?",
+        "url": "https://www.e-bebek.com/order-tracking"
+      },
+      {
+        "name": "Giyim & Tekstil",
+        "url": "https://www.e-bebek.com/giyim-tekstil-c3741"
+      },
+      {
+        "name": "Araç Gereç",
+        "url": "https://www.e-bebek.com/arac-gerec-c3733"
+      },
+      {
+        "name": "Bez & Mendil",
+        "url": "https://www.e-bebek.com/bez-mendil-c3737"
+      },
+      {
+        "name": "Oyuncak & Kitap",
+        "url": "https://www.e-bebek.com/oyuncak-kitap-c3729"
+      },
+      {
+        "name": "Beslenme",
+        "url": "https://www.e-bebek.com/beslenme-c3799"
+      },
+      {
+        "name": "Banyo & Bakım",
+        "url": "https://www.e-bebek.com/banyo-bakim-c3765"
+      },
+      {
+        "name": "Emzirme",
+        "url": "https://www.e-bebek.com/emzirme-c3787"
+      },
+      {
+        "name": "Mobilya",
+        "url": "https://www.e-bebek.com/mobilya-c3771"
+      },
+      {
+        "name": "Güvenlik",
+        "url": "https://www.e-bebek.com/guvenlik-c10100"
+      },
+      {
+        "name": "Yenidoğan Giyim",
+        "url": "https://www.e-bebek.com/yenidogan-bebek-giyim-c3742"
+      },
+      {
+        "name": "Hastane Çıkış Seti",
+        "url": "https://www.e-bebek.com/yenidogan-hastane-cikisi-c3757"
+      },
+      {
+        "name": "Yenidoğan Tulum",
+        "url": "https://www.e-bebek.com/yenidogan-tulum-c3721"
+      },
+      {
+        "name": "Patikli Tulum",
+        "url": "https://www.e-bebek.com/bebek-patikli-tulum-c3935"
+      },
+      {
+        "name": "Yenidoğan Takım",
+        "url": "https://www.e-bebek.com/yenidogan-takim-c3723"
+      },
+      {
+        "name": "Yenidoğan Dış Giyim",
+        "url": "https://www.e-bebek.com/yenidogan-dis-giyim-c3720"
+      },
+      {
+        "name": "Yenidoğan Aksesuar",
+        "url": "https://www.e-bebek.com/yenidogan-aksesuar-c3722"
+      },
+      {
+        "name": "Yenidoğan Alt Giyim",
+        "url": "https://www.e-bebek.com/yenidogan-alt-giyim-c3724"
+      },
+      {
+        "name": "Mevlüt Kıyafeti",
+        "url": "https://www.e-bebek.com/bebek-ozel-gun-kiyafeti-c3725"
+      },
+      {
+        "name": "Prematüre Bebek Giyim",
+        "url": "https://www.e-bebek.com/premature-bebek-giyim-c3806"
+      },
+      {
+        "name": "Alt Üst Takım",
+        "url": "https://www.e-bebek.com/bebek-alt-ust-takim-c4519"
+      },
+      {
+        "name": "Eşofman Takımı",
+        "url": "https://www.e-bebek.com/bebek-esofman-takimi-c5190"
+      },
+      {
+        "name": "Taytlı Takım",
+        "url": "https://www.e-bebek.com/bebek-taytli-takim-c5195"
+      },
+      {
+        "name": "Pantolonlu Takım",
+        "url": "https://www.e-bebek.com/bebek-pantolonlu-takim-c5191"
+      },
+      {
+        "name": "Salopetli Takım",
+        "url": "https://www.e-bebek.com/bebek-salopetli-takim-c5193"
+      },
+      {
+        "name": "Tulum",
+        "url": "https://www.e-bebek.com/bebek-tulumlari-c4077"
+      },
+      {
+        "name": "Uyku Tulumu",
+        "url": "https://www.e-bebek.com/bebek-uyku-tulumu-c4071"
+      },
+      {
+        "name": "Patiksiz Tulum",
+        "url": "https://www.e-bebek.com/bebek-patiksiz-tulum-c3937"
+      },
+      {
+        "name": "Salopet",
+        "url": "https://www.e-bebek.com/bebek-salopet-c4146"
+      },
+      {
+        "name": "Elbise | Salopet",
+        "url": "https://www.e-bebek.com/bebek-elbiseleri-c4379"
+      },
+      {
+        "name": "Elbise",
+        "url": "https://www.e-bebek.com/bebek-elbiseleri-c4379"
+      },
+      {
+        "name": "Salopet Elbise",
+        "url": "https://www.e-bebek.com/salopet-elbise-c100141"
+      },
+      {
+        "name": "Mevlüt Elbisesi",
+        "url": "https://www.e-bebek.com/mevlut-elbisesi-c100142"
+      },
+      {
+        "name": "Üst Giyim",
+        "url": "https://www.e-bebek.com/bebek-ust-giyim-c3933"
+      },
+      {
+        "name": "Sweatshirt",
+        "url": "https://www.e-bebek.com/bebek-sweatshirt-c4118"
+      },
+      {
+        "name": "Body",
+        "url": "https://www.e-bebek.com/bebek-body-c4448"
+      },
+      {
+        "name": "Yelek",
+        "url": "https://www.e-bebek.com/bebek-yelekleri-c4051"
+      },
+      {
+        "name": "Hırka",
+        "url": "https://www.e-bebek.com/bebek-hirkalari-c4332"
+      },
+      {
+        "name": "Gömlek",
+        "url": "https://www.e-bebek.com/bebek-gomlekleri-c4348"
+      },
+      {
+        "name": "Kazak",
+        "url": "https://www.e-bebek.com/bebek-kazaklari-c4297"
+      }
+    ]
+  },
+  "gratis": {
+    "status": 200,
+    "method": "httpx",
+    "categories": [
+      {
+        "name": "81 İlde Mağazadan ÜCRETSİZ TESLİMAT Fırsatı",
+        "url": "https://www.gratis.com/lp-gelal"
+      },
+      {
+        "name": "Sadakat Programı",
+        "url": "https://www.gratis.com/sadakatprogrami"
+      },
+      {
+        "name": "Markalar",
+        "url": "https://www.gratis.com/marka"
+      },
+      {
+        "name": "Kurumsal Satış",
+        "url": "https://www.gratis.com/kurumsal-satis"
+      },
+      {
+        "name": "Makyaj",
+        "url": "https://www.gratis.com/makyaj-c-501"
+      },
+      {
+        "name": "Dudak Makyajı",
+        "url": "https://www.gratis.com/makyaj/dudak-makyaji-c-50101"
+      },
+      {
+        "name": "Ruj",
+        "url": "https://www.gratis.com/makyaj/ruj-c-5010101"
+      },
+      {
+        "name": "Likit Ruj",
+        "url": "https://www.gratis.com/makyaj/likit-ruj-c-5010102"
+      },
+      {
+        "name": "Kalem Ruj",
+        "url": "https://www.gratis.com/makyaj/kalem-ruj-c-5010103"
+      },
+      {
+        "name": "Dudak Kalemi",
+        "url": "https://www.gratis.com/makyaj/dudak-kalemi-c-5010104"
+      },
+      {
+        "name": "Dudak Parlatıcısı",
+        "url": "https://www.gratis.com/makyaj/dudak-parlaticisi-c-5010105"
+      },
+      {
+        "name": "Göz Makyajı",
+        "url": "https://www.gratis.com/makyaj/goz-makyaji-c-50102"
+      },
+      {
+        "name": "Maskara",
+        "url": "https://www.gratis.com/makyaj/maskara-c-5010201"
+      },
+      {
+        "name": "Eyeliner",
+        "url": "https://www.gratis.com/makyaj/eyeliner-c-5010202"
+      },
+      {
+        "name": "Göz Kalemi",
+        "url": "https://www.gratis.com/makyaj/goz-kalemi-c-5010203"
+      },
+      {
+        "name": "Far",
+        "url": "https://www.gratis.com/makyaj/far-c-5010204"
+      },
+      {
+        "name": "Kaş",
+        "url": "https://www.gratis.com/makyaj/kas-c-5010205"
+      },
+      {
+        "name": "Yüz Makyajı",
+        "url": "https://www.gratis.com/makyaj/yuz-makyaji-c-50103"
+      },
+      {
+        "name": "Aydınlatıcı (Highlighter)",
+        "url": "https://www.gratis.com/makyaj/aydinlatici-highlighter-c-5010301"
+      },
+      {
+        "name": "Allık",
+        "url": "https://www.gratis.com/makyaj/allik-c-5010302"
+      },
+      {
+        "name": "Bronzer",
+        "url": "https://www.gratis.com/makyaj/bronzer-c-5010303"
+      },
+      {
+        "name": "Fondöten",
+        "url": "https://www.gratis.com/makyaj/fondoten-c-5010304"
+      },
+      {
+        "name": "BB-CC Kremler",
+        "url": "https://www.gratis.com/makyaj/bb-cc-kremler-c-5010305"
+      },
+      {
+        "name": "Kapatıcı (Concealer)",
+        "url": "https://www.gratis.com/makyaj/kapatici-concealer-c-5010306"
+      },
+      {
+        "name": "Kontür",
+        "url": "https://www.gratis.com/makyaj/kontur-c-5010307"
+      },
+      {
+        "name": "Pudra",
+        "url": "https://www.gratis.com/makyaj/pudra-c-5010308"
+      },
+      {
+        "name": "Makyaj Bazı",
+        "url": "https://www.gratis.com/makyaj/makyaj-bazi-c-5010309"
+      },
+      {
+        "name": "Makyaj Sabitleyici",
+        "url": "https://www.gratis.com/makyaj/makyaj-sabitleyici-c-5010310"
+      },
+      {
+        "name": "Ruj & Allık",
+        "url": "https://www.gratis.com/makyaj/ruj-allik-c-5010311"
+      },
+      {
+        "name": "Tırnak Bakım",
+        "url": "https://www.gratis.com/makyaj/tirnak-bakim-c-50104"
+      },
+      {
+        "name": "Oje",
+        "url": "https://www.gratis.com/makyaj/oje-c-5010401"
+      },
+      {
+        "name": "Tırnak Bakım Ürünleri",
+        "url": "https://www.gratis.com/makyaj/tirnak-bakim-urunleri-c-5010402"
+      },
+      {
+        "name": "Maybelline New York",
+        "url": "https://www.gratis.com/maybelline-new-york-b-60153"
+      },
+      {
+        "name": "rom&nd",
+        "url": "https://www.gratis.com/rom-nd-b-61065"
+      },
+      {
+        "name": "Colorgram",
+        "url": "https://www.gratis.com/colorgram-b-61166"
+      },
+      {
+        "name": "Beaulis",
+        "url": "https://www.gratis.com/beaulis-b-60304"
+      },
+      {
+        "name": "LYKD",
+        "url": "https://www.gratis.com/lykd-b-60645"
+      },
+      {
+        "name": "Beaulis Fun",
+        "url": "https://www.gratis.com/beaulis-fun-b-61053"
+      },
+      {
+        "name": "theBalm",
+        "url": "https://www.gratis.com/thebalm-b-60245"
+      },
+      {
+        "name": "Influence Beauty",
+        "url": "https://www.gratis.com/influence-beauty-b-61109"
+      }
+    ]
+  }
+}
