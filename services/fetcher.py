@@ -36,6 +36,8 @@ DEFAULT_DOMAIN_DELAY = 0.8
 
 # Domain bazlı politika: daha nazik/özel davranış
 DOMAIN_POLICIES: dict[str, dict] = {
+    "defacto.com.tr": {"delay": 0.8, "mobile_ua": True},
+    "koctas.com.tr": {"delay": 0.8, "mobile_ua": True},
     "lcw.com": {"delay": 2.5, "playwright_first": True, "degraded": True},
     "lcwaikiki.com": {"delay": 2.5, "playwright_first": True, "degraded": True},
     "decathlon.com.tr": {"delay": 2.5, "playwright_first": True, "degraded": True},
@@ -160,6 +162,20 @@ def fetch_html(url: str, params: dict | None = None, timeout: float = 20.0, allo
 
     pol = _policy_for(url)
     _throttle(url)
+    # Mobil UA ile acilan siteler (bot korumasi desktop UA'yi engelliyor)
+    if pol.get("mobile_ua"):
+        headers = {
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+            "Accept-Language": "tr-TR,tr;q=0.9",
+            "Accept": "text/html,application/xhtml+xml",
+        }
+        try:
+            import httpx as _h
+            rr = _h.get(url, params=params, timeout=timeout, headers=headers, follow_redirects=True)
+            if rr.status_code == 200 and len(rr.text or "") > 20000:
+                return {"html": rr.text, "status": 200, "url": str(rr.url), "method": "httpx-mobile", "policy": pol}
+        except Exception:
+            pass
 
     # Domain politikası Playwright-first isteyebilir
     if allow_playwright and pol.get("playwright_first"):

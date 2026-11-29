@@ -251,3 +251,27 @@ def parse_cards(html: str, site: str, base: str, limit: int = 10) -> List[dict]:
                 rows.append({"url": href, "name": name, "price": price, "image_url": image})
 
     return _finalize(rows, base, limit)
+
+
+def parse_migros_api(data: dict, limit: int = 10) -> List[dict]:
+    """Migros public search API response (network captured via Playwright)."""
+    items = ((data.get("data") or {}).get("searchInfo") or {}).get("storeProductInfos") or []
+    out = []
+    for x in items:
+        name = _clean_name(x.get("name") or "")
+        # Migros API fiyati kurus cinsinden dondurur (20495 = 204,95 TL)
+        price = parse_price(x.get("shownPrice") or x.get("regularPrice"))
+        if price and price > 1000:
+            price = price / 100.0
+        pretty = x.get("prettyName") or ""
+        url = "https://www.migros.com.tr/" + str(pretty).lstrip("/") if pretty else ""
+        images = x.get("images") or []
+        image = ""
+        if images and isinstance(images[0], dict):
+            urls = images[0].get("urls") or {}
+            image = urls.get("PRODUCT_DETAIL") or urls.get("PRODUCT_LIST") or ""
+        if name and price and url:
+            out.append({"url": url, "name": name, "price": price, "image_url": image})
+            if len(out) >= limit:
+                break
+    return out

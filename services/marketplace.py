@@ -396,7 +396,7 @@ SIMPLE_STORE_CONFIGS = [
     ("pazarama", "https://www.pazarama.com/arama", "q", ("pazarama.com",), True),
     ("ciceksepeti", "https://www.ciceksepeti.com/arama", "query", ("ciceksepeti.com",), True),
     ("pttavm", "https://www.pttavm.com/arama", "q", ("pttavm.com",), True),
-    ("teknosa", "https://www.teknosa.com/arama/", "q", ("teknosa.com",), True),
+    ("teknosa", "https://www.teknosa.com/arama/", "q", ("teknosa.com",), False, True, "Yakinda - bot korumasi (403)"),
     ("vatan", "https://www.vatanbilgisayar.com/arama/{query}/", "q", ("vatanbilgisayar.com",), True),
     ("mediamarkt", "https://www.mediamarkt.com.tr/tr/search.html", "query", ("mediamarkt.com.tr",), True),
     ("migros", "https://www.migros.com.tr/arama", "q", ("migros.com.tr",), True),
@@ -530,6 +530,28 @@ for _cfg in SIMPLE_STORE_CONFIGS:
     _degraded = bool(_cfg[5]) if len(_cfg) > 5 else False
     _reason = str(_cfg[6]) if len(_cfg) > 6 else ""
     ADAPTERS[_name] = _mk_simple(_name, _url, _param, _domains, _active, degraded=_degraded, degraded_reason=_reason)
+# Migros: public search API (Playwright ag yakalamasi ile tespit edildi)
+def _migros_search(query, limit=10):
+    try:
+        import httpx
+        from services.search_cards import parse_migros_api
+        r = httpx.get("https://www.migros.com.tr/rest/search/screens/products",
+                      params={"q": query}, timeout=20,
+                      headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json",
+                               "Referer": "https://www.migros.com.tr/arama?q=" + str(query)})
+        if r.status_code == 200:
+            rows = parse_migros_api(r.json(), limit=limit)
+            if rows:
+                return rows
+    except Exception:
+        pass
+    a = ADAPTERS.get("migros")
+    if a:
+        return SimpleMarketplaceAdapter.search(a, query, limit=limit)
+    return []
+
+ADAPTERS["migros"].search = _migros_search
+
 ADAPTERS["generic"] = GenericAdapter()
 ADAPTERS["generic"].degraded = True
 ADAPTERS["generic"].degraded_reason = "Yakinda - genel fallback"
