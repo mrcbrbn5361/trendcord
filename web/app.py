@@ -1161,6 +1161,16 @@ async def arama(request: Request, q: str = Query("")):
             if key and key not in seen:
                 seen.add(key)
                 results.append(item)
+    def _has_price(it):
+        for k in ("current_price", "price", "basket_price"):
+            try:
+                if it.get(k) and float(it[k]) > 0:
+                    return True
+            except (TypeError, ValueError):
+                pass
+        return False
+    results = [r for r in results if _has_price(r)]
+
     ctx = template_context(request, {
         "q": q,
         "results": results[:60],

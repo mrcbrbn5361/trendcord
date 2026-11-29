@@ -562,6 +562,51 @@ def get_active_search_adapters():
     return active or list(ADAPTERS.keys())
 
 
+def _is_real_product(item: Dict[str, Any]) -> bool:
+    """Filtre sayfalarindan gelen slug/kategori/click artiklarini eler.
+
+    Sadece gercek urun kartlari (pozitif fiyat + makul urun adi + urun URL'si)
+    arama sonuclarina girer. Böylece "mockdata" görünümlü satirlar olusmaz.
+    """
+    if not isinstance(item, dict):
+        return False
+    url = str(item.get("url") or "")
+    name = str(item.get("name") or "").strip()
+    raw_price = item.get("price", item.get("current_price"))
+    try:
+        price = float(raw_price)
+    except (TypeError, ValueError):
+        return False
+    if price <= 0 or not name or len(name) < 2:
+        return False
+    low = name.lower()
+    bad_tokens = ("?_encoding", "click?", "?ie=", "&spc=", "ref_=", "has-promotion",
+                  "waw_keyword", "fiyati,", "-fiyati", "?dib=", "node=")
+    if any(t in low for t in bad_tokens):
+        return False
+    if re.search(r"(^|[-_,\s])\d{6,}$", low):
+        return False
+    low_url = url.lower()
+    if not low_url or not low_url.startswith("http"):
+        return False
+    if re.search(r"/(genel|kesfet|content|kurumsal|b|sspa/click)/", low_url):
+        return False
+    if "sspa/click" in low_url or "?_encoding" in low_url or "ref_=nav" in low_url:
+        return False
+    return True
+
+
+def _clean_name(name: str) -> str:
+    """Slug tabanli urun adini okunabilir hale getirir."""
+    name = re.sub(r"[?&].*$", "", str(name or "")).strip()
+    name = re.sub(r"\.html$", "", name, flags=re.I)
+    name = re.sub(r"[,\s]+\d{6,}$", "", name)
+    name = name.replace("-", " ").replace("_", " ").replace("  ", " ").strip()
+    if not name:
+        return name
+    return name[:1].upper() + name[1:]
+
+
 def search_all(query, limit=5, active_only=True):
     """Adaptörlerde arama yapar ve sonuclari birlestirir.
 
@@ -577,6 +622,9 @@ def search_all(query, limit=5, active_only=True):
             continue
         try:
             for item in (adapter.search(query, limit=limit) or []):
+                if not _is_real_product(item):
+                    continue
+                item["name"] = _clean_name(item.get("name"))
                 key = item.get("url") or item.get("name")
                 if not key or key in seen:
                     continue
