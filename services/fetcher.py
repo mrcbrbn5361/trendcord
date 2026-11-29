@@ -6,6 +6,7 @@ Hedef siteleri yormamak için timeout, domain throttle, retry ve kısa cache kul
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 import random
 import threading
 import time
@@ -122,47 +123,20 @@ def fetch_html_httpx(url: str, params: dict | None = None, timeout: float = 20.0
 
 
 def fetch_html_playwright(url: str, timeout_ms: int = 25000, wait_ms: int = 1500) -> tuple[str, int, str]:
+    """Chromium'u ayri surecte calistirir; ana surec SEGV'den korunur."""
+    import json, subprocess, sys
+    script = str(Path(__file__).resolve().parent / "pw_fetch.py")
     try:
-        from playwright.sync_api import sync_playwright
-    except Exception as e:
-        logger.debug("playwright unavailable: %s", e)
-        return "", 0, str(url)
-    try:
-        with _PW_LOCK:
-            with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True, args=[
-                    "--disable-blink-features=AutomationControlled",
-                    "--no-sandbox",
-                    "--disable-dev-shm-usage",
-                ])
-                context = browser.new_context(
-                    user_agent=random.choice(USER_AGENTS),
-                    locale="tr-TR",
-                    viewport={"width": 1366, "height": 768},
-                    extra_http_headers={"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"},
-                )
-                try:
-                    context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
-                except Exception:
-                    pass
-                page = context.new_page()
-                status = 0
-                try:
-                    resp = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
-                    status = int(resp.status) if resp else 0
-                except Exception:
-                    status = 0
-                try:
-                    page.wait_for_timeout(wait_ms)
-                    page.mouse.wheel(0, 1200)
-                    page.wait_for_timeout(500)
-                except Exception:
-                    pass
-                html = page.content()
-                final_url = page.url
-                context.close()
-                browser.close()
-        return html or "", status, final_url
+        r = subprocess.run(
+            [sys.executable, script, str(url), str(int(timeout_ms)), str(int(wait_ms))],
+            capture_output=True, text=True,
+            timeout=max(5.0, int(timeout_ms) / 1000 + 10),
+        )
+        if r.returncode != 0:
+            logger.debug("playwright child failed %s: %s", url, r.stderr[-200:])
+            return "", 0, str(url)
+        data = json.loads(r.stdout.strip().splitlines()[-1])
+        return data.get("html") or "", int(data.get("status") or 0), data.get("url") or str(url)
     except Exception as e:
         logger.debug("playwright fetch failed for %s: %s", url, e)
         return "", 0, str(url)
