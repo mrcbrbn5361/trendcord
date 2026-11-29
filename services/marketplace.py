@@ -598,6 +598,79 @@ def _clean_name(name: str) -> str:
     return name[:1].upper() + name[1:]
 
 
+def _norm_name(name: str) -> str:
+    """Urun adini karsilastirma icin normalize eder (Turkce karakler + model/ebat)."""
+    import unicodedata
+    s = str(name or "").lower()
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    # ayni urunun farkli satici/variant adlarinda ortak kisim: marka + model + ebat
+    tokens = [t for t in s.split() if not t.isdigit() or len(t) >= 3]
+    return " ".join(tokens)[:80]
+
+
+def _canonical_url(url: str) -> str:
+    """Sorgu parametrelerini atar (ayni urun farkli utm/waw_keyword ile geliyor)."""
+    from urllib.parse import urlsplit, urlunsplit
+    try:
+        u = urlsplit(str(url or ""))
+        path = u.path.rstrip("/")
+        return urlunsplit((u.scheme, u.netloc.lower(), path, "", ""))
+    except Exception:
+        return str(url or "")
+
+
+def dedupe_items(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Ayni urunun tekrar eden kartlarini birlestirir; en dusuk fiyati secer."""
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for item in items:
+        key = _norm_name(item.get("name"))
+        if not key:
+            continue
+        groups.setdefault(key, []).append(item)
+
+    out = []
+    for key, group in groups.items():
+        # once URL'ye gore tekrar edenleri ele (ayni magaza, ayni urun)
+        by_url = {}
+        for item in group:
+            u = _canonical_url(item.get("url"))
+            cur = by_url.get(u)
+            if not cur or float(item.get("price") or 0) < float(cur.get("price") or 0):
+                by_url[u] = item
+        group = list(by_url.values())
+        # ayni magazada ayni ad varsa en ucuzu tut
+        by_market = {}
+        for item in group:
+            mk = item.get("marketplace") or "?"
+            cur = by_market.get(mk)
+            if not cur or float(item.get("price") or 0) < float(cur.get("price") or 0):
+                by_market[mk] = item
+        group = list(by_market.values())
+        # en dusuk fiyatli karti ana kart yap, diger magazalari teklif olarak ekle
+        group.sort(key=lambda r: float(r.get("price") or 0))
+        primary = dict(group[0])
+        offers = []
+        seen_mk = {primary.get("marketplace")}
+        for other in group[1:]:
+            mk = other.get("marketplace")
+            if mk in seen_mk:
+                continue
+            seen_mk.add(mk)
+            offers.append({
+                "marketplace": mk,
+                "price": float(other.get("price") or 0),
+                "url": other.get("url"),
+                "image_url": other.get("image_url"),
+            })
+        primary["offers"] = offers
+        primary["store_count"] = 1 + len(offers)
+        out.append(primary)
+    out.sort(key=lambda r: (-(r.get("store_count") or 1), float(r.get("price") or 0)))
+    return out
+
+
 def search_all(query, limit=5, active_only=True, category=None):
     """Adaptörlerde arama yapar ve sonuclari birlestirir.
 
@@ -640,7 +713,7 @@ def search_all(query, limit=5, active_only=True, category=None):
             seen.add(key)
             item.setdefault("marketplace", name)
             out.append(item)
-    return out[:200]
+    return dedupe_items(out)[:200]
 
 def get_adapter(name: str) -> MarketplaceAdapter:
     if name not in ADAPTERS:

@@ -52,8 +52,13 @@
             {% endif %}
             <div class="mp-store-count">
               {% if p.marketplace %}{{ p.marketplace|capitalize }} mağazasında{% else %}Takip edilen ürün{% endif %}
-              · Trendcord'da incele
+              {% if p.store_count and p.store_count > 1 %} · {{ p.store_count }} mağazada karşılaştır{% else %} · Trendcord'da incele{% endif %}
             </div>
+            {% if p.offers and p.offers|length > 0 %}
+            <div style="font-size:11px;color:var(--mp-muted);margin-top:2px">
+              Diğer: {% for o in p.offers[:3] %}{{ o.marketplace|capitalize }} {{ o.price|tl }} TL{% if not loop.last %}, {% endif %}{% endfor %}
+            </div>
+            {% endif %}
             <div style="margin-top:auto;padding-top:8px"><span class="mp-btn mp-btn-primary" style="width:100%">İncele</span></div>
           </div>
         </a>
