@@ -26,6 +26,7 @@ from services.transparency import das_from_db, timing_from_db
 from services.cart import simulate_cart
 from services.cross_platform import compare_matches
 from services.pricing import parse_pack_size, unit_price
+from services.category_feed import category_overview, fetch_category_products, deal_score
 from services.site_profiles import detect_category
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
@@ -864,6 +865,40 @@ async def yillik(request: Request, aralik: str = Query("1y")):
         "noindex": False, "active_page": "yillik",
     })
     return templates.TemplateResponse("liste.html", ctx)
+
+
+@app.get("/kategoriler", response_class=HTMLResponse)
+async def kategoriler(request: Request):
+    from urllib.parse import quote_plus
+    data = category_overview()
+    for c in data["categories"]:
+        c["url"] = "/kategoriler/" + quote_plus(c["name"])
+    return templates.TemplateResponse("kategoriler.html", template_context(request, {
+        "data": data, "noindex": False, "active_page": "kategoriler",
+    }))
+
+
+@app.get("/kategoriler/{category}", response_class=HTMLResponse)
+async def kategori_detay(request: Request, category: str, alt: str = ""):
+    from urllib.parse import quote_plus
+    data = category_overview()
+    current = next((c for c in data["categories"] if c["name"].lower() == category.lower()), None)
+    if not current:
+        return RedirectResponse("/kategoriler", status_code=302)
+    products = []
+    try:
+        products = fetch_category_products(current["name"], alt, limit=24)
+        for item in products:
+            item["deal_score"] = deal_score(item)
+    except Exception:
+        products = []
+    products.sort(key=lambda r: (-(r.get("deal_score") or 0), float(r.get("price") or 0)))
+    for sub in current["subcategories"]:
+        sub["url"] = "/kategoriler/" + quote_plus(category) + "?alt=" + quote_plus(sub if isinstance(sub, str) else sub["name"])
+    return templates.TemplateResponse("kategori_detay.html", template_context(request, {
+        "category": current, "products": products, "alt": alt,
+        "noindex": False, "active_page": "kategoriler",
+    }))
 
 
 @app.get("/kategori/{category}", response_class=HTMLResponse)

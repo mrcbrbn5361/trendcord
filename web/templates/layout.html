@@ -181,6 +181,7 @@
       <nav class="mp-catbar-inner" aria-label="Kategori menüsü" style="flex:1;min-width:0">
         <a href="/" class="mp-catlink {{ 'active' if request.url.path == '/' else '' }}">Ana Sayfa</a>
         <a href="/arama" class="mp-catlink {{ 'active' if '/arama' in request.url.path else '' }}">Ürün Ara</a>
+        <a href="/kategoriler" class="mp-catlink {{ 'active' if '/kategoriler' in request.url.path else '' }}">Kategoriler</a>
         <a href="/magazalar" class="mp-catlink {{ 'active' if '/magazalar' in request.url.path else '' }}">Mağazalar</a>
         <a href="/radar" class="mp-catlink {{ 'active' if '/radar' in request.url.path else '' }}">Fiyat Radar</a>
         <a href="/glitch" class="mp-catlink {{ 'active' if '/glitch' in request.url.path else '' }}">Glitch Fırsat</a>
@@ -373,6 +374,7 @@
                     <a href="/endeks" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-trending_up"/></svg> Endeks</a>
                     <a href="/glitch" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-warning"/></svg> Glitch Radarı</a>
                     <a href="/arbitraj" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-swap_horiz"/></svg> Net Sepet</a>
+                    <a href="/kategoriler" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Kategoriler</a>
                     <a href="/magazalar" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-store"/></svg> Mağazalar</a>
                     <a href="/komutlar" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-terminal"/></svg> Komutlar</a>
                     <a href="/mcp" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-code"/></svg> MCP</a>

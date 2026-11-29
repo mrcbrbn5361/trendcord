@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}{{ category.name }} - Trendcord{% endblock %}
+{% block description %}{{ category.name }} kategorisinde çoklu mağaza fiyat karşılaştırması ve fırsatlar.{% endblock %}
+{% block content %}
+<section class="mp-section">
+  <div class="mp-container">
+    <div class="mp-breadcrumb"><a href="/">Ana Sayfa</a> / <a href="/kategoriler">Kategoriler</a> / <strong>{{ category.name }}</strong>{% if alt %} / {{ alt }}{% endif %}</div>
+    <div style="margin:16px 0">
+      <h1 class="mp-section-title">{{ category.name }}</h1>
+      <p class="mp-section-sub">Alt kategoriler ve canlı ürünler · görsel, fiyat, indirim ve kupon bilgileri</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+      <a href="/kategoriler/{{ category.name|urlencode }}" class="mp-pill {{ 'mp-pill-ok' if not alt else '' }}">Tümü</a>
+      {% for sub in category.subcategories %}
+      <a href="/kategoriler/{{ category.name|urlencode }}?alt={{ sub|urlencode }}" class="mp-pill {{ 'mp-pill-ok' if alt == sub else '' }}">{{ sub }}</a>
+      {% endfor %}
+    </div>
+    {% if products %}
+    <div class="mp-grid">
+      {% for p in products %}
+      <a href="/product/{{ p.product_id if p.product_id is defined else 'mkt_' }}" class="mp-product" {% if not (p.product_id is defined) %}target="_blank" rel="noopener noreferrer"{% endif %}>
+        <div class="mp-product-img">
+          {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300" data-fallback="product">
+          {% else %}<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--mp-muted);font-size:12px">{{ p.marketplace|capitalize if p.marketplace else 'Ürün' }}</div>{% endif %}
+        </div>
+        <div class="mp-product-body">
+          <div class="mp-product-name">{{ p.name }}</div>
+          <div class="mp-price">{% if p.price %}{{ p.price|tl }} TL{% elif p.current_price %}{{ p.current_price|tl }} TL{% else %}-{% endif %}</div>
+          {% if p.original_price and p.price and p.original_price > p.price %}
+          <div class="mp-store-count" style="color:var(--mp-primary)">🎁 {{ p.original_price|tl }} TL → indirim</div>
+          {% endif %}
+          {% if p.campaign_name %}<div class="mp-store-count" style="color:#16a34a">🏷️ {{ p.campaign_name }}</div>{% endif %}
+          {% if p.basket_price %}<div class="mp-store-count" style="color:#16a34a">Sepette {{ p.basket_price|tl }} TL</div>{% endif %}
+          <div class="mp-store-count">{{ p.marketplace|capitalize if p.marketplace else 'Mağaza' }} mağazasında</div>
+          {% if p.deal_score and p.deal_score > 0 %}<div class="mp-store-count">🔥 Fırsat skoru {{ p.deal_score }}</div>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="mp-card mp-card-pad" style="text-align:center;padding:36px">
+      <h3 class="mp-section-title" style="font-size:18px">Bu kategoride ürün bulunamadı</h3>
+      <p class="mp-section-sub">Farklı bir alt kategori deneyin.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
