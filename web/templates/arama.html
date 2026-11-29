@@ -27,8 +27,7 @@
       <div class="mp-grid">
         {% for p in results %}
         {% set is_tracked = p.product_id is defined %}
-        {% set link = ('/product/' ~ p.product_id) if is_tracked else p.url %}
-        <a href="{{ link }}" class="mp-product" {% if not is_tracked %}target="_blank" rel="noopener noreferrer"{% endif %}>
+        <a href="/product/{{ p.product_id }}" class="mp-product">
           <div class="mp-product-img">
             {% if p.image_url %}
             <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300" data-fallback="product">
@@ -53,7 +52,7 @@
             {% endif %}
             <div class="mp-store-count">
               {% if p.marketplace %}{{ p.marketplace|capitalize }} mağazasında{% else %}Takip edilen ürün{% endif %}
-              {% if is_tracked %} · Detayları gör{% endif %}
+              · Trendcord'da incele
             </div>
             <div style="margin-top:auto;padding-top:8px"><span class="mp-btn mp-btn-primary" style="width:100%">İncele</span></div>
           </div>

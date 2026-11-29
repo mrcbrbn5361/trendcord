@@ -85,6 +85,65 @@ class Database:
             logger.error(f"[DB ERROR] save_search_snapshot: {e}")
             return False
 
+    def get_snapshot_product(self, product_id):
+        """Canli arama sonucu (search_snapshots) icin urun gorunumu."""
+        try:
+            self.cursor.execute(
+                """SELECT product_id, name, price AS current_price, image_url, url,
+                          MAX(created_at) AS last_seen
+                   FROM search_snapshots WHERE product_id=?
+                   GROUP BY product_id ORDER BY created_at DESC LIMIT 1""",
+                (str(product_id),))
+            r = self.cursor.fetchone()
+            if not r:
+                return None
+            cols = [d[0] for d in self.cursor.description]
+            d = dict(zip(cols, r))
+            d["original_price"] = None
+            d["basket_price"] = None
+            d["campaign_name"] = ""
+            d["last_checked"] = d.get("last_seen")
+            return d
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_snapshot_product: {e}")
+            return None
+
+    def get_snapshot_price_history(self, product_id, limit=300):
+        """Gercek arama gozlemlerinden fiyat gecmisi."""
+        try:
+            self.cursor.execute(
+                """SELECT created_at AS timestamp, price
+                   FROM search_snapshots WHERE product_id=? AND price > 0
+                   ORDER BY created_at ASC LIMIT ?""",
+                (str(product_id), int(limit)))
+            cols = [d[0] for d in self.cursor.description]
+            return [dict(zip(cols, r)) for r in self.cursor.fetchall()]
+        except Exception as e:
+            logger.error(f"[DB ERROR] get_snapshot_price_history: {e}")
+            return []
+
+    def save_snapshot_product(self, product_id, query, name, price, image_url, url):
+        """Bir canli arama sonucunu trend icin kaydet (urun/basina gunde bir)."""
+        try:
+            today = datetime.now(timezone.utc).date().isoformat()
+            self.cursor.execute(
+                "SELECT created_at FROM search_snapshots WHERE product_id=? ORDER BY created_at DESC LIMIT 1",
+                (str(product_id),))
+            row = self.cursor.fetchone()
+            if row and str(row[0])[:10] == today:
+                return True
+            now = datetime.now(timezone.utc).isoformat()
+            self.cursor.execute(
+                "INSERT INTO search_snapshots (query, product_id, name, price, image_url, url, created_at) VALUES (?,?,?,?,?,?,?)",
+                (str(query)[:120], str(product_id), str(name or "")[:200],
+                 self._safe_float(price), str(image_url or "")[:500],
+                 str(url or "")[:500], now))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[DB ERROR] save_snapshot_product: {e}")
+            return False
+
     def get_trending_products(self, limit=20):
         try:
             self.cursor.execute(

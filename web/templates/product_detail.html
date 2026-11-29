@@ -72,7 +72,12 @@
 </script>
 <section class="mp-section"><div class="mp-container">
 
-    <div class="mp-breadcrumb"><a href="/">Ana Sayfa</a> / <a href="/dashboard">Takip</a> / <span>{{ product.name[:60] }}</span></div>
+    <div class="mp-breadcrumb"><a href="/">Ana Sayfa</a> / <a href="/arama">Arama</a> / <span>{{ product.name[:60] }}</span></div>
+    {% if is_snapshot %}
+    <div class="mp-card mp-card-pad" style="margin-bottom:16px;font-size:13px;color:var(--mp-muted)">
+      Bu ürün canlı mağaza aramasından alınmıştır. Fiyat, son görüldüğü değerdir; mağazadan satın almak için “Mağazada Aç” bağlantısını kullanın.
+    </div>
+    {% endif %}
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 

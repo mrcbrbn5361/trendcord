@@ -1140,9 +1140,21 @@ async def arama(request: Request, q: str = Query("")):
                 by_url[t["url"].strip()] = t
             if t.get("product_id"):
                 by_pid[str(t["product_id"])] = t
+        import hashlib as _hashlib
         seen = set()
         for item in live:
             url = (item.get("url") or "").strip()
+            # Canli sonuca kararli kimlik: URL hash'i (products tablosuna yazilmaz)
+            if url:
+                pid = "mkt_" + _hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
+                item["product_id"] = pid
+                try:
+                    db_instance.save_snapshot_product(
+                        pid, q, item.get("name"),
+                        item.get("price") or item.get("current_price"),
+                        item.get("image_url"), url)
+                except Exception:
+                    pass
             t = by_url.get(url)
             if not t:
                 m = _re.search(r"-p-(\d+)", url)
@@ -1497,10 +1509,15 @@ async def delete_products_bulk(request: Request,
 async def product_detail(request: Request, pid: str):
     _ensure_db()
     product = db_instance.get_product(pid) if db_instance else None
+    is_snapshot = False
+    if not product and db_instance and pid.startswith("mkt_"):
+        product = db_instance.get_snapshot_product(pid)
+        is_snapshot = bool(product)
     if not product:
         return templates.TemplateResponse("404.html", template_context(request, {"noindex": True}), status_code=404)
 
-    history_desc = db_instance.get_product_price_history(pid, limit=300) or []
+    history_desc = (db_instance.get_snapshot_price_history(pid, limit=300) if is_snapshot
+                    else db_instance.get_product_price_history(pid, limit=300)) or []
     chrono = list(reversed(history_desc))
     prices = [float(h["price"]) for h in chrono if h.get("price") is not None]
 
@@ -1522,7 +1539,7 @@ async def product_detail(request: Request, pid: str):
                  for h in chrono if h.get("price") is not None]
 
     offers = []
-    if db_instance:
+    if db_instance and not is_snapshot:
         try:
             from services.pricing import net_cart
             offers = net_cart(db_instance.get_net_cart_offers(pid))
@@ -1530,7 +1547,7 @@ async def product_detail(request: Request, pid: str):
             offers = []
 
     das = timing = unit = None
-    if db_instance:
+    if db_instance and not is_snapshot:
         try:
             das = das_from_db(db_instance, pid, product.get("current_price"))
             timing = timing_from_db(db_instance, pid)
@@ -1562,6 +1579,7 @@ async def product_detail(request: Request, pid: str):
         "das": das,
         "timing": timing,
         "unit": unit,
+        "is_snapshot": is_snapshot,
         "get_guild_name": get_guild_name,
     })
     return templates.TemplateResponse("product_detail.html", ctx)
