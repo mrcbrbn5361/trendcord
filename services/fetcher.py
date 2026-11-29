@@ -31,6 +31,12 @@ DEFAULT_DOMAIN_DELAY = 0.8
 
 # Domain bazlı politika: daha nazik/özel davranış
 DOMAIN_POLICIES: dict[str, dict] = {
+    # JS ile urun karti render eden siteler: Playwright first (domain throttle korunur)
+    "boyner.com.tr": {"delay": 0.8, "playwright_first": True},
+    "migros.com.tr": {"delay": 0.8, "playwright_first": True},
+    "koctas.com.tr": {"delay": 0.8, "playwright_first": True},
+    "defacto.com.tr": {"delay": 0.8, "playwright_first": True},
+    "e-bebek.com": {"delay": 0.8, "playwright_first": True},
     "lcw.com": {"delay": 2.5, "playwright_first": True, "degraded": True},
     "lcwaikiki.com": {"delay": 2.5, "playwright_first": True, "degraded": True},
     "decathlon.com.tr": {"delay": 2.5, "playwright_first": True, "degraded": True},
