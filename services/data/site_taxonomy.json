@@ -1,0 +1,721 @@
+{
+  "generated_at": "2026-11-29",
+  "method": "Playwright passive DOM capture + REA evidence methodology (untrusted target content)",
+  "merge_rule": "ayni anlamli adlar tek kanonik kategori; alt kategoriler de ayni kurala tabi",
+  "canonical_categories": [
+    "Anne & Çocuk",
+    "Ayakkabı & Çanta",
+    "Bebek Bakım",
+    "Beyaz Eşya",
+    "Bilgisayar & Tablet",
+    "Elektronik",
+    "Ev & Yaşam",
+    "Kitap & Oyuncak",
+    "Kozmetik",
+    "Market",
+    "Moda",
+    "Oyun & Konsol",
+    "Ses & Görüntü",
+    "Spor & Outdoor",
+    "Telefon & Aksesuar",
+    "Temizlik",
+    "Yapı & Bahçe",
+    "Çiçek & Hediye",
+    "Çocuk & Bebek"
+  ],
+  "canonical_subcategories": {
+    "Telefon & Aksesuar": [
+      "Cep Telefonları",
+      "Kılıflar",
+      "Şarj Aletleri",
+      "Kulaklıklar"
+    ],
+    "Bilgisayar & Tablet": [
+      "Dizüstü",
+      "Tablet",
+      "Bileşenler"
+    ],
+    "Moda": [
+      "Kadın",
+      "Erkek",
+      "Ayakkabı & Çanta",
+      "Çocuk Giyim"
+    ],
+    "Çocuk & Bebek": [
+      "Bebek Giyim",
+      "Oyuncak",
+      "Bebek Bakım"
+    ],
+    "Ev & Yaşam": [
+      "Mobilya",
+      "Mutfak",
+      "Dekorasyon",
+      "Ev Aletleri"
+    ],
+    "Market": [
+      "Meyve & Sebze",
+      "Süt & Kahvaltılık",
+      "Temel Gıda",
+      "İçecek",
+      "Temizlik"
+    ],
+    "Kozmetik": [
+      "Makyaj",
+      "Cilt Bakımı",
+      "Parfüm",
+      "Kişisel Bakım"
+    ],
+    "Spor & Outdoor": [
+      "Koşu",
+      "Fitness",
+      "Outdoor"
+    ],
+    "Yapı & Bahçe": [
+      "Boya",
+      "İnşaat",
+      "Bahçe",
+      "Aydınlatma"
+    ],
+    "Ses & Görüntü": [
+      "Televizyon",
+      "Kulaklık",
+      "Ses Sistemleri"
+    ],
+    "Beyaz Eşya": [
+      "Çamaşır",
+      "Buzdolabı",
+      "Küçük Ev Aletleri"
+    ],
+    "Kitap & Oyuncak": [
+      "Kitap",
+      "Oyuncak"
+    ]
+  },
+  "site_categories": {
+    "trendyol": [
+      "Anne & Çocuk",
+      "Ayakkabı & Çanta",
+      "Elektronik",
+      "Ev & Yaşam",
+      "Kitap & Oyuncak",
+      "Kozmetik",
+      "Market",
+      "Moda",
+      "Spor & Outdoor"
+    ],
+    "akakce": [
+      "Elektronik",
+      "Ev & Yaşam",
+      "Kitap & Oyuncak",
+      "Kozmetik",
+      "Market",
+      "Moda",
+      "Spor & Outdoor",
+      "Çocuk & Bebek"
+    ],
+    "n11": [
+      "Ayakkabı & Çanta",
+      "Beyaz Eşya",
+      "Bilgisayar & Tablet",
+      "Elektronik",
+      "Ev & Yaşam",
+      "Kitap & Oyuncak",
+      "Kozmetik",
+      "Market",
+      "Moda",
+      "Spor & Outdoor",
+      "Telefon & Aksesuar",
+      "Yapı & Bahçe",
+      "Çocuk & Bebek"
+    ],
+    "pazarama": [
+      "Elektronik",
+      "Ev & Yaşam",
+      "Kozmetik",
+      "Market",
+      "Moda",
+      "Spor & Outdoor",
+      "Yapı & Bahçe",
+      "Çocuk & Bebek"
+    ],
+    "ciceksepeti": [
+      "Ev & Yaşam",
+      "Kozmetik",
+      "Market",
+      "Çiçek & Hediye"
+    ],
+    "pttavm": [
+      "Ayakkabı & Çanta",
+      "Bebek Bakım",
+      "Beyaz Eşya",
+      "Bilgisayar & Tablet",
+      "Elektronik",
+      "Ev & Yaşam",
+      "Kitap & Oyuncak",
+      "Kozmetik",
+      "Market",
+      "Moda",
+      "Spor & Outdoor",
+      "Telefon & Aksesuar",
+      "Yapı & Bahçe",
+      "Çocuk & Bebek"
+    ],
+    "vatan": [
+      "Bilgisayar & Tablet",
+      "Ev & Yaşam",
+      "Oyun & Konsol",
+      "Ses & Görüntü",
+      "Spor & Outdoor",
+      "Telefon & Aksesuar"
+    ],
+    "mediamarkt": [
+      "Beyaz Eşya",
+      "Bilgisayar & Tablet",
+      "Kozmetik",
+      "Oyun & Konsol",
+      "Ses & Görüntü",
+      "Spor & Outdoor",
+      "Telefon & Aksesuar"
+    ],
+    "migros": [
+      "Ev & Yaşam",
+      "Kozmetik",
+      "Market",
+      "Temizlik",
+      "Çocuk & Bebek"
+    ],
+    "carrefoursa": [
+      "Bebek Bakım",
+      "Beyaz Eşya",
+      "Elektronik",
+      "Kozmetik",
+      "Market",
+      "Ses & Görüntü",
+      "Temizlik",
+      "Çocuk & Bebek"
+    ],
+    "defacto": [
+      "Moda",
+      "Spor & Outdoor",
+      "Çocuk & Bebek"
+    ],
+    "koctas": [
+      "Ev & Yaşam",
+      "Yapı & Bahçe"
+    ],
+    "evkur": [
+      "Beyaz Eşya",
+      "Bilgisayar & Tablet",
+      "Elektronik",
+      "Ev & Yaşam",
+      "Kozmetik",
+      "Moda",
+      "Ses & Görüntü",
+      "Telefon & Aksesuar"
+    ],
+    "ebebek": [
+      "Bebek Bakım",
+      "Ev & Yaşam",
+      "Kitap & Oyuncak",
+      "Moda"
+    ]
+  },
+  "site_subcategories": {
+    "trendyol": {
+      "Anne & Çocuk": [],
+      "Ayakkabı & Çanta": [],
+      "Elektronik": [],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kitap & Oyuncak": [
+        "Kitap",
+        "Oyuncak"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ]
+    },
+    "akakce": {
+      "Elektronik": [],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kitap & Oyuncak": [
+        "Kitap",
+        "Oyuncak"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ]
+    },
+    "n11": {
+      "Ayakkabı & Çanta": [],
+      "Bilgisayar & Tablet": [
+        "Dizüstü",
+        "Tablet",
+        "Bileşenler"
+      ],
+      "Elektronik": [],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kitap & Oyuncak": [
+        "Kitap",
+        "Oyuncak"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Telefon & Aksesuar": [
+        "Cep Telefonları",
+        "Kılıflar",
+        "Şarj Aletleri",
+        "Kulaklıklar"
+      ],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ],
+      "Beyaz Eşya": [
+        "Çamaşır",
+        "Buzdolabı",
+        "Küçük Ev Aletleri"
+      ],
+      "Yapı & Bahçe": [
+        "Boya",
+        "İnşaat",
+        "Bahçe",
+        "Aydınlatma"
+      ]
+    },
+    "pazarama": {
+      "Elektronik": [],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Yapı & Bahçe": [
+        "Boya",
+        "İnşaat",
+        "Bahçe",
+        "Aydınlatma"
+      ],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ]
+    },
+    "ciceksepeti": {
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Çiçek & Hediye": []
+    },
+    "pttavm": {
+      "Bilgisayar & Tablet": [
+        "Dizüstü",
+        "Tablet",
+        "Bileşenler"
+      ],
+      "Elektronik": [],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Telefon & Aksesuar": [
+        "Cep Telefonları",
+        "Kılıflar",
+        "Şarj Aletleri",
+        "Kulaklıklar"
+      ],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ],
+      "Beyaz Eşya": [
+        "Çamaşır",
+        "Buzdolabı",
+        "Küçük Ev Aletleri"
+      ],
+      "Ayakkabı & Çanta": [],
+      "Bebek Bakım": [],
+      "Kitap & Oyuncak": [
+        "Kitap",
+        "Oyuncak"
+      ],
+      "Yapı & Bahçe": [
+        "Boya",
+        "İnşaat",
+        "Bahçe",
+        "Aydınlatma"
+      ]
+    },
+    "vatan": {
+      "Bilgisayar & Tablet": [
+        "Dizüstü",
+        "Tablet",
+        "Bileşenler"
+      ],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Oyun & Konsol": [],
+      "Ses & Görüntü": [
+        "Televizyon",
+        "Kulaklık",
+        "Ses Sistemleri"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Telefon & Aksesuar": [
+        "Cep Telefonları",
+        "Kılıflar",
+        "Şarj Aletleri",
+        "Kulaklıklar"
+      ]
+    },
+    "mediamarkt": {
+      "Beyaz Eşya": [
+        "Çamaşır",
+        "Buzdolabı",
+        "Küçük Ev Aletleri"
+      ],
+      "Bilgisayar & Tablet": [
+        "Dizüstü",
+        "Tablet",
+        "Bileşenler"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Oyun & Konsol": [],
+      "Ses & Görüntü": [
+        "Televizyon",
+        "Kulaklık",
+        "Ses Sistemleri"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Telefon & Aksesuar": [
+        "Cep Telefonları",
+        "Kılıflar",
+        "Şarj Aletleri",
+        "Kulaklıklar"
+      ]
+    },
+    "migros": {
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Temizlik": [],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ]
+    },
+    "carrefoursa": {
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ],
+      "Market": [
+        "Meyve & Sebze",
+        "Süt & Kahvaltılık",
+        "Temel Gıda",
+        "İçecek",
+        "Temizlik"
+      ],
+      "Temizlik": [],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ],
+      "Bebek Bakım": [],
+      "Elektronik": [],
+      "Beyaz Eşya": [
+        "Çamaşır",
+        "Buzdolabı",
+        "Küçük Ev Aletleri"
+      ],
+      "Ses & Görüntü": [
+        "Televizyon",
+        "Kulaklık",
+        "Ses Sistemleri"
+      ]
+    },
+    "defacto": {
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Spor & Outdoor": [
+        "Koşu",
+        "Fitness",
+        "Outdoor"
+      ],
+      "Çocuk & Bebek": [
+        "Bebek Giyim",
+        "Oyuncak",
+        "Bebek Bakım"
+      ]
+    },
+    "koctas": {
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Yapı & Bahçe": [
+        "Boya",
+        "İnşaat",
+        "Bahçe",
+        "Aydınlatma"
+      ]
+    },
+    "evkur": {
+      "Beyaz Eşya": [
+        "Çamaşır",
+        "Buzdolabı",
+        "Küçük Ev Aletleri"
+      ],
+      "Bilgisayar & Tablet": [
+        "Dizüstü",
+        "Tablet",
+        "Bileşenler"
+      ],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ],
+      "Ses & Görüntü": [
+        "Televizyon",
+        "Kulaklık",
+        "Ses Sistemleri"
+      ],
+      "Telefon & Aksesuar": [
+        "Cep Telefonları",
+        "Kılıflar",
+        "Şarj Aletleri",
+        "Kulaklıklar"
+      ],
+      "Elektronik": [],
+      "Kozmetik": [
+        "Makyaj",
+        "Cilt Bakımı",
+        "Parfüm",
+        "Kişisel Bakım"
+      ]
+    },
+    "ebebek": {
+      "Bebek Bakım": [],
+      "Ev & Yaşam": [
+        "Mobilya",
+        "Mutfak",
+        "Dekorasyon",
+        "Ev Aletleri"
+      ],
+      "Kitap & Oyuncak": [
+        "Kitap",
+        "Oyuncak"
+      ],
+      "Moda": [
+        "Kadın",
+        "Erkek",
+        "Ayakkabı & Çanta",
+        "Çocuk Giyim"
+      ]
+    }
+  }
+}
