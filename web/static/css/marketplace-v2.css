@@ -156,3 +156,5 @@ pre,code{white-space:pre-wrap;word-break:break-word;}
 
 @media(min-width:768px){.md\:hidden{display:none!important}.md\:flex{display:flex!important}.md\:block{display:block!important}.md\:inline-flex{display:inline-flex!important}.md\:grid{display:grid!important}}
 @media(max-width:767px){.md\:flex{}.md\:block{}.md\:grid{}.md\:inline-flex{}}
+
+.mp-cat-sep{width:1px;height:18px;background:var(--mp-border);margin:0 6px;flex-shrink:0}

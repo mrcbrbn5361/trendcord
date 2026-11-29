@@ -186,6 +186,15 @@
         <a href="/glitch" class="mp-catlink {{ 'active' if '/glitch' in request.url.path else '' }}">Glitch Fırsat</a>
         <a href="/arbitraj" class="mp-catlink {{ 'active' if '/arbitraj' in request.url.path else '' }}">Net Sepet</a>
         <a href="/compare" class="mp-catlink {{ 'active' if '/compare' in request.url.path else '' }}">Karşılaştır</a>
+        <span class="mp-cat-sep" aria-hidden="true"></span>
+        <a href="/arama?q=iphone" class="mp-catlink">Teknoloji</a>
+        <a href="/arama?q=elbise" class="mp-catlink">Moda</a>
+        <a href="/arama?q=ruj" class="mp-catlink">Kozmetik</a>
+        <a href="/arama?q=s%C3%BCt" class="mp-catlink">Market</a>
+        <a href="/arama?q=bebek+arabas%C4%B1" class="mp-catlink">Bebek & Çocuk</a>
+        <a href="/arama?q=koltuk" class="mp-catlink">Ev & Yaşam</a>
+        <a href="/arama?q=matkap" class="mp-catlink">Yapı & Bahçe</a>
+        <a href="/arama?q=spor" class="mp-catlink">Spor</a>
       </nav>
       <div class="relative" style="display:flex;align-items:center;flex-shrink:0">
         <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu" class="mp-catlink" style="background:none;border:0;cursor:pointer">Daha <svg class="icon nav-more-icon" style="font-size:12px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></button>
@@ -348,6 +357,17 @@
                     <a href="/servers" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-tertiary" aria-hidden="true"><use href="#i-dns"/></svg> Sunucular</a>
                     <a href="/users" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-group"/></svg> Kullanıcılar</a>
                     <a href="/compare" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-compare"/></svg> Karşılaştır</a>
+                    <div class="h-px bg-border-glass my-2"></div>
+                    <p class="px-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">Kategoriler</p>
+                    <a href="/arama?q=iphone" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Teknoloji</a>
+                    <a href="/arama?q=elbise" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Moda</a>
+                    <a href="/arama?q=ruj" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Kozmetik</a>
+                    <a href="/arama?q=s%C3%BCt" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Market</a>
+                    <a href="/arama?q=bebek+arabas%C4%B1" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Bebek & Çocuk</a>
+                    <a href="/arama?q=koltuk" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Ev & Yaşam</a>
+                    <a href="/arama?q=matkap" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Yapı & Bahçe</a>
+                    <a href="/arama?q=spor" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30">Spor</a>
+                    <div class="h-px bg-border-glass my-2"></div>
                     <a href="/radar" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-analytics"/></svg> Fiyat Radarı</a>
                     <a href="/analiz" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-analytics"/></svg> Fiyat Analizi</a>
                     <a href="/endeks" data-modal-close class="flex items-center gap-3 py-2 px-3 rounded-xl text-on-surface font-bold text-sm hover:bg-surface-variant/30"><svg class="icon text-primary" aria-hidden="true"><use href="#i-trending_up"/></svg> Endeks</a>
