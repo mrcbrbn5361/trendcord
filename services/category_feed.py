@@ -59,6 +59,8 @@ def fetch_category_products(category: str, subcategory: str = "", limit: int = 1
     seen = set()
     for q in queries:
         detected = detect_category(q)
+        # Kategoriyi zaten biliyoruz: detect nedeniyle baska kategoriye kaymasin
+        detected = category
         for item in (search_all(q, limit=limit, category=detected) or []):
             key = item.get("url") or item.get("name")
             if not key or key in seen:

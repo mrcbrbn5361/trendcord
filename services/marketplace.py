@@ -716,15 +716,11 @@ def search_all(query, limit=5, active_only=True, category=None):
         except Exception:
             return name, []
 
-    # Domain bazli throttle fetcher'da oldugu icin paralel calisma guvenli.
-    # Her domain'e arama basina tek istek yapilir.
-    from concurrent.futures import ThreadPoolExecutor
-    collected = []
-    with ThreadPoolExecutor(max_workers=1) as ex:
-        for name, rows in ex.map(_run, names):
-            collected.append((name, rows))
-
-    for name, rows in collected:
+    # Paralel calisma VM'de SEGV'ye yol actigi icin sirali calisir.
+    # Her domain'e arama basina tek istek yapilir (fetcher throttle+cache).
+    for name in names:
+        name, rows = _run(name)
+        # rows isteginde asagidaki dongu kullanilir
         for item in rows:
             if not _is_real_product(item):
                 continue
@@ -736,6 +732,8 @@ def search_all(query, limit=5, active_only=True, category=None):
             item.setdefault("marketplace", name)
             out.append(item)
     return dedupe_items(out)[:200]
+
+
 
 def get_adapter(name: str) -> MarketplaceAdapter:
     if name not in ADAPTERS:
