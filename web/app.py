@@ -26,6 +26,7 @@ from services.transparency import das_from_db, timing_from_db
 from services.cart import simulate_cart
 from services.cross_platform import compare_matches
 from services.pricing import parse_pack_size, unit_price
+from services.site_profiles import detect_category
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
@@ -1125,10 +1126,11 @@ async def arama(request: Request, q: str = Query("")):
             tracked = db_instance.search_products(query=q, limit=50) or []
         except Exception:
             tracked = []
-        # Canli magaza aramasi (aktif adaptorler, throttle/cache fetcher tarafinda)
+        # Canli magaza aramasi: kategori tespit edilip sadece ilgili sitelere sorulur.
         try:
             from services.marketplace import search_all
-            live = search_all(q, limit=12) or []
+            category = detect_category(q)
+            live = search_all(q, limit=12, category=category) or []
         except Exception:
             live = []
         # Canli sonuclari takip edilen urunle eslestir: gorsel/kampanya/sepet fiyati

@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 import httpx
 from services.search_cards import parse_cards
+from services.site_profiles import detect_category, sites_for
 
 from dataclasses import dataclass
 from typing import List, Dict, Any, Optional
@@ -391,7 +392,7 @@ def _mk_simple(name, search_url="", search_param="q", domains=(), active_search=
 SIMPLE_STORE_CONFIGS = [
     # Aktif arama (ilk 20) - yuksek hacimli pazaryerler
     ("n11", "https://www.n11.com/arama", "q", ("n11.com",), True),
-    ("amazon_tr", "https://www.amazon.com.tr/s", "k", ("amazon.com.tr",), True),
+    ("amazon_tr", "https://www.amazon.com.tr/s", "k", ("amazon.com.tr",), False, True, "Yakinda - 503 bot korumasi"),
     ("pazarama", "https://www.pazarama.com/arama", "q", ("pazarama.com",), True),
     ("ciceksepeti", "https://www.ciceksepeti.com/arama", "query", ("ciceksepeti.com",), True),
     ("pttavm", "https://www.pttavm.com/arama", "q", ("pttavm.com",), True),
@@ -401,12 +402,12 @@ SIMPLE_STORE_CONFIGS = [
     ("migros", "https://www.migros.com.tr/arama", "q", ("migros.com.tr",), True),
     ("carrefoursa", "https://www.carrefoursa.com/search/", "q", ("carrefoursa.com",), True),
     ("lcw", "https://www.lcw.com/arama", "q", ("lcw.com", "lcwaikiki.com"), False, False, "Cloudflare/403 bot korumasi"),
-    ("boyner", "https://www.boyner.com.tr/search", "q", ("boyner.com.tr",), True),
+    ("boyner", "https://www.boyner.com.tr/search", "q", ("boyner.com.tr",), False, True, "Yakinda - JS skeleton"),
     ("defacto", "https://www.defacto.com.tr/arama", "q", ("defacto.com.tr",), True),
     ("koctas", "https://www.koctas.com.tr/search", "q", ("koctas.com.tr",), True),
     ("evkur", "https://www.evkur.com.tr/arama", "q", ("evkur.com.tr",), True),
     ("ebebek", "https://www.e-bebek.com/search", "text", ("e-bebek.com",), True),
-    ("gratis", "https://www.gratis.com/search", "q", ("gratis.com",), True),
+    ("gratis", "https://www.gratis.com/search", "q", ("gratis.com",), False, True, "Yakinda - sonuc yok"),
     # On-demand / fallback (arama varsayilan kapali)
     ("incehesap", "https://www.incehesap.com/ara", "q", ("incehesap.com",), False, False, "Arama sonuclari JS/XHR; urun linki parse edilemiyor"),
     ("itopya", "https://www.itopya.com/Arama", "s", ("itopya.com",), False, False, "Arama endpointi 404/dinamik; site-ozel adapter gerekli"),
@@ -521,15 +522,24 @@ ADAPTERS = {
     "akakce": AkakceAdapter(),
     "hepsiburada": HepsiburadaAdapter(),
 }
+ADAPTERS["hepsiburada"].degraded = True
+ADAPTERS["hepsiburada"].degraded_reason = "Yakinda - captcha/403"
+
 for _cfg in SIMPLE_STORE_CONFIGS:
     _name, _url, _param, _domains, _active = _cfg[:5]
     _degraded = bool(_cfg[5]) if len(_cfg) > 5 else False
     _reason = str(_cfg[6]) if len(_cfg) > 6 else ""
     ADAPTERS[_name] = _mk_simple(_name, _url, _param, _domains, _active, degraded=_degraded, degraded_reason=_reason)
 ADAPTERS["generic"] = GenericAdapter()
+ADAPTERS["generic"].degraded = True
+ADAPTERS["generic"].degraded_reason = "Yakinda - genel fallback"
 
 # search_all icin aktif arama seti (hedef siteleri yormamak icin sinirli)
-ACTIVE_SEARCH_ADAPTERS = [k for k, v in ADAPTERS.items() if k in {"trendyol","akakce","hepsiburada","generic"} or getattr(v, "active_search", False)]
+ACTIVE_SEARCH_ADAPTERS = [
+    k for k, v in ADAPTERS.items()
+    if (k in {"trendyol", "akakce"} or getattr(v, "active_search", False))
+    and not getattr(v, "degraded", False)
+]
 
 
 
@@ -588,7 +598,7 @@ def _clean_name(name: str) -> str:
     return name[:1].upper() + name[1:]
 
 
-def search_all(query, limit=5, active_only=True):
+def search_all(query, limit=5, active_only=True, category=None):
     """Adaptörlerde arama yapar ve sonuclari birlestirir.
 
     active_only=True varsayılanı hedef siteleri yormamak için sadece aktif arama
@@ -597,6 +607,10 @@ def search_all(query, limit=5, active_only=True):
     out = []
     seen = set()
     names = get_active_search_adapters() if active_only else list(ADAPTERS.keys())
+    # Kategori belli ise sadece o kategoriyi destekleyen sitelere sor (site yormama).
+    if category:
+        allowed = set(sites_for(category))
+        names = [n for n in names if n in allowed]
 
     def _run(name):
         adapter = ADAPTERS.get(name)
