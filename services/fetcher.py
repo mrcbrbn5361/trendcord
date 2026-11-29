@@ -25,6 +25,9 @@ USER_AGENTS = [
 _DOMAIN_LOCK = threading.Lock()
 _DOMAIN_LAST: dict[str, float] = {}
 _CACHE_LOCK = threading.Lock()
+# Sync Playwright ayni anda birden fazla thread'de Chromium acarsa 2GB VM'de
+# bellek patliyor ve interpreter SEGV ile çöküyor. Tek browser ile sinirli.
+_PW_LOCK = threading.Lock()
 _CACHE: dict[str, tuple[float, dict]] = {}
 CACHE_TTL_SECONDS = 120
 DEFAULT_DOMAIN_DELAY = 0.8
@@ -125,39 +128,41 @@ def fetch_html_playwright(url: str, timeout_ms: int = 25000, wait_ms: int = 1500
         logger.debug("playwright unavailable: %s", e)
         return "", 0, str(url)
     try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=[
-                "--disable-blink-features=AutomationControlled",
-                "--no-sandbox",
-            ])
-            context = browser.new_context(
-                user_agent=random.choice(USER_AGENTS),
-                locale="tr-TR",
-                viewport={"width": 1366, "height": 768},
-                extra_http_headers={"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"},
-            )
-            try:
-                context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
-            except Exception:
-                pass
-            page = context.new_page()
-            status = 0
-            try:
-                resp = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
-                status = int(resp.status) if resp else 0
-            except Exception:
+        with _PW_LOCK:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True, args=[
+                    "--disable-blink-features=AutomationControlled",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                ])
+                context = browser.new_context(
+                    user_agent=random.choice(USER_AGENTS),
+                    locale="tr-TR",
+                    viewport={"width": 1366, "height": 768},
+                    extra_http_headers={"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"},
+                )
+                try:
+                    context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+                except Exception:
+                    pass
+                page = context.new_page()
                 status = 0
-            try:
-                page.wait_for_timeout(wait_ms)
-                page.mouse.wheel(0, 1200)
-                page.wait_for_timeout(500)
-            except Exception:
-                pass
-            html = page.content()
-            final_url = page.url
-            context.close()
-            browser.close()
-            return html or "", status, final_url
+                try:
+                    resp = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+                    status = int(resp.status) if resp else 0
+                except Exception:
+                    status = 0
+                try:
+                    page.wait_for_timeout(wait_ms)
+                    page.mouse.wheel(0, 1200)
+                    page.wait_for_timeout(500)
+                except Exception:
+                    pass
+                html = page.content()
+                final_url = page.url
+                context.close()
+                browser.close()
+        return html or "", status, final_url
     except Exception as e:
         logger.debug("playwright fetch failed for %s: %s", url, e)
         return "", 0, str(url)

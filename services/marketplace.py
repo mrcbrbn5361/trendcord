@@ -698,7 +698,7 @@ def search_all(query, limit=5, active_only=True, category=None):
     # Her domain'e arama basina tek istek yapilir.
     from concurrent.futures import ThreadPoolExecutor
     collected = []
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for name, rows in ex.map(_run, names):
             collected.append((name, rows))
 
