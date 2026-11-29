@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import httpx
+from services.search_cards import parse_cards
 
 from dataclasses import dataclass
 from typing import List, Dict, Any, Optional
@@ -49,6 +50,16 @@ class TrendyolAdapter(MarketplaceAdapter):
     label = "Trendyol"
 
     def search(self, query, limit=10):
+        from services.fetcher import fetch_html
+        from urllib.parse import quote_plus, urljoin
+        try:
+            res = fetch_html(f"https://www.trendyol.com/sr?q={quote_plus(str(query))}", timeout=20, allow_playwright=True)
+            html = res.get("html") or ""
+            rows = parse_cards(html, "trendyol", "https://www.trendyol.com", limit=limit)
+            if rows:
+                return rows
+        except Exception:
+            pass
         try:
             from scraper import TrendyolScraper
             rows = TrendyolScraper().search_trendyol(query, limit=limit) or []
@@ -59,27 +70,7 @@ class TrendyolAdapter(MarketplaceAdapter):
                 return out
         except Exception:
             pass
-        # Playwright/httpx fallback
-        try:
-            from services.fetcher import fetch_html
-            from urllib.parse import quote_plus, urljoin
-            res = fetch_html(f"https://www.trendyol.com/sr?q={quote_plus(str(query))}", timeout=20, allow_playwright=True)
-            html = res.get("html") or ""
-            out = []
-            for m in re.finditer(r'href="([^"]+-p-\d+[^"]*)"', html, re.I):
-                href = m.group(1).split('?')[0]
-                full = urljoin("https://www.trendyol.com", href)
-                out.append({"url": full, "name": href.split('/')[-1][:100]})
-                if len(out) >= limit:
-                    break
-            # dedupe
-            seen=set(); uniq=[]
-            for o in out:
-                if o["url"] in seen: continue
-                seen.add(o["url"]); uniq.append(o)
-            return uniq[:limit]
-        except Exception:
-            return []
+        return []
 
     def fetch_product(self, url):
         try:
@@ -102,20 +93,13 @@ class AkakceAdapter(MarketplaceAdapter):
     label = "Akakçe"
 
     def search(self, query, limit=10):
+        from services.fetcher import fetch_html
+        from urllib.parse import quote
         try:
-            import httpx, re
-            from urllib.parse import quote
-            r = httpx.get(f"https://www.akakce.com/arama/?q={quote(str(query))}", timeout=20,
-                          headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
-            if r.status_code != 200:
+            res = fetch_html(f"https://www.akakce.com/arama/?q={quote(str(query))}", timeout=20, allow_playwright=True)
+            if int(res.get("status") or 0) >= 400:
                 return []
-            out = []
-            for m in re.finditer(r'href="(/[^"]*-fiyati,[^"]+\.html)"', r.text):
-                slug = m.group(1).split("/")[-1].replace("-", " ").replace(".html", "")
-                out.append({"url": "https://www.akakce.com" + m.group(1), "name": slug[:100]})
-                if len(out) >= limit:
-                    break
-            return out
+            return parse_cards(res.get("html") or "", "akakce", "https://www.akakce.com", limit=limit)
         except Exception:
             return []
 
@@ -165,18 +149,12 @@ class HepsiburadaAdapter(MarketplaceAdapter):
             return None
 
     def search(self, query, limit=10):
+        from services.fetcher import fetch_html
         try:
-            r = httpx.get("https://www.hepsiburada.com/ara", params={"q": query}, timeout=20,
-                          headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True)
-            if r.status_code != 200:
+            res = fetch_html("https://www.hepsiburada.com/ara", params={"q": query}, timeout=20, allow_playwright=True)
+            if int(res.get("status") or 0) >= 400:
                 return []
-            out = []
-            for m in re.finditer(r'href="(/[^"]*-pm-[A-Za-z0-9]+)"', r.text):
-                url = "https://www.hepsiburada.com" + m.group(1)
-                out.append({"url": url})
-                if len(out) >= limit:
-                    break
-            return out
+            return parse_cards(res.get("html") or "", "hepsiburada", "https://www.hepsiburada.com", limit=limit)
         except Exception:
             return []
 
@@ -275,6 +253,9 @@ class SimpleMarketplaceAdapter(GenericAdapter):
                 return []
             from urllib.parse import urljoin, urlparse
             base = f"{urlparse(final_url).scheme}://{urlparse(final_url).netloc}"
+            parsed = parse_cards(html, self.name, base, limit=limit)
+            if parsed:
+                return parsed
             out = []
             for m in re.finditer(r'href="([^"]+)"', html, re.I):
                 href = m.group(1)
@@ -616,24 +597,36 @@ def search_all(query, limit=5, active_only=True):
     out = []
     seen = set()
     names = get_active_search_adapters() if active_only else list(ADAPTERS.keys())
-    for name in names:
+
+    def _run(name):
         adapter = ADAPTERS.get(name)
         if not adapter:
-            continue
+            return name, []
         try:
-            for item in (adapter.search(query, limit=limit) or []):
-                if not _is_real_product(item):
-                    continue
-                item["name"] = _clean_name(item.get("name"))
-                key = item.get("url") or item.get("name")
-                if not key or key in seen:
-                    continue
-                seen.add(key)
-                item.setdefault("marketplace", name)
-                out.append(item)
+            return name, (adapter.search(query, limit=limit) or [])
         except Exception:
-            continue
-    return out[: limit * 4]
+            return name, []
+
+    # Domain bazli throttle fetcher'da oldugu icin paralel calisma guvenli.
+    # Her domain'e arama basina tek istek yapilir.
+    from concurrent.futures import ThreadPoolExecutor
+    collected = []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for name, rows in ex.map(_run, names):
+            collected.append((name, rows))
+
+    for name, rows in collected:
+        for item in rows:
+            if not _is_real_product(item):
+                continue
+            item["name"] = _clean_name(item.get("name"))
+            key = item.get("url") or item.get("name")
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            item.setdefault("marketplace", name)
+            out.append(item)
+    return out[:200]
 
 def get_adapter(name: str) -> MarketplaceAdapter:
     if name not in ADAPTERS:

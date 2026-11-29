@@ -1183,9 +1183,20 @@ async def arama(request: Request, q: str = Query("")):
         return False
     results = [r for r in results if _has_price(r)]
 
+    # Magazalarin tamami gorunsun: her magazadan sirayla 3'er urun al.
+    balanced = []
+    by_market = {}
+    for r in results:
+        by_market.setdefault(r.get("marketplace") or "diger", []).append(r)
+    for i in range(3):
+        for _mk, items in by_market.items():
+            if i < len(items):
+                balanced.append(items[i])
+    results = balanced[:60] or results[:60]
+
     ctx = template_context(request, {
         "q": q,
-        "results": results[:60],
+        "results": results,
         "tracked_count": len(tracked),
         "noindex": not bool(q),
         "active_page": "search",
