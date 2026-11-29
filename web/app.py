@@ -893,8 +893,6 @@ async def kategori_detay(request: Request, category: str, alt: str = ""):
     except Exception:
         products = []
     products.sort(key=lambda r: (-(r.get("deal_score") or 0), float(r.get("price") or 0)))
-    for sub in current["subcategories"]:
-        sub["url"] = "/kategoriler/" + quote_plus(category) + "?alt=" + quote_plus(sub if isinstance(sub, str) else sub["name"])
     return templates.TemplateResponse("kategori_detay.html", template_context(request, {
         "category": current, "products": products, "alt": alt,
         "noindex": False, "active_page": "kategoriler",
