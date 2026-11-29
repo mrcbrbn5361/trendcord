@@ -51,9 +51,41 @@ class TrendyolAdapter(MarketplaceAdapter):
     label = "Trendyol"
 
     def search(self, query, limit=10):
-        from services.fetcher import fetch_html
         from urllib.parse import quote_plus, urljoin
+
+        # 1) Reverse-api-engineer ile cikarilan public arama API'si (oncelikli).
+        # SSR HTML parse'a gore daha temiz ve hizli; yine throttle+120sn cache.
         try:
+            from services import trendyol_api
+            from services.fetcher import _throttle, _cache_get, _cache_set
+            key = "trendyol_api:" + str(query).strip().lower()
+            cached = _cache_get(key)
+            rows = (cached or {}).get("rows")
+            if not rows:
+                _throttle("https://apigw.trendyol.com/")
+                result = trendyol_api.search_products(
+                    str(query), page=1, page_size=max(int(limit), 12)
+                )
+                rows = [p.to_dict() for p in (result.products or []) if p.name]
+                _cache_set(key, {"rows": rows})
+            out = [{
+                "url": r.get("product_url") or "",
+                "name": r.get("name") or "",
+                "price": r.get("price"),
+                "image_url": r.get("image_url") or "",
+                "marketplace": "trendyol",
+                "rating": r.get("rating"),
+                "rating_count": r.get("rating_count", 0),
+                "free_cargo": r.get("free_cargo", False),
+            } for r in rows if r.get("name")]
+            if out:
+                return out[:limit]
+        except Exception:
+            pass
+
+        # 2) SSR HTML parse (API erisilemezse)
+        try:
+            from services.fetcher import fetch_html
             res = fetch_html(f"https://www.trendyol.com/sr?q={quote_plus(str(query))}", timeout=20, allow_playwright=True)
             html = res.get("html") or ""
             rows = parse_cards(html, "trendyol", "https://www.trendyol.com", limit=limit)
@@ -61,6 +93,7 @@ class TrendyolAdapter(MarketplaceAdapter):
                 return rows
         except Exception:
             pass
+        # 3) Eski scraper fallback
         try:
             from scraper import TrendyolScraper
             rows = TrendyolScraper().search_trendyol(query, limit=limit) or []
