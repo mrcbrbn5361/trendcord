@@ -613,6 +613,28 @@ def _migros_search(query, limit=10):
 
 ADAPTERS["migros"].search = _migros_search
 
+# reverse-api-engineer ile cikarilan API'ler: once API, sonra eski HTML/parse fallback.
+def _make_rae_search(site, original):
+    def _search(query, limit=10):
+        try:
+            from services.api_clients_bridge import search_site
+            rows = search_site(site, query, limit=limit)
+            if rows:
+                return rows
+        except Exception:
+            pass
+        return original(query, limit=limit) if original else []
+    return _search
+
+
+for _site in ("n11", "ciceksepeti", "pttavm", "vatan", "mediamarkt", "teknosa"):
+    _adapter = ADAPTERS.get(_site)
+    if _adapter is not None:
+        ADAPTERS[_site].search = _make_rae_search(_site, _adapter.search)
+        ADAPTERS[_site].degraded = False
+        ADAPTERS[_site].degraded_reason = ""
+        ADAPTERS[_site].active_search = True
+
 ADAPTERS["generic"] = GenericAdapter()
 ADAPTERS["generic"].degraded = True
 ADAPTERS["generic"].degraded_reason = "Yakinda - genel fallback"
