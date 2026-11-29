@@ -6,6 +6,7 @@ Hedef siteleri yormamak için timeout, domain throttle, retry ve kısa cache kul
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 import random
 import threading
@@ -123,7 +124,13 @@ def fetch_html_httpx(url: str, params: dict | None = None, timeout: float = 20.0
 
 
 def fetch_html_playwright(url: str, timeout_ms: int = 25000, wait_ms: int = 1500) -> tuple[str, int, str]:
-    """Chromium'u ayri surecte calistirir; ana surec SEGV'den korunur."""
+    """Chromium'u ayri surecte calistirir; ana surec SEGV'den korunur.
+
+    TRENDCORD_PW=0 ise tamamen devre disi: 2GB VM'de Chromium cgroup bellegini
+    doldurup servisi SEGV ile çökertiyordu. Arama HTTP-only calisir.
+    """
+    if os.getenv("TRENDCORD_PW", "0") != "1":
+        return "", 0, str(url)
     import json, subprocess, sys
     script = str(Path(__file__).resolve().parent / "pw_fetch.py")
     try:
