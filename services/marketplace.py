@@ -183,6 +183,34 @@ class HepsiburadaAdapter(MarketplaceAdapter):
             return None
 
     def search(self, query, limit=10):
+        # reverse-api-engineer ile cikarilan arama veri katmani (oncelikli).
+        try:
+            from services import hepsiburada_api
+            from services.fetcher import _throttle, _cache_get, _cache_set
+            key = "hepsiburada_api:" + str(query).strip().lower()
+            cached = _cache_get(key)
+            rows = (cached or {}).get("rows")
+            if not rows:
+                _throttle("https://www.hepsiburada.com/")
+                products = hepsiburada_api.HepsiburadaClient().search_products(str(query)) or []
+                rows = [p.to_dict() for p in products if getattr(p, "name", None)]
+                _cache_set(key, {"rows": rows})
+            out = [{
+                "url": r.get("product_url") or "",
+                "name": r.get("name") or "",
+                "price": r.get("price"),
+                "original_price": r.get("original_price"),
+                "image_url": r.get("image_url") or "",
+                "marketplace": "hepsiburada",
+                "rating": r.get("rating"),
+                "rating_count": r.get("review_count"),
+                "merchant": r.get("merchant") or "",
+            } for r in rows if r.get("name")]
+            if out:
+                return out[:limit]
+        except Exception:
+            pass
+        # Eski HTML fallback
         from services.fetcher import fetch_html
         try:
             res = fetch_html("https://www.hepsiburada.com/ara", params={"q": query}, timeout=20, allow_playwright=True)
@@ -555,8 +583,8 @@ ADAPTERS = {
     "akakce": AkakceAdapter(),
     "hepsiburada": HepsiburadaAdapter(),
 }
-ADAPTERS["hepsiburada"].degraded = True
-ADAPTERS["hepsiburada"].degraded_reason = "Yakinda - captcha/403"
+ADAPTERS["hepsiburada"].degraded = False
+ADAPTERS["hepsiburada"].degraded_reason = ""
 
 for _cfg in SIMPLE_STORE_CONFIGS:
     _name, _url, _param, _domains, _active = _cfg[:5]
