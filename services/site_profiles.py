@@ -75,3 +75,26 @@ def load_observed() -> dict:
         except Exception:
             pass
     return {}
+
+
+TAXONOMY_FILE = Path(__file__).resolve().parent / "data" / "site_taxonomy.json"
+
+def load_taxonomy() -> dict:
+    if TAXONOMY_FILE.exists():
+        try:
+            return json.loads(TAXONOMY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def taxonomy_for_site(site: str) -> tuple[list, dict]:
+    tax = load_taxonomy()
+    cats = tax.get("site_categories", {}).get(site, [])
+    subs = tax.get("site_subcategories", {}).get(site, {})
+    return cats, subs
+
+
+def canonical_subcategories(category: str) -> list:
+    tax = load_taxonomy()
+    return tax.get("canonical_subcategories", {}).get(category, [])
