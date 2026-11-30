@@ -1,230 +1,150 @@
-# Trendcord Ürün Takip API Entegrasyonu
+# Trendcord
 
-Bu belge, Trendcord'daki ürün takip sisteminin harici istemcilerden (Discord botu,
-mobil uygulama vb.) nasıl kullanılacağını açıklar.
+**Çoklu mağaza fiyat karşılaştırma ve fiyat istihbarat platformu.**
 
-## Genel Bakış
+Trendcord, Akakçe benzeri bir fiyat karşılaştırma deneyimini Discord botu ile birleştirir. 8 büyük Türk e-ticaret sitesinin halka açık verisini canlı olarak tarar, aynı ürünü farklı mağazalarda tek kartta toplar, fiyat geçmişini tutar ve fiyat düştüğünde Discord üzerinden bildirim gönderir.
 
-Trendcord, desteklenen mağazalardan ürünleri veritabanına kaydeder, periyodik olarak fiyatlarını
-kontrol eder, fiyat değişimlerini kanala bildirir ve hedef fiyat alarmları kurar.
-Bu özelliklerin tamamı `/api/v1` REST API'si üzerinden de erişilebilir.
+🔗 **Canlı:** [https://trendcord.miracdeveloper.com.tr](https://trendcord.miracdeveloper.com.tr)
 
-Sistem zaten iki katman sunar:
+---
 
-1. **Discord bot komutları** (`cogs/product_commands.py`) — sunucu içinden
-   `/ekle`, `/takiptekiler`, `/sil`, `/alarm` ile ürün takibi.
-2. **REST API** (`web/api_mobile.py`) — `/api/v1` altında, isteğe bağlı
-   kullanıcı bağlamlı ürün yönetimi.
+## Özellikler
 
-Aşağıdaki akış, API'yi kullanarak ürün ekleme/silme işini **normal bota**
-entegre etmenin yoludur.
+| Özellik | Açıklama |
+|---|---|
+| **8 canlı mağaza API'si** | Trendyol, Hepsiburada, N11, ÇiçekSepeti, PTTAVM, Vatan, MediaMarkt, Teknosa — her biri tersine mühendislik ile çıkarılmış public endpoint'ler üzerinden |
+| **Akakçe tarzı karşılaştırma** | Aynı ürün farklı mağazalarda tek kartta; en düşük fiyat ana kart, diğerleri `offers` olarak |
+| **Akıllı arama** | 200 ürüne kadar canlı havuz, sayfalama (24/sayfa), mağaza filtresi, fiyat/puan sıralaması ve Türkçe alaka skorlaması |
+| **Kupon & kampanyalar** | 109 kampanya/kupon verisi; ürün kartlarında kampanya ve kupon rozetleri, `/api/campaigns` endpoint'i |
+| **Kategori sistemi** | 19 kanonik ana kategori, 12 alt kategori grubu; aynı anlamlı adlar tek çatıda birleştirilir |
+| **Fiyat takibi & alarm** | Ürün ekle, hedef fiyat belirle, fiyat düşünce Discord bildirimi |
+| **Şeffaflık skorları** | DAS, net sepet, birim fiyat, satıcı riski, glitch (hata fiyatı) tespiti |
+| **Panel & bot** | Discord slash komutları, web dashboard, OAuth girişi, MCP sunucusu, REST API |
+| **Erişilebilirlik** | EngelsizForum WCAG 2.1 AAA widget entegrasyonu |
 
-## Kurulum
+---
+
+## Teknoloji yığını
+
+- **Backend:** Python 3.11+, FastAPI, Uvicorn, discord.py
+- **Veri:** SQLite (WAL, `busy_timeout`, tüm erişim tek `RLock` altında serileştirilmiş)
+- **Ön yüz:** Jinja2, Tailwind CSS + tek parça `trendcord.css` tasarım sistemi, vanilla JS
+- **Veri toplama:** Public HTTP API'ler + Playwright + reverse-api-engineer / REA kanıt akışı
+- **Altyapı:** Cloudflare Tunnel, systemd (`trendcord` servisi), VirtualBox VM
+- **Test:** pytest (35 passed, 1 skipped)
+
+---
+
+## Hızlı başlangıç
 
 ```bash
+# 1) Bağımlılıklar
 pip install -r requirements.txt
-cp .env.example .env   # token ve OWNER_ID dahil doldur
-python main.py
+
+# 2) Yapılandırma
+cp .env.example .env
+# .env içinde DISCORD_TOKEN, SECRET_KEY, CLIENT_ID, CLIENT_SECRET, OWNER_ID doldur
+
+# 3) Veritabanı
+python init_db.py
+
+# 4) Bot + web sunucusu
+python main.py            # Discord bot + FastAPI (127.0.0.1:8000)
 ```
 
-Gerekli env değişkenleri:
-
-| Değişken       | Açıklama                                   |
-|----------------|--------------------------------------------|
-| `DISCORD_TOKEN`| Discord bot token'i                         |
-| `PORT`         | Web/API portu (varsayılan 8000)            |
-| `OWNER_ID`     | Bot sahibinin Discord ID'si                 |
-| `CLIENT_ID`, `CLIENT_SECRET`, `REDIRECT_URI` | Dashboard OAuth için |
-
-## API Endpoint'leri
-
-Temel URL: `https://trendcord.miracdeveloper.com.tr` (yerelde `http://localhost:8000`)
-
-Kimlik doğrulama: `Authorization: Bearer <token>` başlığı. Token gerektiren
-uçlar aşağıda `🔒` ile işaretlidir.
-
-### Ürün sorgu (public — token gerektirmez)
-
-| Metot | Path | Açıklama |
-|-------|------|----------|
-| GET | `/api/v1/products?guild_id=<id>&limit=50&offset=0` | Sunucudaki ürünler |
-| GET | `/api/v1/products?mine=true` | 🔒 İstekçinin ürünleri |
-| GET | `/api/v1/products/<product_id>` | Ürün detayı + fiyat geçmişi |
-| GET | `/api/v1/guilds` | Tracklenen sunucuların listesi |
-| GET | `/api/v1/guilds/<guild_id>` | Sunucu detayı (üretici kullanıcılar vb.) |
-| GET | `/api/v1/users/<user_id>` | Kullanıcı profili + toplam kazanç |
-| GET | `/api/v1/stats` | Genel istatistikler |
-
-### Ürün yönetimi (token gerekir)
-
-| Metot | Path | Açıklama |
-|-------|------|----------|
-| POST | `/api/v1/products` | Yeni ürünü takibe alır (URL taranır) |
-| DELETE | `/api/v1/products/<product_id>` | Takibi kaldırır (sahip veya OWNER_ID) |
-
-### Alarmlar (token gerekir)
-
-| Metot | Path | Açıklama |
-|-------|------|----------|
-| GET | `/api/v1/alerts` | Kullanıcının alarmları |
-| POST | `/api/v1/alerts` | Alarm oluşturur (ürün sahibi olmalı) |
-| DELETE | `/api/v1/alerts/<id>` | Alarm siler |
-
-### Auth
-
-| Metot | Path | Açıklama |
-|-------|------|----------|
-| POST | `/api/v1/auth/login` | Discord OAuth `code` ile token alır |
-| POST | `/api/v1/auth/logout` | Token'i iptal eder |
-| GET | `/api/v1/me` | 🔒 Token sahibi profili + ürün sayısı |
-
-## Token Üretme
-
-Harici istemci için bearer token, sunucudaki DB'nin yanında çalıştırılır:
+Sağlık kontrolü:
 
 ```bash
-python issue_token.py <discord_user_id> [gün]
-# örn: 30 günlük token
-python issue_token.py 123456789012345678 30
+curl http://127.0.0.1:8000/health   # {"healthy": true}
 ```
 
-Çıktı tek satır raw token'dır; DB'de yalnızca SHA-256 hash'i saklanır.
+### Geliştirme notları
 
-## POST /api/v1/products — Atıf Kuralları
+- Web sunucusu varsayılan olarak `127.0.0.1:8000` üzerinde çalışır; üretim trafiği Cloudflare Tunnel üzerinden gelir.
+- `npm run build` Tailwind çıktısını yeniden derler. Ana tema `web/static/css/trendcord.css` içindedir (sürüm parametresi `layout.html` içinde artırılır).
+- Testler: `$env:PYTHONPATH='.'; python -m pytest tests/ -q`
+- Duman testi için `RUN_SMOKE=1` ortam değişkeni gerekir.
 
-```jsonc
-{
-  "url": "https://www.trendyol.com/urun-linki",
-  "guild_id": "1504574003594137680",
-  "channel_id": "1511681240418484224",   // isteğe bağlı
-  "discord_id": "987654321012345678",    // isteğe bağlı
-  "username": "kullanici_adi",
-  "avatar_url": "https://cdn.discordapp.com/.../a.png"
-}
+---
+
+## Yapı
+
+```
+trendcord/
+├── main.py                  # Discord bot + uygulama yaşam döngüsü
+├── web/
+│   ├── app.py               # FastAPI rotaları, CSP, template context
+│   ├── templates/           # Jinja2 sayfaları (arama, kategoriler, ürün detayı, panel…)
+│   └── static/css/trendcord.css   # Tasarım sistemi
+├── services/
+│   ├── marketplace.py       # Adaptör kaydı, arama, dedupe/merge
+│   ├── api_clients_bridge.py# 8 sitenin API kartlarını tek forma çevirir
+│   ├── *_api.py             # Site özel istemciler (reverse-api-engineer çıktısı)
+│   ├── campaigns.py         # Kupon/kampanya verisi ve kart zenginleştirme
+│   ├── relevance.py         # Türkçe alaka skorlaması
+│   ├── category_feed.py     # Kanonik kategori ağacı, navbar verisi
+│   ├── fetcher.py           # Domain throttle + 120 sn cache
+│   └── site_profiles.py     # Kategori tespiti ve site eşlemesi
+├── database.py              # SQLite katmanı (RLock, WAL)
+├── mcp_server.py            # MCP arayüzü
+├── cogs/                    # Discord komutları
+├── tests/                   # pytest suite
+└── docs/API_V1.md           # /api/v1 REST API referansı
 ```
 
-- `discord_id` **belirtilmezse**: ürün token sahibine (requesting user) atanır.
-- `discord_id` **belirtilirse**: yalnızca token sahibi `OWNER_ID` ise ürün o
-  Discord kullanıcısına atanır; aksi halde `403 not_authorized`. Bu, sunucudaki
-  diğer üyelerin komutla eklediği ürünlerin **kendi profillerinde** görünmesini,
-  yabancıların başkası adına ürün ekleyememesini sağlar.
+---
 
-Örnek (curl):
+## Canlı mağaza adaptörleri
 
-```bash
-curl -X POST https://trendcord.miracdeveloper.com.tr/api/v1/products \
-  -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://www.trendyol.com/...","guild_id":"1504574003594137680","discord_id":"987654321012345678","username":"kisi"}'
-```
+| Site | Kaynak | Durum |
+|---|---|---|
+| Trendyol | `apigw.trendyol.com` public search API | Aktif |
+| Hepsiburada | Public arama veri katmanı | Aktif |
+| N11 | Arama sayfası gömülü veri | Aktif |
+| ÇiçekSepeti | Public arama endpoint'i | Aktif |
+| PTTAVM | Public arama API'si | Aktif |
+| Vatan | Arama sayfası | Aktif |
+| MediaMarkt | Public arama veri katmanı | Aktif |
+| Teknosa | Public arama API'si | Aktif |
 
-Yanıt: takibi başlayan ürünün `product` nesnesi (ad, fiyat, sepet fiyatı,
-indirim, kampanya, `product_id`, URL).
+Diğer 116 adaptör kayıtlıdır ancak aramaya dahil edilmez; site yormamak için istek başına tek domain çağrısı ve 120 saniyelik cache uygulanır.
 
-## Normal Bota Komut Ekleme
+---
 
-`cogs/product_commands.py` içindeki mevcut `/ekle` komutu bot'un kendi
-scraper'ını kullanır. API üzerinden ekleme yapmak istiyorsan aynı düzende
-bir komut ekleyebilirsin:
+## API
 
-```python
-import aiohttp
+- **Web arama:** `GET /arama?q=...&page=N&store=...&sort=...`
+- **Canlı ürün JSON:** `GET /api/marketplace/search?q=...`
+- **Kupon/kampanya:** `GET /api/campaigns?site=&limit=`
+- **Mağaza listesi:** `GET /api/marketplace/stores`
+- **Discord/mobil entegrasyon:** `/api/v1/...` — ayrıntılı referans: [`docs/API_V1.md`](docs/API_V1.md)
+- **MCP:** [`mcp_server.py`](mcp_server.py) ve `/mcp` sayfası
 
-ADD_URL = "https://trendcord.miracdeveloper.com.tr/api/v1/products"
-TOKEN = "issue_token.py ile üretilen token"
-
-@commands.hybrid_command(name="takip", description="Ürünü takibe al")
-async def takip(self, ctx, url: str):
-    if isinstance(ctx, discord.Interaction):
-        await ctx.response.defer()
-    payload = {
-        "url": url,
-        "guild_id": str(ctx.guild_id),
-        "channel_id": str(ctx.channel_id),
-        "discord_id": str(ctx.user.id),
-        "username": str(ctx.user.name),
-        "avatar_url": str(ctx.user.display_avatar.url) if ctx.user.display_avatar else "",
-    }
-    async with aiohttp.ClientSession() as s:
-        async with s.post(ADD_URL, json=payload,
-                          headers={"Authorization": f"Bearer {TOKEN}"}) as r:
-            data = await r.json()
-    if r.status != 200:
-        await ctx.followup.send(f"❌ Takip eklenemedi: {data.get('detail','hata')}")
-        return
-    p = data["product"]
-    embed = discord.Embed(title="✅ Takip Başlatıldı", url=p["url"],
-                          color=0xF27A1A)
-    embed.add_field(name="Ürün", value=p["name"][:100], inline=False)
-    embed.add_field(name="Fiyat", value=f"**{p['current_price']:.2f} TL**", inline=True)
-    embed.add_field(name="ID", value=f"`{p['product_id']}`", inline=True)
-    await ctx.followup.send(embed=embed)
-```
-
-Not: `/ekle`, `/takiptekiler`, `/sil`, `/alarm` zaten mevcut; API aynı
-işlemleri harici istemciler ve yeni/ek bota komutları için kullanıma açar.
-
-## Güvenlik Notları
-
-- Raw token yalnızca `issue_token.py` çıktısında görünür; DB'de hash saklanır.
-- Rate limit: `/api/v1` için IP başına 120 istek/dk, token başına 240 istek/dk
-  (Redis; Redis yoksa fail-open).
-- Kurulum `rate_limit` Redis gerektirir. Redis başlatılmazsa sistem yine
-  çalışır (sınırlama devre dışı kalır).
-
-## Deploy
-
-```bash
-./deploy.sh "api: ürün yönetim endpointleri + issue_token"
-```
-## MCP Sunucusu
-
-Trendcord, MCP destekli yapay zeka araçlarına `https://trendcord.miracdeveloper.com.tr/mcp` adresinden bağlanabilir.
-
-### İstemci ayarı
-
-```json
-{
-  "mcpServers": {
-    "trendcord": {
-      "url": "https://trendcord.miracdeveloper.com.tr/mcp",
-      "headers": { "Authorization": "Bearer <TOKEN>" }
-    }
-  }
-}
-```
-
-Token üretimi:
+Token üretimi (yerel):
 
 ```bash
 python issue_token.py <discord_user_id> 30
 ```
 
-### Araçlar
+Token yalnızca istemcide tutulur; veritabanında SHA-256 hash'i saklanır.
 
-- `trendcord_search_products` — Trendyol + takip edilen ürünlerde arama (fiyat/sıralama filtreleriyle)
-- `trendcord_lookup_url` — Trendyol ürün linkinden canlı ürün bilgisi
-- `trendcord_get_product`, `trendcord_compare_products` — ürün detayı ve karşılaştırma
-- `trendcord_list_products`, `trendcord_add_product`, `trendcord_delete_product`
-- `trendcord_refresh_price`, `trendcord_price_history`
-- `trendcord_create_alert`, `trendcord_list_alerts`, `trendcord_delete_alert`
-- `trendcord_favorites_add`, `trendcord_favorites_remove`, `trendcord_favorites_list`
-- `trendcord_stats`
+---
 
-Tüm işlemler token sahibi kullanıcıya scope'lanır. Transport: MCP Streamable HTTP (JSON-RPC 2.0).
+## Güvenlik
 
-Token'ı sunucuda komutla üretmek yerine `/mcp` sayfasından Discord girişiyle de oluşturabilirsiniz.
+- `.env` ve `.sqlite*` dosyaları `.gitignore` içindedir; repoda gizli anahtar yoktur.
+- Content-Security-Policy yalnızca güvenilen kaynaklara izin verir (8 mağaza görsel CDN'i dahil).
+- Tüm veritabanı erişimi tek `RLock` altında serileştirilir; WAL modu kullanılır.
+- Discord OAuth oturumları `Secure` cookie ile korunur (üretimde HTTPS zorunlu).
 
-Ürün bulma akışı (API key gerekmez):
-- `trendcord_search_products` doğrudan Trendyol'da canlı arama yapar (5 dk önbellekli). Fiyat aralığı ve sıralama destekler.
-- Belirli bir linkiniz varsa `trendcord_lookup_url` ile ürün detayını alın, ardından `trendcord_add_product` ile takibe ekleyin.
-- MCP destekli bir AI aracının kendi web aramasıyla bulduğu Trendyol linkini de `trendcord_lookup_url`'a verebilirsiniz.
+---
 
-## UI Audit
+## Durum ve yol haritası
 
-`ash
-pip install playwright
-playwright install chromium
-python tools/ui_audit.py http://localhost:8000
-`
-Tüm sayfaları 375/768/1280px genişliklerde tarar; taşma ve konsol hatalarını bildirir.
+Güncel geliştirme planı: [`ROADMAP.md`](ROADMAP.md).
+
+Bu proje aktif olarak geliştirilmektedir. Katkı, hata bildirimi ve öneriler için issue açabilirsiniz.
+
+## Lisans
+
+Bu proje `LICENSE` dosyasında belirtilen lisans altında dağıtılır.
