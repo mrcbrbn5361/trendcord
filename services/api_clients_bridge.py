@@ -63,7 +63,8 @@ def _normalize(site: str, raw: List[Any]) -> List[Dict[str, Any]]:
             "name": str(name),
             "price": _num(_pick(d, "price", "price_value", "current_price", default=None)),
             "original_price": _num(_pick(d, "old_price", "original_price", "list_price", default=None)),
-            "image_url": str(_pick(d, "image_url", "image", default="") or ""),
+            "image_url": ("" if "teshir" in str(_pick(d, "image_url", "image", default="") or "").lower()
+                          else str(_pick(d, "image_url", "image", default="") or "")),
             "marketplace": site,
             "product_id": str(_pick(d, "product_id", "id", "product_code", "ean", default="") or ""),
             "brand": str(_pick(d, "brand", default="") or ""),
