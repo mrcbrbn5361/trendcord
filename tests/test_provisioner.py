@@ -153,4 +153,4 @@ check("/provision-official dagit secenegi",
 print(f"\n{'=' * 46}\nSONUC: {len(fails)} basarisiz")
 for f in fails:
     print("  FAIL:", f)
-sys.exit(1 if fails else 0)
+assert not fails, "provisioner kontrolleri basarisiz: " + ", ".join(fails)

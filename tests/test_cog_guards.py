@@ -83,4 +83,4 @@ check("gizli dosya git'te yok", not leaks, ", ".join(leaks) or "temiz")
 print(f"\n{'=' * 46}\nSONUC: {len(fails)} basarisiz")
 for f in fails:
     print("  FAIL:", f)
-sys.exit(1 if fails else 0)
+assert not fails, "cog guard kontrolleri basarisiz: " + ", ".join(fails)

@@ -150,4 +150,4 @@ check("silinen adet loglaniyor", "suresi dolmus oturum silindi" in sess_src)
 print(f"\n{'=' * 46}\nSONUC: {len(fails)} basarisiz")
 for f in fails:
     print("  FAIL:", f)
-sys.exit(1 if fails else 0)
+assert not fails, "guvenlik kontrolleri basarisiz: " + ", ".join(fails)

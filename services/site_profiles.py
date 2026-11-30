@@ -65,6 +65,13 @@ def detect_category(query: str) -> str:
 def sites_for(category: str) -> List[str]:
     if category == "diger":
         return list(SITE_CATEGORIES.keys())
+    # Kanonik kategori adlari (site_taxonomy.json) ile eslestir
+    tax = load_taxonomy()
+    by_site = tax.get("site_categories", {})
+    if by_site:
+        hits = [s for s, cats in by_site.items() if category in cats]
+        if hits:
+            return hits
     return [s for s, cats in SITE_CATEGORIES.items() if category in cats]
 
 
