@@ -228,3 +228,60 @@ def deal_score(item: dict) -> float:
     if item.get("campaign_name") or item.get("basket_price") or item.get("coupon"):
         score += 0.25
     return round(score, 2)
+
+
+# Alt kategori siniflandirmasi icin anahtar kelimeler.
+SUBCAT_KEYWORDS: Dict[str, List[str]] = {
+    "Cep Telefonları": ["cep telefon", "smartphone", "iphone", "galaxy", "redmi", "poco", "oppo", "huawei", "honor", "realme"],
+    "Kılıflar": ["kılıf", "kilif", "case", "kapak", "back cover"],
+    "Şarj Aletleri": ["şarj", "sarj", "charger", "adaptör", "adapter", "powerbank", "kablo"],
+    "Kulaklıklar": ["kulaklık", "kulaklik", "earphone", "airpods", "earbuds", "headset"],
+    "Dizüstü": ["laptop", "notebook", "dizüstü", "dizustu", "macbook"],
+    "Tablet": ["tablet", "ipad"],
+    "Bileşenler": ["ekran kartı", "ekran karti", "gpu", "ram", "ssd", "anakart", "işlemci", "cpu", "psu", "fan"],
+    "Kadın": ["kadın", "kadin", "bayan", "women"],
+    "Erkek": ["erkek", "men"],
+    "Ayakkabı & Çanta": ["ayakkabı", "ayakkabi", "shoe", "sneaker", "çanta", "canta", "bag", "bavul", "valiz"],
+    "Çocuk Giyim": ["çocuk giyim", "cocuk giyim", "kids clothing"],
+    "Bebek Giyim": ["bebek giyim", "baby clothing", "yenidoğan"],
+    "Oyuncak": ["oyuncak", "toy", "lego", "puzzle"],
+    "Bebek Bakım": ["bebek bakım", "bebek bakim", "bebek şampuan", "bebek krem", "bebek bezi", "bez"],
+    "Mobilya": ["mobilya", "koltuk", "masa", "sandalye", "yatak", "dolap", "gardırop"],
+    "Mutfak": ["mutfak", "tencere", "tava", "çatal", "kaşık", "tabak", "blender", "airfryer", "fırın", "firin"],
+    "Dekorasyon": ["dekorasyon", "perde", "halı", "hali", "vazo", "tablo", "ayna"],
+    "Ev Aletleri": ["süpürge", "supurge", "ütü", "utu", "çamaşır", "camasir", "bulaşık", "bulasik", "klima", "vantilatör", "vantilator", "robot süpürge"],
+    "Meyve & Sebze": ["meyve", "sebze", "domates", "patates", "elma", "portakal"],
+    "Süt & Kahvaltılık": ["süt", "sut", "peynir", "yoğurt", "yogurt", "bal", "reçel", "recel", "bal", "kahvaltı", "kahvalti", "ekmek"],
+    "Temel Gıda": ["un", "şeker", "seker", "tuz", "yağ", "yag", "pirinç", "pirinc", "makarna", "bulgur", "nohut", "mercimek"],
+    "İçecek": ["içecek", "icecek", "su", "kola", "meyve suyu", "çay", "cay", "kahve", "gazoz", "ayran"],
+    "Temizlik": ["temizlik", "deterjan", "sabun", "çamaşır", "camasir", "bulaşık", "bulasik", "çöp", "cop", "peçete", "pecete", "havlu"],
+    "Makyaj": ["makyaj", "ruj", "far", "maskara", "fondöten", "fondoten", "allık", "allik", "eyeliner", "kalem"],
+    "Cilt Bakımı": ["cilt", "bakım", "bakim", "krem", "nemlendirici", "serum", "tonik", "losyon", "güneş", "gunes"],
+    "Parfüm": ["parfüm", "parfum", "edt", "edp", "deodorant", "kolonya"],
+    "Kişisel Bakım": ["şampuan", "sampuan", "saç", "sac", "tıraş", "tiras", "diş", "dis", "ağız", "agiz", "deodorant", "vücut", "vucut"],
+    "Koşu": ["koşu", "kosu", "running", "koşu ayakkabısı", "kosu ayakkabisi"],
+    "Fitness": ["fitness", "spor", "protein", "dambıl", "dambıl", "dumbbell", "kondisyon"],
+    "Outdoor": ["outdoor", "kamp", "çadır", "cadir", "trekking", "yürüyüş", "yuruyus"],
+    "Boya": ["boya", "rulo", "fırça", "firca"],
+    "İnşaat": ["inşaat", "insaat", "beton", "çimento", "cimento", "tuğla", "tugla", "karo"],
+    "Bahçe": ["bahçe", "bahce", "çim", "cim", "bitki", "tohum", "tırmık", "tirmik"],
+    "Aydınlatma": ["aydinlatma", "aydınlatma", "lamba", "ampul", "spot", "avize"],
+    "Televizyon": ["televizyon", "tv", "led tv", "qled", "oled"],
+    "Kulaklık": ["kulaklık", "kulaklik", "headphone", "earphone", "airpods", "earbuds"],
+    "Ses Sistemleri": ["ses sistemi", "ses sistemleri", "soundbar", "hoparlör", "hoparlor", "amfi", "subwoofer"],
+    "Çamaşır": ["çamaşır", "camasir", "buzdolabı", "buzdolabi", "bulaşık", "bulasik", "kurutma", "derin dondurucu", "klima"],
+    "Buzdolabı": ["buzdolabı", "buzdolabi", "gardrop tipi", "alttan donduruculu", "xxl buzdolabı"],
+    "Küçük Ev Aletleri": ["airfryer", "air fryer", "mikser", "blender", "ütü", "utu", "süpürge", "supurge", "tost", "kahve makinesi", "çay makinesi", "su ısıtıcı", "su isitici"],
+    "Kitap": ["kitap", "roman", "yayın", "yayin", "dergi", "manga", "çizgi roman", "cizgi roman"],
+    "Oyuncak": ["oyuncak", "toy", "lego", "puzzle", "bebek oyuncak", "oyun seti"],
+}
+
+
+def classify_subcategories(name: str) -> List[str]:
+    """Urun adini kanonik alt kategorilere esler (birden fazla olabilir)."""
+    low = str(name or "").lower()
+    hits = []
+    for sub, words in SUBCAT_KEYWORDS.items():
+        if any(w in low for w in words):
+            hits.append(sub)
+    return hits
