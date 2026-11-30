@@ -8,45 +8,117 @@
   <p class="tc-sub">8 mağazada canlı fiyatlar · görsel, kampanya ve kupon bilgileri</p>
 
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px">
-    <a href="/kategoriler/{{ category.name|urlencode }}" class="tc-pill {{ 'active' if not alt else '' }}">Tümü</a>
+    <a href="{{ furl() }}" class="tc-pill {{ 'active' if not alt else '' }}">Tümü</a>
     {% for sub in category.subcategories %}
-    <a href="/kategoriler/{{ category.name|urlencode }}?alt={{ sub|urlencode }}" class="tc-pill {{ 'active' if alt == sub else '' }}">{{ sub }}</a>
+    <a href="{{ furl(alt=sub) }}" class="tc-pill {{ 'active' if alt == sub else '' }}">{{ sub }}</a>
     {% endfor %}
   </div>
 
-  {% if products %}
-  <div class="tc-results">
-    {% for p in products %}
-    <a href="/product/{{ p.product_id if p.product_id is defined else 'mkt_' }}" class="tc-product" {% if not (p.product_id is defined) %}target="_blank" rel="noopener noreferrer"{% endif %}>
-      <div class="tc-product-img">
-        {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" data-fallback="product">
-        {% else %}<div class="tc-store-ph">{{ (p.marketplace or 'Ürün')|capitalize }}</div>{% endif %}
-      </div>
-      <div class="tc-product-info">
-        <div class="tc-product-name">{{ p.name }}</div>
-        <div class="tc-product-meta">
-          {% if p.rating %}<span class="tc-stars">★</span> {{ p.rating|round(1) }}{% endif %}
-          {% if p.campaign_name %}<span class="tc-badge tc-badge-brand">🎁 {{ p.campaign_name|truncate(34) }}</span>{% endif %}
-          {% if p.coupon %}<span class="tc-badge tc-badge-green">Kupon: {{ p.coupon }}</span>{% endif %}
-          {% if p.deal_score and p.deal_score > 0 %}<span class="tc-badge tc-badge-green">🔥 Fırsat {{ p.deal_score }}</span>{% endif %}
+  <div class="tc-layout">
+    <aside class="tc-sidebar">
+      <form method="GET" action="/kategoriler/{{ category.name|urlencode }}" class="tc-card tc-pad tc-filter">
+        {% if alt %}<input type="hidden" name="alt" value="{{ alt }}">{% endif %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0">Filtreler</h3>
+          <a href="{{ furl() }}" class="tc-pill" style="font-size:11px">Temizle</a>
         </div>
-        <div class="tc-product-bottom">
-          <div>
-            {% set price = p.price if p.price else p.current_price %}
-            {% if price %}<span class="tc-price">{{ price|tl }} TL</span>{% endif %}
-            {% if p.original_price and price and p.original_price > price %}<span class="tc-price-old">{{ p.original_price|tl }} TL</span>{% endif %}
+        <details open class="tc-fgroup">
+          <summary>Fiyat aralığı</summary>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:8px">
+            <input type="number" name="minp" value="{{ filters.minp or '' }}" placeholder="{{ price_min }}" min="0" style="width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)">
+            <span style="color:var(--muted)">–</span>
+            <input type="number" name="maxp" value="{{ filters.maxp or '' }}" placeholder="{{ price_max }}" min="0" style="width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)">
           </div>
-          <span class="tc-store"><span class="tc-store-dot"></span>{{ (p.marketplace or 'Mağaza')|capitalize }}</span>
-        </div>
+        </details>
+        <details open class="tc-fgroup">
+          <summary>Mağazalar</summary>
+          {% set sel_stores = filters.store.split(',') %}
+          <div class="tc-fopts">
+            {% for name, count in stores %}
+            <label><input type="checkbox" name="store" value="{{ name }}" {{ 'checked' if name in sel_stores else '' }}> <span>{{ name|capitalize }}</span> <small>{{ count }}</small></label>
+            {% endfor %}
+          </div>
+        </details>
+        <details class="tc-fgroup">
+          <summary>Marka</summary>
+          <div class="tc-fopts">
+            {% for name, count in brands %}
+            <label><input type="radio" name="brand" value="{{ name }}" {{ 'checked' if filters.brand == name else '' }}> <span>{{ name }}</span> <small>{{ count }}</small></label>
+            {% endfor %}
+          </div>
+        </details>
+        <details open class="tc-fgroup">
+          <summary>Değerlendirme</summary>
+          <div class="tc-fopts">
+            <label><input type="radio" name="rating" value="0" {{ 'checked' if not filters.rating else '' }}> <span>Tümü</span></label>
+            <label><input type="radio" name="rating" value="4" {{ 'checked' if filters.rating|float == 4.0 else '' }}> <span class="tc-stars">★★★★</span> <span>4 ve üzeri</span></label>
+            <label><input type="radio" name="rating" value="4.5" {{ 'checked' if filters.rating|float == 4.5 else '' }}> <span class="tc-stars">★★★★★</span> <span>4.5 ve üzeri</span></label>
+          </div>
+        </details>
+        <details class="tc-fgroup">
+          <summary>Kampanya ve diğer</summary>
+          <div class="tc-fopts">
+            <label><input type="checkbox" name="coupon" value="1" {{ 'checked' if filters.coupon else '' }}> <span>Kuponlu ürünler</span></label>
+            <label><input type="checkbox" name="campaign" value="1" {{ 'checked' if filters.campaign else '' }}> <span>Kampanyalı ürünler</span></label>
+            <label><input type="checkbox" name="free_ship" value="1" {{ 'checked' if filters.free_ship else '' }}> <span>Ücretsiz kargo</span></label>
+            <label><input type="checkbox" name="used" value="0" {{ 'checked' if not filters.used else '' }}> <span>İkinci el hariç</span></label>
+          </div>
+        </details>
+        <details open class="tc-fgroup">
+          <summary>Sıralama</summary>
+          <div class="tc-fopts">
+            <label><input type="radio" name="sort" value="" {{ 'checked' if not filters.sort else '' }}> <span>Fırsat skoru</span></label>
+            <label><input type="radio" name="sort" value="price_asc" {{ 'checked' if filters.sort == 'price_asc' else '' }}> <span>En düşük fiyat</span></label>
+            <label><input type="radio" name="sort" value="price_desc" {{ 'checked' if filters.sort == 'price_desc' else '' }}> <span>En yüksek fiyat</span></label>
+            <label><input type="radio" name="sort" value="rating" {{ 'checked' if filters.sort == 'rating' else '' }}> <span>En yüksek puan</span></label>
+          </div>
+        </details>
+        <button type="submit" class="tc-btn tc-btn-primary" style="width:100%;margin-top:14px">Filtrele</button>
+      </form>
+      <div class="tc-card tc-pad">
+        <h3 style="font-size:13px;font-weight:800;margin:0 0 6px">Fiyat alarmı</h3>
+        <p class="tc-sub">Ürün fiyatı düşünce Discord'dan haberdar ol.</p>
+        <a href="/dashboard" class="tc-btn tc-btn-outline" style="width:100%;margin-top:10px">Panelle git →</a>
       </div>
-    </a>
-    {% endfor %}
+    </aside>
+
+    <div>
+      {% if products %}
+      <div class="tc-results">
+        {% for p in products %}
+        <a href="/product/{{ p.product_id if p.product_id is defined else 'mkt_' }}" class="tc-product" {% if not (p.product_id is defined) %}target="_blank" rel="noopener noreferrer"{% endif %}>
+          <div class="tc-product-img">
+            {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" data-fallback="product">
+            {% else %}<div class="tc-store-ph">{{ (p.marketplace or 'Ürün')|capitalize }}</div>{% endif %}
+          </div>
+          <div class="tc-product-info">
+            <div class="tc-product-name">{{ p.name }}</div>
+            <div class="tc-product-meta">
+              {% if p.rating %}<span class="tc-stars">★</span> {{ p.rating|round(1) }}{% endif %}
+              {% if p.campaign_name %}<span class="tc-badge tc-badge-brand">🎁 {{ p.campaign_name|truncate(34) }}</span>{% endif %}
+              {% if p.coupon %}<span class="tc-badge tc-badge-green">Kupon: {{ p.coupon }}</span>{% endif %}
+              {% if p.deal_score and p.deal_score > 0 %}<span class="tc-badge tc-badge-green">🔥 Fırsat {{ p.deal_score }}</span>{% endif %}
+            </div>
+            <div class="tc-product-bottom">
+              <div>
+                {% set price = p.price if p.price else p.current_price %}
+                {% if price %}<span class="tc-price">{{ price|tl }} TL</span>{% endif %}
+                {% if p.original_price and price and p.original_price > price %}<span class="tc-price-old">{{ p.original_price|tl }} TL</span>{% endif %}
+              </div>
+              <span class="tc-store"><span class="tc-store-dot"></span>{{ (p.marketplace or 'Mağaza')|capitalize }}</span>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="tc-card tc-empty">
+        <h3>Bu filtrelerle ürün bulunamadı</h3>
+        <p>Farklı bir alt kategori veya filtre deneyin.</p>
+        <a href="{{ furl() }}" class="tc-btn tc-btn-primary">Filtreleri temizle</a>
+      </div>
+      {% endif %}
+    </div>
   </div>
-  {% else %}
-  <div class="tc-card tc-empty">
-    <h3>Bu kategoride ürün bulunamadı</h3>
-    <p>Farklı bir alt kategori deneyin.</p>
-  </div>
-  {% endif %}
 </div>
 {% endblock %}
