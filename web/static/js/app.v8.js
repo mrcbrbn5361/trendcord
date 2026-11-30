@@ -481,6 +481,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+/* Navbar kategori panelleri: sadece biri acik kalsin, dis tiklayinca kapanirsin */
+document.addEventListener('DOMContentLoaded', function () {
+    var cats = Array.prototype.slice.call(document.querySelectorAll('.mp-navcat'));
+    if (!cats.length) return;
+    function closeAll(except) {
+        cats.forEach(function (d) { if (d !== except) d.open = false; });
+    }
+    cats.forEach(function (d) {
+        d.addEventListener('toggle', function () { if (d.open) closeAll(d); });
+    });
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.mp-navcat')) closeAll(null);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll(null);
+    });
+});
+
 /* MCP sayfasi: site icinde token uretme */
 document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('createTokenBtn');

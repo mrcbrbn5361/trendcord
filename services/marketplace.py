@@ -639,23 +639,23 @@ ADAPTERS["generic"] = GenericAdapter()
 ADAPTERS["generic"].degraded = True
 ADAPTERS["generic"].degraded_reason = "Yakinda - genel fallback"
 
-# search_all icin aktif arama seti (hedef siteleri yormamak icin sinirli)
-ACTIVE_SEARCH_ADAPTERS = [
-    k for k, v in ADAPTERS.items()
-    if (k in {"trendyol", "akakce"} or getattr(v, "active_search", False))
-    and not getattr(v, "degraded", False)
-]
-
+# Arama su an sadece API'si dogrulanmis 8 siteyle yapilir (digerleri kayitli kalir).
+API_SEARCH_SITES = (
+    "trendyol", "hepsiburada", "n11", "ciceksepeti",
+    "pttavm", "vatan", "mediamarkt", "teknosa",
+)
+ACTIVE_SEARCH_ADAPTERS = list(API_SEARCH_SITES)
 
 
 def get_active_search_adapters():
-    """Aktif arama adaptörleri; yoksa tüm ADAPTERS."""
-    names = globals().get("ACTIVE_SEARCH_ADAPTERS")
-    if not names:
-        return list(ADAPTERS.keys())
-    # test/mocking uyumu: ADAPTERS degistiyse kesişim al, bos kalirsa ADAPTERS'i kullan
-    active = [n for n in names if n in ADAPTERS]
-    return active or list(ADAPTERS.keys())
+    """Aktif arama adaptörleri: API'leri calisan 8 site.
+
+    Test/mock gibi ADAPTERS'in tamamen degistirildigi durumlarda tum
+    kayitli adaptorlere duser; boylece registry bos kalmaz.
+    """
+    if all(name in ADAPTERS for name in API_SEARCH_SITES):
+        return list(API_SEARCH_SITES)
+    return list(ADAPTERS.keys())
 
 
 def _is_real_product(item: Dict[str, Any]) -> bool:
@@ -785,8 +785,11 @@ def search_all(query, limit=5, active_only=True, category=None):
     out = []
     seen = set()
     names = get_active_search_adapters() if active_only else list(ADAPTERS.keys())
-    # Kategori belli ise sadece o kategoriyi destekleyen sitelere sor (site yormama).
-    if category:
+    # Kategori filtresi sadece API'siz/eski adaptorler icin anlamliydi.
+    # 8 API'li site hizli JSON dondurdugu icin hepsi sorgulanir ve parse edilir;
+    # boylece "matkap"/"ruj" gibi sorgularda kategori yanlis tespit edilse de
+    # sonuc bos kalmaz. (active_only=False ile tum siteler filtrelenebilir.)
+    if category and not active_only:
         allowed = set(sites_for(category))
         names = [n for n in names if n in allowed]
 

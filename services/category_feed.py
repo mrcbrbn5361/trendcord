@@ -5,7 +5,11 @@ Site yormamak icin arama basina tek istek/category, throttle fetcher'da.
 """
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+from pathlib import Path
 from typing import Dict, List, Any
+from urllib.parse import quote_plus
 
 from services.marketplace import search_all
 from services.site_profiles import load_taxonomy, detect_category, taxonomy_for_site
@@ -41,22 +45,56 @@ API_STORES = (
 )
 
 
-def api_store_categories() -> list:
-    """Basarili API'leri olan magazalarin kanonik kategorileri (duz liste)."""
-    import json
-    from pathlib import Path
+@lru_cache(maxsize=1)
+def _registry() -> dict:
     path = Path(__file__).resolve().parent / "data" / "site_category_registry.json"
     if not path.exists():
         path = Path(__file__).resolve().parent / "data" / "site_taxonomy.json"
     try:
-        site_cats = json.loads(path.read_text(encoding="utf-8")).get("site_categories", {})
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        site_cats = {}
+        return {}
+
+
+def api_store_categories() -> list:
+    """Basarili API'leri olan magazalarin kanonik kategorileri (duz liste)."""
+    site_cats = _registry().get("site_categories", {})
     return [
         {"name": site, "label": STORE_LABELS.get(site, site.title()),
          "categories": list(site_cats.get(site, []))}
         for site in API_STORES
     ]
+
+
+@lru_cache(maxsize=1)
+def nav_categories() -> list:
+    """Navbar: 8 API'li sitenin ortak ana kategorileri + alt kategori panelleri."""
+    reg = _registry()
+    site_cats = reg.get("site_categories", {})
+    subs_map = reg.get("canonical_subcategories", {}) or load_taxonomy().get("canonical_subcategories", {})
+    counts: Dict[str, int] = {}
+    for site in API_STORES:
+        for cat in site_cats.get(site, []):
+            counts[cat] = counts.get(cat, 0) + 1
+    out = []
+    for cat in sorted(counts, key=lambda c: (-counts[c], c)):
+        base = "/kategoriler/" + quote_plus(cat)
+        out.append({
+            "name": cat,
+            "url": base,
+            "store_count": counts[cat],
+            "subcategories": [
+                {"name": s, "url": base + "?alt=" + quote_plus(s)}
+                for s in subs_map.get(cat, [])
+            ],
+        })
+    return out
+
+
+@lru_cache(maxsize=1)
+def official_categories() -> list:
+    """Trendcord'un resmi kanonik kategorileri (Daha menusu icin)."""
+    return category_overview()["categories"]
 
 
 STORE_LABELS = {
