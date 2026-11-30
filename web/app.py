@@ -28,7 +28,8 @@ from services.cross_platform import compare_matches
 from services.pricing import parse_pack_size, unit_price
 from services.category_feed import (category_overview, fetch_category_products,
                                     deal_score, api_store_categories,
-                                    nav_categories, official_categories)
+                                    nav_categories, official_categories,
+                                    more_categories)
 from services.site_profiles import detect_category
 import command_descriptions
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
@@ -594,6 +595,7 @@ def template_context(request: Request, extra: dict = None):
         "noindex": False,
         "nav_categories": nav_categories(),
         "official_categories": official_categories(),
+        "more_categories": more_categories(),
     }
     if extra:
         ctx.update(extra)

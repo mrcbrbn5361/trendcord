@@ -66,9 +66,21 @@ def api_store_categories() -> list:
     ]
 
 
-@lru_cache(maxsize=1)
-def nav_categories() -> list:
-    """Navbar: 8 API'li sitenin ortak ana kategorileri + alt kategori panelleri."""
+def _category_item(cat: str, subs_map: dict, store_count: int = 0) -> dict:
+    base = "/kategoriler/" + quote_plus(cat)
+    return {
+        "name": cat,
+        "url": base,
+        "store_count": store_count,
+        "subcategories": [
+            {"name": s, "url": base + "?alt=" + quote_plus(s)}
+            for s in subs_map.get(cat, [])
+        ],
+    }
+
+
+def _all_api_categories() -> dict:
+    """8 API'li sitenin tum kategorileri ve alt kategori haritasi."""
     reg = _registry()
     site_cats = reg.get("site_categories", {})
     subs_map = reg.get("canonical_subcategories", {}) or load_taxonomy().get("canonical_subcategories", {})
@@ -76,19 +88,35 @@ def nav_categories() -> list:
     for site in API_STORES:
         for cat in site_cats.get(site, []):
             counts[cat] = counts.get(cat, 0) + 1
+    return {"counts": counts, "subs": subs_map}
+
+
+@lru_cache(maxsize=1)
+def nav_categories() -> list:
+    """Navbar: her magazadan bir temsilci kategori (8 adet) + alt kategori paneli."""
+    data = _all_api_categories()
     out = []
-    for cat in sorted(counts, key=lambda c: (-counts[c], c)):
-        base = "/kategoriler/" + quote_plus(cat)
-        out.append({
-            "name": cat,
-            "url": base,
-            "store_count": counts[cat],
-            "subcategories": [
-                {"name": s, "url": base + "?alt=" + quote_plus(s)}
-                for s in subs_map.get(cat, [])
-            ],
-        })
-    return out
+    for site in API_STORES:
+        cat = STORE_PRIMARY_CATEGORY.get(site)
+        if not cat:
+            continue
+        # Ayni kategori iki magazaya denk gelirse tekrar etmeyelim.
+        if any(x["name"] == cat for x in out):
+            continue
+        out.append(_category_item(cat, data["subs"], data["counts"].get(cat, 0)))
+    return out[:8]
+
+
+@lru_cache(maxsize=1)
+def more_categories() -> list:
+    """Navbar'a girmeyen diger canli kategoriler (Daha menusu icin)."""
+    data = _all_api_categories()
+    reps = {c["name"] for c in nav_categories()}
+    return [
+        _category_item(cat, data["subs"], n)
+        for cat, n in sorted(data["counts"].items(), key=lambda x: (-x[1], x[0]))
+        if cat not in reps
+    ]
 
 
 @lru_cache(maxsize=1)
@@ -101,6 +129,18 @@ STORE_LABELS = {
     "trendyol": "Trendyol", "hepsiburada": "Hepsiburada", "n11": "N11",
     "ciceksepeti": "ÇiçekSepeti", "pttavm": "PTT AVM", "vatan": "Vatan Bilgisayar",
     "mediamarkt": "MediaMarkt", "teknosa": "Teknosa",
+}
+
+# Navbar: her magazadan bir temsilci ana kategori (tekrar etmeyen).
+STORE_PRIMARY_CATEGORY = {
+    "trendyol": "Moda",
+    "hepsiburada": "Elektronik",
+    "n11": "Telefon & Aksesuar",
+    "ciceksepeti": "Çiçek & Hediye",
+    "pttavm": "Beyaz Eşya",
+    "vatan": "Bilgisayar & Tablet",
+    "mediamarkt": "Ses & Görüntü",
+    "teknosa": "Oyun & Konsol",
 }
 
 

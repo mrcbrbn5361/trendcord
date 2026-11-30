@@ -219,6 +219,10 @@
           {% for c in official_categories %}
           <a href="/kategoriler/{{ c.name|urlencode }}" class="block px-3 py-1.5 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">{{ c.name }}</a>
           {% endfor %}
+          <p class="px-3 py-1 mt-2 pt-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="border-top:1px solid var(--mp-border)">Diğer Canlı Kategoriler</p>
+          {% for c in more_categories %}
+          <a href="{{ c.url }}" class="block px-3 py-1.5 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">{{ c.name }}</a>
+          {% endfor %}
           <p class="px-3 py-1 mt-2 pt-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="border-top:1px solid var(--mp-border)">Diğer Sayfalar</p>
           <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
           <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Analizi</a>
