@@ -585,6 +585,27 @@ def canonical_for(request: Request) -> str:
         path = path.rstrip("/")
     return f"https://trendcord.miracdeveloper.com.tr{path}"
 
+def _safe_num(v):
+    """DB'den gelen bozuk/sonsuz sayilari guvenli sayiya cevirir."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return 0.0
+    return f if 0 < f < 1_000_000_000 else 0.0
+
+
+def clean_price_rows(rows, keys):
+    """Tablo satirlarindaki fiyat alanlarini guvenli araliga ceker."""
+    out = []
+    for r in rows or []:
+        item = dict(r)
+        for k in keys:
+            if k in item:
+                item[k] = _safe_num(item[k])
+        out.append(item)
+    return out
+
+
 def template_context(request: Request, extra: dict = None):
     """Tüm sayfalar için ortak template context'i oluşturur."""
     user_data = request.session.get("user") or {}
@@ -759,9 +780,28 @@ async def radar(request: Request):
     _ensure_db()
     trending = drops = stats = []
     if db_instance:
-        trending = db_instance.get_trending_products(20)
-        drops = db_instance.get_price_drops(20)
-        stats = db_instance.get_market_stats()
+        trending = db_instance.get_trending_products(20) or []
+        drops = db_instance.get_price_drops(20) or []
+        stats = dict(db_instance.get_market_stats() or {})
+
+        def _safe_price(v):
+            try:
+                f = float(v)
+            except (TypeError, ValueError):
+                return 0.0
+            return f if 0 < f < 1_000_000_000 else 0.0
+
+        ap = _safe_price(stats.get("avg_price"))
+        stats["avg_price"] = f"{ap:,.0f} TL" if ap else "-"
+        for item in trending:
+            for key in ("min_price", "max_price"):
+                v = _safe_price(item.get(key))
+                item[key] = f"{v:,.0f}" if v else "-"
+        for item in drops:
+            for key in ("old_price", "new_price", "price"):
+                if key in item:
+                    v = _safe_price(item.get(key))
+                    item[key] = f"{v:,.0f}" if v else "-"
     ctx = template_context(request, {
         "trending": trending, "drops": drops, "stats": stats,
         "noindex": False, "active_page": "radar",
@@ -788,8 +828,12 @@ async def endeks(request: Request):
 async def analiz(request: Request):
     """Çoklu mağaza fiyat istihbaratı özeti."""
     _ensure_db()
-    stats = db_instance.get_market_stats() if db_instance else {}
-    trending = db_instance.get_trending_products(10) if db_instance else []
+    stats = dict(db_instance.get_market_stats() or {}) if db_instance else {}
+    for k in ("avg_price", "min_price", "max_price", "total"):
+        if k in stats:
+            stats[k] = _safe_num(stats[k])
+    trending = clean_price_rows(db_instance.get_trending_products(10) if db_instance else [],
+                                ("min_price", "max_price", "current_price"))
     ctx = template_context(request, {
         "stats": stats, "trending": trending,
         "noindex": False, "active_page": "analiz",
@@ -855,7 +899,8 @@ async def fark_atan(request: Request):
 
 @app.get("/en-ucuzlar", response_class=HTMLResponse)
 async def en_ucuzlar(request: Request):
-    rows = db_instance.get_lowest_180d(60) if db_instance else []
+    rows = clean_price_rows(db_instance.get_lowest_180d(60) if db_instance else [],
+                            ("min_price", "max_price", "price"))
     ctx = template_context(request, {
         "title": "6 Ayın En Ucuzları", "subtitle": "Son altı aydaki en düşük fiyatlar ve satıcı sayıları.",
         "rows": rows, "columns": [("name", "Ürün"), ("min_price", "En Düşük"), ("max_price", "En Yüksek"), ("samples", "Veri")],
@@ -866,7 +911,8 @@ async def en_ucuzlar(request: Request):
 
 @app.get("/yillik", response_class=HTMLResponse)
 async def yillik(request: Request, aralik: str = Query("1y")):
-    rows = db_instance.get_yearly_changes(aralik, 60) if db_instance else []
+    rows = clean_price_rows(db_instance.get_yearly_changes(aralik, 60) if db_instance else [],
+                            ("min_price", "max_price", "price"))
     ctx = template_context(request, {
         "title": "Yıllık Fiyat Değişimleri", "subtitle": "Seçili aralıktaki fiyat değişimi.",
         "rows": rows, "aralik": aralik,
