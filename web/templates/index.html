@@ -1,143 +1,88 @@
 {% extends "layout.html" %}
-
 {% block title %}Trendcord - Çoklu Mağaza Fiyat Karşılaştırma ve Takip{% endblock %}
-{% block description %}Trendcord ile 100+ mağazada fiyat karşılaştır, fiyat geçmişini gör, düşünce Discord'dan bildirim al. Akakçe tarzı karşılaştırma, Trendcord istihbaratı.{% endblock %}
+{% block description %}Trendcord ile 8 mağazada fiyat karşılaştır, fiyat geçmişini gör, düşünce Discord'dan bildirim al.{% endblock %}
 {% block og_title %}Trendcord - Çoklu Mağaza Fiyat Karşılaştırma{% endblock %}
-{% block og_description %}100+ mağazada fiyat karşılaştır, alarm kur, düşen fiyatı yakala. Ücretsiz.{% endblock %}
-
+{% block og_description %}8 mağazada fiyat karşılaştır, alarm kur, düşen fiyatı yakala. Ücretsiz.{% endblock %}
 {% block content %}
-<section class="mp-hero">
-  <div class="mp-container">
-    <p class="mp-pill mp-pill-ok" style="margin-bottom:12px">7/24 fiyat takibi • 124 adaptör • 1000+ satıcı dizini</p>
-    <h1>Fiyatları karşılaştır,<br><span style="color:var(--mp-primary)">en ucuzu kaçırma.</span></h1>
-    <p>Trendyol, Hepsiburada, Akakçe, Amazon TR, N11 ve 100+ mağazadaki fiyatları tek yerde gör. Fiyat düşünce Trendcord sana Discord'dan haber versin.</p>
-    <form action="/arama" method="GET" class="mp-hero-search" role="search">
-      <label class="sr-only" for="homeSearch">Ürün ara</label>
-      <input id="homeSearch" type="search" name="q" placeholder="Ürün, marka, model veya barkod ara..." autocomplete="off">
+<div class="tc-wrap tc-main">
+  <section class="tc-hero">
+    <span class="tc-badge tc-badge-brand">7/24 fiyat takibi · 8 canlı mağaza · 1000+ satıcı</span>
+    <h1>Fiyatları karşılaştır,<br><span style="color:var(--brand)">en ucuzu kaçırma.</span></h1>
+    <p class="lead">Trendyol, Hepsiburada, N11, Çiçeksepeti, PTTAVM, Vatan, MediaMarkt ve Teknosa fiyatlarını tek yerde gör. Fiyat düşünce Trendcord sana Discord'dan haber versin.</p>
+    <form action="/arama" method="GET" class="tc-search" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" name="q" placeholder="Ürün, marka veya model ara..." autocomplete="off">
       <button type="submit">Fiyatları Bul</button>
     </form>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-      <a class="mp-pill" href="/arama?q=iphone+15">iPhone 15</a>
-      <a class="mp-pill" href="/arama?q=airfryer">Airfryer</a>
-      <a class="mp-pill" href="/arama?q=ps5">PS5</a>
-      <a class="mp-pill" href="/arama?q=robot+s%C3%BCp%C3%BCrge">Robot süpürge</a>
-      <a class="mp-pill" href="/arama?q=tablet">Tablet</a>
+      <a class="tc-pill" href="/arama?q=iphone+15">iPhone 15</a>
+      <a class="tc-pill" href="/arama?q=airfryer">Airfryer</a>
+      <a class="tc-pill" href="/arama?q=ps5">PS5</a>
+      <a class="tc-pill" href="/arama?q=robot+s%C3%BCp%C3%BCrge">Robot süpürge</a>
+      <a class="tc-pill" href="/arama?q=tablet">Tablet</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="mp-section">
-  <div class="mp-container">
-    <div class="mp-trust">
-      <div class="mp-trust-item"><div><div class="v">{{ "{:,}".format(stats.product_count) }}</div><div class="l">Takip edilen ürün</div></div></div>
-      <div class="mp-trust-item"><div><div class="v">{{ "{:,}".format(stats.guild_count) }}</div><div class="l">Aktif sunucu</div></div></div>
-      <div class="mp-trust-item"><div><div class="v">{{ "{:,}".format(stats.price_checks) }}</div><div class="l">Fiyat kontrolü</div></div></div>
-      <div class="mp-trust-item"><div><div class="v">124+</div><div class="l">Mağaza adaptörü</div></div></div>
-    </div>
+  <div class="tc-stats">
+    <div class="tc-stat"><div class="v">{{ "{:,}".format(stats.product_count) }}</div><div class="l">Takip edilen ürün</div></div>
+    <div class="tc-stat"><div class="v">{{ "{:,}".format(stats.guild_count) }}</div><div class="l">Aktif sunucu</div></div>
+    <div class="tc-stat"><div class="v">{{ "{:,}".format(stats.price_checks) }}</div><div class="l">Fiyat kontrolü</div></div>
+    <div class="tc-stat"><div class="v">8</div><div class="l">Canlı mağaza API'si</div></div>
   </div>
-</section>
 
-<section class="mp-section" style="padding-top:0">
-  <div class="mp-container">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:14px;flex-wrap:wrap">
+  <section class="tc-section">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
       <div>
-        <h2 class="mp-section-title">Popüler Karşılaştırmalar</h2>
-        <p class="mp-section-sub">Kullanıcıların sık baktığı ürün kategorileri ve fırsatlar.</p>
+        <h2 class="tc-page-title" style="font-size:22px">Popüler Karşılaştırmalar</h2>
+        <p class="tc-sub">Kullanıcıların sık baktığı kategoriler ve fırsatlar.</p>
       </div>
-      <a href="/arama" class="mp-btn mp-btn-outline">Tümünü Gör</a>
+      <a href="/arama" class="tc-btn tc-btn-outline">Tümünü Gör</a>
     </div>
-    <div class="mp-grid">
-      {% set cards = [
-        ('Elektronik', 'Telefon, laptop, kulaklık ve aksesuar fiyatlarını karşılaştır.', '/arama?q=elektronik', 'i-search'),
-        ('Ev & Yaşam', 'Airfryer, süpürge, küçük ev aletlerinde en iyi fiyatı bul.', '/arama?q=ev+aletleri', 'i-home'),
-        ('Oyun & Konsol', 'PS5, Xbox, oyun ekipmanlarında fiyat düşüşünü yakala.', '/arama?q=ps5', 'i-bolt'),
-        ('Fiyat Radar', 'Son 24 saatte fiyatı düşen ve yükselen ürünleri izle.', '/radar', 'i-trending_down')
-      ] %}
-      {% for title, desc, href, icon in cards %}
-      <a href="{{ href }}" class="mp-product" style="min-height:220px">
-        <div class="mp-product-body" style="padding:20px;gap:10px">
-          <div style="width:44px;height:44px;border-radius:10px;background:rgba(242,122,26,.12);color:var(--mp-primary);display:flex;align-items:center;justify-content:center">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#{{ icon }}"/></svg>
-          </div>
-          <div style="font-size:18px;font-weight:800;color:var(--mp-text)">{{ title }}</div>
-          <div style="font-size:14px;color:var(--mp-muted);line-height:1.5">{{ desc }}</div>
-          <div style="margin-top:auto;padding-top:8px;color:var(--mp-primary);font-weight:700;font-size:13px">İncele →</div>
-        </div>
-      </a>
-      {% endfor %}
+    <div class="tc-tiles">
+      <a href="/arama?q=elektronik" class="tc-feature"><div class="ico"><svg class="icon"><use href="#i-search"/></svg></div><b>Elektronik</b><p>Telefon, laptop, kulaklık ve aksesuar fiyatlarını karşılaştır.</p><span class="go">İncele →</span></a>
+      <a href="/arama?q=ev+aletleri" class="tc-feature"><div class="ico"><svg class="icon"><use href="#i-home"/></svg></div><b>Ev & Yaşam</b><p>Airfryer, süpürge, küçük ev aletlerinde en iyi fiyatı bul.</p><span class="go">İncele →</span></a>
+      <a href="/arama?q=ps5" class="tc-feature"><div class="ico"><svg class="icon"><use href="#i-bolt"/></svg></div><b>Oyun & Konsol</b><p>PS5, Xbox ve oyun ekipmanlarında fiyat düşüşünü yakala.</p><span class="go">İncele →</span></a>
+      <a href="/radar" class="tc-feature"><div class="ico"><svg class="icon"><use href="#i-trending_down"/></svg></div><b>Fiyat Radar</b><p>Son 24 saatte fiyatı düşen ve yükselen ürünleri izle.</p><span class="go">İncele →</span></a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="mp-section" style="padding-top:0">
-  <div class="mp-container">
-    <div class="mp-card mp-card-pad">
+  <section class="tc-section">
+    <div class="tc-card tc-pad">
       <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
         <div>
-          <h2 class="mp-section-title">Canlı Karşılaştırma Örneği</h2>
-          <p class="mp-section-sub">Aynı ürünün mağazalara göre net fiyat görünümü.</p>
+          <h2 class="tc-page-title" style="font-size:22px">Canlı Karşılaştırma Örneği</h2>
+          <p class="tc-sub">Aynı ürünün mağazalara göre net fiyat görünümü.</p>
         </div>
-        <a href="/compare" class="mp-btn mp-btn-primary">Karşılaştırmaya Git</a>
+        <a href="/compare" class="tc-btn tc-btn-primary">Karşılaştırmaya Git</a>
       </div>
-      <div class="mp-table-wrap">
-        <table class="mp-compare">
+      <div class="tc-table-wrap">
+        <table class="tc-table">
           <thead><tr><th>Mağaza</th><th>Ürün</th><th>Fiyat</th><th>Kargo</th><th>Net Toplam</th><th>Durum</th><th></th></tr></thead>
           <tbody>
-            <tr class="best">
-              <td data-label="Mağaza"><strong>Amazon TR</strong></td>
-              <td data-label="Ürün">iPhone 15 128 GB</td>
-              <td data-label="Fiyat" class="price">52.999 TL</td>
-              <td data-label="Kargo"><span class="mp-pill mp-pill-ok">Ücretsiz</span></td>
-              <td data-label="Net Toplam" class="price" style="color:var(--mp-primary)">52.999 TL</td>
-              <td data-label="Durum"><span class="mp-pill mp-pill-ok">En ucuz</span></td>
-              <td><a class="mp-btn mp-btn-primary" href="/arama?q=iphone+15">İncele</a></td>
-            </tr>
-            <tr>
-              <td data-label="Mağaza"><strong>Trendyol</strong></td>
-              <td data-label="Ürün">iPhone 15 128 GB</td>
-              <td data-label="Fiyat" class="price">53.499 TL</td>
-              <td data-label="Kargo"><span class="mp-pill mp-pill-ok">Ücretsiz</span></td>
-              <td data-label="Net Toplam" class="price">53.499 TL</td>
-              <td data-label="Durum"><span class="mp-pill">Stokta</span></td>
-              <td><a class="mp-btn mp-btn-outline" href="/arama?q=iphone+15">İncele</a></td>
-            </tr>
-            <tr>
-              <td data-label="Mağaza"><strong>Hepsiburada</strong></td>
-              <td data-label="Ürün">iPhone 15 128 GB</td>
-              <td data-label="Fiyat" class="price">54.199 TL</td>
-              <td data-label="Kargo"><span class="mp-pill">29 TL</span></td>
-              <td data-label="Net Toplam" class="price">54.228 TL</td>
-              <td data-label="Durum"><span class="mp-pill">Stokta</span></td>
-              <td><a class="mp-btn mp-btn-outline" href="/arama?q=iphone+15">İncele</a></td>
-            </tr>
+            <tr class="best"><td><strong>Trendyol</strong></td><td>iPhone 15 128 GB</td><td class="num">57.399 TL</td><td><span class="tc-badge tc-badge-green">Ücretsiz</span></td><td class="num" style="color:var(--brand)">57.399 TL</td><td><span class="tc-badge tc-badge-brand">En ucuz</span></td><td><a class="tc-btn tc-btn-primary" href="/arama?q=iphone+15">İncele</a></td></tr>
+            <tr><td><strong>Hepsiburada</strong></td><td>iPhone 15 128 GB</td><td class="num">55.290 TL</td><td><span class="tc-badge tc-badge-green">Ücretsiz</span></td><td class="num">55.290 TL</td><td><span class="tc-badge tc-badge-gray">Stokta</span></td><td><a class="tc-btn tc-btn-outline" href="/arama?q=iphone+15">İncele</a></td></tr>
+            <tr><td><strong>N11</strong></td><td>iPhone 15 128 GB</td><td class="num">55.388 TL</td><td><span class="tc-badge tc-badge-green">Ücretsiz</span></td><td class="num">55.388 TL</td><td><span class="tc-badge tc-badge-gray">Stokta</span></td><td><a class="tc-btn tc-btn-outline" href="/arama?q=iphone+15">İncele</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:12px;color:var(--mp-muted);margin-top:10px">* Örnek gösterimdir. Gerçek fiyatlar mağazalara göre değişebilir; son görülen veri best-effort gösterilir.</p>
+      <p class="tc-note">* Örnek gösterimdir. Gerçek fiyatlar mağazalara göre değişebilir.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="mp-section" style="padding-top:0">
-  <div class="mp-container">
-    <div style="display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px">
-      <div class="mp-card mp-card-pad">
-        <h2 class="mp-section-title">Trendcord nasıl çalışır?</h2>
-        <div style="display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:12px;margin-top:14px">
-          <div style="display:flex;gap:12px"><div class="mp-pill mp-pill-ok">1</div><div><strong>Ürünü ara veya link ekle</strong><div style="color:var(--mp-muted);font-size:14px">Desteklenen mağazalardan ürün ara ya da link yapıştır.</div></div></div>
-          <div style="display:flex;gap:12px"><div class="mp-pill mp-pill-ok">2</div><div><strong>Fiyatları karşılaştır</strong><div style="color:var(--mp-muted);font-size:14px">Mağaza, kargo, net toplam ve geçmiş fiyatı gör.</div></div></div>
-          <div style="display:flex;gap:12px"><div class="mp-pill mp-pill-ok">3</div><div><strong>Alarm kur</strong><div style="color:var(--mp-muted);font-size:14px">Fiyat düşünce Discord'dan veya panelden haberdar ol.</div></div></div>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-          {% if user %}
-          <a href="/dashboard" class="mp-btn mp-btn-primary">Panele Git</a>
-          {% else %}
-          <a href="/login" class="mp-btn mp-btn-primary">Discord ile Başla</a>
-          {% endif %}
-          <a href="/magazalar" class="mp-btn mp-btn-outline">Mağazaları Gör</a>
-        </div>
+  <section class="tc-section">
+    <div class="tc-card tc-pad">
+      <h2 class="tc-page-title" style="font-size:22px">Trendcord nasıl çalışır?</h2>
+      <div class="tc-steps" style="margin-top:14px">
+        <div class="tc-step"><span class="n">1</span><div><b>Ürünü ara</b><small>8 mağazada canlı fiyatları gör veya link yapıştır.</small></div></div>
+        <div class="tc-step"><span class="n">2</span><div><b>Fiyatları karşılaştır</b><small>Mağaza, kargo, net toplam ve geçmiş fiyatı incele.</small></div></div>
+        <div class="tc-step"><span class="n">3</span><div><b>Alarm kur</b><small>Fiyat düşünce Discord'dan veya panelden haberdar ol.</small></div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        {% if user %}<a href="/dashboard" class="tc-btn tc-btn-primary">Panele Git</a>
+        {% else %}<a href="/login" class="tc-btn tc-btn-primary">Discord ile Başla</a>{% endif %}
+        <a href="/magazalar" class="tc-btn tc-btn-outline">Mağazaları Gör</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 {% endblock %}
