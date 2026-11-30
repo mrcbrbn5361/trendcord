@@ -212,7 +212,7 @@ CSP = "; ".join([
     # NOT: widget adresi www.engelsizforum.com'a YONLENIYOR (308). CSP
     # yalnizca apenam (engelsizforum.com) izin verirse yonlenen istek
     # bloklanir ve butun hic gorunmez; bu yuzden ikisi de acik.
-    "script-src 'self' 'unsafe-inline' https://engelsizforum.com https://www.engelsizforum.com",
+    "script-src 'self' 'unsafe-inline' https://engelsizforum.com https://www.engelsizforum.com https://static.cloudflareinsights.com",
     "frame-src 'self' https://engelsizforum.com https://www.engelsizforum.com",
     # Tailwind/inline CSS ve sinif ici stil nitelikleri icin 'unsafe-inline'
     # (zorunlu: utility-first CSS, her sayfada ayri derlenmis tek dosya).
