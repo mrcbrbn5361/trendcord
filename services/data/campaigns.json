@@ -1,0 +1,912 @@
+{
+  "ciceksepeti": [
+    {
+      "site": "ciceksepeti",
+      "label": "ÇiçekSepeti",
+      "title": "Kampanya Detayları",
+      "url": "/s/kampanya-detaylari",
+      "type": "campaign"
+    },
+    {
+      "site": "ciceksepeti",
+      "label": "ÇiçekSepeti",
+      "title": "APP150 kupon kodu",
+      "code": "APP150",
+      "url": "",
+      "type": "coupon"
+    }
+  ],
+  "hepsiburada": [],
+  "mediamarkt": [],
+  "n11": [
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "Kasim Kampanyalari",
+      "url": "/kampanyalar/kasim-kampanyalari?campaignType=DEEP_LINK&referer=home",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "500 TL Kupon ",
+      "url": "/arama?promotions=2298231&campaignType=DEEP_LINK&referer=home",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "200 TL Kupon",
+      "url": "/arama?promotions=2045421&campaignType=DEEP_LINK&referer=home",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Kupon",
+      "url": "/arama?promotions=2333162&campaignType=DEEP_LINK&referer=home",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "Vitrin Kampanyaları Tümünü Gör",
+      "url": "/vitrin-kampanyalari",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3394015",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%30 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3389964",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381975",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%35 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3386963",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3387991",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3387990",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381976",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3387987",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3389970",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381977",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%45 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3230899",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%30 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3386980",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3370051",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%45 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3233856",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381978",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3387986",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3390994",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%10 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3426973",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3261961",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%40 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3407073",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%35 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3238887",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%18 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379997",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%40 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3386962",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379307",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%45 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3233862",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%40 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3225915",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3392950",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%35 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3430356",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379978",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379979",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3392984",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3426972",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%35 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3335006",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%30 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3413137",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3386957",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381982",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3430357",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3392028",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%30 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3390995",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379346",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%25 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3392985",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381980",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3397975",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%50 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3233863",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%18 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379999",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%18 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3382951",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379998",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%56 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3432997",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%18 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3379994",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%30 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3389968",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%40 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3233866",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%45 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3238858",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%30 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3389965",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%20 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3396980",
+      "type": "campaign"
+    },
+    {
+      "site": "n11",
+      "label": "N11",
+      "title": "%15 Sepette İndirim",
+      "url": "https://m.n11.com/arama?campaignId=3381979",
+      "type": "campaign"
+    }
+  ],
+  "pttavm": [
+    {
+      "site": "pttavm",
+      "label": "PTT AVM",
+      "title": "Yıldızlı Kasım Fırsatlarını Kaçırma",
+      "url": "https://www.pttavm.com/kampanyalar/yildiz-urunler",
+      "type": "campaign"
+    },
+    {
+      "site": "pttavm",
+      "label": "PTT AVM",
+      "title": "Tüm Fırsatlar",
+      "url": "/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "pttavm",
+      "label": "PTT AVM",
+      "title": "Günün Fırsatları",
+      "url": "/kampanyalar/super-firsat",
+      "type": "campaign"
+    },
+    {
+      "site": "pttavm",
+      "label": "PTT AVM",
+      "title": "Kampanyalar",
+      "url": "https://www.pttavm.com/kampanyalar",
+      "type": "campaign"
+    }
+  ],
+  "teknosa": [
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanyalar",
+      "url": "/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Sepet Kampanyaları",
+      "url": "#sepet-kampanyalari",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "TeknoClub Kampanyaları",
+      "url": "#teknoclub-kampanyalari",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Hediyeli Ürün Kahve Makinesi Alımlarında Tchibo Türk Kahvesi Sepette Hediye!",
+      "url": "/kampanyalar/tumkahvemakkahvefree270826-k-tumkahvemakkahvefree270826",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/tumkahvemakkahvefree270826-k-tumkahvemakkahvefree270826",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Sepet İndirimi Seçili 1.000 TL ve Üzeri Braun ve Oral-B Kişisel Bakım Ürünlerinde Sepette %10 İndirim!",
+      "url": "/kampanyalar/braunshop1000tluzeri827072026-k-braunshop1000tluzeri827072026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/braunshop1000tluzeri827072026-k-braunshop1000tluzeri827072026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Sepet İndirimi Seçili 1.000 TL ve Üzeri Laifen Markalı Kişisel Bakım Ürünlerinde Sepette %10 İndirim!",
+      "url": "/kampanyalar/laifenturkiye1000tluzeri1013112026-k-laifenturkiye1000tluzeri1013112026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/laifenturkiye1000tluzeri1013112026-k-laifenturkiye1000tluzeri1013112026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/10000tluzeriboodyuzde50270826-k-10000tluzeribood999tl041026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/arnicasupurgeyikamafree061126-k-arnicasupurgeyikamafree061126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/arnicasupurgearacfree161126-k-arnicasupurgearacfree161126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/10000tluzerilaifenyuzde40241126-k-10000tluzerilaifenyuzde40241126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/delonghikahvefree251126-k-delonghikahvefree251126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/delonghitost1999tl251126-k-delonghitost1999tl251126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/delonghikahvetost251126-k-delonghikahvetost251126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Hediyeli Ürün Grundig 75 GQ 750A 75\" QLED TV Alımlarında Grundig DSB991 2.0 Kanal Soundbar Sepette Hediye!",
+      "url": "/kampanyalar/grundigtvdsb991soundbarfree241126-k-grundigtvdsb991soundbarfree241126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/grundigtvdsb991soundbarfree241126-k-grundigtvdsb991soundbarfree241126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshtablettelefonpremium1599041126-k-sshtablettelefonpremium1599041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshsdauzaktandestek499041126-k-sshsdauzaktandestek499041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshnotebookuzaktandestek549041126-k-sshnotebookuzaktandestek549041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshtelefonuzaktandestek599041126-k-sshtelefonuzaktandestek599041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshtvmdapriz39941126-k-sshtvmdapriz39941126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshnotebooktabletekran149941126-k-sshnotebooktabletekran149941126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshnotebooksiber69941126-k-sshnotebooksiber69941126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshnotebooktabletoffice2999011026-k-sshnotebooktabletoffice2999041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshnotebookev7799041126-k-sshnotebookev7799041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Hediyeli Ürün Seçili Huawei Tablet Alımlarınızda Huawei M-PEN Lite Tablet Kalemi Sepette Hediye!",
+      "url": "/kampanyalar/huaweimatepadpenfree230126-k-huaweimatepadpenfree031126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/huaweimatepadpenfree230126-k-huaweimatepadpenfree031126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/samsungs12kilifyuzde3051126-k-samsungs12kilifyuzde3051126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/tuesamsungadaptor99tl251126-k-tuesamsungadaptor99tl251126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Sepet İndirimi Ekran Koruma Ürünlerinde Sepette %25 İndirim!",
+      "url": "/kampanyalar/sshekrankorumayuzde25091126-k-sshekrankorumayuzde25091126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshekrankorumayuzde25091126-k-sshekrankorumayuzde25091126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dreamerobotr104999tl061126-k-dreamerobotr104999tl061126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/huawei90spromaxwatchfree011026-k-huawei90spromaxwatchfree011026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/huawei90sprofreebudsfree011026-k-huawei90sprofreebudsfree011026",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/tuehonorbunlefree171126-k-tuehonorbunlefree171126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/tuesamsungs26fekilifpbank201126-k-tuesamsungs26fekilifpbank201126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/iostg3yillikfree161126-k-iostg3yillikfree161126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/androidtg3yillikfree161126-k-androidtg3yillikfree161126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/samsungwatchbundle251126-k-samsungwatchbundle251126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonhavafiltrefree011126-k-dysonhavafiltrefree011126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonhavafiltrefree3011126-k-dysonhavafiltrefree3011126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonv8cyclonefree011126-k-dysonv8cyclonefree011126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonsacfree011126-k-dysonsacfree011126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonsupersonicfree011126-k-dysonsupersonicfree011126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonsolusyonfree241126-k-dysonsolusyonfree241126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Hediyeli Ürün Dyson V10 Cyclone Konical Kablosuz Süpürge Alımlarında Dyson Araç Temizlik Seti Sepette Hediye!",
+      "url": "/kampanyalar/dysonv10baslikfre241126-k-dysonv10baslikfre241126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonv10baslikfre241126-k-dysonv10baslikfre241126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/dysonirwrapbagfree271126-k-dysonirwrapbagfree271126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/epsontoner4al3ode041126-k-epsontoner4al3ode041126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/totalhavaleyuzde2060426-k-totalhavaleyuzde2060426",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Sepet İndirimi Seçili Ürün Alımlarında Tekno Garanti Seçenekleri Sepette %25 İndirimli!",
+      "url": "/kampanyalar/sshseciliurunlertgyuzde25180626-k-sshseciliurunlertgyuzde25180626",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/sshseciliurunlertgyuzde25180626-k-sshseciliurunlertgyuzde25180626",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Sepet İndirimi Depoları Boşaltıyoruz Ürünlerine Özel Sepette %5 İndirim!",
+      "url": "/kampanyalar/depolaribosaltiyoruzyuzde5281126-k-depolaribosaltiyoruzyuzde5281126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/depolaribosaltiyoruzyuzde5281126-k-depolaribosaltiyoruzyuzde5281126",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/kazikazan-kampanyasi/kazikazan-kampanyasi",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/AkbankKart-chip-para-Kampanyasi/AkbankKart-chip-para-Kampanyasi",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/TeknoClub-TeknoPlus/TeknoClub-TeknoPlus",
+      "type": "campaign"
+    },
+    {
+      "site": "teknosa",
+      "label": "Teknosa",
+      "title": "Kampanya Koşulları",
+      "url": "/kampanyalar/TeknoClub-TeknoPro/TeknoClub-TeknoPro",
+      "type": "campaign"
+    }
+  ],
+  "trendyol": [],
+  "vatan": [
+    {
+      "site": "vatan",
+      "label": "Vatan Bilgisayar",
+      "title": "Fırsat",
+      "url": "/firsat-urunler",
+      "type": "campaign"
+    },
+    {
+      "site": "vatan",
+      "label": "Vatan Bilgisayar",
+      "title": "Fırsat Ürünleri",
+      "url": "/firsat-urunler",
+      "type": "campaign"
+    }
+  ]
+}

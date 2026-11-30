@@ -101,7 +101,13 @@ def _fetch(site: str, query: str, limit: int) -> List[Dict[str, Any]]:
         raw = teknosa_api.TeknosaClient().search(query, limit=max(limit, 12))
     else:
         return []
-    return _normalize(site, list(raw or []))[:limit]
+    rows = _normalize(site, list(raw or []))[:limit]
+    try:
+        from services.campaigns import attach_campaigns
+        rows = attach_campaigns(site, rows)
+    except Exception:
+        pass
+    return rows
 
 
 def search_site(site: str, query: str, limit: int = 10) -> List[Dict[str, Any]]:

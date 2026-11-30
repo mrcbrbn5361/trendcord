@@ -1085,6 +1085,19 @@ async def api_marketplace_search(q: str, limit: int = 5):
     return JSONResponse({"query": q, "count": len(rows), "results": rows})
 
 
+@app.get("/api/campaigns")
+async def api_campaigns(site: str = "", limit: int = 200):
+    """8 magazanin public kampanya, kupon ve indirim gunleri."""
+    from services.campaigns import all_campaigns, coupons
+    rows = all_campaigns(site or None, limit=max(1, min(int(limit), 500)))
+    return JSONResponse({
+        "count": len(rows),
+        "coupon_count": len([c for c in rows if c.get("code")]),
+        "results": rows,
+        "sources": ["reverse-api-engineer", "REA", "Playwright"],
+    })
+
+
 @app.post("/admin/stores/sync")
 async def admin_stores_sync(request: Request):
     redirect = await owner_redirect(request)

@@ -39,6 +39,26 @@
       "limitations": "Bot protection."
     }
   ],
+  "campaign_evidence": [
+    {
+      "site": "vatan",
+      "evidence_id": "ev_a308b3dd34fb298f5be8689a3c666770fc0927e3501f38998a196cd125ae0adc",
+      "observation": "Campaign page DOM captured (504 KB); 'kampanya' x9, 'indirim' x3, 'fırsat' x3 in text.",
+      "confidence": "observed"
+    },
+    {
+      "site": "mediamarkt",
+      "evidence_id": "ev_b26213786dfd7df021f5c4807a7f68f443a42f6a7f2f73edda63894f944a943f",
+      "observation": "Campaign URL returned JS shell without campaign text under headless Chromium.",
+      "confidence": "observed"
+    },
+    {
+      "site": "hepsiburada",
+      "evidence_id": "ev_76c3be61a2918feb13a89ac26930625b9d52b83c35c2775b9cfc5d054980c5a6",
+      "observation": "Campaign URL returned JS skeleton (1.8 KB) under headless Chromium.",
+      "confidence": "observed"
+    }
+  ],
   "merge_rules": [
     "Ayni normalize edilmis isim tek kategori dugumunde toplanir; site listesi birlesir.",
     "Alt kategorilerde ayni kural uygulanir; yeni isim yeni dugum olarak eklenir.",
