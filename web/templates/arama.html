@@ -30,7 +30,7 @@
         <a href="/product/{{ p.product_id }}" class="mp-product">
           <div class="mp-product-img">
             {% if p.image_url %}
-            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300" data-fallback="product">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300" referrerpolicy="no-referrer" data-fallback="product">
             {% else %}
             <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--mp-muted)">
               <svg class="icon" style="font-size:34px;opacity:.5" aria-hidden="true"><use href="#i-inventory_2"/></svg>

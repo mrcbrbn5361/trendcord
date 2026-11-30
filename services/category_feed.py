@@ -47,42 +47,20 @@ API_STORES = (
 
 @lru_cache(maxsize=1)
 def _registry() -> dict:
+    """Sadece Trendcord'un ORIJINAL kanonik taksonomisi.
+
+    8 sitenin birlesik kategori agaci (site_category_tree.json) veri olarak durur;
+ navbar ve /kategoriler arayuzune Eklenmez. Kullanici istedigi icin arayuzde
+ sadece sitenin kendi kategorileri gosterilir.
+    """
     data_dir = Path(__file__).resolve().parent / "data"
     path = data_dir / "site_category_registry.json"
     if not path.exists():
         path = data_dir / "site_taxonomy.json"
     try:
-        reg = json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        reg = {}
-
-    # Tam kategori agaci (8 sitenin API + REA/REA DOM birlesimi) varsa
-    # site kategori haritasini ve alt kategori listelerini onunla zenginlestir.
-    tree_path = data_dir / "site_category_tree.json"
-    if tree_path.exists():
-        try:
-            tree = json.loads(tree_path.read_text(encoding="utf-8"))
-            site_cats = {k: list(v) for k, v in (reg.get("site_categories") or {}).items()}
-            subs = {k: list(v) for k, v in (reg.get("canonical_subcategories") or {}).items()}
-            tree_subs = {}
-            for node in tree.get("canonical_categories", []):
-                name = node.get("name")
-                if not name:
-                    continue
-                children = [c.get("name") for c in node.get("subcategories", []) if c.get("name")]
-                if children:
-                    tree_subs[name] = children
-                for site in node.get("sites", []):
-                    site_cats.setdefault(site, [])
-                    if name not in site_cats[site]:
-                        site_cats[site].append(name)
-            reg["site_categories"] = site_cats
-            # Navbar icin kisa/c temiz liste; tam agac ayri tutulur.
-            reg["canonical_subcategories"] = subs
-            reg["_tree_subcategories"] = tree_subs
-        except Exception:
-            pass
-    return reg
+        return {}
 
 
 def api_store_categories() -> list:
@@ -97,20 +75,26 @@ def api_store_categories() -> list:
 
 JUNK_SUBS = {"sanal grup", "diğer", "diger", "tümü", "tumu", "tüm ürünler", "tüm kategoriler"}
 
-# Kanonik taksonomide alt kategorisi olmayan 3 temsilci kategori icin temiz liste.
+# Navbar'da sadece sitenin ORIJINAL 8 kategorisi (kisa etiketlerle).
+OFFICIAL_NAV_ORDER = [
+    "Telefon & Aksesuar", "Moda", "Kozmetik", "Market",
+    "Çocuk & Bebek", "Ev & Yaşam", "Yapı & Bahçe", "Spor & Outdoor",
+]
 SHORT_LABELS = {
     "Telefon & Aksesuar": "Telefon",
-    "Bilgisayar & Tablet": "Bilgisayar",
-    "Çiçek & Hediye": "Çiçek",
-    "Ses & Görüntü": "Ses",
-    "Oyun & Konsol": "Oyun",
+    "Çocuk & Bebek": "Bebek",
+    "Spor & Outdoor": "Spor",
 }
 
+# Orijinal taksonomide alt kategorisi tanimli olmayanlar icin kisa temiz liste.
 CURATED_SUBS = {
-    "Elektronik": ["Bilgisayar & Tablet", "Telefon & Aksesuar", "Beyaz Eşya",
-                   "Ses & Görüntü", "Oyun & Konsol", "Küçük Ev Aletleri"],
-    "Çiçek & Hediye": ["Çiçek", "Çiçek Buketleri", "Hediye", "Hediye Kartı"],
-    "Oyun & Konsol": ["Playstation 5", "Xbox Series X", "Nintendo Switch", "Oyun", "Konsol"],
+    "Telefon & Aksesuar": ["Cep Telefonları", "Kılıflar", "Şarj Aletleri", "Kulaklıklar"],
+    "Kozmetik": ["Parfüm", "Ruj", "Cilt Bakımı", "Saç Bakımı"],
+    "Market": ["Süt & Kahvaltılık", "Atıştırmalık", "İçecek", "Temel Gıda"],
+    "Çocuk & Bebek": ["Bebek Bezi", "Bebek Giyim", "Oyuncak", "Bebek Arabası"],
+    "Ev & Yaşam": ["Koltuk", "Mobilya", "Ev Tekstili", "Mutfak Gereçleri"],
+    "Yapı & Bahçe": ["Matkap", "Boya", "Bahçe", "El Aletleri"],
+    "Spor & Outdoor": ["Koşu Ayakkabısı", "Fitness", "Outdoor", "Bisiklet"],
 }
 
 
@@ -153,30 +137,21 @@ def _all_api_categories() -> dict:
 
 @lru_cache(maxsize=1)
 def nav_categories() -> list:
-    """Navbar: her magazadan bir temsilci kategori (8 adet) + alt kategori paneli."""
-    data = _all_api_categories()
+    """Navbar: sadece sitenin ORIJINAL 8 kategorisi + temiz alt kategori paneli."""
+    tax = load_taxonomy()
+    subs = tax.get("canonical_subcategories", {}) or _registry().get("canonical_subcategories", {})
     out = []
-    for site in API_STORES:
-        cat = STORE_PRIMARY_CATEGORY.get(site)
-        if not cat:
-            continue
-        # Ayni kategori iki magazaya denk gelirse tekrar etmeyelim.
-        if any(x["name"] == cat for x in out):
-            continue
-        out.append(_category_item(cat, data["subs"], data["counts"].get(cat, 0)))
-    return out[:8]
+    for cat in OFFICIAL_NAV_ORDER:
+        out.append(_category_item(cat, subs))
+    return out
 
 
 @lru_cache(maxsize=1)
 def more_categories() -> list:
-    """Navbar'a girmeyen diger canli kategoriler (Daha menusu icin)."""
-    data = _all_api_categories()
+    """Orijinal taksonomide navbar'a girmeyen kategoriler (Daha menusu icin)."""
     reps = {c["name"] for c in nav_categories()}
-    return [
-        _category_item(cat, data["subs"], n)
-        for cat, n in sorted(data["counts"].items(), key=lambda x: (-x[1], x[0]))
-        if cat not in reps
-    ]
+    subs = {c["name"]: c.get("subcategories") or [] for c in official_categories()}
+    return [_category_item(cat, subs) for cat in subs if cat not in reps]
 
 
 @lru_cache(maxsize=1)

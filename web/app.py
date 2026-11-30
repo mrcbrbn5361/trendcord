@@ -879,13 +879,8 @@ async def kategoriler(request: Request):
     data = category_overview()
     for c in data["categories"]:
         c["url"] = "/kategoriler/" + quote_plus(c["name"])
-    stores = api_store_categories()
-    for s in stores:
-        s["category_links"] = [
-            {"name": c, "url": "/kategoriler/" + quote_plus(c)} for c in s["categories"]
-        ]
     return templates.TemplateResponse("kategoriler.html", template_context(request, {
-        "data": data, "stores": stores, "noindex": False, "active_page": "kategoriler",
+        "data": data, "noindex": False, "active_page": "kategoriler",
     }))
 
 
