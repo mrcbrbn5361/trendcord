@@ -220,7 +220,11 @@ CSP = "; ".join([
     # Discord avatarlari + Trendyol urun gorselleri. Urun gorselleri
     # scraper ile disaridan gelir (og:image / __INITIAL_STATE__.images),
     # bu yuzden kaynak sunucu zorunlu olarak harici.
-    "img-src 'self' data: https://cdn.discordapp.com https://cdn.dsmcdn.com https://*.trendyol.com",
+    # 8 magazanin urun gorselleri dis CDN'lerde; hepsi acikca izinli.
+    "img-src 'self' data: https://cdn.discordapp.com https://cdn.dsmcdn.com "
+    "https://*.trendyol.com https://*.ciceksepeti.com https://*.pttavm.com "
+    "https://*.hepsiburada.net https://*.vatanbilgisayar.com "
+    "https://*.mmsrg.com https://*.mncdn.com https://*.akamaized.net",
     "font-src 'self' https://fonts.gstatic.com",
     "connect-src 'self' https://engelsizforum.com https://www.engelsizforum.com",
     # NOT: `upgrade-insecure-requests` yalnizca HTTPS yanitlarda eklenir

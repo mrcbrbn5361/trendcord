@@ -29,7 +29,8 @@ ACCESSORY_WORDS = ("kılıf", "kilif", "şarj", "sarj", "kablo", "kablosu", "kap
                    "koruyucu", "aksesuar", "stand", "tutucu", "powerbank",
                    "cage", "rig", "case", "holder", "mount", "tripod", "lens",
                    "screen", "filtre", "adapter", "adaptor", "nabız", "kordon",
-                   "çanta", "canta", "kolçak", "yedek", "tamir")
+                   "çanta", "canta", "kolçak", "yedek", "tamir",
+                   "ikinci el", "yenilenmis", "yenilenmiş", "outlet", "sahis")
 
 
 def score(query: str, item: Dict[str, Any]) -> float:
