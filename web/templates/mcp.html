@@ -1,77 +1,95 @@
 {% extends "layout.html" %}
-{% block title %}MCP - Trendcord{% endblock %}
-{% block description %}Trendcord MCP sunucusu: yapay zeka araçlarından ürün takibi ve arama.{% endblock %}
-
+{% block title %}MCP Sunucusu - Trendcord{% endblock %}
+{% block description %}Trendcord MCP: yapay zeka araçlarından 8 mağazada arama, ürün takibi, alarm ve kampanya verisi.{% endblock %}
 {% block content %}
-<section class="mp-section">
-    <div class="mp-container">
-        <div class="mb-10 md:mb-14">
-      <div class="mp-card mp-card-pad text-center" style="margin-bottom:20px">
-        <span class="mp-pill mp-pill-ok mb-4">MCP SUNUCUSU</span>
-        <h1 class="text-on-surface font-black tracking-tighter leading-[0.95] uppercase" style="font-size:clamp(2rem,5vw,4rem);">Trendcord MCP</h1>
-        <p class="mt-5 text-base md:text-lg mx-auto">MCP destekli yapay zeka araçlarına Trendcord'u bağlayın; ürün arayın, takibe alın, alarm kurun.</p>
-      </div>
-    </div>
+<div class="tc-wrap tc-main">
+  <div class="tc-crumb"><a href="/">Ana Sayfa</a> <span>/</span> <strong>MCP</strong></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter max-w-5xl mx-auto">
-            <div class="mp-card p-6 md:p-8">
-                <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Bağlantı</h2>
-                <p class="text-on-surface-variant font-body-md text-[14px] mb-3">Endpoint:</p>
-                <code class="block px-4 py-3 rounded-xl bg-surface-container-low border border-border-glass text-primary font-mono text-sm break-all">https://trendcord.miracdeveloper.com.tr/mcp</code>
-                <p class="text-on-surface-variant font-body-md text-[14px] mt-5 mb-3">İstemci ayarı:</p>
-                <pre class="px-4 py-3 rounded-xl bg-surface-container-low border border-border-glass text-on-surface font-mono text-xs overflow-x-auto">{
+  <section class="tc-hero">
+    <span class="tc-badge tc-badge-brand">MODEL CONTEXT PROTOCOL · v3.0</span>
+    <h1>Trendcord <span style="color:var(--brand)">MCP</span></h1>
+    <p class="lead">Yapay zeka istemcinizi Trendcord’a bağlayın: 8 mağazada canlı fiyat ara, ürün takibe al, alarm kur, kupon ve kategori verilerini kullan.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+      <a href="#kurulum" class="tc-btn tc-btn-primary">Kurulum</a>
+      <a href="#araclar" class="tc-btn tc-btn-outline">{{ tools|length }} aracı gör</a>
+    </div>
+  </section>
+
+  <section class="tc-section" id="kurulum">
+    <div class="tc-card tc-pad">
+      <h2 class="tc-page-title" style="font-size:22px">Bağlantı</h2>
+      <p class="tc-sub">Streamable HTTP · JSON-RPC 2.0 · Bearer token ile kimlik doğrulama</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px">
+        <div class="tc-step"><span class="n">1</span><div><b>Token oluştur</b><small>Aşağıdan Discord hesabınla MCP token’ı üret.</small></div></div>
+        <div class="tc-step"><span class="n">2</span><div><b>İstemciyi yapılandır</b><small>Endpoint ve token’ı istemcine tanıt.</small></div></div>
+        <div class="tc-step"><span class="n">3</span><div><b>Araçları kullan</b><small>{{ tools|length }} araç otomatik listelenir.</small></div></div>
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;overflow:auto">
+        <code style="font-size:12px;color:var(--muted)">{
   "mcpServers": {
     "trendcord": {
       "url": "https://trendcord.miracdeveloper.com.tr/mcp",
       "headers": { "Authorization": "Bearer &lt;TOKEN&gt;" }
     }
   }
-}</pre>
-            </div>
-            <div class="mp-card p-6 md:p-8">
-                <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-4">Token alma</h2>
-                {% if user %}
-                <p class="text-on-surface-variant font-body-md text-[14px] mb-4">Discord hesabınızla giriş yaptınız. Aşağıdan MCP/API token'ınızı oluşturabilirsiniz.</p>
-                <div class="flex flex-wrap items-end gap-3">
-                    <div>
-                        <label for="tokenDays" class="block font-label-bold text-on-surface-variant text-xs mb-2">Geçerlilik</label>
-                        <select id="tokenDays" class="bg-surface-container-low border border-border-glass rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary font-body-md">
-                            <option value="7">7 gün</option>
-                            <option value="30" selected>30 gün</option>
-                            <option value="90">90 gün</option>
-                        </select>
-                    </div>
-                    <button type="button" id="createTokenBtn" data-csrf="{{ csrf_token(request) }}"
-                        class="px-6 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-bold text-sm hover:opacity-90 active:scale-95 transition-all">
-                        Token Oluştur
-                    </button>
-                </div>
-                <div id="tokenResult" class="hidden mt-5 rounded-xl border border-primary/30 bg-primary/5 p-4">
-                    <p class="text-on-surface font-body-md text-[13px] mb-2 font-bold">Token'ınız (yalnızca bir kez gösterilir):</p>
-                    <code id="tokenValue" class="block text-primary font-mono text-xs break-all"></code>
-                    <button type="button" id="copyTokenBtn" class="mt-3 px-4 py-2 rounded-full border border-primary/40 text-primary font-label-bold text-xs hover:bg-primary/10 transition-colors">Kopyala</button>
-                </div>
-                <p id="tokenError" class="hidden mt-3 text-error font-body-md text-[13px]"></p>
-                <p class="text-on-surface-variant font-body-md text-[13px] mt-4">Token yalnızca bir kez gösterilir; veritabanında sadece SHA-256 hash'i saklanır. Tüm MCP işlemleri token sahibi kullanıcıya scope'lanır.</p>
-                {% else %}
-                <p class="text-on-surface-variant font-body-md text-[14px] mb-4">Token oluşturmak için Discord ile giriş yapın.</p>
-                <a href="/login" class="inline-block px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label-bold text-sm hover:opacity-90 transition-all">Discord ile Bağlan</a>
-                {% endif %}
-            </div>
-        </div>
-
-        <div class="mp-card p-6 md:p-8 max-w-5xl mx-auto mt-gutter">
-            <h2 class="font-headline-md text-[20px] md:text-headline-md text-on-surface mb-2">Kullanılabilir araçlar</h2>
-            <p class="text-on-surface-variant font-body-md text-[13px] md:text-sm mb-6">MCP istemciniz bu araçları doğrudan çağırabilir. Her araç, token sahibi kullanıcıya scope'lanır.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {% for t in tools %}
-                <div class="rounded-xl border border-border-glass bg-surface-container-low p-4">
-                    <code class="block text-primary font-mono text-xs md:text-sm font-bold mb-2">{{ t.name }}</code>
-                    <p class="text-on-surface font-body-md text-[13px] md:text-sm leading-relaxed">{{ t.description }}</p>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
+}</code>
+      </div>
     </div>
-</section>
+  </section>
+
+  <section class="tc-section">
+    <div class="tc-card tc-pad">
+      <h2 class="tc-page-title" style="font-size:22px">Token oluştur</h2>
+      {% if user %}
+      <p class="tc-sub">Token yalnızca bir kez gösterilir; veritabanında sadece SHA-256 hash’i saklanır.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px">
+        <div>
+          <label for="tokenDays" class="tc-sub" style="display:block;margin-bottom:6px">Geçerlilik</label>
+          <select id="tokenDays" class="tc-pill" style="min-width:120px">
+            <option value="7">7 gün</option>
+            <option value="30" selected>30 gün</option>
+            <option value="90">90 gün</option>
+          </select>
+        </div>
+        <button type="button" id="createTokenBtn" data-csrf="{{ csrf_token(request) }}" class="tc-btn tc-btn-primary">Token Oluştur</button>
+        <button type="button" id="copyTokenBtn" class="tc-btn tc-btn-outline" style="display:none">Kopyala</button>
+      </div>
+      <div id="tokenResult" style="display:none;margin-top:14px;padding:14px;border:1px solid var(--brand);border-radius:12px;background:var(--brand-soft)">
+        <p style="font-weight:800;margin:0 0 6px">Token’ınız (bir kez gösterilir):</p>
+        <code id="tokenValue" style="font-size:12px;word-break:break-all;color:var(--brand)"></code>
+      </div>
+      <p id="tokenError" style="display:none;color:var(--warn);font-size:13px;margin-top:10px"></p>
+      {% else %}
+      <p class="tc-sub">Token oluşturmak için Discord ile giriş yapın.</p>
+      <a href="/login" class="tc-btn tc-btn-primary" style="margin-top:14px">Discord ile Başlan</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="tc-section" id="araclar">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <h2 class="tc-page-title" style="font-size:22px">Kullanılabilir araçlar</h2>
+        <p class="tc-sub">{{ tools|length }} araç · tümü token sahibi kullanıcıya scope’lanır</p>
+      </div>
+      <span class="tc-pill">v3.0 · 8 mağaza</span>
+    </div>
+    <div class="tc-results">
+      {% for t in tools %}
+      <div class="tc-card tc-pad" style="display:grid;grid-template-columns:1fr;gap:6px">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+          <code style="font-size:13px;font-weight:800;color:var(--brand)">{{ t.name }}</code>
+          <span class="tc-badge tc-badge-gray">tool</span>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.55">{{ t.description }}</p>
+        {% if t.inputSchema.properties %}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+          {% for k in t.inputSchema.properties %}<span class="tc-pill" style="font-size:11px">{{ k }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
 {% endblock %}

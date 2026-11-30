@@ -63,80 +63,129 @@ _LIVE_TTL = 300
 
 def _search_products(query: str, limit: int = 10, live: bool = True,
                      min_price: float = 0, max_price: float = 0,
-                     sort: str = "relevance") -> list:
-    """Trendyol + takip edilen ürünlerde arama. Filtre ve sıralama destekler."""
-    limit = max(1, min(int(limit), 25))
+                     sort: str = "relevance", page: int = 1, store: str = "") -> dict:
+    """8 canli magaza API'sinde arama (fiyat/filtre/sayfalama/alaka)."""
+    limit = max(1, min(int(limit), 50))
+    page = max(1, min(int(page or 1), 200))
     out = []
 
-    # 1) Takip edilen ürünler
+    # 1) Takip edilen urunler
     if _db:
-        tokens = [t for t in re.split(r"\s+", str(query).lower()) if t]
         for p in (_db.search_products(query) or []):
             price = float(p.get("current_price") or 0)
             if min_price and price < float(min_price):
                 continue
             if max_price and price > float(max_price):
                 continue
-            name = str(p.get("name") or "").lower()
-            score = sum(1 for t in tokens if t in name)
             out.append({
                 "source": "tracked", "product_id": p.get("product_id"),
                 "name": p.get("name"), "current_price": price,
                 "image_url": p.get("image_url"), "url": p.get("url"),
-                "relevance": score,
+                "marketplace": "takip", "relevance_score": 1.0,
             })
 
-    # 2) Canlı arama (önbellekli, best-effort)
+    # 2) 8 magazanin canli API havuzu (120 sn cache)
     if live:
-        ck = f"{query}:{limit}"
+        ck = "mcp_live:" + str(query).lower().strip()
         cached = _live_cache.get(ck)
-        if cached and time.time() - cached[0] < _LIVE_TTL:
-            live_results = cached[1]
-        else:
-            live_results = []
+        rows = cached[1] if cached and time.time() - cached[0] < _LIVE_TTL else None
+        if rows is None:
             try:
-                from search_provider import external_search
-                live_results = external_search(query, limit) or []
+                from services.marketplace import search_all
+                rows = search_all(str(query), limit=120) or []
             except Exception:
-                pass
-            if not live_results and _scraper:
-                try:
-                    live_results = _scraper.search_trendyol(query, limit=limit) or []
-                except Exception:
-                    live_results = []
-            _live_cache[ck] = (time.time(), live_results)
-            if live_results and _db:
-                try:
-                    _db.save_search_snapshot(query, live_results)
-                except Exception:
-                    pass
-        for r in live_results:
-            price = float(r.get("current_price") or 0)
+                rows = []
+            _live_cache[ck] = (time.time(), rows)
+        for r in rows:
+            price = float(r.get("price") or r.get("current_price") or 0)
             if min_price and price < float(min_price):
                 continue
             if max_price and price > float(max_price):
                 continue
-            out.append({"source": r.get("source", "trendyol"), **r, "relevance": 0})
+            out.append({
+                "source": "live", "product_id": r.get("product_id") or "",
+                "name": r.get("name"), "current_price": price,
+                "original_price": r.get("original_price"),
+                "image_url": r.get("image_url"), "url": r.get("url"),
+                "marketplace": r.get("marketplace") or "",
+                "rating": r.get("rating"), "review_count": r.get("review_count"),
+                "offers": r.get("offers") or [], "store_count": r.get("store_count") or 1,
+                "campaign_name": r.get("campaign_name") or "",
+                "coupon": r.get("coupon") or "",
+                "relevance_score": r.get("relevance_score", 0),
+            })
+
+    if store:
+        wanted = store.strip().lower()
+        out = [r for r in out if wanted in str(r.get("marketplace") or "").lower()
+               or any(wanted in str((o or {}).get("marketplace") or "").lower()
+                      for o in (r.get("offers") or []))]
 
     if sort == "price_asc":
-        out.sort(key=lambda x: float(x.get("current_price") or 0))
+        out.sort(key=lambda x: x.get("current_price") or 0)
     elif sort == "price_desc":
-        out.sort(key=lambda x: float(x.get("current_price") or 0), reverse=True)
+        out.sort(key=lambda x: -(x.get("current_price") or 0))
+    elif sort == "rating":
+        out.sort(key=lambda x: -(float(x.get("rating") or 0)))
     else:
-        out.sort(key=lambda x: x.get("relevance", 0), reverse=True)
-    return out[: limit * 2]
+        out.sort(key=lambda x: -(float(x.get("relevance_score") or 0)))
+
+    total = len(out)
+    pages = max(1, (total + limit - 1) // limit)
+    page = min(page, pages)
+    return {
+        "query": query, "total": total, "page": page, "pages": pages,
+        "per_page": limit, "active_stores": 8, "sort": sort,
+        "results": out[(page - 1) * limit: page * limit],
+    }
+
+
+SITE_DOMAINS = {
+    "trendyol.com": "trendyol", "hepsiburada.com": "hepsiburada",
+    "n11.com": "n11", "ciceksepeti.com": "ciceksepeti",
+    "pttavm.com": "pttavm", "vatanbilgisayar.com": "vatan",
+    "mediamarkt.com.tr": "mediamarkt", "teknosa.com": "teknosa",
+}
+SITE_BASES = {v: "https://www." + k for k, v in SITE_DOMAINS.items()}
 
 
 def _lookup_url(url: str) -> dict:
-    """Ürün linkinden güncel ürün bilgilerini getirir (canlı)."""
-    if not _scraper:
-        return {"ok": False, "error": "scraper_unavailable"}
-    if not _scraper.is_product_url(url):
-        return {"ok": False, "error": "invalid_product_url"}
-    data = _scraper.scrape_product(url)
-    if not data:
-        return {"ok": False, "error": "fetch_failed"}
-    return {"ok": True, **data}
+    """8 magazadan birinin urun linkinden canli urun bilgisi getirir."""
+    from urllib.parse import urlparse
+    host = (urlparse(str(url)).hostname or "").lower()
+    site = None
+    for domain, key in SITE_DOMAINS.items():
+        if host == domain or host.endswith("." + domain):
+            site = key
+            break
+    if not site:
+        return {"ok": False, "error": "invalid_product_url",
+                "supported": sorted(SITE_DOMAINS.keys())}
+
+    try:
+        from services.fetcher import fetch_html
+        from services.search_cards import parse_jsonld
+        from bs4 import BeautifulSoup
+        res = fetch_html(str(url), timeout=20, allow_playwright=False)
+        html = res.get("html") or ""
+        cards = parse_jsonld(BeautifulSoup(html, "html.parser"))
+        if cards:
+            row = cards[0]
+            row["marketplace"] = site
+            row["product_id"] = ""
+            return {"ok": True, **row}
+    except Exception:
+        pass
+
+    # Trendyol icin mevcut scraper yedegi
+    if site == "trendyol" and _scraper:
+        try:
+            data = _scraper.scrape_product(url)
+            if data:
+                return {"ok": True, **data, "marketplace": site}
+        except Exception:
+            pass
+    return {"ok": False, "error": "fetch_failed", "site": site}
 
 
 def _get_product(product_id: str) -> dict:
@@ -315,8 +364,96 @@ def _cross_platform(product_id: str):
 def _akakce_lookup(url: str):
     return fetch_akakce_product(url) or {"error": "fetch_failed"}
 
+def _campaigns(site: str = "", limit: int = 50, coupons_only: bool = False) -> dict:
+    """8 magazanin public kupon/kampanya/indirim gunleri."""
+    from services.campaigns import all_campaigns, coupons
+    rows = coupons(site or None) if coupons_only else all_campaigns(site or None, limit=max(1, min(int(limit), 200)))
+    return {
+        "count": len(rows),
+        "coupon_count": len([c for c in rows if c.get("code")]),
+        "sites": sorted(set(c.get("site") for c in rows)),
+        "results": rows[:max(1, min(int(limit), 200))],
+    }
+
+
+def _categories() -> dict:
+    """Trendcord'un 19 kanonik kategorisi ve alt kategorileri."""
+    from services.category_feed import official_categories
+    cats = official_categories()
+    return {
+        "count": len(cats),
+        "categories": [
+            {"name": c["name"], "subcategories": c.get("subcategories") or [],
+             "site_count": c.get("site_count", 0)} for c in cats
+        ],
+    }
+
+
+def _deals(category: str = "", limit: int = 10) -> dict:
+    """Kategori bazli firsat/indirim ozeti (bot deal_digest mantigi)."""
+    from services.category_feed import fetch_category_products, deal_score
+    from services.category_feed import official_categories
+    cats = [c["name"] for c in official_categories()]
+    if category:
+        cats = [c for c in cats if category.lower() in c.lower()] or cats[:1]
+    out = []
+    for cat in cats[:3]:
+        try:
+            rows = fetch_category_products(cat, limit=max(1, min(int(limit), 20)))
+        except Exception:
+            rows = []
+        deals = []
+        for r in rows:
+            sc = deal_score(r)
+            if sc >= 0.25:
+                deals.append({
+                    "name": r.get("name"), "price": r.get("price") or r.get("current_price"),
+                    "original_price": r.get("original_price"), "deal_score": sc,
+                    "marketplace": r.get("marketplace"), "url": r.get("url"),
+                    "campaign_name": r.get("campaign_name"), "coupon": r.get("coupon"),
+                })
+        if deals:
+            out.append({"category": cat, "deals": deals[:limit]})
+    return {"groups": out, "total": sum(len(g["deals"]) for g in out)}
+
+
+def _product_snapshot(url: str) -> dict:
+    """Canli urun arayip ilgili snapshot kimligini (mkt_<hash>) dondurur."""
+    import hashlib
+    from services.marketplace import search_all
+    q = str(url or "")
+    rows = []
+    if q.startswith("http"):
+        found = _lookup_url(q)
+        if found.get("ok"):
+            name = found.get("name") or ""
+            rows = search_all(name[:60], limit=10) or []
+            rows = [r for r in rows if q.split("?")[0] in str(r.get("url") or "")]
+    else:
+        rows = search_all(q, limit=10) or []
+    if not rows:
+        return {"ok": False, "error": "not_found"}
+    r = rows[0]
+    snapshot_id = "mkt_" + hashlib.sha1(str(r.get("url") or q).encode()).hexdigest()[:16]
+    return {"ok": True, "snapshot_id": snapshot_id,
+            "product_url": r.get("url"), "name": r.get("name"),
+            "price": r.get("price") or r.get("current_price")}
+
+
+def _stores() -> dict:
+    """Aktif 8 magaza ve tum kayitli adaptor ozetleri."""
+    from services.marketplace import get_active_search_adapters, ADAPTERS
+    active = get_active_search_adapters()
+    return {
+        "active_search": active,
+        "active_count": len(active),
+        "registered_count": len(ADAPTERS),
+        "detail_url": "https://trendcord.miracdeveloper.com.tr/magazalar",
+    }
+
+
 TOOLS = {
-    "trendcord_akakce_lookup": {"fn": _akakce_lookup, "description": "Akakce urun sayfasindan en ucuz fiyat, magaza sayisi, stok ve gonderi suresi ceker.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
+    "trendcord_akakce_lookup": {"fn": _akakce_lookup, "description": "[LEGACY] Akakce urun sayfasindan en ucuz fiyat, magaza sayisi, stok ve gonderi suresi ceker.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
     "trendcord_coupon_sim": {"fn": _coupon_sim, "description": "Kargo bedava esigi icin net sepet ve takip listesinden urun onerisi simulasyonu.", "schema": {"type": "object", "properties": {"target": {"type": "number"}}, "required": ["target"]}},
     "trendcord_unit_price": {"fn": _unit_price, "description": "Urunun birim fiyatini (TL/kg, TL/adet) hesaplar.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_cross_platform": {"fn": _cross_platform, "description": "Barkod/model eslesmesiyle diger magaza fiyatlarini karsilastirir.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
@@ -324,8 +461,8 @@ TOOLS = {
     "trendcord_glitch_radar": {"fn": _glitch_radar, "description": "Acik hata fiyat olaylarini listeler.", "schema": {"type": "object", "properties": {}}},
     "trendcord_seller_risk": {"fn": _seller_risk, "description": "Satici risk skorunu dondurur.", "schema": {"type": "object", "properties": {"seller_key": {"type": "string"}}, "required": ["seller_key"]}},
     "trendcord_review_analysis": {"fn": _review_analysis, "description": "Urunun tahmini gercek puanini ve anomali skorunu dondurur.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
-    "trendcord_search_products": {"fn": _search_products, "description": "Trendyol/Hepsiburada/Akakçe ve takip edilen ürünlerde arama yapar. Fiyat aralığı (min_price / max_price) ve sıralama (relevance / price_asc / price_desc) seçenekleriyle sonuçları daraltabilirsiniz. Canlı arama 5 dakika önbelleğe alınır.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}, "min_price": {"type": "number", "default": 0}, "max_price": {"type": "number", "default": 0}, "sort": {"type": "string", "enum": ["relevance", "price_asc", "price_desc"], "default": "relevance"}}, "required": ["query"]}},
-    "trendcord_lookup_url": {"fn": _lookup_url, "description": "Trendyol ürün linkinden canlı ürün bilgisi getirir: ürün adı, güncel fiyat, sepet fiyatı, indirim oranı, kampanya, görsel ve ürün ID'si. En güvenilir arama yöntemidir.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
+    "trendcord_search_products": {"fn": _search_products, "description": "8 canli magaza API'sinde (Trendyol, Hepsiburada, N11, Ciceksepeti, PTTAVM, Vatan, MediaMarkt, Teknosa) ve takip edilen urunlerde arama yapar. min_price/max_price, store, sort (relevance/price_asc/price_desc/rating) ve page ile sonuclar daraltilir; kampanya, kupon, puan ve diger magaza teklifleri dahil edilir.", "schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "default": 10}, "live": {"type": "boolean", "default": True}, "min_price": {"type": "number", "default": 0}, "max_price": {"type": "number", "default": 0}, "sort": {"type": "string", "enum": ["relevance", "price_asc", "price_desc", "rating"], "default": "relevance"}, "page": {"type": "integer", "default": 1}, "store": {"type": "string", "default": ""}}, "required": ["query"]}},
+    "trendcord_lookup_url": {"fn": _lookup_url, "description": "8 desteklenen magazadan birinin urun linkinden ad, guncel fiyat, gorsel ve magaza bilgisini getirir.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
     "trendcord_get_product": {"fn": _get_product, "description": "Takip edilen bir ürünün kayıtlı detayını döner: ad, fiyat, orijinal fiyat, indirim, son kontrol zamanı, sunucu ve kullanıcı bilgileri.", "schema": {"type": "object", "properties": {"product_id": {"type": "string"}}, "required": ["product_id"]}},
     "trendcord_compare_products": {"fn": _compare_products, "description": "Virgülle ayrılmış ürün ID'lerini fiyat ve indirim oranına göre karşılaştırır; en ucuz ve en yüksek indirimli ürünü ayrıca belirtir.", "schema": {"type": "object", "properties": {"product_ids": {"type": "string", "description": "Virgülle ayrılmış ürün ID'leri"}}, "required": ["product_ids"]}},
     "trendcord_list_products": {"fn": _list_products, "description": "Takip edilen ürünleri listeler. guild_id verilirse o sunucunun ürünleri, verilmezse token sahibine ait ürünler döner; limit ile sonuç sayısı sınırlandırılabilir.", "schema": {"type": "object", "properties": {"guild_id": {"type": "string", "default": ""}, "limit": {"type": "integer", "default": 50}}}},
@@ -341,6 +478,12 @@ TOOLS = {
     "trendcord_favorites_list": {"fn": _fav_list, "description": "Token sahibinin favori ürünlerini fiyatlarıyla birlikte listeler.", "schema": {"type": "object", "properties": {}}},
     "trendcord_market_stats": {"fn": _market_stats, "description": "Anonim çoklu mağaza fiyat istihbaratı: arama popularitesi, fiyat araligi ve dususler.", "schema": {"type": "object", "properties": {}}},
     "trendcord_stats": {"fn": _stats, "description": "Trendcord'un genel istatistiklerini döner: toplam ürün, kullanıcı, fiyat kontrolü ve veritabanı boyutu.", "schema": {"type": "object", "properties": {}}},
+    "trendcord_campaigns": {"fn": _campaigns, "description": "8 magazanin public kupon, kampanya ve indirim gunlerini listeler. site ile filtrelenir, coupons_only=true ise sadece kupon kodlari dondurulur.", "schema": {"type": "object", "properties": {"site": {"type": "string", "default": ""}, "limit": {"type": "integer", "default": 50}, "coupons_only": {"type": "boolean", "default": False}}}},
+    "trendcord_categories": {"fn": _categories, "description": "Trendcord'un 19 kanonik ana kategorisini ve alt kategorilerini dondurur.", "schema": {"type": "object", "properties": {}}},
+    "trendcord_deals": {"fn": _deals, "description": "Kategori bazli firsat/indirim ozetini bot deal_digest mantigiyla uretir; indirim/kupon skoru yuksek urunleri getirir.", "schema": {"type": "object", "properties": {"category": {"type": "string", "default": ""}, "limit": {"type": "integer", "default": 10}}}},
+    "trendcord_product_snapshot": {"fn": _product_snapshot, "description": "Arama sorgusu veya urun URL'si icin mkt_<hash> snapshot kimligini ve temel urun bilgisini dondurur.", "schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
+    "trendcord_stores": {"fn": _stores, "description": "Aktif 8 arama magazasini ve kayitli adaptor sayisini dondurur.", "schema": {"type": "object", "properties": {}}},
+
 }
 
 
@@ -366,7 +509,7 @@ def handle(payload: dict) -> dict:
         return ok({
             "protocolVersion": "2025-06-18",
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "trendcord", "version": "2.0.0"},
+            "serverInfo": {"name": "trendcord", "version": "3.0.0"},
         })
     if method in ("notifications/initialized", "notifications/cancelled"):
         return ok({})

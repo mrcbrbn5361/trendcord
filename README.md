@@ -118,7 +118,7 @@ Diğer 116 adaptör kayıtlıdır ancak aramaya dahil edilmez; site yormamak iç
 - **Kupon/kampanya:** `GET /api/campaigns?site=&limit=`
 - **Mağaza listesi:** `GET /api/marketplace/stores`
 - **Discord/mobil entegrasyon:** `/api/v1/...` — ayrıntılı referans: [`docs/API_V1.md`](docs/API_V1.md)
-- **MCP:** [`mcp_server.py`](mcp_server.py) ve `/mcp` sayfası
+- **MCP v3:** [`mcp_server.py`](mcp_server.py) ve `/mcp` sayfası — 30 araç; 8 mağaza araması (sayfalama/filtre/alaka), kupon-kampanya, kategori ağacı, fırsat özeti ve snapshot kimliği araçları; Bearer token ile scope’lanmış Streamable HTTP (JSON-RPC 2.0)
 
 Token üretimi (yerel):
 
