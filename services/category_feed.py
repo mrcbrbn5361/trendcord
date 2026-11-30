@@ -64,22 +64,22 @@ def _registry() -> dict:
             tree = json.loads(tree_path.read_text(encoding="utf-8"))
             site_cats = {k: list(v) for k, v in (reg.get("site_categories") or {}).items()}
             subs = {k: list(v) for k, v in (reg.get("canonical_subcategories") or {}).items()}
+            tree_subs = {}
             for node in tree.get("canonical_categories", []):
                 name = node.get("name")
                 if not name:
                     continue
                 children = [c.get("name") for c in node.get("subcategories", []) if c.get("name")]
                 if children:
-                    subs.setdefault(name, [])
-                    for c in children:
-                        if c not in subs[name]:
-                            subs[name].append(c)
+                    tree_subs[name] = children
                 for site in node.get("sites", []):
                     site_cats.setdefault(site, [])
                     if name not in site_cats[site]:
                         site_cats[site].append(name)
             reg["site_categories"] = site_cats
+            # Navbar icin kisa/c temiz liste; tam agac ayri tutulur.
             reg["canonical_subcategories"] = subs
+            reg["_tree_subcategories"] = tree_subs
         except Exception:
             pass
     return reg
@@ -95,15 +95,37 @@ def api_store_categories() -> list:
     ]
 
 
-def _category_item(cat: str, subs_map: dict, store_count: int = 0) -> dict:
+JUNK_SUBS = {"sanal grup", "diğer", "diger", "tümü", "tumu", "tüm ürünler", "tüm kategoriler"}
+
+# Kanonik taksonomide alt kategorisi olmayan 3 temsilci kategori icin temiz liste.
+CURATED_SUBS = {
+    "Elektronik": ["Bilgisayar & Tablet", "Telefon & Aksesuar", "Beyaz Eşya",
+                   "Ses & Görüntü", "Oyun & Konsol", "Küçük Ev Aletleri"],
+    "Çiçek & Hediye": ["Çiçek", "Çiçek Buketleri", "Hediye", "Hediye Kartı"],
+    "Oyun & Konsol": ["Playstation 5", "Xbox Series X", "Nintendo Switch", "Oyun", "Konsol"],
+}
+
+
+def _category_item(cat: str, subs_map: dict, store_count: int = 0, limit: int = 12) -> dict:
     base = "/kategoriler/" + quote_plus(cat)
+    cleaned = []
+    for s in (CURATED_SUBS.get(cat) or subs_map.get(cat, [])):
+        s = str(s).replace("&amp;", "&").strip()
+        if not s or s.lower() in JUNK_SUBS:
+            continue
+        if s.lower() == cat.lower():
+            continue
+        if s in cleaned:
+            continue
+        cleaned.append(s)
+        if len(cleaned) >= limit:
+            break
     return {
-        "name": cat,
+        "name": cat.replace("&amp;", "&"),
         "url": base,
         "store_count": store_count,
         "subcategories": [
-            {"name": s, "url": base + "?alt=" + quote_plus(s)}
-            for s in subs_map.get(cat, [])
+            {"name": s, "url": base + "?alt=" + quote_plus(s)} for s in cleaned
         ],
     }
 

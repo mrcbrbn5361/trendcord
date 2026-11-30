@@ -142,8 +142,10 @@
 [data-nav-more] .nav-more-icon { transition: transform .2s ease; }
 [data-nav-more][aria-expanded="true"] .nav-more-icon { transform: rotate(180deg); }
 /* Navbar kategori panelleri (8 API'li sitenin ana kategorileri) */
+.mp-catbar-inner { gap: 0; }
+.mp-catlink { padding-left: 8px; padding-right: 8px; font-size: 12px; }
 .mp-navcat { position: relative; flex-shrink: 0; }
-.mp-navcat > summary { list-style: none; cursor: pointer; }
+.mp-navcat > summary { list-style: none; cursor: pointer; font-size: 12px; }
 .mp-navcat > summary::-webkit-details-marker { display: none; }
 .mp-navcat[open] > summary { color: var(--mp-primary); border-bottom-color: var(--mp-primary); }
 .mp-navcat .nav-caret { transition: transform .2s ease; }
@@ -218,10 +220,6 @@
           <p class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Trendcord Kategorileri</p>
           {% for c in official_categories %}
           <a href="/kategoriler/{{ c.name|urlencode }}" class="block px-3 py-1.5 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">{{ c.name }}</a>
-          {% endfor %}
-          <p class="px-3 py-1 mt-2 pt-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="border-top:1px solid var(--mp-border)">Diğer Canlı Kategoriler</p>
-          {% for c in more_categories %}
-          <a href="{{ c.url }}" class="block px-3 py-1.5 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">{{ c.name }}</a>
           {% endfor %}
           <p class="px-3 py-1 mt-2 pt-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="border-top:1px solid var(--mp-border)">Diğer Sayfalar</p>
           <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
