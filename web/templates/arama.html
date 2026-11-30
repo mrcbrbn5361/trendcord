@@ -11,33 +11,80 @@
     <form action="/arama" method="GET" class="tc-search" style="max-width:none;margin-top:14px" role="search">
       <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
       <input type="search" name="q" value="{{ q }}" placeholder="Ürün, marka veya model ara...">
-      {% if current_store %}<input type="hidden" name="store" value="{{ current_store }}">{% endif %}
-      {% if current_sort %}<input type="hidden" name="sort" value="{{ current_sort }}">{% endif %}
       <button type="submit">Ara</button>
     </form>
   </div>
 
   {% if q %}
-  {% if results %}
   <div class="tc-layout">
     <aside class="tc-sidebar">
-      <div class="tc-card tc-pad tc-filter">
-        <h3>Filtreler</h3>
-        <div class="grp">
-          <h3>Mağazalar</h3>
-          <a href="/arama?q={{ q|urlencode }}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="{{ 'active' if not current_store else '' }}">Tüm mağazalar <span class="cnt">{{ pagination.total }}</span></a>
-          {% for name, count in stores %}
-          <a href="/arama?q={{ q|urlencode }}&store={{ name|urlencode }}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="{{ 'active' if current_store == name else '' }}">{{ name|capitalize }} <span class="cnt">{{ count }}</span></a>
-          {% endfor %}
+      <form method="GET" action="/arama" class="tc-card tc-pad tc-filter">
+        <input type="hidden" name="q" value="{{ q }}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0">Filtreler</h3>
+          <a href="{{ furl() }}" class="tc-pill" style="font-size:11px">Temizle</a>
         </div>
-        <div class="grp">
-          <h3>Sıralama</h3>
-          <a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if not current_sort else '' }}">Alaka</a>
-          <a href="/arama?q={{ q|urlencode }}&sort=price_asc{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if current_sort == 'price_asc' else '' }}">En düşük fiyat</a>
-          <a href="/arama?q={{ q|urlencode }}&sort=price_desc{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if current_sort == 'price_desc' else '' }}">En yüksek fiyat</a>
-          <a href="/arama?q={{ q|urlencode }}&sort=rating{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if current_sort == 'rating' else '' }}">En yüksek puan</a>
-        </div>
-      </div>
+
+        <details open class="tc-fgroup">
+          <summary>Fiyat aralığı</summary>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:8px">
+            <input type="number" name="minp" value="{{ filters.minp or '' }}" placeholder="{{ price_min }}" min="0" style="width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)">
+            <span style="color:var(--muted)">–</span>
+            <input type="number" name="maxp" value="{{ filters.maxp or '' }}" placeholder="{{ price_max }}" min="0" style="width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)">
+          </div>
+          <div style="color:var(--muted);font-size:11px;margin-top:4px">TL · {{ price_min }} – {{ price_max }}</div>
+        </details>
+
+        <details open class="tc-fgroup">
+          <summary>Mağazalar</summary>
+          {% set sel_stores = filters.store.split(',') %}
+          <div class="tc-fopts">
+            {% for name, count in stores %}
+            <label><input type="checkbox" name="store" value="{{ name }}" {{ 'checked' if name in sel_stores else '' }}> <span>{{ name|capitalize }}</span> <small>{{ count }}</small></label>
+            {% endfor %}
+          </div>
+        </details>
+
+        <details class="tc-fgroup">
+          <summary>Marka</summary>
+          <div class="tc-fopts">
+            {% for name, count in brands %}
+            <label><input type="radio" name="brand" value="{{ name }}" {{ 'checked' if filters.brand == name else '' }}> <span>{{ name }}</span> <small>{{ count }}</small></label>
+            {% endfor %}
+          </div>
+        </details>
+
+        <details open class="tc-fgroup">
+          <summary>Değerlendirme</summary>
+          <div class="tc-fopts">
+            <label><input type="radio" name="rating" value="0" {{ 'checked' if not filters.rating else '' }}> <span>Tümü</span></label>
+            <label><input type="radio" name="rating" value="4" {{ 'checked' if filters.rating|float == 4.0 else '' }}> <span class="tc-stars">★★★★</span> <span>4 ve üzeri</span></label>
+            <label><input type="radio" name="rating" value="4.5" {{ 'checked' if filters.rating|float == 4.5 else '' }}> <span class="tc-stars">★★★★★</span> <span>4.5 ve üzeri</span></label>
+          </div>
+        </details>
+
+        <details class="tc-fgroup">
+          <summary>Kampanya ve diğer</summary>
+          <div class="tc-fopts">
+            <label><input type="checkbox" name="coupon" value="1" {{ 'checked' if filters.coupon else '' }}> <span>Kuponlu ürünler</span></label>
+            <label><input type="checkbox" name="campaign" value="1" {{ 'checked' if filters.campaign else '' }}> <span>Kampanyalı ürünler</span></label>
+            <label><input type="checkbox" name="free_ship" value="1" {{ 'checked' if filters.free_ship else '' }}> <span>Ücretsiz kargo</span></label>
+            <label><input type="checkbox" name="used" value="0" {{ 'checked' if not filters.used else '' }}> <span>İkinci el hariç</span></label>
+          </div>
+        </details>
+
+        <details open class="tc-fgroup">
+          <summary>Sıralama</summary>
+          <div class="tc-fopts">
+            <label><input type="radio" name="sort" value="" {{ 'checked' if not filters.sort else '' }}> <span>Alaka</span></label>
+            <label><input type="radio" name="sort" value="price_asc" {{ 'checked' if filters.sort == 'price_asc' else '' }}> <span>En düşük fiyat</span></label>
+            <label><input type="radio" name="sort" value="price_desc" {{ 'checked' if filters.sort == 'price_desc' else '' }}> <span>En yüksek fiyat</span></label>
+            <label><input type="radio" name="sort" value="rating" {{ 'checked' if filters.sort == 'rating' else '' }}> <span>En yüksek puan</span></label>
+          </div>
+        </details>
+
+        <button type="submit" class="tc-btn tc-btn-primary" style="width:100%;margin-top:14px">Filtrele</button>
+      </form>
       <div class="tc-card tc-pad">
         <h3 style="font-size:13px;font-weight:800;margin:0 0 6px">Fiyat alarmı</h3>
         <p class="tc-sub">Ürün fiyatı düşünce Discord'dan haberdar ol.</p>
@@ -46,12 +93,10 @@
     </aside>
 
     <div>
+      {% if results %}
       <div class="tc-toolbar">
         <div style="font-size:14px;color:var(--muted)"><strong style="color:var(--text)">{{ pagination.total }}</strong> ürün bulundu{% if pagination.total_pages > 1 %} · Sayfa {{ pagination.page }}/{{ pagination.total_pages }}{% endif %}</div>
-        <div class="tc-sort">
-          <span class="tc-pill">8 mağaza</span>
-          <span class="tc-pill">Canlı fiyat</span>
-        </div>
+        <div class="tc-sort"><span class="tc-pill">8 mağaza</span><span class="tc-pill">Canlı fiyat</span></div>
       </div>
 
       <div class="tc-results">
@@ -85,10 +130,8 @@
             <div class="tc-product-bottom">
               <div>
                 {% set price = p.current_price if p.current_price is defined and p.current_price else (p.price if p.price is defined and p.price else None) %}
-                {% if price %}
-                <span class="tc-price">{{ price|tl }} TL</span>
-                {% if p.original_price and p.original_price > price %}<span class="tc-price-old">{{ p.original_price|tl }} TL</span>{% endif %}
-                {% else %}<span style="color:var(--muted)">Fiyat alınamadı</span>{% endif %}
+                {% if price %}<span class="tc-price">{{ price|tl }} TL</span>{% endif %}
+                {% if p.original_price and price and p.original_price > price %}<span class="tc-price-old">{{ p.original_price|tl }} TL</span>{% endif %}
                 <div class="tc-offers">
                   {% if p.store_count and p.store_count > 1 %}{{ p.store_count }} mağazada karşılaştır{% endif %}
                   {% if p.offers %}{% for o in p.offers[:3] %} · {{ o.marketplace|capitalize }} {{ o.price|tl }} TL{% endfor %}{% endif %}
@@ -103,26 +146,26 @@
 
       {% if pagination.total_pages > 1 %}
       <nav class="tc-pages" aria-label="Sayfalama">
-        {% if pagination.has_prev %}<a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&page={{ pagination.page - 1 }}">← Önceki</a>{% endif %}
+        {% if pagination.has_prev %}<a href="{{ furl(page=pagination.page - 1) }}">← Önceki</a>{% endif %}
         {% for n in range(1, pagination.total_pages + 1) %}
           {% if n == pagination.page %}<span class="on">{{ n }}</span>
           {% elif n <= 2 or n >= pagination.total_pages - 1 or (n >= pagination.page - 2 and n <= pagination.page + 2) %}
-          <a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&page={{ n }}">{{ n }}</a>
+          <a href="{{ furl(page=n) }}">{{ n }}</a>
           {% endif %}
         {% endfor %}
-        {% if pagination.has_next %}<a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&page={{ pagination.page + 1 }}">Sonraki →</a>{% endif %}
+        {% if pagination.has_next %}<a href="{{ furl(page=pagination.page + 1) }}">Sonraki →</a>{% endif %}
       </nav>
       <p class="tc-note">{{ pagination.total }} üründen {{ (pagination.page - 1) * pagination.per_page + 1 }}–{{ [pagination.page * pagination.per_page, pagination.total]|min }} arası gösteriliyor</p>
       {% endif %}
+      {% else %}
+      <div class="tc-card tc-empty">
+        <h3>Bu filtrelerle sonuç bulunamadı</h3>
+        <p>Filtreleri gevşetmeyi veya başka bir arama yapmayı deneyin.</p>
+        <a href="{{ furl() }}" class="tc-btn tc-btn-primary">Filtreleri temizle</a>
+      </div>
+      {% endif %}
     </div>
   </div>
-  {% else %}
-  <div class="tc-card tc-empty">
-    <h3>Sonuç bulunamadı</h3>
-    <p>"{{ q }}" için ürün bulunamadı. Farklı bir arama deneyin.</p>
-    <a href="/" class="tc-btn tc-btn-primary">Ana sayfaya dön</a>
-  </div>
-  {% endif %}
   {% else %}
   <div class="tc-card tc-pad">
     <h3 style="font-weight:800;margin-bottom:10px">Popüler aramalar</h3>

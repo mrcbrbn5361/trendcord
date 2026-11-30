@@ -1218,7 +1218,9 @@ async def glitch_page(request: Request):
 
 @app.get("/arama", response_class=HTMLResponse)
 async def arama(request: Request, q: str = Query(""), page: int = 1,
-                store: str = "", sort: str = ""):
+                store: str = "", sort: str = "", minp: float = 0, maxp: float = 0,
+                brand: str = "", rating: float = 0, coupon: int = 0,
+                campaign: int = 0, free_ship: int = 0, used: int = 1):
     """Herkese acik urun arama: 8 sitenin tamamindan canli urunler, sayfalı."""
     _ensure_db()
     q = (q or "").strip()
@@ -1312,19 +1314,75 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
         results = apply_relevance(q, results)
         _cache_set(pool_key, {"results": results[:300], "tracked": tracked[:50]})
 
-    # Filtreler ve siralama (havuz cache'lendikten sonra uygulanir)
+    # ---- Akakce-tarzi detayli filtreler ----
     from collections import Counter
-    store_counts = Counter((r.get("marketplace") or "diger") for r in results)
-    if store:
-        def _matches(r):
-            if (r.get("marketplace") or "") == store:
-                return True
-            return any((o or {}).get("marketplace") == store for o in (r.get("offers") or []))
-        results = [r for r in results if _matches(r)]
+    from urllib.parse import urlencode
+
+    def _price(r):
+        for k in ("price", "current_price"):
+            try:
+                v = float(r.get(k) or 0)
+                if v > 0:
+                    return v
+            except (TypeError, ValueError):
+                pass
+        return 0.0
+
+    def _brand(r):
+        b = str(r.get("brand") or "").strip()
+        if b:
+            return b
+        name = str(r.get("name") or "").strip()
+        return name.split()[0] if name else "-"
+
+    def _mk(r):
+        return str(r.get("marketplace") or "diger").lower()
+
+    # Secenekler filtrelenmemis havuzdan uretilir (sayilar sabit kalir).
+    store_counts = Counter(_mk(r) for r in results)
+    brand_counts = Counter(_brand(r) for r in results)
+    prices = [_price(r) for r in results if _price(r) > 0]
+    price_min = int(min(prices)) if prices else 0
+    price_max = int(max(prices)) if prices else 0
+
+    _store_vals = request.query_params.getlist("store")
+    if _store_vals:
+        store = ",".join(_store_vals)
+    stores_sel = set(x.strip().lower() for part in str(store).split(",")
+                     for x in part.split(",") if x.strip())
+    filtered = []
+    for r in results:
+        pr = _price(r)
+        if stores_sel:
+            mk = _mk(r)
+            mks = {mk} | {str((o or {}).get("marketplace") or "").lower()
+                          for o in (r.get("offers") or [])}
+            if not (stores_sel & mks):
+                continue
+        if minp and pr < float(minp):
+            continue
+        if maxp and pr > float(maxp):
+            continue
+        if brand and _brand(r).lower() != str(brand).lower():
+            continue
+        if rating and float(r.get("rating") or 0) < float(rating):
+            continue
+        if coupon and not (r.get("coupon") or "kupon" in str(r.get("campaign_name") or "").lower()):
+            continue
+        if campaign and not (r.get("campaign_name") or r.get("basket_price")):
+            continue
+        if free_ship and not (r.get("free_cargo") or "kargo bedava" in str(r.get("campaign_name") or "").lower()):
+            continue
+        if not used and any(w in str(r.get("name") or "").lower()
+                            for w in ("ikinci el", "yenilenmis", "yenilenmiş", "outlet")):
+            continue
+        filtered.append(r)
+    results = filtered
+
     if sort == "price_asc":
-        results.sort(key=lambda r: float(r.get("price") or r.get("current_price") or 0))
+        results.sort(key=_price)
     elif sort == "price_desc":
-        results.sort(key=lambda r: -float(r.get("price") or r.get("current_price") or 0))
+        results.sort(key=lambda r: -_price(r))
     elif sort == "rating":
         results.sort(key=lambda r: -float(r.get("rating") or 0))
 
@@ -1332,6 +1390,17 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
     total_pages = max(1, (total + per_page - 1) // per_page)
     page = min(page, total_pages)
     page_results = results[(page - 1) * per_page: page * per_page]
+
+    def furl(**overrides):
+        params = {"q": q}
+        for key, val in (("store", store), ("sort", sort), ("minp", minp), ("maxp", maxp),
+                         ("brand", brand), ("rating", rating), ("coupon", coupon),
+                         ("campaign", campaign), ("free_ship", free_ship), ("used", used)):
+            if val not in (None, "", 0, "0"):
+                params[key] = val
+        params.update({k: v for k, v in overrides.items() if v not in (None, "")})
+        return "/arama?" + urlencode(params)
+
     pagination = {
         "page": page, "total_pages": total_pages, "total": total,
         "per_page": per_page, "has_prev": page > 1, "has_next": page < total_pages,
@@ -1342,8 +1411,12 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
         "results": page_results,
         "pagination": pagination,
         "stores": sorted(store_counts.items(), key=lambda x: -x[1]),
-        "current_store": store,
-        "current_sort": sort,
+        "brands": sorted(brand_counts.items(), key=lambda x: -x[1])[:15],
+        "price_min": price_min, "price_max": price_max,
+        "filters": {"store": store, "sort": sort, "minp": minp, "maxp": maxp,
+                    "brand": brand, "rating": rating, "coupon": coupon,
+                    "campaign": campaign, "free_ship": free_ship, "used": used},
+        "furl": furl,
         "tracked_count": len(tracked),
         "noindex": not bool(q),
         "active_page": "search",

@@ -14,7 +14,7 @@ Trendcord, Akakçe benzeri bir fiyat karşılaştırma deneyimini Discord botu i
 |---|---|
 | **8 canlı mağaza API'si** | Trendyol, Hepsiburada, N11, ÇiçekSepeti, PTTAVM, Vatan, MediaMarkt, Teknosa — her biri tersine mühendislik ile çıkarılmış public endpoint'ler üzerinden |
 | **Akakçe tarzı karşılaştırma** | Aynı ürün farklı mağazalarda tek kartta; en düşük fiyat ana kart, diğerleri `offers` olarak |
-| **Akıllı arama** | 200 ürüne kadar canlı havuz, sayfalama (24/sayfa), mağaza filtresi, fiyat/puan sıralaması ve Türkçe alaka skorlaması |
+| **Akıllı arama** | 200 ürüne kadar canlı havuz, sayfalama (24/sayfa), Akakçe tarzı detaylı filtre paneli (çoklu mağaza, fiyat aralığı, marka, puan, kupon/kampanya, ücretsiz kargo, ikinci el hariç), sıralama ve Türkçe alaka skorlaması |
 | **Kupon & kampanyalar** | 109 kampanya/kupon verisi; ürün kartlarında kampanya ve kupon rozetleri, `/api/campaigns` endpoint'i |
 | **Kategori sistemi** | 19 kanonik ana kategori, 12 alt kategori grubu; aynı anlamlı adlar tek çatıda birleştirilir |
 | **Fiyat takibi & alarm** | Ürün ekle, hedef fiyat belirle, fiyat düşünce Discord bildirimi |

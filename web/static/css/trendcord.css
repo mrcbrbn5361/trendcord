@@ -101,6 +101,18 @@ img{max-width:100%;display:block}
 .tc-filter a:hover{background:var(--brand-soft);color:var(--brand)}
 .tc-filter a.active{background:var(--brand-soft);color:var(--brand);font-weight:800}
 .tc-filter .cnt{font-size:11px;color:var(--muted)}
+.tc-fgroup{border-top:1px solid var(--line);padding:10px 0}
+.tc-fgroup:first-of-type{border-top:0}
+.tc-fgroup summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.tc-fgroup summary::-webkit-details-marker{display:none}
+.tc-fgroup summary:after{content:"＋";color:var(--muted);font-size:12px}
+.tc-fgroup[open] summary:after{content:"－"}
+.tc-fopts{display:grid;gap:6px;margin-top:9px;max-height:190px;overflow-y:auto}
+.tc-fopts label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);cursor:pointer;padding:3px 4px;border-radius:6px}
+.tc-fopts label:hover{background:var(--brand-soft);color:var(--brand)}
+.tc-fopts input{accent-color:var(--brand);width:14px;height:14px}
+.tc-fopts small{margin-left:auto;color:var(--muted);font-size:10px}
+.tc-filter input[type=number]{font-size:12px}
 .tc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .tc-sort{display:flex;gap:6px;flex-wrap:wrap}
 
