@@ -25,7 +25,12 @@
         </div>
       </div>
       <div class="mp-grid">
+        {% set ns = namespace(weak_started=false) %}
         {% for p in results %}
+        {% if not p.relevant and not ns.weak_started %}
+        <div style="grid-column:1/-1;border-top:1px solid var(--mp-border);padding-top:14px;margin-top:6px;color:var(--mp-muted);font-size:13px">Aşağıdakiler aramanla <strong>zayıf ilişkili</strong> ürünler (alaka skoru düşük):</div>
+        {% set ns.weak_started = true %}
+        {% endif %}
         {% set is_tracked = p.product_id is defined %}
         <a href="/product/{{ p.product_id }}" class="mp-product">
           <div class="mp-product-img">
@@ -49,6 +54,9 @@
             {% endif %}
             {% if p.campaign_name %}
             <div class="mp-store-count" style="color:#16a34a">🎁 {{ p.campaign_name }}</div>
+            {% endif %}
+            {% if p.relevance_score is defined and p.relevance_score < 0.5 %}
+            <div class="mp-store-count" style="color:var(--mp-muted)">Alaka skoru {{ (p.relevance_score * 100)|int }}%</div>
             {% endif %}
             <div class="mp-store-count">
               {% if p.marketplace %}{{ p.marketplace|capitalize }} mağazasında{% else %}Takip edilen ürün{% endif %}

@@ -1257,6 +1257,8 @@ async def arama(request: Request, q: str = Query(""), page: int = 1):
                 balanced.append(items[i])
     results = balanced or results
     if q and results:
+        from services.relevance import apply as apply_relevance
+        results = apply_relevance(q, results)
         _cache_set(pool_key, {"results": results[:300], "tracked": tracked[:50]})
 
     total = len(results)

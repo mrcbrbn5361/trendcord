@@ -481,6 +481,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+/* Kirik urun gorselleri icin temiz placeholder (dis CDN engellerine karsi) */
+document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.fallback !== 'product') return;
+    var box = img.closest('.mp-product-img');
+    if (!box || box.dataset.fallbackDone) return;
+    box.dataset.fallbackDone = '1';
+    var card = img.closest('.mp-product');
+    var store = '';
+    if (card) {
+        var m = card.textContent.match(/([A-Za-zÇçİıÖöŞşÜüğĞ]+)\s+mağazasında/i);
+        if (m) store = m[1];
+    }
+    box.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--mp-muted)">' +
+        '<svg class="icon" style="font-size:34px;opacity:.5" aria-hidden="true"><use href="#i-inventory_2"/></svg>' +
+        '<span style="font-size:11px">' + (store || 'Ürün görseli') + '</span></div>';
+}, true);
+
 /* Navbar kategori panelleri: sadece biri acik kalsin, dis tiklayinca kapanirsin */
 document.addEventListener('DOMContentLoaded', function () {
     var cats = Array.prototype.slice.call(document.querySelectorAll('.mp-navcat'));
