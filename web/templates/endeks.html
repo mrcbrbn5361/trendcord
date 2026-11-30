@@ -24,7 +24,7 @@
       {% if index %}
       <div id="chart-wrap"><svg viewBox="0 0 640 220" class="w-full h-auto" role="img" aria-label="Fiyat endeksi grafiği"></svg></div>
       <script type="application/json" id="chartData">{{ index_json|tojson }}</script>
-      <script src="/static/js/chart.js?v=1" defer></script>
+      <script src="/static/js/chart.js?v=2" defer></script>
       {% else %}
       <p class="text-on-surface-variant">Endeks için henüz yeterli veri yok. Popüler aramalar 6 saatte bir tazelenir.</p>
       {% endif %}

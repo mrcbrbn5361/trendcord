@@ -18,10 +18,10 @@
         try { data = JSON.parse(holder.textContent); } catch (e) { return; }
         if (!data || data.length < 2) return;
 
-        var primary = cssVar('--color-primary', '#B0410C');
-        var success = cssVar('--color-success', '#15803D');
-        var error = cssVar('--color-error', '#C1121F');
-        var muted = cssVar('--color-on-surface-variant', '#6A625E');
+        var primary = cssVar('--brand', '#F27A1A');
+        var success = cssVar('--ok', '#12a150');
+        var error = cssVar('--warn', '#e11d48');
+        var muted = cssVar('--muted', '#6B7280');
 
         var W = 640, H = 220, PL = 14, PR = 14, PT = 30, PB = 30;
         var prices = data.map(function (d) { return d.p; });
@@ -80,7 +80,11 @@
         wrap.innerHTML = svg;
     }
 
-    render();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render);
+    } else {
+        render();
+    }
     /* Tema degisince grafigi yeniden ciz (etiket renkleri degisir) */
     document.addEventListener('themechange', render);
 })();
