@@ -196,6 +196,10 @@ img{max-width:100%;display:block}
 .tracking-tighter{letter-spacing:-.6px!important}
 .uppercase{text-transform:uppercase}
 
+/* Mobil sabit header'in ustune binmesini engelle */
+@media(max-width:767px){
+  #main-content{padding-top:122px}
+}
 @media(max-width:640px){
   .tc-header-top{height:auto;flex-wrap:wrap;gap:10px;padding:10px 0}
   .tc-search{order:3;flex-basis:100%;max-width:none;height:42px}
