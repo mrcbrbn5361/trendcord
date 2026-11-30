@@ -8,7 +8,34 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-class Database:
+
+class _LockedDatabaseMeta(type):
+    """Tum Database metotlarini tek RLock altinda calistirir.
+
+    Web (uvicorn thread pool) ve Discord bot ayni sqlite baglantisini paylasiyor.
+    Kilitsiz erisim "Recursive use of cursors not allowed" hatasi ve SEGV
+    uretiyordu. RLock yeniden girilebilir oldugu icin ic ice metot cagrilari
+    guvenli.
+    """
+    def __new__(mcls, name, bases, ns):
+        for key, value in list(ns.items()):
+            if key.startswith('__') or not callable(value):
+                continue
+            def _wrap(fn):
+                def _locked(self, *args, **kwargs):
+                    lock = getattr(self, '_lock', None)
+                    if lock is None:
+                        return fn(self, *args, **kwargs)
+                    with lock:
+                        return fn(self, *args, **kwargs)
+                _locked.__name__ = getattr(fn, '__name__', key)
+                _locked.__doc__ = getattr(fn, '__doc__', None)
+                return _locked
+            ns[key] = _wrap(value)
+        return super().__new__(mcls, name, bases, ns)
+
+
+class Database(metaclass=_LockedDatabaseMeta):
     def __init__(self, db_name=None):
         if db_name is None:
             db_name = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "trendyol_tracker.sqlite")
