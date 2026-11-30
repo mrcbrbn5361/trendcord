@@ -942,10 +942,10 @@ async def kategoriler(request: Request):
 
 @app.get("/kategoriler/{category}", response_class=HTMLResponse)
 async def kategori_detay(request: Request, category: str, alt: str = "",
-                         store: str = "", sort: str = "", minp: float = 0,
-                         maxp: float = 0, brand: str = "", rating: float = 0,
-                         coupon: int = 0, campaign: int = 0, free_ship: int = 0,
-                         used: int = 1):
+                         store: str = "", sort: str = "", minp: str = "",
+                         maxp: str = "", brand: str = "", rating: str = "",
+                         coupon: str = "", campaign: str = "", free_ship: str = "",
+                         used: str = "1"):
     from urllib.parse import quote_plus, urlencode
     from collections import Counter
     data = category_overview()
@@ -1294,11 +1294,26 @@ async def glitch_page(request: Request):
 
 @app.get("/arama", response_class=HTMLResponse)
 async def arama(request: Request, q: str = Query(""), page: int = 1,
-                store: str = "", sort: str = "", minp: float = 0, maxp: float = 0,
-                brand: str = "", rating: float = 0, coupon: int = 0,
-                campaign: int = 0, free_ship: int = 0, used: int = 1,
+                store: str = "", sort: str = "", minp: str = "", maxp: str = "",
+                brand: str = "", rating: str = "", coupon: str = "",
+                campaign: str = "", free_ship: str = "", used: str = "1",
                 cat: str = "", subcat: str = ""):
     """Herkese acik urun arama: 8 sitenin tamamindan canli urunler, sayfalı."""
+    # Sayisal parametreler formdan bos string olarak gelebilir; güvenli parse.
+    def _to_float(v, default=0.0):
+        try:
+            v = str(v).strip()
+            return float(v) if v else default
+        except (TypeError, ValueError):
+            return default
+    minp = _to_float(minp)
+    maxp = _to_float(maxp)
+    rating = _to_float(rating)
+    coupon = 1 if str(coupon).strip() in ("1", "true", "on") else 0
+    campaign = 1 if str(campaign).strip() in ("1", "true", "on") else 0
+    free_ship = 1 if str(free_ship).strip() in ("1", "true", "on") else 0
+    used = 0 if str(used).strip() in ("0", "false", "off") else 1
+    page = max(1, min(int(page or 1), 200))
     _ensure_db()
     q = (q or "").strip()
     page = max(1, min(int(page or 1), 200))
