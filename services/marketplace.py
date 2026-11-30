@@ -67,7 +67,8 @@ class TrendyolAdapter(MarketplaceAdapter):
                     str(query), page=1, page_size=max(int(limit), 12)
                 )
                 rows = [p.to_dict() for p in (result.products or []) if p.name]
-                _cache_set(key, {"rows": rows})
+                if rows:
+                    _cache_set(key, {"rows": rows})
             out = [{
                 "url": r.get("product_url") or "",
                 "name": r.get("name") or "",

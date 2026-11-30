@@ -18,7 +18,7 @@
     {% if q %}
       {% if results %}
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
-        <div style="font-size:14px;color:var(--mp-muted)"><strong style="color:var(--mp-text)">{{ results|length }}</strong> ürün bulundu</div>
+        <div style="font-size:14px;color:var(--mp-muted)"><strong style="color:var(--mp-text)">{{ pagination.total if pagination else results|length }}</strong> ürün bulundu{% if pagination and pagination.total_pages > 1 %} · Sayfa {{ pagination.page }}/{{ pagination.total_pages }}{% endif %}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <span class="mp-pill">Fiyat karşılaştır</span>
           <span class="mp-pill">Alarm kur</span>
@@ -64,6 +64,26 @@
         </a>
         {% endfor %}
       </div>
+      {% if pagination and pagination.total_pages > 1 %}
+      <nav class="mp-pagination" aria-label="Sayfalama" style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:24px">
+        {% if pagination.has_prev %}
+        <a class="mp-pill" href="/arama?q={{ q|urlencode }}&page={{ pagination.page - 1 }}">← Önceki</a>
+        {% endif %}
+        {% for n in range(1, pagination.total_pages + 1) %}
+          {% if n == pagination.page %}
+          <span class="mp-pill mp-pill-ok" aria-current="page">{{ n }}</span>
+          {% elif n <= 2 or n >= pagination.total_pages - 1 or (n >= pagination.page - 2 and n <= pagination.page + 2) %}
+          <a class="mp-pill" href="/arama?q={{ q|urlencode }}&page={{ n }}">{{ n }}</a>
+          {% elif n == 3 or n == pagination.total_pages - 2 %}
+          <span style="color:var(--mp-muted);padding:0 2px">…</span>
+          {% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}
+        <a class="mp-pill" href="/arama?q={{ q|urlencode }}&page={{ pagination.page + 1 }}">Sonraki →</a>
+        {% endif %}
+      </nav>
+      <p style="text-align:center;color:var(--mp-muted);font-size:12px;margin-top:8px">{{ pagination.total }} üründen {{ (pagination.page - 1) * pagination.per_page + 1 }}–{{ [pagination.page * pagination.per_page, pagination.total]|min }} arası gösteriliyor</p>
+      {% endif %}
       {% else %}
       <div class="mp-card mp-card-pad" style="text-align:center;padding:40px 20px">
         <div style="font-size:18px;font-weight:800;margin-bottom:8px">Sonuç bulunamadı</div>

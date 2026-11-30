@@ -1167,13 +1167,21 @@ async def glitch_page(request: Request):
 
 
 @app.get("/arama", response_class=HTMLResponse)
-async def arama(request: Request, q: str = Query("")):
-    """Herkese acik urun arama: once takip edilen urunler, sonra canli magaza aramasi."""
+async def arama(request: Request, q: str = Query(""), page: int = 1):
+    """Herkese acik urun arama: 8 sitenin tamamindan canli urunler, sayfalı."""
     _ensure_db()
     q = (q or "").strip()
+    page = max(1, min(int(page or 1), 200))
+    per_page = 24
     results = []
     tracked = []
-    if q and db_instance:
+    pool_key = "arama_pool:" + q.lower()
+    from services.fetcher import _cache_get, _cache_set
+    cached = _cache_get(pool_key) if q else None
+    if cached and isinstance(cached.get("results"), list) and cached["results"]:
+        results = list(cached["results"])
+        tracked = list(cached.get("tracked") or [])
+    elif q and db_instance:
         try:
             tracked = db_instance.search_products(query=q, limit=50) or []
         except Exception:
@@ -1182,7 +1190,7 @@ async def arama(request: Request, q: str = Query("")):
         try:
             from services.marketplace import search_all
             category = detect_category(q)
-            live = search_all(q, limit=12, category=category) or []
+            live = search_all(q, limit=150, category=category) or []
         except Exception:
             live = []
         # Canli sonuclari takip edilen urunle eslestir: gorsel/kampanya/sepet fiyati
@@ -1237,20 +1245,33 @@ async def arama(request: Request, q: str = Query("")):
         return False
     results = [r for r in results if _has_price(r)]
 
-    # Magazalarin tamami gorunsun: her magazadan sirayla 3'er urun al.
+    # Tum magazalarin urunleri sirayla (round-robin) karisik, hicbiri 3 ile sinirli degil.
     balanced = []
     by_market = {}
     for r in results:
         by_market.setdefault(r.get("marketplace") or "diger", []).append(r)
-    for i in range(3):
+    max_len = max((len(v) for v in by_market.values()), default=0)
+    for i in range(max_len):
         for _mk, items in by_market.items():
             if i < len(items):
                 balanced.append(items[i])
-    results = balanced[:60] or results[:60]
+    results = balanced or results
+    if q and results:
+        _cache_set(pool_key, {"results": results[:300], "tracked": tracked[:50]})
+
+    total = len(results)
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    page = min(page, total_pages)
+    page_results = results[(page - 1) * per_page: page * per_page]
+    pagination = {
+        "page": page, "total_pages": total_pages, "total": total,
+        "per_page": per_page, "has_prev": page > 1, "has_next": page < total_pages,
+    }
 
     ctx = template_context(request, {
         "q": q,
-        "results": results,
+        "results": page_results,
+        "pagination": pagination,
         "tracked_count": len(tracked),
         "noindex": not bool(q),
         "active_page": "search",

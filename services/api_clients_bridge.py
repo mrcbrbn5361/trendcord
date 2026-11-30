@@ -126,7 +126,8 @@ def search_site(site: str, query: str, limit: int = 10) -> List[Dict[str, Any]]:
                 "teknosa": "https://www.teknosa.com/",
             }.get(site, "https://example.com/"))
             rows = _fetch(site, query, limit)
-            _cache_set(key, {"rows": rows})
+            if rows:
+                _cache_set(key, {"rows": rows})
         except Exception:
             return []
     return rows[:limit]
