@@ -16,8 +16,465 @@
       "type": "coupon"
     }
   ],
-  "hepsiburada": [],
-  "mediamarkt": [],
+  "hepsiburada": [
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "3000 TL Kupon Fırsatı",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Çok Satanlar",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Kasım fırsatları",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Sepette Net %5 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "30 günün en düşük fiyatı",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "10 günün en düşük fiyatı",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 433 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Ek 50 TL Kupon",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 309 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 151 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 133 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 116 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Ek 10 TL Kupon",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzeri Sepette %5",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzerine %20 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzerine %10",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 499 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 516 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 966 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 599 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 466 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 720 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 689 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Kaçırılmayacak Fırsatlar",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzeri Sepette %10",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 136 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 333 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Ek 100 TL Kupon",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzeri Sepette %7",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzerine %5 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 533 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "100 TL Üzerine %15 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzeri %20",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300TL Üzerine %10",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "300 TL Üzeri %10 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 799 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 525 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Ek 30 TL Kupon",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "%10 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Ek 500 TL Kupon",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "3.000 TL Üzeri Sepette %20 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Avantajlı Fiyatlar",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "%15 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "%20 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "%10 Sepet İndirimi",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "%15-%25 Sepet İndirimleri",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Sepette %5 İndirim",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 733 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsitaksit ile peşin fiyatına 3 x 716 TL",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Süper Fiyat, Süper Teklif",
+      "url": "https://www.hepsiburada.com/gunun-firsati-teklifi",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Kampanyalar",
+      "url": "https://www.hepsiburada.com/kampanyalar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Hepsipay İşyeri Olmak İstiyorum",
+      "url": "https://www.hepsipay.com/?utm_source=hepsiburada&utm_medium=affiliate&utm_campaign=footer_link",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Girişimci Kadınlara Teknoloji Gücü",
+      "url": "https://www.hepsiburada.com/kampanyalar/girisimci-kadinlar",
+      "type": "campaign"
+    },
+    {
+      "site": "hepsiburada",
+      "label": "Hepsiburada",
+      "title": "Banka Kampanyaları",
+      "url": "https://www.hepsiburada.com/banka-kampanyalari",
+      "type": "campaign"
+    }
+  ],
+  "mediamarkt": [
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Stanley Ürünlerinde 3 Al 2 Öde Kuponu!",
+      "url": "https://www.mediamarkt.com.tr/tr/promo-list/PFF_19K_CKWR2_3AL2_191126",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Teklifler ve Kampanyalar",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Seçili Philips IPL Ürünlerinde %10 CLUB Kuponu!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Tefal Ürünlerinde 3 Al 2 Öde Kuponu!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Stanley Ürünlerinde 3 Al 2 Öde Kuponu!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Seçili Notebooklarla Birlikte MICROSOFT Office 365 %40 İndirimli!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Binlerce Üründe 9 Aya Varan Taksit Fırsatını Kaçırma!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "MICROSOFT Office 365 %40 İndirimli Birlikte Al!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "MediaMarkt TV+ Hediye Üyelik Kampanyası",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "Şimdi 100 TL Değerinde Kupon Kazanın!",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "mediamarkt",
+      "label": "MediaMarkt",
+      "title": "11 Kasım İndirimleri",
+      "url": "",
+      "type": "campaign"
+    }
+  ],
   "n11": [
     {
       "site": "n11",
@@ -892,7 +1349,71 @@
       "type": "campaign"
     }
   ],
-  "trendyol": [],
+  "trendyol": [
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "İndirim Kuponlarım",
+      "url": "/hesabim/indirim-kuponlari",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "Avantajlı Ürünler",
+      "url": "/sr?tag=kirmizi_kampanya_urunu%2Cturuncu_kampanya_urunu%2Csari_kampanya_urunu&sst=SCORE",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "Yılın Alışverişi Trendyol'da - Kasım'da Rekor İndirimleri Kaçırma",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "İndirim Kuponlarım",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "Evlilik Destek Kampanyası",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "Sepette %20 İndirim",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "1000 TL'ye %5 İndirim",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "Kampanya, İndirim ve Avantajlı Alışveriş Fırsatları",
+      "url": "",
+      "type": "campaign"
+    },
+    {
+      "site": "trendyol",
+      "label": "Trendyol",
+      "title": "Trendyol Kuponlar",
+      "url": "",
+      "type": "campaign"
+    }
+  ],
   "vatan": [
     {
       "site": "vatan",
