@@ -58,6 +58,16 @@
           </div>
         </details>
 
+        <details open class="tc-fgroup">
+          <summary>Kategoriler</summary>
+          {% set sel_sub = filters.subcat.split(',') %}
+          <div class="tc-fopts">
+            {% for name, count in subcategories %}
+            <label><input type="checkbox" name="subcat" value="{{ name }}" {{ 'checked' if name in sel_sub else '' }}> <span>{{ name }}</span> <small>{{ count }}</small></label>
+            {% endfor %}
+          </div>
+        </details>
+
         <details class="tc-fgroup">
           <summary>Marka</summary>
           <div class="tc-fopts">

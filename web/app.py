@@ -1009,7 +1009,7 @@ async def kategori_detay(request: Request, category: str, alt: str = "",
         params = {"category": current["name"]}
         if alt:
             params["alt"] = alt
-        for key, val in (("store", store), ("sort", sort), ("minp", minp), ("maxp", maxp),
+        for key, val in (("subcat", subcat), ("store", store), ("sort", sort), ("minp", minp), ("maxp", maxp),
                          ("brand", brand), ("rating", rating), ("coupon", coupon),
                          ("campaign", campaign), ("free_ship", free_ship), ("used", used)):
             if val not in (None, "", 0, "0"):
@@ -1297,7 +1297,7 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
                 store: str = "", sort: str = "", minp: float = 0, maxp: float = 0,
                 brand: str = "", rating: float = 0, coupon: int = 0,
                 campaign: int = 0, free_ship: int = 0, used: int = 1,
-                cat: str = ""):
+                cat: str = "", subcat: str = ""):
     """Herkese acik urun arama: 8 sitenin tamamindan canli urunler, sayfalı."""
     _ensure_db()
     q = (q or "").strip()
@@ -1419,6 +1419,16 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
     store_counts = Counter(_mk(r) for r in results)
     brand_counts = Counter(_brand(r) for r in results)
     prices = [_price(r) for r in results if _price(r) > 0]
+
+    from services.category_feed import classify_subcategories
+    for r in results:
+        r["subcats"] = classify_subcategories(r.get("name") or "")
+    subcat_counts = Counter(sc for r in results for sc in r.get("subcats", []))
+
+    from services.category_feed import classify_subcategories
+    for r in results:
+        r["subcats"] = classify_subcategories(r.get("name") or "")
+    subcat_counts = Counter(sc for r in results for sc in r.get("subcats", []))
     price_min = int(min(prices)) if prices else 0
     price_max = int(max(prices)) if prices else 0
 
@@ -1442,6 +1452,10 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
             continue
         if brand and _brand(r).lower() != str(brand).lower():
             continue
+        if subcat:
+            wanted = set(x.strip().lower() for x in str(subcat).split(",") if x.strip())
+            if not (wanted & set(x.lower() for x in (r.get("subcats") or []))):
+                continue
         if rating and float(r.get("rating") or 0) < float(rating):
             continue
         if coupon and not (r.get("coupon") or "kupon" in str(r.get("campaign_name") or "").lower()):
@@ -1470,7 +1484,7 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
 
     def furl(**overrides):
         params = {"q": q}
-        for key, val in (("store", store), ("sort", sort), ("minp", minp), ("maxp", maxp),
+        for key, val in (("subcat", subcat), ("store", store), ("sort", sort), ("minp", minp), ("maxp", maxp),
                          ("brand", brand), ("rating", rating), ("coupon", coupon),
                          ("campaign", campaign), ("free_ship", free_ship), ("used", used)):
             if val not in (None, "", 0, "0"):
@@ -1489,8 +1503,9 @@ async def arama(request: Request, q: str = Query(""), page: int = 1,
         "pagination": pagination,
         "stores": sorted(store_counts.items(), key=lambda x: -x[1]),
         "brands": sorted(brand_counts.items(), key=lambda x: -x[1])[:15],
+        "subcategories": sorted(subcat_counts.items(), key=lambda x: -x[1])[:25],
         "price_min": price_min, "price_max": price_max,
-        "filters": {"store": store, "sort": sort, "minp": minp, "maxp": maxp,
+        "filters": {"subcat": subcat, "cat": cat, "store": store, "sort": sort, "minp": minp, "maxp": maxp,
                     "brand": brand, "rating": rating, "coupon": coupon,
                     "campaign": campaign, "free_ship": free_ship, "used": used},
         "furl": furl,
