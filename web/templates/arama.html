@@ -16,6 +16,8 @@
   </div>
 
   {% if q %}
+  <button type="button" class="tc-btn tc-btn-outline tc-filter-toggle" onclick="var s=document.querySelector('.tc-sidebar'),b=document.querySelector('.tc-filter-backdrop');s.classList.toggle('show');b.classList.toggle('show');this.textContent=s.classList.contains('show')?'Filtreleri Kapat':'Filtrele'">Filtrele</button>
+  <div class="tc-filter-backdrop" onclick="var s=document.querySelector('.tc-sidebar'),b=this;s.classList.remove('show');b.classList.remove('show');document.querySelector('.tc-filter-toggle').textContent='Filtrele'"></div>
   <div class="tc-layout">
     <aside class="tc-sidebar">
       <form method="GET" action="/arama" class="tc-card tc-pad tc-filter">
@@ -41,6 +43,17 @@
           <div class="tc-fopts">
             {% for name, count in stores %}
             <label><input type="checkbox" name="store" value="{{ name }}" {{ 'checked' if name in sel_stores else '' }}> <span>{{ name|capitalize }}</span> <small>{{ count }}</small></label>
+            {% endfor %}
+          </div>
+        </details>
+
+        <details open class="tc-fgroup">
+          <summary>Kategoriler</summary>
+          {% set sel_cat = filters.cat or '' %}
+          <div class="tc-fopts">
+            <label><input type="radio" name="cat" value="" {{ 'checked' if not filters.cat else '' }}> <span>Tümü</span></label>
+            {% for name, count in categories %}
+            <label><input type="radio" name="cat" value="{{ name }}" {{ 'checked' if filters.cat == name else '' }}> <span>{{ name }}</span> <small>{{ count }}</small></label>
             {% endfor %}
           </div>
         </details>

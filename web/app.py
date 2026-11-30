@@ -935,8 +935,13 @@ async def kategoriler(request: Request):
 
 
 @app.get("/kategoriler/{category}", response_class=HTMLResponse)
-async def kategori_detay(request: Request, category: str, alt: str = ""):
-    from urllib.parse import quote_plus
+async def kategori_detay(request: Request, category: str, alt: str = "",
+                         store: str = "", sort: str = "", minp: float = 0,
+                         maxp: float = 0, brand: str = "", rating: float = 0,
+                         coupon: int = 0, campaign: int = 0, free_ship: int = 0,
+                         used: int = 1):
+    from urllib.parse import quote_plus, urlencode
+    from collections import Counter
     data = category_overview()
     current = next((c for c in data["categories"] if c["name"].lower() == category.lower()), None)
     if not current:
@@ -948,9 +953,74 @@ async def kategori_detay(request: Request, category: str, alt: str = ""):
             item["deal_score"] = deal_score(item)
     except Exception:
         products = []
-    products.sort(key=lambda r: (-(r.get("deal_score") or 0), float(r.get("price") or 0)))
+
+    def _price(r):
+        try: return float(r.get("price") or r.get("current_price") or 0)
+        except (TypeError, ValueError): return 0.0
+
+    def _brand(r):
+        b = str(r.get("brand") or "").strip()
+        return b if b else (str(r.get("name") or "").split()[0] if r.get("name") else "-")
+
+    store_counts = Counter(str(r.get("marketplace") or "diger").lower() for r in products)
+    brand_counts = Counter(_brand(r) for r in products)
+    prices = [_price(r) for r in products if _price(r) > 0]
+
+    store_vals = request.query_params.getlist("store")
+    if store_vals:
+        store = ",".join(store_vals)
+    stores_sel = set(x.strip().lower() for part in str(store).split(",")
+                     for x in part.split(",") if x.strip())
+    filtered = []
+    for r in products:
+        pr = _price(r)
+        if stores_sel and (str(r.get("marketplace") or "").lower() not in stores_sel
+                and not any(str((o or {}).get("marketplace") or "").lower() in stores_sel
+                            for o in (r.get("offers") or []))):
+            continue
+        if minp and pr < float(minp): continue
+        if maxp and pr > float(maxp): continue
+        if brand and _brand(r).lower() != str(brand).lower(): continue
+        if rating and float(r.get("rating") or 0) < float(rating): continue
+        if coupon and not (r.get("coupon") or "kupon" in str(r.get("campaign_name") or "").lower()): continue
+        if campaign and not (r.get("campaign_name") or r.get("basket_price")): continue
+        if free_ship and not (r.get("free_cargo") or "kargo bedava" in str(r.get("campaign_name") or "").lower()): continue
+        if not used and any(w in str(r.get("name") or "").lower()
+                           for w in ("ikinci el", "yenilenmis", "yenilenmiş", "outlet")):
+            continue
+        filtered.append(r)
+    products = filtered
+    if sort == "price_asc":
+        products.sort(key=_price)
+    elif sort == "price_desc":
+        products.sort(key=lambda r: -_price(r))
+    elif sort == "rating":
+        products.sort(key=lambda r: -float(r.get("rating") or 0))
+    else:
+        products.sort(key=lambda r: (-(r.get("deal_score") or 0), float(r.get("price") or 0)))
+
+    def furl(**overrides):
+        params = {"category": current["name"]}
+        if alt:
+            params["alt"] = alt
+        for key, val in (("store", store), ("sort", sort), ("minp", minp), ("maxp", maxp),
+                         ("brand", brand), ("rating", rating), ("coupon", coupon),
+                         ("campaign", campaign), ("free_ship", free_ship), ("used", used)):
+            if val not in (None, "", 0, "0"):
+                params[key] = val
+        params.update({k: v for k, v in overrides.items() if v not in (None, "")})
+        return "/kategoriler/" + quote_plus(current["name"]) + "?" + urlencode(params)
+
     return templates.TemplateResponse("kategori_detay.html", template_context(request, {
         "category": current, "products": products, "alt": alt,
+        "stores": sorted(store_counts.items(), key=lambda x: -x[1]),
+        "brands": sorted(brand_counts.items(), key=lambda x: -x[1])[:12],
+        "price_min": int(min(prices)) if prices else 0,
+        "price_max": int(max(prices)) if prices else 0,
+        "filters": {"store": store, "sort": sort, "minp": minp, "maxp": maxp,
+                    "brand": brand, "rating": rating, "coupon": coupon,
+                    "campaign": campaign, "free_ship": free_ship, "used": used},
+        "furl": furl,
         "noindex": False, "active_page": "kategoriler",
     }))
 
@@ -1220,7 +1290,8 @@ async def glitch_page(request: Request):
 async def arama(request: Request, q: str = Query(""), page: int = 1,
                 store: str = "", sort: str = "", minp: float = 0, maxp: float = 0,
                 brand: str = "", rating: float = 0, coupon: int = 0,
-                campaign: int = 0, free_ship: int = 0, used: int = 1):
+                campaign: int = 0, free_ship: int = 0, used: int = 1,
+                cat: str = ""):
     """Herkese acik urun arama: 8 sitenin tamamindan canli urunler, sayfalı."""
     _ensure_db()
     q = (q or "").strip()
