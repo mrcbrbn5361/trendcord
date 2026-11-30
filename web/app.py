@@ -646,7 +646,13 @@ def get_guild_icon_url(g):
 
 @app.get("/")
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", template_context(request))
+    ctx = template_context(request)
+    try:
+        from services.campaigns import all_campaigns
+        ctx["campaigns"] = all_campaigns(limit=8)
+    except Exception:
+        ctx["campaigns"] = []
+    return templates.TemplateResponse("index.html", ctx)
 
 @app.get("/features")
 async def features(request: Request):

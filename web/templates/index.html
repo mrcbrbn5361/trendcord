@@ -69,6 +69,31 @@
     </div>
   </section>
 
+  {% if campaigns %}
+  <section class="tc-section">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <h2 class="tc-page-title" style="font-size:22px">Günün Kampanyaları ve Kuponlar</h2>
+        <p class="tc-sub">8 mağazadan güncel fırsatlar, kupon kodları ve indirim günleri.</p>
+      </div>
+      <a href="/api/campaigns" class="tc-btn tc-btn-outline">Tümünü Gör</a>
+    </div>
+    <div class="tc-tiles">
+      {% for c in campaigns %}
+      <a href="{{ c.url or '/arama?q=' + (c.title|urlencode) }}" class="tc-tile">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+          <span class="tc-badge tc-badge-brand">{{ c.label }}</span>
+          {% if c.code %}<span class="tc-badge tc-badge-green">Kupon: {{ c.code }}</span>{% endif %}
+        </div>
+        <b style="font-size:14px">{{ c.title }}</b>
+        <small>{{ c.type|capitalize }}</small>
+        <span class="arrow">İncele →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <section class="tc-section">
     <div class="tc-card tc-pad">
       <h2 class="tc-page-title" style="font-size:22px">Trendcord nasıl çalışır?</h2>
