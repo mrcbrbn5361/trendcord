@@ -132,7 +132,7 @@ class MergedTree:
                 "subcategories": [render(c) for c in node["children"].values()],
             }
         cats = [render(n) for n in self.roots.values()]
-        cats.sort(key=lambda c: (-len(c["sites"]), c["name"]))
+        cats.sort(key=lambda c: (-len(c["sites"]), -len(c["subcategories"]), c["name"]))
         return {"canonical_categories": cats}
 
 

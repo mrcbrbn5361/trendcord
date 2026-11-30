@@ -1,0 +1,362 @@
+[
+  {
+    "name": "Telefon",
+    "code": "",
+    "url": "/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Tüm Telefon",
+    "code": "",
+    "url": "/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Cep Telefonu",
+    "code": "",
+    "url": "/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Tüm Cep Telefonları",
+    "code": "",
+    "url": "/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Apple",
+    "code": "",
+    "url": "/apple/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "General Mobile",
+    "code": "",
+    "url": "/general-mobile/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Honor",
+    "code": "",
+    "url": "/honor/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Huawei",
+    "code": "",
+    "url": "/huawei/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Oppo",
+    "code": "",
+    "url": "/oppo/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Samsung",
+    "code": "",
+    "url": "/samsung/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "TCL",
+    "code": "",
+    "url": "/tcl/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Tecno",
+    "code": "",
+    "url": "/tecno/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Vivo",
+    "code": "",
+    "url": "/vivo/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Xiaomi",
+    "code": "",
+    "url": "/xiaomi/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "iPhone Modelleri",
+    "code": "",
+    "url": "/apple/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Tüm iPhone Modelleri",
+    "code": "",
+    "url": "/apple/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Samsung Galaxy Modelleri",
+    "code": "",
+    "url": "/samsung/cep-telefonu-modelleri/?stk=true",
+    "children": []
+  },
+  {
+    "name": "Tüm Samsung Galaxy Modelleri",
+    "code": "",
+    "url": "/samsung/cep-telefonu-modelleri/?stk=true",
+    "children": []
+  },
+  {
+    "name": "Tüm Telefon Ürünlerini Gör",
+    "code": "",
+    "url": "/cep-telefonu-modelleri",
+    "children": []
+  },
+  {
+    "name": "Outlet Cep Telefonları",
+    "code": "",
+    "url": "/outlet/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Samsung Modelleri",
+    "code": "",
+    "url": "/samsung/cep-telefonu-modelleri/?stk=true",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar, Tablet",
+    "code": "",
+    "url": "/bilgisayar/",
+    "children": []
+  },
+  {
+    "name": "Tüm Bilgisayarlar ve Tabletler",
+    "code": "",
+    "url": "/bilgisayar/",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar Parçaları",
+    "code": "",
+    "url": "/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Tüm Bilgisayar Parçaları",
+    "code": "",
+    "url": "/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Ram",
+    "code": "",
+    "url": "/bilgisayar-ram-bellek/",
+    "children": []
+  },
+  {
+    "name": "Mouse",
+    "code": "",
+    "url": "/bilgisayar-mouse/",
+    "children": []
+  },
+  {
+    "name": "Monitör",
+    "code": "",
+    "url": "/bilgisayar-monitorleri/",
+    "children": []
+  },
+  {
+    "name": "Tüm Monitörler",
+    "code": "",
+    "url": "/bilgisayar-monitorleri/",
+    "children": []
+  },
+  {
+    "name": "Tüm Bilgisayar Ürünlerini Gör",
+    "code": "",
+    "url": "/bilgisayar",
+    "children": []
+  },
+  {
+    "name": "Monitörler",
+    "code": "",
+    "url": "/bilgisayar-monitorleri/",
+    "children": []
+  },
+  {
+    "name": "TV Aksesuarları",
+    "code": "",
+    "url": "/tv-aksesuarlari",
+    "children": []
+  },
+  {
+    "name": "Tüm TV Aksesuarları",
+    "code": "",
+    "url": "/tv-aksesuarlari",
+    "children": []
+  },
+  {
+    "name": "TV Box",
+    "code": "",
+    "url": "/tv-box/",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar Kasası",
+    "code": "",
+    "url": "/bilgisayar-kasasi/",
+    "children": []
+  },
+  {
+    "name": "Tüm Bilgisayar Parçaları Ürünlerini Gör",
+    "code": "",
+    "url": "/bilgisayar-bilesenleri",
+    "children": []
+  },
+  {
+    "name": "Ram (Bellek)",
+    "code": "",
+    "url": "/bilgisayar-ram-bellek/",
+    "children": []
+  },
+  {
+    "name": "Outlet Bilgisayar Kasaları",
+    "code": "",
+    "url": "/outlet/bilgisayar-kasasi/",
+    "children": []
+  },
+  {
+    "name": "Outlet Cep Telefonu",
+    "code": "",
+    "url": "/outlet/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Outlet Monitörler",
+    "code": "",
+    "url": "/outlet/bilgisayar-monitorleri/",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar ve Tablet",
+    "code": "",
+    "url": "/outlet/bilgisayar/",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar",
+    "code": "",
+    "url": "/bilgisayar/",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar Bileşenleri",
+    "code": "",
+    "url": "/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Realme",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/realme/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Tcl",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/tcl/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "Omix",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/omix/cep-telefonu-modelleri/",
+    "children": []
+  },
+  {
+    "name": "kavisli ekran",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/bilgisayar-monitorleri/?opf=p15176/",
+    "children": []
+  },
+  {
+    "name": "AMD",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/amd/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Asus",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/asus/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Cooler Master",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/cooler-master/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Corsair",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/corsair/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Cougar",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/cougar/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "MSI",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/msi/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Rampage",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/rampage/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Toshiba",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/toshiba/bilgisayar-bilesenleri/",
+    "children": []
+  },
+  {
+    "name": "Crucial",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/crucial/bilgisayar-ram-bellek/",
+    "children": []
+  },
+  {
+    "name": "Gskill",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/gskill/bilgisayar-ram-bellek/",
+    "children": []
+  },
+  {
+    "name": "Lexar",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/lexar/bilgisayar-ram-bellek/",
+    "children": []
+  },
+  {
+    "name": "Micron",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/micron/bilgisayar-ram-bellek/",
+    "children": []
+  },
+  {
+    "name": "XPG",
+    "code": "",
+    "url": "https://www.vatanbilgisayar.com/xpg/bilgisayar-ram-bellek/",
+    "children": []
+  }
+]

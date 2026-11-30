@@ -1,0 +1,680 @@
+[
+  {
+    "name": "Buhar Kazanlı Ütü",
+    "code": "117002002",
+    "url": "https://www.teknosa.com/-c-117002002",
+    "children": []
+  },
+  {
+    "name": "Buharlı Ütü",
+    "code": "117002003",
+    "url": "https://www.teknosa.com/-c-117002003",
+    "children": []
+  },
+  {
+    "name": "Telefon &amp; Aksesuar",
+    "code": "100",
+    "url": "/telefon-c-100",
+    "children": []
+  },
+  {
+    "name": "İklimlendirme",
+    "code": "117007002",
+    "url": "/klima-c-117007002",
+    "children": []
+  },
+  {
+    "name": "Bilgisayar &amp; Tablet",
+    "code": "116",
+    "url": "/bilgisayar-tablet-c-116",
+    "children": []
+  },
+  {
+    "name": "TV, Ses ve Görüntü",
+    "code": "101",
+    "url": "/tv-ses-goruntu-sistemleri-c-101",
+    "children": []
+  },
+  {
+    "name": "Beyaz Eşya",
+    "code": "103",
+    "url": "/beyaz-esya-ankastre-c-103",
+    "children": []
+  },
+  {
+    "name": "Elektrikli Ev Aletleri",
+    "code": "117",
+    "url": "/elektrikli-ev-aletleri-c-117",
+    "children": []
+  },
+  {
+    "name": "İncele",
+    "code": "5278",
+    "url": "/depolari-bosaltiyoruz-elektrikli-ev-aletleri-c-5278?sort=bestSellerPoint-desc&amp;s=%3Arelevance%3Aseller%3Ateknosa",
+    "children": []
+  },
+  {
+    "name": "cep telefonu modelleri",
+    "code": "100",
+    "url": "https://www.teknosa.com/telefon-c-100",
+    "children": []
+  },
+  {
+    "name": "iPhone 16",
+    "code": "100001001029",
+    "url": "https://www.teknosa.com/iphone-16-c-100001001029",
+    "children": []
+  },
+  {
+    "name": "iPhone 16 Pro",
+    "code": "100001001031",
+    "url": "https://www.teknosa.com/iphone-16-pro-c-100001001031",
+    "children": []
+  },
+  {
+    "name": "Apple",
+    "code": "100001001",
+    "url": "https://www.teknosa.com/ios-telefon-c-100001001",
+    "children": []
+  },
+  {
+    "name": "iPhone 17",
+    "code": "100001001034",
+    "url": "https://www.teknosa.com/iphone-17-c-100001001034",
+    "children": []
+  },
+  {
+    "name": "iPhone Air",
+    "code": "100001001035",
+    "url": "https://www.teknosa.com/iphone-air-c-100001001035",
+    "children": []
+  },
+  {
+    "name": "iPhone 17 Pro",
+    "code": "100001001036",
+    "url": "https://www.teknosa.com/iphone-17-pro-c-100001001036",
+    "children": []
+  },
+  {
+    "name": "iPhone 17 Pro Max",
+    "code": "100001001037",
+    "url": "https://www.teknosa.com/iphone-17-pro-max-c-100001001037",
+    "children": []
+  },
+  {
+    "name": "yenilenmiş telefon modelleri",
+    "code": "124001001",
+    "url": "https://www.teknosa.com/yenilenmis-cep-telefonu-c-124001001",
+    "children": []
+  },
+  {
+    "name": "notebook",
+    "code": "116004",
+    "url": "https://www.teknosa.com/laptop-notebook-c-116004",
+    "children": []
+  },
+  {
+    "name": "tablet",
+    "code": "116012",
+    "url": "https://www.teknosa.com/tablet-c-116012",
+    "children": []
+  },
+  {
+    "name": "gaming notebook modelleri",
+    "code": "116006001",
+    "url": "https://www.teknosa.com/gaming-laptop-c-116006001",
+    "children": []
+  },
+  {
+    "name": "bilgisayar çantası",
+    "code": "116003009",
+    "url": "https://www.teknosa.com/laptop-cantasi-c-116003009",
+    "children": []
+  },
+  {
+    "name": "mouse",
+    "code": "116010008",
+    "url": "https://www.teknosa.com/mouse-c-116010008",
+    "children": []
+  },
+  {
+    "name": "klavye",
+    "code": "116010005",
+    "url": "https://www.teknosa.com/klavye-c-116010005",
+    "children": []
+  },
+  {
+    "name": "laptop standı",
+    "code": "116003004",
+    "url": "https://www.teknosa.com/laptop-standi-c-116003004",
+    "children": []
+  },
+  {
+    "name": "Giyilebilir teknoloji",
+    "code": "100004",
+    "url": "https://www.teknosa.com/giyilebilir-teknoloji-c-100004",
+    "children": []
+  },
+  {
+    "name": "akıllı saat modelleri",
+    "code": "100004001",
+    "url": "https://www.teknosa.com/akilli-saat-c-100004001",
+    "children": []
+  },
+  {
+    "name": "Bluetooth kulaklık modelleri",
+    "code": "10000601",
+    "url": "https://www.teknosa.com/bluetooth-kulaklik-c-10000601",
+    "children": []
+  },
+  {
+    "name": "beyaz eşya ve ankastre",
+    "code": "103",
+    "url": "https://www.teknosa.com/beyaz-esya-ankastre-c-103",
+    "children": []
+  },
+  {
+    "name": "buzdolabı",
+    "code": "10301",
+    "url": "https://www.teknosa.com/buzdolabi-c-10301",
+    "children": []
+  },
+  {
+    "name": "çamaşır makinesi",
+    "code": "10302",
+    "url": "https://www.teknosa.com/camasir-makinesi-c-10302",
+    "children": []
+  },
+  {
+    "name": "bulaşık makinesi",
+    "code": "10303",
+    "url": "https://www.teknosa.com/bulasik-makinesi-c-10303",
+    "children": []
+  },
+  {
+    "name": "fırın",
+    "code": "10305",
+    "url": "https://www.teknosa.com/firin-c-10305",
+    "children": []
+  },
+  {
+    "name": "ankastre set",
+    "code": "10306",
+    "url": "https://www.teknosa.com/ankastre-set-c-10306",
+    "children": []
+  },
+  {
+    "name": "Beyaz eşya",
+    "code": "103",
+    "url": "https://www.teknosa.com/beyaz-esya-ankastre-c-103",
+    "children": []
+  },
+  {
+    "name": "Derin dondurucu",
+    "code": "10304",
+    "url": "https://www.teknosa.com/derin-dondurucu-c-10304",
+    "children": []
+  },
+  {
+    "name": "elektrikli ev aletleri",
+    "code": "117",
+    "url": "https://www.teknosa.com/elektrikli-ev-aletleri-c-117",
+    "children": []
+  },
+  {
+    "name": "Ütü",
+    "code": "117002",
+    "url": "https://www.teknosa.com/utu-utu-masasi-c-117002",
+    "children": []
+  },
+  {
+    "name": "blender",
+    "code": "117003020",
+    "url": "https://www.teknosa.com/blender-c-117003020",
+    "children": []
+  },
+  {
+    "name": "mikser",
+    "code": "117003021",
+    "url": "https://www.teknosa.com/mikser-c-117003021",
+    "children": []
+  },
+  {
+    "name": "mutfak robotu",
+    "code": "117003022",
+    "url": "https://www.teknosa.com/mutfak-robotu-c-117003022",
+    "children": []
+  },
+  {
+    "name": "tost makinesi",
+    "code": "117003001",
+    "url": "https://www.teknosa.com/tost-makinesi-c-117003001",
+    "children": []
+  },
+  {
+    "name": "airfryer",
+    "code": "117003012",
+    "url": "https://www.teknosa.com/fritoz-airfryer-c-117003012",
+    "children": []
+  },
+  {
+    "name": "şarjlı süpürge",
+    "code": "117005002",
+    "url": "https://www.teknosa.com/sarjli-supurge-c-117005002",
+    "children": []
+  },
+  {
+    "name": "dikey süpürge",
+    "code": "117005001",
+    "url": "https://www.teknosa.com/dikey-supurge-c-117005001",
+    "children": []
+  },
+  {
+    "name": "kişisel bakım ürünleri",
+    "code": "118",
+    "url": "https://www.teknosa.com/kisisel-bakim-c-118",
+    "children": []
+  },
+  {
+    "name": "Şarjlı süpürge modelleri",
+    "code": "117005002",
+    "url": "https://www.teknosa.com/sarjli-supurge-c-117005002",
+    "children": []
+  },
+  {
+    "name": "tıraş makineleri",
+    "code": "118001",
+    "url": "https://www.teknosa.com/tiras-urunleri-c-118001",
+    "children": []
+  },
+  {
+    "name": "saç düzleştiricileri",
+    "code": "118005002001",
+    "url": "https://www.teknosa.com/sac-duzlestirici-c-118005002001",
+    "children": []
+  },
+  {
+    "name": "saç kurutma makineleri",
+    "code": "118005001",
+    "url": "https://www.teknosa.com/sac-kurutma-makinesi-c-118005001",
+    "children": []
+  },
+  {
+    "name": "epilatörler",
+    "code": "118002001",
+    "url": "https://www.teknosa.com/epilasyon-aleti-c-118002001",
+    "children": []
+  },
+  {
+    "name": "Televizyon ve ses sistemleri",
+    "code": "101",
+    "url": "https://www.teknosa.com/televizyon-ses-goruntu-sistemleri-c-101",
+    "children": []
+  },
+  {
+    "name": "bilgisayar",
+    "code": "116",
+    "url": "https://www.teknosa.com/bilgisayar-tablet-c-116",
+    "children": []
+  },
+  {
+    "name": "oyun ekipmanları",
+    "code": "119",
+    "url": "https://www.teknosa.com/konsol-oyun-oyuncu-ekipmanlari-c-119",
+    "children": []
+  },
+  {
+    "name": "oyun konsolları",
+    "code": "119007",
+    "url": "https://www.teknosa.com/oyun-konsolu-c-119007",
+    "children": []
+  },
+  {
+    "name": "oyuncu bilgisayarları",
+    "code": "116006002",
+    "url": "https://www.teknosa.com/gaming-masaustu-c-116006002",
+    "children": []
+  },
+  {
+    "name": "oyuncu kulaklıkları",
+    "code": "119005003",
+    "url": "https://www.teknosa.com/oyuncu-kulakligi-c-119005003",
+    "children": []
+  },
+  {
+    "name": "klavyeler",
+    "code": "119005008",
+    "url": "https://www.teknosa.com/oyuncu-klavyesi-c-119005008",
+    "children": []
+  },
+  {
+    "name": "Klavye ve mouse setleri",
+    "code": "116010006",
+    "url": "https://www.teknosa.com/klavye-mouse-seti-c-116010006",
+    "children": []
+  },
+  {
+    "name": "oyuncu monitörleri",
+    "code": "119005001",
+    "url": "https://www.teknosa.com/oyuncu-monitoru-c-119005001",
+    "children": []
+  },
+  {
+    "name": "oyuncu koltukları",
+    "code": "119001001",
+    "url": "https://www.teknosa.com/oyuncu-koltugu-c-119001001",
+    "children": []
+  },
+  {
+    "name": "akıllı bileklikler",
+    "code": "100004002",
+    "url": "https://www.teknosa.com/akilli-bileklik-c-100004002",
+    "children": []
+  },
+  {
+    "name": "spor saatleri",
+    "code": "100004001",
+    "url": "https://www.teknosa.com/akilli-saat-c-100004001",
+    "children": []
+  },
+  {
+    "name": "Bluetooth kulaklıklar",
+    "code": "10000601",
+    "url": "https://www.teknosa.com/bluetooth-kulaklik-c-10000601",
+    "children": []
+  },
+  {
+    "name": "drone",
+    "code": "123002001",
+    "url": "https://www.teknosa.com/drone-multikopter-c-123002001",
+    "children": []
+  },
+  {
+    "name": "aksiyon kameraları",
+    "code": "1070201",
+    "url": "https://www.teknosa.com/aksiyon-kamera-c-1070201",
+    "children": []
+  },
+  {
+    "name": "Yoga matı",
+    "code": "122006001001",
+    "url": "https://www.teknosa.com/yoga-mati-c-122006001001",
+    "children": []
+  },
+  {
+    "name": "koşu bandı",
+    "code": "122006005001",
+    "url": "https://www.teknosa.com/kosu-bandi-c-122006005001",
+    "children": []
+  },
+  {
+    "name": "dambıl",
+    "code": "122006008001",
+    "url": "https://www.teknosa.com/dambil-agirlik-plakasi-c-122006008001",
+    "children": []
+  },
+  {
+    "name": "güvenlik kameraları",
+    "code": "101013",
+    "url": "https://www.teknosa.com/guvenlik-kamera-sistemleri-c-101013",
+    "children": []
+  },
+  {
+    "name": "alarm sistemleri",
+    "code": "115001005",
+    "url": "https://www.teknosa.com/akilli-sensor-alarm-c-115001005",
+    "children": []
+  },
+  {
+    "name": "akıllı prizler",
+    "code": "115001007",
+    "url": "https://www.teknosa.com/akilli-priz-c-115001007",
+    "children": []
+  },
+  {
+    "name": "akıllı anahtarlar",
+    "code": "115001010",
+    "url": "https://www.teknosa.com/akilli-anahtar-c-115001010",
+    "children": []
+  },
+  {
+    "name": "enerji tasarruf ürünleri",
+    "code": "115001009",
+    "url": "https://www.teknosa.com/enerji-tasarruf-urunleri-c-115001009",
+    "children": []
+  },
+  {
+    "name": "klima",
+    "code": "117007002",
+    "url": "https://www.teknosa.com/klima-c-117007002",
+    "children": []
+  },
+  {
+    "name": "vantilatör",
+    "code": "117007005",
+    "url": "https://www.teknosa.com/vantilator-c-117007005",
+    "children": []
+  },
+  {
+    "name": "Telefon aksesuarları",
+    "code": "353",
+    "url": "https://www.teknosa.com/preo-aksesuar-c-353",
+    "children": []
+  },
+  {
+    "name": "Sofra ve mutfak",
+    "code": "3898",
+    "url": "https://www.teknosa.com/sofra-urunleri-c-3898",
+    "children": []
+  },
+  {
+    "name": "bahçe ve hırdavat",
+    "code": "3984",
+    "url": "https://www.teknosa.com/hirdavat-bahce-urunleri-c-3984",
+    "children": []
+  },
+  {
+    "name": "anne ve bebek",
+    "code": "3963",
+    "url": "https://www.teknosa.com/anne-bebek-oyuncak-c-3963",
+    "children": []
+  },
+  {
+    "name": "evcil hayvan",
+    "code": "3653",
+    "url": "https://www.teknosa.com/evcil-hayvan-urunleri-c-3653",
+    "children": []
+  },
+  {
+    "name": "spor ve fitness",
+    "code": "3939",
+    "url": "https://www.teknosa.com/spor-fitness-urunleri-c-3939",
+    "children": []
+  },
+  {
+    "name": "kamp ve outdoor",
+    "code": "3940",
+    "url": "https://www.teknosa.com/kamp-outdoor-urunleri-c-3940",
+    "children": []
+  },
+  {
+    "name": "oto aksesuarları",
+    "code": "5031",
+    "url": "https://www.teknosa.com/oto-urunleri-c-5031",
+    "children": []
+  },
+  {
+    "name": "çanta ve valiz",
+    "code": "122001001",
+    "url": "https://www.teknosa.com/canta-valiz-c-122001001",
+    "children": []
+  },
+  {
+    "name": "iPhone 18 Pro",
+    "code": "100001001041",
+    "url": "/iphone-18-pro-c-100001001041",
+    "children": []
+  },
+  {
+    "name": "iPhone 18 Pro Max",
+    "code": "100001001042",
+    "url": "/iphone-18-pro-max-c-100001001042",
+    "children": []
+  },
+  {
+    "name": "iPhone 16 Pro Max",
+    "code": "100001001032",
+    "url": "/iphone-16-pro-max-c-100001001032",
+    "children": []
+  },
+  {
+    "name": "iPhone 16 Plus",
+    "code": "100001001030",
+    "url": "/iphone-16-plus-c-100001001030",
+    "children": []
+  },
+  {
+    "name": "iPhone 16E",
+    "code": "5471",
+    "url": "/iphone-16e-c-5471",
+    "children": []
+  },
+  {
+    "name": "iPhone 15",
+    "code": "100001001025",
+    "url": "/iphone-15-c-100001001025",
+    "children": []
+  },
+  {
+    "name": "iPhone 13",
+    "code": "100001001017",
+    "url": "/iphone-13-c-100001001017",
+    "children": []
+  },
+  {
+    "name": "Samsung Galaxy S26",
+    "code": "5935",
+    "url": "/samsung-galaxy-s26-5g-c-5935",
+    "children": []
+  },
+  {
+    "name": "Samsung Galaxy S25",
+    "code": "5432",
+    "url": "/samsung-galaxy-s25-c-5432",
+    "children": []
+  },
+  {
+    "name": "Samsung Galaxy S24",
+    "code": "5154",
+    "url": "/samsung-galaxy-s24-c-5154",
+    "children": []
+  },
+  {
+    "name": "iPad",
+    "code": "5157",
+    "url": "/ipad-c-5157",
+    "children": []
+  },
+  {
+    "name": "Playstation 5",
+    "code": "119007001",
+    "url": "/playstation-oyun-konsolu-c-119007001",
+    "children": []
+  },
+  {
+    "name": "Dyson Airwrap",
+    "code": "5643",
+    "url": "/dyson-airwrap-c-5643",
+    "children": []
+  },
+  {
+    "name": "Shark Süpürge",
+    "code": "5635",
+    "url": "/shark-supurge-c-5635",
+    "children": []
+  },
+  {
+    "name": "Cep Telefonu",
+    "code": "100001",
+    "url": "/cep-telefonu-c-100001",
+    "children": []
+  },
+  {
+    "name": "iPhone",
+    "code": "100001001",
+    "url": "/ios-telefon-c-100001001 ",
+    "children": []
+  },
+  {
+    "name": "Yenilenmiş Telefon",
+    "code": "124001001",
+    "url": "/yenilenmis-cep-telefonu-c-124001001",
+    "children": []
+  },
+  {
+    "name": "Android Telefonlar",
+    "code": "100001002",
+    "url": "/android-telefon-c-100001002",
+    "children": []
+  },
+  {
+    "name": "Laptop / Notebook",
+    "code": "116004",
+    "url": "/laptop-notebook-c-116004",
+    "children": []
+  },
+  {
+    "name": "Oyun Bilgisayarı / Gaming Notebook",
+    "code": "116006",
+    "url": "/oyuncu-bilgisayari-c-116006",
+    "children": []
+  },
+  {
+    "name": "Televizyon",
+    "code": "101001",
+    "url": "/televizyonlar-c-101001",
+    "children": []
+  },
+  {
+    "name": "65 inç TV",
+    "code": "101001",
+    "url": "/televizyon-c-101001?s=%3Arelevance%3Aekran_boyutu_101-CLS-2100%3A65%2Bin%25C3%25A7%2B%2B",
+    "children": []
+  },
+  {
+    "name": "Tablet",
+    "code": "116012",
+    "url": "/tablet-c-116012",
+    "children": []
+  },
+  {
+    "name": "Dikey Süpürge",
+    "code": "117005001",
+    "url": "/dikey-supurge-c-117005001",
+    "children": []
+  },
+  {
+    "name": "Akıllı Saat",
+    "code": "100004001",
+    "url": "/akilli-saat-c-100004001",
+    "children": []
+  },
+  {
+    "name": "Bluetooth Kulaklık",
+    "code": "10000601",
+    "url": "/bluetooth-kulaklik-c-10000601",
+    "children": []
+  },
+  {
+    "name": "Shark Hava Temizleyici",
+    "code": "5640",
+    "url": "/shark-hava-temizleyici-c-5640",
+    "children": []
+  },
+  {
+    "name": "Elektrikli Scooter",
+    "code": "122002001",
+    "url": "/elektrikli-scooter-c-122002001",
+    "children": []
+  }
+]

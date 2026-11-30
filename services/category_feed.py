@@ -47,13 +47,42 @@ API_STORES = (
 
 @lru_cache(maxsize=1)
 def _registry() -> dict:
-    path = Path(__file__).resolve().parent / "data" / "site_category_registry.json"
+    data_dir = Path(__file__).resolve().parent / "data"
+    path = data_dir / "site_category_registry.json"
     if not path.exists():
-        path = Path(__file__).resolve().parent / "data" / "site_taxonomy.json"
+        path = data_dir / "site_taxonomy.json"
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        reg = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        return {}
+        reg = {}
+
+    # Tam kategori agaci (8 sitenin API + REA/REA DOM birlesimi) varsa
+    # site kategori haritasini ve alt kategori listelerini onunla zenginlestir.
+    tree_path = data_dir / "site_category_tree.json"
+    if tree_path.exists():
+        try:
+            tree = json.loads(tree_path.read_text(encoding="utf-8"))
+            site_cats = {k: list(v) for k, v in (reg.get("site_categories") or {}).items()}
+            subs = {k: list(v) for k, v in (reg.get("canonical_subcategories") or {}).items()}
+            for node in tree.get("canonical_categories", []):
+                name = node.get("name")
+                if not name:
+                    continue
+                children = [c.get("name") for c in node.get("subcategories", []) if c.get("name")]
+                if children:
+                    subs.setdefault(name, [])
+                    for c in children:
+                        if c not in subs[name]:
+                            subs[name].append(c)
+                for site in node.get("sites", []):
+                    site_cats.setdefault(site, [])
+                    if name not in site_cats[site]:
+                        site_cats[site].append(name)
+            reg["site_categories"] = site_cats
+            reg["canonical_subcategories"] = subs
+        except Exception:
+            pass
+    return reg
 
 
 def api_store_categories() -> list:

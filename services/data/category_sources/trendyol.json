@@ -1,0 +1,5646 @@
+[
+  {
+    "name": "Spor Malzemeleri",
+    "code": "spor-aletleri-x-c104192",
+    "children": [
+      {
+        "name": "Deniz & Plaj",
+        "code": "sisme-deniz-havuz-urunu-x-c104539",
+        "children": []
+      },
+      {
+        "name": "Kaykay",
+        "code": "kaykay-x-c1091",
+        "children": []
+      },
+      {
+        "name": "Paten",
+        "code": "paten-x-c1138",
+        "children": []
+      },
+      {
+        "name": "Kamp Malzemeleri",
+        "code": "kamp-malzemesi-x-c104250",
+        "children": []
+      },
+      {
+        "name": "Dağcılık & Tırmanış",
+        "code": "dagcilik-malzemeleri-x-c104268",
+        "children": []
+      },
+      {
+        "name": "Aksiyon Kamera",
+        "code": "aksiyon-kamera-x-c104245",
+        "children": []
+      },
+      {
+        "name": "Çadır Uyku Tulumu",
+        "code": "cadir-uyku-tulumu-x-c104256",
+        "children": []
+      },
+      {
+        "name": "Su Sporu Malzemeleri",
+        "code": "su-sporlari-x-c145901",
+        "children": []
+      },
+      {
+        "name": "Dalış Malzemeleri",
+        "code": "dalis-malzemeleri-x-c104238",
+        "children": []
+      },
+      {
+        "name": "Balıkçılık Malzemeleri",
+        "code": "av-balikcilik-malzemeleri-x-c104231",
+        "children": []
+      },
+      {
+        "name": "Tenis Malzemeleri",
+        "code": "tenis-x-c145769",
+        "children": []
+      },
+      {
+        "name": "Kayak ve Snowboard",
+        "code": "kayak-ve-snowboard-x-c145855",
+        "children": []
+      },
+      {
+        "name": "Okçuluk",
+        "code": "okculuk-sporu-x-c145746",
+        "children": []
+      },
+      {
+        "name": "Çadır",
+        "code": "cadir-x-c104254",
+        "children": []
+      },
+      {
+        "name": "Havlu",
+        "code": "spor-havlusu-y-s20793",
+        "children": []
+      },
+      {
+        "name": "Suluk",
+        "code": "sporcu-matarasi-x-c145893",
+        "children": []
+      },
+      {
+        "name": "Matlar",
+        "code": "pilates-minder-ve-mat-x-c109295",
+        "children": []
+      },
+      {
+        "name": "Bisiklet",
+        "code": "bisiklet-x-c104580",
+        "children": []
+      },
+      {
+        "name": "Termos",
+        "code": "termos-x-c1193",
+        "children": []
+      },
+      {
+        "name": "Pilates Topları",
+        "code": "pilates-topu-x-c109292",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Evde Spor Aletleri",
+    "code": "spor-aletleri-x-c104192",
+    "children": [
+      {
+        "name": "Elastik Bant",
+        "code": "direnc-lastigi-x-c109294",
+        "children": []
+      },
+      {
+        "name": "El Yayı",
+        "code": "el-yayi-x-c145850",
+        "children": []
+      },
+      {
+        "name": "Mat",
+        "code": "pilates-minder-ve-mat-x-c109295",
+        "children": []
+      },
+      {
+        "name": "Çalışma İstasyonları",
+        "code": "calisma-istasyonlari-x-c104286",
+        "children": []
+      },
+      {
+        "name": "Atlama İpi",
+        "code": "atlama-ipi-y-s3523",
+        "children": []
+      },
+      {
+        "name": "Boks Eldiveni",
+        "code": "boks-eldiveni-x-c145668",
+        "children": []
+      },
+      {
+        "name": "Dambıl Seti",
+        "code": "dambillar-ve-agirlik-plakalari-x-c104287",
+        "children": []
+      },
+      {
+        "name": "Eliptik Bisiklet",
+        "code": "eliptik-bisiklet-y-s4014",
+        "children": []
+      },
+      {
+        "name": "Barfiks Barı",
+        "code": "barfiks-ve-sinav-barlari-x-c104285",
+        "children": []
+      },
+      {
+        "name": "Eldiven",
+        "code": "agirlik-eldiveni-kemer-x-c104283",
+        "children": []
+      },
+      {
+        "name": "Kettlebell",
+        "code": "kettlebell-y-s4431",
+        "children": []
+      },
+      {
+        "name": "Kondisyon Bisikleti",
+        "code": "kondisyon-bisikletleri-x-c104276",
+        "children": []
+      },
+      {
+        "name": "Yürüme Bandı",
+        "code": "kosu-bantlari-x-c104277",
+        "children": []
+      },
+      {
+        "name": "Pilates Topu",
+        "code": "pilates-topu-x-c109292",
+        "children": []
+      },
+      {
+        "name": "Kürek Çekme Aleti",
+        "code": "kurek-x-c104288",
+        "children": []
+      },
+      {
+        "name": "Boks Bandajı",
+        "code": "boks-bandaji-x-c145667",
+        "children": []
+      },
+      {
+        "name": "Crossfit",
+        "code": "crossfit-x-c145808",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "EV & MOBİLYA",
+    "code": "butik/liste/12/ev--mobilya",
+    "children": [
+      {
+        "name": "Sofra & Mutfak",
+        "code": "sofra-mutfak-x-c1354",
+        "children": [
+          {
+            "name": "Yemek Takımı",
+            "code": "yemek-takimi-x-c1208",
+            "children": []
+          },
+          {
+            "name": "Çatal Kaşık Bıçak Seti",
+            "code": "catal-kasik-bicak-x-c108824",
+            "children": []
+          },
+          {
+            "name": "Baharat Takımı",
+            "code": "baharatlik-x-c1009",
+            "children": []
+          },
+          {
+            "name": "Bardak",
+            "code": "bardak-kadeh-x-c101502",
+            "children": []
+          },
+          {
+            "name": "Fırın & Kek Kalıbı",
+            "code": "firin-kek-kaliplari-x-c101504",
+            "children": []
+          },
+          {
+            "name": "Çaydanlık",
+            "code": "caydanlik-x-c1035",
+            "children": []
+          },
+          {
+            "name": "Tencere Seti",
+            "code": "tencere-x-c1191",
+            "children": []
+          },
+          {
+            "name": "Kadeh",
+            "code": "kadeh-x-c1076",
+            "children": []
+          },
+          {
+            "name": "Servis Tabağı",
+            "code": "servis-tabagi-x-c143226",
+            "children": []
+          },
+          {
+            "name": "Yemek Tabağı",
+            "code": "yemek-tabagi-x-c143225",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Banyo",
+        "code": "banyo-x-c104166",
+        "children": [
+          {
+            "name": "Havlu & Havlu Seti",
+            "code": "havlu-havlu-seti-x-c1064",
+            "children": []
+          },
+          {
+            "name": "Bornoz",
+            "code": "bornoz-x-c1024",
+            "children": []
+          },
+          {
+            "name": "Banyo Seti",
+            "code": "banyo-seti-x-c104210",
+            "children": []
+          },
+          {
+            "name": "Banyo Paspası",
+            "code": "banyo-paspasi-x-c109003",
+            "children": []
+          },
+          {
+            "name": "Kadın Bornoz",
+            "code": "kadin-bornoz-x-g1-c1024",
+            "children": []
+          },
+          {
+            "name": "Erkek Bornoz",
+            "code": "erkek-bornoz-x-g2-c1024",
+            "children": []
+          },
+          {
+            "name": "Peştamal",
+            "code": "pestemal-x-c144025",
+            "children": []
+          },
+          {
+            "name": "Ayak Havlusu",
+            "code": "ayak-havlusu-y-s5229",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Ev Tekstili",
+        "code": "ev-tekstili-x-c94",
+        "children": [
+          {
+            "name": "Yatak Odası",
+            "code": "yatak-odasi-tekstili-x-c104442",
+            "children": []
+          },
+          {
+            "name": "Halı & Kilim & Paspas",
+            "code": "hali-kilim-paspas-x-c101514",
+            "children": []
+          },
+          {
+            "name": "Perde",
+            "code": "perde-x-c1141",
+            "children": []
+          },
+          {
+            "name": "Nevresim Takımı",
+            "code": "nevresim-takimi-x-c1123",
+            "children": []
+          },
+          {
+            "name": "Yastık",
+            "code": "yastik-x-c1206",
+            "children": []
+          },
+          {
+            "name": "Kırlent ve Kılıfı",
+            "code": "kirlent-ve-kirlent-kilifi-x-c104214",
+            "children": []
+          },
+          {
+            "name": "Mutfak Havlusu",
+            "code": "mutfak-havlusu-kurulama-bezi-x-c104440",
+            "children": []
+          },
+          {
+            "name": "Uyku Seti",
+            "code": "uyku-seti-x-c1200",
+            "children": []
+          },
+          {
+            "name": "Yatak Örtüsü",
+            "code": "yatak-ortusu-x-c93",
+            "children": []
+          },
+          {
+            "name": "Battaniye",
+            "code": "battaniye-x-c1013",
+            "children": []
+          },
+          {
+            "name": "Yorgan",
+            "code": "yorgan-x-c1211",
+            "children": []
+          },
+          {
+            "name": "Elektrikli Battaniye",
+            "code": "elektrikli-battaniye-y-s4005",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Ev Dekorasyon",
+        "code": "ev-dekorasyon-x-c95",
+        "children": [
+          {
+            "name": "Dekoratif Aksesuar",
+            "code": "dekoratif-aksesuarlar-x-c101521",
+            "children": []
+          },
+          {
+            "name": "Tablo",
+            "code": "tablo-x-c1185",
+            "children": []
+          },
+          {
+            "name": "Duvar Saati",
+            "code": "duvar-saati-x-c35",
+            "children": []
+          },
+          {
+            "name": "Ayna",
+            "code": "ayna-x-c107995",
+            "children": []
+          },
+          {
+            "name": "Oda Kokusu",
+            "code": "oda-kokusu-x-c105571",
+            "children": []
+          },
+          {
+            "name": "Trendyol Sanat",
+            "code": "sanat-eseri-x-c142625",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Aydınlatma",
+        "code": "aydinlatma-x-c1365",
+        "children": [
+          {
+            "name": "Avize",
+            "code": "avize-x-c1366",
+            "children": []
+          },
+          {
+            "name": "Lambader",
+            "code": "lambader-x-c103676",
+            "children": []
+          },
+          {
+            "name": "Abajur",
+            "code": "abajur-x-c101512",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Mobilya",
+        "code": "mobilya-x-c1119",
+        "children": [
+          {
+            "name": "Salon & Oturma Odası",
+            "code": "salon-oturma-odasi-mobilya-x-c104489",
+            "children": []
+          },
+          {
+            "name": "Yatak Odası",
+            "code": "yatak-odasi-mobilya-x-c104448",
+            "children": []
+          },
+          {
+            "name": "Bahçe Mobilyası",
+            "code": "bahce-mobilyasi-x-c104474",
+            "children": []
+          },
+          {
+            "name": "Çalışma Odası",
+            "code": "calisma-odasi-x-c104201",
+            "children": []
+          },
+          {
+            "name": "Yemek Odası",
+            "code": "yemek-odasi-takimi-x-c104484",
+            "children": []
+          },
+          {
+            "name": "Oturma Grupları",
+            "code": "salon-oturma-odasi-mobilya-x-c104489",
+            "children": []
+          },
+          {
+            "name": "Genç Odası",
+            "code": "genc-odasi-takimi-x-c105465",
+            "children": []
+          },
+          {
+            "name": "Koltuk Takımı",
+            "code": "koltuk-takimi-x-c105457",
+            "children": []
+          },
+          {
+            "name": "Mutfak Dolabı",
+            "code": "mutfak-dolaplari-x-c104507",
+            "children": []
+          },
+          {
+            "name": "Şifonyer",
+            "code": "sifonyer-x-c109216",
+            "children": []
+          },
+          {
+            "name": "Mutfak Tezgahı",
+            "code": "mutfak-tezgahi-y-s21100",
+            "children": []
+          },
+          {
+            "name": "Dolap",
+            "code": "dolap-x-c105328",
+            "children": []
+          },
+          {
+            "name": "Gardırop",
+            "code": "gardirop-x-c108623",
+            "children": []
+          },
+          {
+            "name": "Sandalye",
+            "code": "sandalye-y-s4779",
+            "children": []
+          },
+          {
+            "name": "Zigon",
+            "code": "zigon-x-c104572",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Hobi",
+        "code": "hobi-x-c97",
+        "children": [
+          {
+            "name": "Parti Malzemeleri",
+            "code": "parti-malzemeleri-x-c1136",
+            "children": []
+          },
+          {
+            "name": "Müzik Alet ve Ekipmanları",
+            "code": "muzik-x-c1357",
+            "children": []
+          },
+          {
+            "name": "Hediyelik Ürünler",
+            "code": "hediyelik-urunler-x-c110312",
+            "children": []
+          },
+          {
+            "name": "Hobi Malzemeleri",
+            "code": "hobi-malzemeleri-x-c104142",
+            "children": []
+          },
+          {
+            "name": "Uzaktan Kumandalı Araçlar",
+            "code": "uzaktan-kumandali-araclar-x-c104569",
+            "children": []
+          },
+          {
+            "name": "Drone",
+            "code": "drone-ve-drone-aksesuarlari-x-c164208",
+            "children": []
+          },
+          {
+            "name": "Oyun Grupları",
+            "code": "oyun-gruplari-x-c108703",
+            "children": []
+          },
+          {
+            "name": "Yılbaşı Ürünleri",
+            "code": "yilbasi-urunleri-x-c108920",
+            "children": []
+          },
+          {
+            "name": "Led Işık",
+            "code": "led-isik-x-c108919",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Spor & Outdoor",
+        "code": "spor-aletleri-x-c104192",
+        "children": [
+          {
+            "name": "Koşu Bandı",
+            "code": "kosu-bantlari-x-c104277",
+            "children": []
+          },
+          {
+            "name": "Dumbell & Ağırlık",
+            "code": "dambillar-ve-agirlik-plakalari-x-c104287",
+            "children": []
+          },
+          {
+            "name": "Pilates & Yoga",
+            "code": "pilates-malzemeleri-x-c1146",
+            "children": []
+          },
+          {
+            "name": "Eliptik Bisiklet",
+            "code": "eliptik-bisiklet-y-s4014",
+            "children": []
+          },
+          {
+            "name": "Yoga Matı",
+            "code": "yoga-minderi-x-c145839",
+            "children": []
+          },
+          {
+            "name": "Sporcu Eldiveni",
+            "code": "agirlik-eldiveni-kemer-x-c104283",
+            "children": []
+          },
+          {
+            "name": "Pilates Topu",
+            "code": "pilates-topu-x-c109292",
+            "children": []
+          },
+          {
+            "name": "Sporcu Sulukları",
+            "code": "suluk-ve-matara-x-c103714",
+            "children": []
+          },
+          {
+            "name": "Termoslar",
+            "code": "termos-x-c1193",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kitap",
+        "code": "kitap-x-c91",
+        "children": [
+          {
+            "name": "Sınav Hazırlık Kitapları",
+            "code": "sinav-hazirlik-kitabi-x-c104360",
+            "children": []
+          },
+          {
+            "name": "Ders ve Yardımcı Kitaplar",
+            "code": "ders-ve-yardimci-kitaplar-x-c104420",
+            "children": []
+          },
+          {
+            "name": "Roman & Edebiyat Kitapları",
+            "code": "roman-hikaye-ve-edebiyat-x-c142659",
+            "children": []
+          },
+          {
+            "name": "Kişisel Gelişim & Psikoloji Kitapları",
+            "code": "kisisel-gelisim-psikoloji-x-c104342",
+            "children": []
+          },
+          {
+            "name": "Çocuk Bakım Kitapları",
+            "code": "aile-cocuk-bakimi-kitabi-x-c104404",
+            "children": []
+          },
+          {
+            "name": "Yabancı Dil Eğitim Kitapları",
+            "code": "yabanci-dil-egitim-kitabi-x-c104359",
+            "children": []
+          },
+          {
+            "name": "E-Kitaplar",
+            "code": "e-kitap-x-c103673",
+            "children": []
+          },
+          {
+            "name": "Din Kitapları",
+            "code": "din-mitoloji-x-c104375",
+            "children": []
+          },
+          {
+            "name": "Çizgi Roman ve Manga",
+            "code": "cizgi-roman-mizah-x-c104393",
+            "children": []
+          },
+          {
+            "name": "Yabancı Dil Çocuk Kitapları",
+            "code": "yabanci-dil-cocuk-kitabi-x-c104321",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kırtasiye",
+        "code": "kirtasiye-ofis-malzemeleri-x-c104125",
+        "children": [
+          {
+            "name": "Defter",
+            "code": "defter-x-c1233",
+            "children": []
+          },
+          {
+            "name": "Ajanda",
+            "code": "ajanda-x-c109121",
+            "children": []
+          },
+          {
+            "name": "Fotokopi Kağıdı",
+            "code": "fotokopi-kagidi-x-c106552",
+            "children": []
+          },
+          {
+            "name": "Kalem",
+            "code": "kalem-x-c1080",
+            "children": []
+          },
+          {
+            "name": "Boya Seti",
+            "code": "boya-seti-x-c106339",
+            "children": []
+          },
+          {
+            "name": "Dosyalama Arşivleme",
+            "code": "dosyalama-arsivleme-x-c104463",
+            "children": []
+          },
+          {
+            "name": "Masaüstü Gereçleri",
+            "code": "masaustu-gerecleri-x-c106133",
+            "children": []
+          },
+          {
+            "name": "Ofis Teknolojisi",
+            "code": "ofis-teknolojisi-x-c104424",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Otomobil & Motosiklet",
+        "code": "otomobil-ve-motosiklet-x-c105777",
+        "children": [
+          {
+            "name": "Oto Aksesuar",
+            "code": "oto-aksesuarlari-x-c103483",
+            "children": []
+          },
+          {
+            "name": "Oto Paspası",
+            "code": "oto-paspas-x-c104103",
+            "children": []
+          },
+          {
+            "name": "Oto Lastik",
+            "code": "lastik-x-c103902",
+            "children": []
+          },
+          {
+            "name": "Kask",
+            "code": "motosiklet-kasklari-x-c103849",
+            "children": []
+          },
+          {
+            "name": "Kol Dayama & Kolçak",
+            "code": "kolcaklar-x-c103868",
+            "children": []
+          },
+          {
+            "name": "Güneşlik & Perde",
+            "code": "araba-perdesi-y-s3469",
+            "children": []
+          },
+          {
+            "name": "Araç Kokusu",
+            "code": "araba-kokusu-x-c103873",
+            "children": []
+          },
+          {
+            "name": "Motosiklet Eldiveni",
+            "code": "motosiklet-eldivenleri-x-c103847",
+            "children": []
+          },
+          {
+            "name": "Motosiklet Montu",
+            "code": "motosiklet-montu-x-c104090",
+            "children": []
+          },
+          {
+            "name": "Motosiklet Botu",
+            "code": "motosiklet-ayakkabi-bot-x-c103844",
+            "children": []
+          },
+          {
+            "name": "Motosiklet Sepeti",
+            "code": "motosiklet-cantalari-x-c103833",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Yapı Market",
+        "code": "yapi-market-x-c103720",
+        "children": [
+          {
+            "name": "Banyo Yapı Malzemeleri",
+            "code": "banyo-yapi-malzemeleri-x-c105718",
+            "children": []
+          },
+          {
+            "name": "Elektrikli El Aleti",
+            "code": "elektrikli-el-aletleri-x-c103723",
+            "children": []
+          },
+          {
+            "name": "Hırdavat Ürünleri",
+            "code": "hirdavat-urunleri-x-c103725",
+            "children": []
+          },
+          {
+            "name": "Boya",
+            "code": "boya-x-c103721",
+            "children": []
+          },
+          {
+            "name": "Matkap",
+            "code": "matkap-x-c105661",
+            "children": []
+          },
+          {
+            "name": "Ampul",
+            "code": "ampul-x-c103675",
+            "children": []
+          },
+          {
+            "name": "Vidalama",
+            "code": "akulu-vidalama-x-c105660",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ELEKTRONİK",
+    "code": "butik/liste/5/elektronik",
+    "children": [
+      {
+        "name": "Küçük Ev Aletleri",
+        "code": "elektrikli-ev-aletleri-x-c1104",
+        "children": [
+          {
+            "name": "Süpürge",
+            "code": "supurge-x-c108939",
+            "children": []
+          },
+          {
+            "name": "Ütü",
+            "code": "utu-x-c1201",
+            "children": []
+          },
+          {
+            "name": "Robot Süpürge",
+            "code": "robot-supurge-x-c109453",
+            "children": []
+          },
+          {
+            "name": "Kahve Makinesi",
+            "code": "kahve-makinesi-x-c1079",
+            "children": []
+          },
+          {
+            "name": "Blender",
+            "code": "blender-seti-x-c103677",
+            "children": []
+          },
+          {
+            "name": "Çay Makinesi",
+            "code": "cay-makinesi-x-c108890",
+            "children": []
+          },
+          {
+            "name": "Tost Makinesi",
+            "code": "tost-makinesi-x-c1197",
+            "children": []
+          },
+          {
+            "name": "Mutfak Robotu",
+            "code": "dograyici-rondo-x-c101466",
+            "children": []
+          },
+          {
+            "name": "Buharlı Ütü",
+            "code": "buharli-utu-x-c109095",
+            "children": []
+          },
+          {
+            "name": "Kapsül Kahve Makinesi",
+            "code": "kapsul-kahve-makinesi-y-s10270",
+            "children": []
+          },
+          {
+            "name": "Su Isıtıcı & Kettle",
+            "code": "su-isitici-kettle-x-c101508",
+            "children": []
+          },
+          {
+            "name": "Dikey Süpürge",
+            "code": "dik-supurge-x-c109454",
+            "children": []
+          },
+          {
+            "name": "Elektrikli Izgara",
+            "code": "elektrikli-izgara-x-c103680",
+            "children": []
+          },
+          {
+            "name": "Airfryer & Fritöz",
+            "code": "fritoz-x-c1055",
+            "children": []
+          },
+          {
+            "name": "Elektrikli Isıtıcı",
+            "code": "elektrikli-soba-y-s21104",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Giyilebilir Teknoloji",
+        "code": "giyilebilir-teknoloji-x-c144430",
+        "children": [
+          {
+            "name": "Akıllı Saat",
+            "code": "akilli-saat-x-c1240",
+            "children": []
+          },
+          {
+            "name": "Akıllı Bileklik",
+            "code": "akilli-bileklik-x-c103111",
+            "children": []
+          },
+          {
+            "name": "VR Gözlük",
+            "code": "sanal-gerceklik-gozlukleri-x-c104039",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Telefon",
+        "code": "telefon-x-c104025",
+        "children": [
+          {
+            "name": "Cep Telefonu",
+            "code": "cep-telefonu-x-c103498",
+            "children": []
+          },
+          {
+            "name": "Android Cep Telefonları",
+            "code": "android-cep-telefonlari-x-c164461",
+            "children": []
+          },
+          {
+            "name": "iPhone iOS Cep Telefonları",
+            "code": "iphone-ios-cep-telefonlari-x-c164462",
+            "children": []
+          },
+          {
+            "name": "Kapak & Kılıf",
+            "code": "kapak-ve-kilif-x-c104026",
+            "children": []
+          },
+          {
+            "name": "Şarj Cihazları",
+            "code": "sarj-cihazlari-x-c103112",
+            "children": []
+          },
+          {
+            "name": "Powerbank",
+            "code": "tasinabilir-batarya-x-c103113",
+            "children": []
+          },
+          {
+            "name": "Araç İçi Telefon Tutucu",
+            "code": "arac-ici-telefon-tutucular-x-c104033",
+            "children": []
+          },
+          {
+            "name": "iPhone Kılıflar",
+            "code": "apple-telefon-kilifi-x-b101470-c109349",
+            "children": []
+          },
+          {
+            "name": "Kulaklıklar",
+            "code": "kulaklik-x-c92",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Foto & Kamera",
+        "code": "foto-ve-kamera-x-c104037",
+        "children": [
+          {
+            "name": "Aksiyon Kamera",
+            "code": "aksiyon-kamera-x-c104245",
+            "children": []
+          },
+          {
+            "name": "Fotoğraf Makinesi",
+            "code": "dijital-fotograf-makineleri-x-c104042",
+            "children": []
+          },
+          {
+            "name": "Video Kamera",
+            "code": "video-kameralar-x-c104043",
+            "children": []
+          },
+          {
+            "name": "DSLR Fotoğraf Makinesi",
+            "code": "canon-foto-ve-kamera-x-b104706-c104037",
+            "children": []
+          },
+          {
+            "name": "Şipşak Fotoğraf Makinesi",
+            "code": "sipsak-fotograf-makinesi-y-s20662",
+            "children": []
+          },
+          {
+            "name": "Dijital Fotoğraf Makinesi",
+            "code": "dijital-fotograf-makineleri-x-c104042",
+            "children": []
+          },
+          {
+            "name": "Fotoğraf Makinesi Lensleri",
+            "code": "kamera-lensi-y-s12248?",
+            "children": []
+          },
+          {
+            "name": "Hafıza Kartı",
+            "code": "hafiza-karti-x-c103782",
+            "children": []
+          },
+          {
+            "name": "Analog Fotoğraf Makinesi",
+            "code": "analog-fotograf-makinesi-y-s12677",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "TV & Görüntü & Ses",
+        "code": "tv-goruntu-ses-sistemleri-x-c104035",
+        "children": [
+          {
+            "name": "Televizyon",
+            "code": "televizyon-x-c104156",
+            "children": []
+          },
+          {
+            "name": "Smart TV",
+            "code": "smart-tv-y-s4791",
+            "children": []
+          },
+          {
+            "name": "QLED TV",
+            "code": "qled-tv-y-s6473",
+            "children": []
+          },
+          {
+            "name": "OLED TV",
+            "code": "oled-tv-y-s9857",
+            "children": []
+          },
+          {
+            "name": "Mini Televizyon",
+            "code": "mini-tv-y-s18964",
+            "children": []
+          },
+          {
+            "name": "TV Kumandaları",
+            "code": "uzaktan-kumandalar-x-c110304",
+            "children": []
+          },
+          {
+            "name": "Soundbar",
+            "code": "soundbar-x-c143233",
+            "children": []
+          },
+          {
+            "name": "Projeksiyon Cihazı",
+            "code": "projeksiyon-cihazi-x-c104157",
+            "children": []
+          },
+          {
+            "name": "Media Player",
+            "code": "media-player-x-c103669",
+            "children": []
+          },
+          {
+            "name": "Hoparlör",
+            "code": "hoparlor-x-c1067",
+            "children": []
+          },
+          {
+            "name": "Kulaklık",
+            "code": "kulaklik-x-c92",
+            "children": []
+          },
+          {
+            "name": "Uydu Alıcısı",
+            "code": "uydu-alici-x-c109343",
+            "children": []
+          },
+          {
+            "name": "Çanak Anten",
+            "code": "canak-anten-y-s7839",
+            "children": []
+          },
+          {
+            "name": "HDMI Kablo",
+            "code": "hdmi-kablo-y-s4210",
+            "children": []
+          },
+          {
+            "name": "Akım Korumalı Prizler",
+            "code": "akim-korumali-priz-y-s3398",
+            "children": []
+          },
+          {
+            "name": "Kablo & Adaptör",
+            "code": "kablo-adaptor-x-c103672",
+            "children": []
+          },
+          {
+            "name": "LNB",
+            "code": "3-lu-lnb-y-s16667",
+            "children": []
+          },
+          {
+            "name": "TV Ekran Koruyucu",
+            "code": "tv-ekran-koruyucular-x-c110303",
+            "children": []
+          },
+          {
+            "name": "TV Askı Aparatı",
+            "code": "tv-aski-aparatlari-x-c110306",
+            "children": []
+          },
+          {
+            "name": "Kablolu Hoparlör",
+            "code": "hoparlor-x-c1067",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Beyaz Eşya",
+        "code": "beyaz-esya-x-c103613",
+        "children": [
+          {
+            "name": "Buzdolabı",
+            "code": "buzdolabi-x-c103623",
+            "children": []
+          },
+          {
+            "name": "Büro Tipi / Mini Buzdolabı",
+            "code": "mini-buzdolabi-y-s4637",
+            "children": []
+          },
+          {
+            "name": "Gardrop Tipi Buzdolabı",
+            "code": "gardrop-tipi-buzdolabi-y-s7415",
+            "children": []
+          },
+          {
+            "name": "XXL Buzdolabı",
+            "code": "xxl-buzdolabi-y-s20397",
+            "children": []
+          },
+          {
+            "name": "Çamaşır Makinesi",
+            "code": "camasir-makinesi-x-c103625",
+            "children": []
+          },
+          {
+            "name": "Kurutmalı Çamaşır Makinesi",
+            "code": "kurutmali-camasir-makinesi-y-s4505",
+            "children": []
+          },
+          {
+            "name": "Bulaşık Makinesi",
+            "code": "bulasik-makinesi-x-c103621",
+            "children": []
+          },
+          {
+            "name": "Kurutma Makinesi",
+            "code": "kurutma-makinesi-x-c103636",
+            "children": []
+          },
+          {
+            "name": "Derin Dondurucu",
+            "code": "derin-dondurucu-x-c103629",
+            "children": []
+          },
+          {
+            "name": "Klima",
+            "code": "klima-x-c104080",
+            "children": []
+          },
+          {
+            "name": "Hava Temizleyici",
+            "code": "hava-temizleyici-x-c109090",
+            "children": []
+          },
+          {
+            "name": "Soğutucu",
+            "code": "portatif-sogutucu-x-c104082",
+            "children": []
+          },
+          {
+            "name": "Portatif Klima",
+            "code": "mobil-portatif-klima-y-s7552",
+            "children": []
+          },
+          {
+            "name": "Kombi",
+            "code": "kombi-x-c104081",
+            "children": []
+          },
+          {
+            "name": "Mikrodalga Fırın",
+            "code": "mikrodalga-firin-x-c103681",
+            "children": []
+          },
+          {
+            "name": "Aspiratör",
+            "code": "aspirator-x-c103616",
+            "children": []
+          },
+          {
+            "name": "Mini & Midi Fırın",
+            "code": "mini-midi-firin-x-c103682",
+            "children": []
+          },
+          {
+            "name": "Ankastre Setler",
+            "code": "ankastre-set-x-c103615",
+            "children": []
+          },
+          {
+            "name": "Ankastre Ocak",
+            "code": "ankastre-ocak-y-s7267",
+            "children": []
+          },
+          {
+            "name": "Ankastre Davlumbaz",
+            "code": "davlumbazlar-x-c103627",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Bilgisayar & Tablet",
+        "code": "sr?wc=108656,103665",
+        "children": [
+          {
+            "name": "Bilgisayarlar",
+            "code": "bilgisayar-x-c108656",
+            "children": []
+          },
+          {
+            "name": "Tablet",
+            "code": "tablet-x-c103665",
+            "children": []
+          },
+          {
+            "name": "Bilgisayar Bileşenleri",
+            "code": "bilgisayar-bilesenleri-x-c103662",
+            "children": []
+          },
+          {
+            "name": "Monitör",
+            "code": "monitor-x-c103668",
+            "children": []
+          },
+          {
+            "name": "Yazıcı & Tarayıcı",
+            "code": "yazici-tarayici-x-c104116",
+            "children": []
+          },
+          {
+            "name": "Ağ & Modem",
+            "code": "ag-modem-x-c103661",
+            "children": []
+          },
+          {
+            "name": "Klavye",
+            "code": "klavye-x-c103671",
+            "children": []
+          },
+          {
+            "name": "Mouse",
+            "code": "mouse-x-c108664",
+            "children": []
+          },
+          {
+            "name": "Grafik Tablet",
+            "code": "grafik-tablet-x-c108710",
+            "children": []
+          },
+          {
+            "name": "SSD",
+            "code": "ssd-harddisk-x-c103784",
+            "children": []
+          },
+          {
+            "name": "RAM",
+            "code": "ram-x-c108545",
+            "children": []
+          },
+          {
+            "name": "Ekran Kartı",
+            "code": "ekran-karti-x-c108443",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kişisel Bakım Aletleri",
+        "code": "kisisel-bakim-aletleri-x-c103109",
+        "children": [
+          {
+            "name": "Saç Düzleştirici",
+            "code": "sac-duzlestirici-x-c1160",
+            "children": []
+          },
+          {
+            "name": "Tıraş Makinesi",
+            "code": "tiras-makinesi-x-c102377",
+            "children": []
+          },
+          {
+            "name": "Saç Maşası",
+            "code": "sac-masasi-x-c1163",
+            "children": []
+          },
+          {
+            "name": "Saç Kurutma Makinesi",
+            "code": "sac-kurutma-makinesi-x-c1161",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Dijital Kod & Ürünler",
+        "code": "dijital-kod-urunler-x-c109056",
+        "children": []
+      },
+      {
+        "name": "Oyunculara Özel",
+        "code": "oyunculara-ozel-urunler-y-s10179",
+        "children": [
+          {
+            "name": "Playstation",
+            "code": "playstation-konsollari-x-c104270",
+            "children": []
+          },
+          {
+            "name": "Xbox",
+            "code": "xbox-konsollari-x-c104272",
+            "children": []
+          },
+          {
+            "name": "Nintendo",
+            "code": "nintendo-x-b104993",
+            "children": []
+          },
+          {
+            "name": "Playstation Oyunları",
+            "code": "playstation-oyunlari-x-c105797",
+            "children": []
+          },
+          {
+            "name": "Konsol Aksesuarları",
+            "code": "konsol-aksesuarlari-x-c104045",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Bilgisayarı",
+            "code": "oyuncu-bilgisayari-x-c106083",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Donanımları",
+            "code": "oyuncu-donanimlari-x-c144420",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Monitörleri",
+            "code": "oyuncu-monitor-x-c106087",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Koltuğu",
+            "code": "oyuncu-koltugu-x-c106333",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Kulaklığı",
+            "code": "oyuncu-kulakliklari-x-c106086",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Mouse",
+            "code": "oyuncu-mouselari-x-c106088",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Klavyesi",
+            "code": "oyuncu-klavyesi-x-c106320",
+            "children": []
+          },
+          {
+            "name": "Mekanik Klavye",
+            "code": "mekanik-klavye-y-s4613",
+            "children": []
+          },
+          {
+            "name": "Bilgisayar Oyunları",
+            "code": "bilgisayar-oyunlari-x-c104046",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Elektronik Aksesuarlar",
+        "code": "elektronik-x-c104024",
+        "children": [
+          {
+            "name": "Bilgisayar Aksesuar",
+            "code": "bilgisayar-tablet-aksesuar-x-c104568",
+            "children": []
+          },
+          {
+            "name": "Telefon Aksesuarları",
+            "code": "telefon-aksesuarlari-x-c1190",
+            "children": []
+          },
+          {
+            "name": "TV Aksesuarları",
+            "code": "tv-aksesuari-x-c104461",
+            "children": []
+          },
+          {
+            "name": "Veri Depolama",
+            "code": "veri-depolama-x-c103664",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ERKEK",
+    "code": "butik/liste/2/erkek",
+    "children": [
+      {
+        "name": "Giyim",
+        "code": "erkek-giyim-x-g2-c82",
+        "children": [
+          {
+            "name": "Tişört",
+            "code": "erkek-t-shirt-x-g2-c73",
+            "children": []
+          },
+          {
+            "name": "Şort",
+            "code": "erkek-sort-x-g2-c119",
+            "children": []
+          },
+          {
+            "name": "Gömlek",
+            "code": "erkek-gomlek-x-g2-c75",
+            "children": []
+          },
+          {
+            "name": "Eşofman",
+            "code": "erkek-esofman-x-g2-c1049",
+            "children": []
+          },
+          {
+            "name": "Pantolon",
+            "code": "erkek-pantolon-x-g2-c70",
+            "children": []
+          },
+          {
+            "name": "Ceket",
+            "code": "erkek-ceket-x-g2-c1030",
+            "children": []
+          },
+          {
+            "name": "Kot Pantolon",
+            "code": "erkek-jean-x-g2-c120",
+            "children": []
+          },
+          {
+            "name": "Yelek",
+            "code": "erkek-yelek-x-g2-c1207",
+            "children": []
+          },
+          {
+            "name": "Kazak",
+            "code": "erkek-kazak-x-g2-c1092",
+            "children": []
+          },
+          {
+            "name": "Mont",
+            "code": "erkek-mont-x-g2-c118",
+            "children": []
+          },
+          {
+            "name": "Takım Elbise",
+            "code": "erkek-takim-elbise-x-g2-c78",
+            "children": []
+          },
+          {
+            "name": "Sweatshirt",
+            "code": "erkek-sweatshirt-x-g2-c1179",
+            "children": []
+          },
+          {
+            "name": "Deri Mont",
+            "code": "erkek-deri-mont-y-s4040",
+            "children": []
+          },
+          {
+            "name": "Kaban",
+            "code": "erkek-kaban-x-g2-c1075",
+            "children": []
+          },
+          {
+            "name": "Hırka",
+            "code": "erkek-hirka-x-g2-c1066",
+            "children": []
+          },
+          {
+            "name": "Trençkot",
+            "code": "erkek-trenckot-x-g2-c79",
+            "children": []
+          },
+          {
+            "name": "Palto",
+            "code": "erkek-palto-x-g2-c1130",
+            "children": []
+          },
+          {
+            "name": "Yağmurluk",
+            "code": "erkek-yagmurluk-ruzgarlik-x-g2-c1205",
+            "children": []
+          },
+          {
+            "name": "Blazer",
+            "code": "erkek-blazer-ceket-y-s13263",
+            "children": []
+          },
+          {
+            "name": "Polar",
+            "code": "erkek-polar-x-g2-c1149",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Ayakkabı",
+        "code": "erkek-ayakkabi-x-g2-c114",
+        "children": [
+          {
+            "name": "Spor Ayakkabı",
+            "code": "erkek-spor-ayakkabi-x-g2-c109",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "erkek-gunluk-ayakkabi-x-g2-c1352",
+            "children": []
+          },
+          {
+            "name": "Yürüyüş Ayakkabısı",
+            "code": "erkek-yuruyus-ayakkabisi-x-g2-c101429",
+            "children": []
+          },
+          {
+            "name": "Krampon",
+            "code": "krampon-x-c144727",
+            "children": []
+          },
+          {
+            "name": "Sneaker",
+            "code": "erkek-sneaker-x-g2-c1172",
+            "children": []
+          },
+          {
+            "name": "Klasik",
+            "code": "erkek-klasik-ayakkabi-x-g2-c101421",
+            "children": []
+          },
+          {
+            "name": "Bot",
+            "code": "erkek-bot-x-g2-c1025",
+            "children": []
+          },
+          {
+            "name": "Kar Botu",
+            "code": "erkek-kar-botu-x-g2-c142587",
+            "children": []
+          },
+          {
+            "name": "Deri ayakkabı",
+            "code": "erkek-deri-ayakkabi-y-s13328",
+            "children": []
+          },
+          {
+            "name": "Loafer",
+            "code": "erkek-loafer-x-g2-c1108",
+            "children": []
+          },
+          {
+            "name": "Ev Terliği",
+            "code": "erkek-ev-terligi-x-g2-c104208",
+            "children": []
+          },
+          {
+            "name": "Koşu Ayakkabısı",
+            "code": "erkek-kosu-ayakkabisi-x-g2-c101426",
+            "children": []
+          },
+          {
+            "name": "Çizme",
+            "code": "erkek-cizme-x-g2-c1037",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kişisel Bakım",
+        "code": "erkek-kozmetik-x-g2-c89",
+        "children": [
+          {
+            "name": "Parfüm",
+            "code": "erkek-parfum-x-g2-c86",
+            "children": []
+          },
+          {
+            "name": "Cinsel Sağlık",
+            "code": "cinsel-saglik-x-c101408",
+            "children": []
+          },
+          {
+            "name": "Tıraş Sonrası Ürünler",
+            "code": "erkek-tiras-losyonlari-x-g2-c101406",
+            "children": []
+          },
+          {
+            "name": "Tıraş Bıçağı",
+            "code": "tiras-bicagi-x-c101404",
+            "children": []
+          },
+          {
+            "name": "Deodorant",
+            "code": "erkek-deodorant-x-g2-c1040",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Çanta",
+        "code": "erkek-canta-x-g2-c117",
+        "children": [
+          {
+            "name": "Sırt Çantası",
+            "code": "erkek-sirt-cantasi-x-g2-c115",
+            "children": []
+          },
+          {
+            "name": "Spor Çanta",
+            "code": "erkek-spor-cantasi-x-g2-c1174",
+            "children": []
+          },
+          {
+            "name": "Laptop Çantası",
+            "code": "erkek-laptop-cantasi-x-g2-c1107",
+            "children": []
+          },
+          {
+            "name": "Valiz & Bavul",
+            "code": "erkek-valiz-x-g2-c1202",
+            "children": []
+          },
+          {
+            "name": "Postacı Çantası",
+            "code": "erkek-postaci-canta-x-g2-c1152",
+            "children": []
+          },
+          {
+            "name": "Bel Çantası",
+            "code": "erkek-bel-cantasi-x-g2-c104144",
+            "children": []
+          },
+          {
+            "name": "Bez Çanta",
+            "code": "bez-canta-y-s7826",
+            "children": []
+          },
+          {
+            "name": "Evrak Çantası",
+            "code": "dosya-cantasi-y-s5552",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "erkek-cuzdan-x-g2-c1032",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Büyük Beden",
+        "code": "erkek-buyuk-beden-x-g2-c80",
+        "children": [
+          {
+            "name": "Büyük Beden Sweatshirt",
+            "code": "erkek-buyuk-beden-sweatshirt-x-g2-c108857",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden T-shirt",
+            "code": "erkek-buyuk-beden-t-shirt-x-g2-c102777",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Gömlek",
+            "code": "erkek-buyuk-beden-gomlek-x-g2-c108855",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Pantolon",
+            "code": "erkek-buyuk-beden-pantolon-x-g2-c102779",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Mont",
+            "code": "erkek-buyuk-beden-mont-x-g2-c108864",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Kazak",
+            "code": "erkek-buyuk-beden-kazak-x-g2-c108866",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Hırka",
+            "code": "erkek-buyuk-beden-hirka-x-g2-c108865",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Kaban",
+            "code": "erkek-buyuk-beden-kaban-x-g2-c108863",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden Eşofman Altı",
+            "code": "erkek-buyuk-beden-esofman-alti-x-g2-c108862",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Saat & Aksesuar",
+        "code": "erkek-aksesuar-x-g2-c27",
+        "children": [
+          {
+            "name": "Saat",
+            "code": "erkek-saat-x-g2-c34",
+            "children": []
+          },
+          {
+            "name": "Güneş Gözlüğü",
+            "code": "erkek-gunes-gozlugu-x-g2-c105",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "erkek-cuzdan-x-g2-c1032",
+            "children": []
+          },
+          {
+            "name": "Kemer",
+            "code": "erkek-kemer-x-g2-c1093",
+            "children": []
+          },
+          {
+            "name": "Çanta",
+            "code": "erkek-canta-x-g2-c117",
+            "children": []
+          },
+          {
+            "name": "Şapka",
+            "code": "erkek-sapka-x-g2-c1181",
+            "children": []
+          },
+          {
+            "name": "Kartlık",
+            "code": "erkek-cuzdan-kartlik-x-g2-c1353",
+            "children": []
+          },
+          {
+            "name": "Valiz",
+            "code": "erkek-valiz-x-g2-c1202",
+            "children": []
+          },
+          {
+            "name": "Kravat",
+            "code": "kravat-x-c1101",
+            "children": []
+          },
+          {
+            "name": "Boyunluk",
+            "code": "erkek-boyunluk-x-g2-c1026",
+            "children": []
+          },
+          {
+            "name": "Atkı",
+            "code": "erkek-atki-x-g2-c1003",
+            "children": []
+          },
+          {
+            "name": "Bere",
+            "code": "erkek-bere-x-g2-c1015",
+            "children": []
+          },
+          {
+            "name": "Eldiven",
+            "code": "erkek-eldiven-x-g2-c1046",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "İç Giyim",
+        "code": "erkek-ic-giyim-x-g2-c64",
+        "children": [
+          {
+            "name": "Boxer",
+            "code": "erkek-boxer-x-g2-c61",
+            "children": []
+          },
+          {
+            "name": "Çorap",
+            "code": "erkek-corap-x-g2-c1038",
+            "children": []
+          },
+          {
+            "name": "Pijama",
+            "code": "erkek-pijama-x-g2-c1143",
+            "children": []
+          },
+          {
+            "name": "Atlet",
+            "code": "erkek-atlet-x-g2-c1004",
+            "children": []
+          },
+          {
+            "name": "İçlik",
+            "code": "erkek-iclik-x-g2-c103713",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Spor & Outdoor",
+        "code": "erkek-spor-outdoor-x-g2-c104593",
+        "children": [
+          {
+            "name": "Eşofman",
+            "code": "erkek-esofman-x-g2-c1049",
+            "children": []
+          },
+          {
+            "name": "Spor Ayakkabı",
+            "code": "erkek-spor-ayakkabi-x-g2-c109",
+            "children": []
+          },
+          {
+            "name": "T-shirt",
+            "code": "erkek-spor-t-shirt-x-g2-c101459",
+            "children": []
+          },
+          {
+            "name": "Sweatshirt",
+            "code": "erkek-spor-sweatshirt-x-g2-c101456",
+            "children": []
+          },
+          {
+            "name": "Forma",
+            "code": "forma-x-c1054",
+            "children": []
+          },
+          {
+            "name": "Spor Çorap",
+            "code": "erkek-spor-corap-x-g2-c109035",
+            "children": []
+          },
+          {
+            "name": "Spor Giyim",
+            "code": "erkek-spor-giyim-x-g2-c101447",
+            "children": []
+          },
+          {
+            "name": "Outdoor Ayakkabı",
+            "code": "erkek-outdoor-ayakkabi-x-g2-c1128",
+            "children": []
+          },
+          {
+            "name": "Outdoor Bot",
+            "code": "erkek-bot-x-g2-c1025",
+            "children": []
+          },
+          {
+            "name": "Spor Ekipmanları",
+            "code": "spor-aletleri-x-c104192",
+            "children": []
+          },
+          {
+            "name": "Outdoor Ekipmanları",
+            "code": "outdoor-ekipmanlari-x-c104230",
+            "children": []
+          },
+          {
+            "name": "Sporcu Besinleri",
+            "code": "sporcu-besini-supplementler-x-c105131",
+            "children": []
+          },
+          {
+            "name": "Sporcu Aksesuarları",
+            "code": "sporcu-aksesuarlari-x-c104521",
+            "children": []
+          },
+          {
+            "name": "Sneaker",
+            "code": "erkek-sneaker-x-g2-c1172",
+            "children": []
+          },
+          {
+            "name": "Scooter",
+            "code": "scooter-x-c104533",
+            "children": []
+          },
+          {
+            "name": "Bisiklet",
+            "code": "bisiklet-x-c104580",
+            "children": []
+          },
+          {
+            "name": "Dalış Malzemeleri",
+            "code": "dalis-malzemeleri-x-c104238",
+            "children": []
+          },
+          {
+            "name": "Rüzgarlık",
+            "code": "erkek-yagmurluk-ruzgarlik-x-g2-c1205",
+            "children": []
+          },
+          {
+            "name": "Aksiyon Kamerası",
+            "code": "aksiyon-kamera-x-c104245",
+            "children": []
+          },
+          {
+            "name": "Kamp Malzemeleri",
+            "code": "kamp-malzemesi-x-c104250",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Elektronik",
+        "code": "elektronik-x-c104024",
+        "children": [
+          {
+            "name": "Tıraş Makinesi",
+            "code": "tiras-makinesi-x-c102377",
+            "children": []
+          },
+          {
+            "name": "Cep Telefonu",
+            "code": "cep-telefonu-x-c103498",
+            "children": []
+          },
+          {
+            "name": "Akıllı Saat",
+            "code": "akilli-saat-x-c1240",
+            "children": []
+          },
+          {
+            "name": "Akıllı Bileklik",
+            "code": "akilli-bileklik-x-c103111",
+            "children": []
+          },
+          {
+            "name": "Laptop",
+            "code": "laptop-x-c103108",
+            "children": []
+          },
+          {
+            "name": "Oyun & Konsollar",
+            "code": "oyun-ve-oyun-konsollari-x-c104044",
+            "children": []
+          },
+          {
+            "name": "Elektrikli Bisiklet",
+            "code": "elektrikli-bisiklet-x-c110349",
+            "children": []
+          },
+          {
+            "name": "E-pin ve Cüzdan Kodu",
+            "code": "e-pin-ve-cuzdan-kodu-x-c109059",
+            "children": []
+          },
+          {
+            "name": "Playstation 5",
+            "code": "playstation-5-x-c144046",
+            "children": []
+          },
+          {
+            "name": "Hediye Kartları",
+            "code": "hediye-kartlari-x-c109060",
+            "children": []
+          },
+          {
+            "name": "Bluetooth Kulaklık",
+            "code": "bluetooth-kulaklik-x-c108626",
+            "children": []
+          },
+          {
+            "name": "Gaming PC",
+            "code": "oyuncu-masaustu-bilgisayari-x-c106090",
+            "children": []
+          },
+          {
+            "name": "Oyuncu Koltuğu",
+            "code": "oyuncu-koltugu-x-c106333",
+            "children": []
+          },
+          {
+            "name": "Xbox Series X",
+            "code": "xbox-series-x-y-s12859",
+            "children": []
+          },
+          {
+            "name": "Drone",
+            "code": "drone-x-c108931",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Lüks & Designer",
+        "code": "sr?fl=tasarim-ve-luks-markalar&wc=117,114,82&bu=100161,100160,100148",
+        "children": [
+          {
+            "name": "Lüks Giyim",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=82&bu=100161,100148&wg=2",
+            "children": []
+          },
+          {
+            "name": "Lüks Ayakkabı",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=114&bu=100161,100148&wg=2",
+            "children": []
+          },
+          {
+            "name": "Lüks Çanta",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=117&bu=100161,100148&wg=2",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "KOZMETİK",
+    "code": "butik/liste/11/kozmetik",
+    "children": [
+      {
+        "name": "Makyaj",
+        "code": "makyaj-x-c100",
+        "children": [
+          {
+            "name": "Göz Makyajı",
+            "code": "goz-makyaji-x-c1347",
+            "children": []
+          },
+          {
+            "name": "Ten Makyajı",
+            "code": "ten-makyaji-x-c1348",
+            "children": []
+          },
+          {
+            "name": "Dudak Makyajı",
+            "code": "dudak-makyaji-x-c1346",
+            "children": []
+          },
+          {
+            "name": "Makyaj Seti",
+            "code": "makyaj-seti-x-c104019",
+            "children": []
+          },
+          {
+            "name": "Oje & Aseton",
+            "code": "oje-x-c1124",
+            "children": []
+          },
+          {
+            "name": "Fondöten",
+            "code": "fondoten-x-c1053",
+            "children": []
+          },
+          {
+            "name": "Ruj",
+            "code": "ruj-x-c1156",
+            "children": []
+          },
+          {
+            "name": "Dudak Kalemi",
+            "code": "dudak-kalemi-x-c1042",
+            "children": []
+          },
+          {
+            "name": "Maskara",
+            "code": "maskara-x-c1114",
+            "children": []
+          },
+          {
+            "name": "Eyeliner",
+            "code": "eyeliner-x-c1050",
+            "children": []
+          },
+          {
+            "name": "Göz Kalemi",
+            "code": "goz-kalemi-x-c1060",
+            "children": []
+          },
+          {
+            "name": "Kapatıcılar",
+            "code": "kapatici-x-c1085",
+            "children": []
+          },
+          {
+            "name": "Allık",
+            "code": "allik-x-c999",
+            "children": []
+          },
+          {
+            "name": "Highlighter",
+            "code": "aydinlatici-x-c104017",
+            "children": []
+          },
+          {
+            "name": "BB & CC Krem",
+            "code": "bb-cc-krem-x-c108823",
+            "children": []
+          },
+          {
+            "name": "Kontür ve Paletler",
+            "code": "kontur-x-c104018",
+            "children": []
+          },
+          {
+            "name": "Bronzer",
+            "code": "bronzer-x-c109099",
+            "children": []
+          },
+          {
+            "name": "Pudra",
+            "code": "pudra-x-c1153",
+            "children": []
+          },
+          {
+            "name": "Takma Tırnak",
+            "code": "takma-tirnak-aksesuarlari-x-c104071",
+            "children": []
+          },
+          {
+            "name": "Far Paleti",
+            "code": "far-paleti-y-s5667",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Cilt Bakımı",
+        "code": "cilt-bakimi-x-c85",
+        "children": [
+          {
+            "name": "Yüz Kremi",
+            "code": "yuz-kremi-x-c1122",
+            "children": []
+          },
+          {
+            "name": "Yüz Temizleme",
+            "code": "yuz-temizleyicileri-x-c104014",
+            "children": []
+          },
+          {
+            "name": "Yüz Maskesi",
+            "code": "yuz-maskesi-x-c1212",
+            "children": []
+          },
+          {
+            "name": "Göz Bakımı",
+            "code": "goz-bakimi-x-c101380",
+            "children": []
+          },
+          {
+            "name": "Güneş Koruyucu",
+            "code": "gunes-urunu-x-c143835",
+            "children": []
+          },
+          {
+            "name": "Cilt Serumu",
+            "code": "cilt-serumu-x-c101381",
+            "children": []
+          },
+          {
+            "name": "El & Ayak Bakımı",
+            "code": "el-ve-ayak-bakimi-x-c104064",
+            "children": []
+          },
+          {
+            "name": "Tonikler",
+            "code": "tonik-x-c1196",
+            "children": []
+          },
+          {
+            "name": "Nemlendiriciler",
+            "code": "yuz-kremi-x-c1122",
+            "children": []
+          },
+          {
+            "name": "Yüz Maskeleri",
+            "code": "yuz-maskesi-x-c1212",
+            "children": []
+          },
+          {
+            "name": "Peeling",
+            "code": "yuz-peelingi-x-c143996",
+            "children": []
+          },
+          {
+            "name": "El Kremleri",
+            "code": "el-kremi-x-c143763",
+            "children": []
+          },
+          {
+            "name": "Vücut Losyonları",
+            "code": "vucut-losyonu-y-s6958",
+            "children": []
+          },
+          {
+            "name": "Selülit Kremleri",
+            "code": "selulit-kremi-x-c1169",
+            "children": []
+          },
+          {
+            "name": "Makyaj Temizleyici",
+            "code": "makyaj-temizleyici-x-c109607",
+            "children": []
+          },
+          {
+            "name": "Güneş Kremleri",
+            "code": "yuz-gunes-kremi-x-c1061",
+            "children": []
+          },
+          {
+            "name": "At Kılı Fırçaları",
+            "code": "at-kili-fircasi-y-s10224",
+            "children": []
+          },
+          {
+            "name": "Bronzlaştırıcılar",
+            "code": "bronzer-x-c109099",
+            "children": []
+          },
+          {
+            "name": "Cilt Sıkılaştırıcılar",
+            "code": "cilt-sikilastirici-krem-y-s15681",
+            "children": []
+          },
+          {
+            "name": "Vücut Spreyleri",
+            "code": "vucut-spreyi-x-c101386",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Saç Bakımı",
+        "code": "sac-bakimi-x-c87",
+        "children": [
+          {
+            "name": "Şampuan",
+            "code": "sampuan-x-c1180",
+            "children": []
+          },
+          {
+            "name": "Saç Şekillendirici",
+            "code": "sac-sekillendirici-urunler-x-c101390",
+            "children": []
+          },
+          {
+            "name": "Saç Serumu & Maskesi",
+            "code": "sac-maskesi-x-c1162",
+            "children": []
+          },
+          {
+            "name": "Saç Boyası",
+            "code": "sac-boyasi-x-c1159",
+            "children": []
+          },
+          {
+            "name": "Mor Şampuan",
+            "code": "mor-sampuan-y-s6235",
+            "children": []
+          },
+          {
+            "name": "Kuru Şampuan",
+            "code": "kuru-sampuan-x-c108967",
+            "children": []
+          },
+          {
+            "name": "Saç Köpüğü",
+            "code": "sac-kopugu-x-c104066",
+            "children": []
+          },
+          {
+            "name": "Saç Kremi",
+            "code": "sac-kremi-x-c101388",
+            "children": []
+          },
+          {
+            "name": "Saç Bakım Yağı",
+            "code": "sac-bakim-yagi-y-s7351",
+            "children": []
+          },
+          {
+            "name": "Fön Suyu",
+            "code": "fon-suyu-y-s5696",
+            "children": []
+          },
+          {
+            "name": "Saç Bakım Spreyi",
+            "code": "sac-spreyi-x-c104067",
+            "children": []
+          },
+          {
+            "name": "Renk Açıcı",
+            "code": "sac-acici-sprey-x-c144787",
+            "children": []
+          },
+          {
+            "name": "Geçici Saç Boyaları",
+            "code": "gecici-sac-boyasi-y-s5719",
+            "children": []
+          },
+          {
+            "name": "Saç Makası",
+            "code": "sac-kesim-makasi-x-c144697",
+            "children": []
+          },
+          {
+            "name": "Tarak",
+            "code": "sac-fircasi-ve-tarak-x-c1187",
+            "children": []
+          },
+          {
+            "name": "Saç Bantları",
+            "code": "sporcu-sac-bandi-x-c145895",
+            "children": []
+          },
+          {
+            "name": "Toka",
+            "code": "toka-x-c1195",
+            "children": []
+          },
+          {
+            "name": "Saç Vitamini",
+            "code": "sac-vitamini-x-c144699",
+            "children": []
+          },
+          {
+            "name": "Saç Toniği",
+            "code": "sac-tonigi-x-c144698",
+            "children": []
+          },
+          {
+            "name": "Wax",
+            "code": "wax-y-s12908",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kişisel Bakım",
+        "code": "diger-kisisel-bakim-urunleri-x-c104068",
+        "children": [
+          {
+            "name": "Duş Jelleri",
+            "code": "dus-jeli-ve-kremleri-x-c101401",
+            "children": []
+          },
+          {
+            "name": "Banyo Sabunları",
+            "code": "banyo-sabunu-x-c143758",
+            "children": []
+          },
+          {
+            "name": "Şampuan",
+            "code": "sampuan-x-c1180",
+            "children": []
+          },
+          {
+            "name": "Pamuk",
+            "code": "pamuk-x-c143766",
+            "children": []
+          },
+          {
+            "name": "Vücut Spreyleri",
+            "code": "vucut-spreyi-x-c101386",
+            "children": []
+          },
+          {
+            "name": "Parfüm",
+            "code": "parfum-x-c86",
+            "children": []
+          },
+          {
+            "name": "Deodorant",
+            "code": "deodorant-x-c1040",
+            "children": []
+          },
+          {
+            "name": "Ağız Bakım Suyu",
+            "code": "agiz-calkalama-suyu-x-c105497",
+            "children": []
+          },
+          {
+            "name": "Diş Fırçası",
+            "code": "dis-fircasi-x-c101397",
+            "children": []
+          },
+          {
+            "name": "Diş Macunu",
+            "code": "dis-macunu-x-c101398",
+            "children": []
+          },
+          {
+            "name": "Diş İpi",
+            "code": "dis-ipi-x-c104021",
+            "children": []
+          },
+          {
+            "name": "Şarjlı Diş Fırçaları",
+            "code": "sarjli-dis-fircasi-y-s6592",
+            "children": []
+          },
+          {
+            "name": "Törpüler",
+            "code": "tirnak-torpusu-y-s6865",
+            "children": []
+          },
+          {
+            "name": "Kaş Makası",
+            "code": "kas-makasi-x-c109362",
+            "children": []
+          },
+          {
+            "name": "Günlük Ped",
+            "code": "gunluk-ped-y-s4167",
+            "children": []
+          },
+          {
+            "name": "Mesane Pedi",
+            "code": "mesane-pedi-x-c105551",
+            "children": []
+          },
+          {
+            "name": "Kese",
+            "code": "hamam-kese-y-s18798",
+            "children": []
+          },
+          {
+            "name": "Banyo Lifi",
+            "code": "banyo-lifi-ve-sungeri-x-c108942",
+            "children": []
+          },
+          {
+            "name": "Diş Beyazlatıcı",
+            "code": "dis-beyazlatma-urunleri-x-c104022",
+            "children": []
+          },
+          {
+            "name": "Gıda Takviyeleri",
+            "code": "gida-takviyeleri-vitaminler-x-c105085",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Parfüm & Deodorant",
+        "code": "parfum-ve-deodorant-x-c103717",
+        "children": [
+          {
+            "name": "Parfüm",
+            "code": "parfum-x-c86",
+            "children": []
+          },
+          {
+            "name": "Parfüm Setleri",
+            "code": "parfum-seti-x-c101385",
+            "children": []
+          },
+          {
+            "name": "Deodorant",
+            "code": "deodorant-x-c1040",
+            "children": []
+          },
+          {
+            "name": "Vücut Spreyi",
+            "code": "vucut-spreyi-x-c101386",
+            "children": []
+          },
+          {
+            "name": "Roll-On",
+            "code": "roll-on-ve-stick-x-c105505",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Saç Şekillendirici",
+        "code": "sac-sekillendirici-urunler-x-c101390",
+        "children": [
+          {
+            "name": "Saç Köpüğü",
+            "code": "sac-kopugu-x-c104066",
+            "children": []
+          },
+          {
+            "name": "Saç Spreyi",
+            "code": "sac-spreyi-x-c104067",
+            "children": []
+          },
+          {
+            "name": "Jöle",
+            "code": "sac-jolesi-x-c104065",
+            "children": []
+          },
+          {
+            "name": "Wax",
+            "code": "wax-y-s12908",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Makyaj Aksesuarları",
+        "code": "makyaj-aksesuarlari-x-c1252",
+        "children": [
+          {
+            "name": "Makyaj Fırçaları",
+            "code": "makyaj-fircasi-x-c1253",
+            "children": []
+          },
+          {
+            "name": "Makyaj Süngerleri",
+            "code": "makyaj-sungeri-x-c109114",
+            "children": []
+          },
+          {
+            "name": "Makyaj Çantaları",
+            "code": "makyaj-cantasi-x-c1110",
+            "children": []
+          },
+          {
+            "name": "Makyaj Aynaları",
+            "code": "makyaj-aynasi-y-s4588",
+            "children": []
+          },
+          {
+            "name": "Cımbız",
+            "code": "cimbiz-x-c109361",
+            "children": []
+          },
+          {
+            "name": "Kirpik Kıvırıcı",
+            "code": "kirpik-kivirici-x-c109115",
+            "children": []
+          },
+          {
+            "name": "Manikür & Pedikür Setleri",
+            "code": "manikur-pedikur-aletleri-x-c101394",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Epilasyon & Tıraş",
+        "code": "tiras-agda-epilasyon-x-c105782",
+        "children": [
+          {
+            "name": "Tüy Dökücü",
+            "code": "epilasyon-urunleri-x-c104060",
+            "children": []
+          },
+          {
+            "name": "Ağda",
+            "code": "agda-x-c106112",
+            "children": []
+          },
+          {
+            "name": "Tıraş Bıçağı",
+            "code": "tiras-bicagi-x-c101404",
+            "children": []
+          },
+          {
+            "name": "Epilatör",
+            "code": "epilator-x-c104074",
+            "children": []
+          },
+          {
+            "name": "Tıraş Köpüğü",
+            "code": "tiras-kopuk-ve-jelleri-x-c101405",
+            "children": []
+          },
+          {
+            "name": "Ağda Bantları",
+            "code": "agda-bandi-y-s3371",
+            "children": []
+          },
+          {
+            "name": "Tüy Dökücü Krem",
+            "code": "tuy-dokucu-krem-x-c104061",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Genel Bakım",
+        "code": "kozmetik-x-c89",
+        "children": [
+          {
+            "name": "Cinsel Sağlık",
+            "code": "cinsel-saglik-x-c101408",
+            "children": []
+          },
+          {
+            "name": "Hijyenik Ped",
+            "code": "hijyenik-ped-x-c101409",
+            "children": []
+          },
+          {
+            "name": "Vücut Bakımı",
+            "code": "vucut-bakimi-x-c1204",
+            "children": []
+          },
+          {
+            "name": "El ve Ayak Bakımı",
+            "code": "el-ve-ayak-bakimi-x-c104064",
+            "children": []
+          },
+          {
+            "name": "Duş Jeli ve Kremi",
+            "code": "dus-jeli-ve-kremleri-x-c101401",
+            "children": []
+          },
+          {
+            "name": "Bakım Yağları",
+            "code": "bakim-yaglari-x-c104013",
+            "children": []
+          },
+          {
+            "name": "Ayak Törpüleri",
+            "code": "ayak-torpusu-x-c143762",
+            "children": []
+          },
+          {
+            "name": "Katı Sabun",
+            "code": "kati-sabun-x-c148182",
+            "children": []
+          },
+          {
+            "name": "Sıvı Sabun",
+            "code": "sivi-sabun-x-c148181",
+            "children": []
+          },
+          {
+            "name": "Pamuk",
+            "code": "pamuk-x-c143766",
+            "children": []
+          },
+          {
+            "name": "El Dezenfektanı",
+            "code": "dezenfektan-x-c109093",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "AYAKKABI & ÇANTA",
+    "code": "butik/liste/9/ayakkabi--canta",
+    "children": [
+      {
+        "name": "Kadın Ayakkabı",
+        "code": "kadin-ayakkabi-x-g1-c114",
+        "children": [
+          {
+            "name": "Spor Ayakkabı",
+            "code": "kadin-spor-ayakkabi-x-g1-c109",
+            "children": []
+          },
+          {
+            "name": "Topuklu Ayakkabı",
+            "code": "kadin-topuklu-ayakkabi-x-g1-c107",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "kadin-gunluk-ayakkabi-x-g1-c1352",
+            "children": []
+          },
+          {
+            "name": "Bot & Bootie",
+            "code": "kadin-bot-x-g1-c1025",
+            "children": []
+          },
+          {
+            "name": "Sandalet",
+            "code": "kadin-sandalet-x-g1-c111",
+            "children": []
+          },
+          {
+            "name": "Terlik",
+            "code": "kadin-terlik-x-g1-c110",
+            "children": []
+          },
+          {
+            "name": "Sneaker",
+            "code": "kadin-sneaker-x-g1-c1172",
+            "children": []
+          },
+          {
+            "name": "Babet",
+            "code": "kadin-babet-x-g1-c113",
+            "children": []
+          },
+          {
+            "name": "Loafer",
+            "code": "kadin-loafer-x-g1-c1108",
+            "children": []
+          },
+          {
+            "name": "Anne Ayakkabısı",
+            "code": "anne-ayakkabisi-y-s10412",
+            "children": []
+          },
+          {
+            "name": "Taşlı Sandalet",
+            "code": "tasli-sandalet-y-s19985",
+            "children": []
+          },
+          {
+            "name": "Hastane Terlikleri",
+            "code": "hastane-terlikleri-y-s4200",
+            "children": []
+          },
+          {
+            "name": "Topuklu Terlik",
+            "code": "topuklu-terlik-y-s6877",
+            "children": []
+          },
+          {
+            "name": "Topuklu Bot",
+            "code": "kalin-topuklu-bot-y-s11291",
+            "children": []
+          },
+          {
+            "name": "Çizme",
+            "code": "kadin-cizme-x-g1-c1037",
+            "children": []
+          },
+          {
+            "name": "Kovboy Çizmesi",
+            "code": "kovboy-cizmesi-y-s6055",
+            "children": []
+          },
+          {
+            "name": "Dolgu Topuk Ayakkabı",
+            "code": "dolgu-topuklu-ayakkabi-x-c106",
+            "children": []
+          },
+          {
+            "name": "Kar Botu",
+            "code": "kadin-kar-botu-x-g1-c142587",
+            "children": []
+          },
+          {
+            "name": "Yağmur Botu",
+            "code": "yagmur-botu-y-s4840",
+            "children": []
+          },
+          {
+            "name": "Panduf",
+            "code": "kadin-panduf-x-g1-c1132",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Erkek Ayakkabı",
+        "code": "erkek-ayakkabi-x-g2-c114",
+        "children": [
+          {
+            "name": "Spor Ayakkabı",
+            "code": "erkek-spor-ayakkabi-x-g2-c109",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "erkek-gunluk-ayakkabi-x-g2-c1352",
+            "children": []
+          },
+          {
+            "name": "Klasik Ayakkabı",
+            "code": "erkek-klasik-ayakkabi-x-g2-c101421",
+            "children": []
+          },
+          {
+            "name": "Bot",
+            "code": "erkek-bot-x-g2-c1025",
+            "children": []
+          },
+          {
+            "name": "Sneaker",
+            "code": "erkek-sneaker-x-g2-c1172",
+            "children": []
+          },
+          {
+            "name": "Koşu Ayakkabısı",
+            "code": "erkek-kosu-ayakkabisi-x-g2-c101426",
+            "children": []
+          },
+          {
+            "name": "Krampon",
+            "code": "krampon-x-c144727",
+            "children": []
+          },
+          {
+            "name": "Loafer",
+            "code": "erkek-loafer-x-g2-c1108",
+            "children": []
+          },
+          {
+            "name": "Halı Saha Ayakkabısı",
+            "code": "hali-saha-ayakkabisi-x-c1057",
+            "children": []
+          },
+          {
+            "name": "Sandalet",
+            "code": "erkek-sandalet-x-g2-c111",
+            "children": []
+          },
+          {
+            "name": "Çizme",
+            "code": "erkek-cizme-x-g2-c1037",
+            "children": []
+          },
+          {
+            "name": "Postal",
+            "code": "erkek-postal-bot-y-s11444",
+            "children": []
+          },
+          {
+            "name": "Basketbol Ayakkabısı",
+            "code": "basketbol-ayakkabisi-x-c101422",
+            "children": []
+          },
+          {
+            "name": "Terlik",
+            "code": "erkek-terlik-x-g2-c110",
+            "children": []
+          },
+          {
+            "name": "Ev Terliği",
+            "code": "erkek-ev-terligi-x-g2-c104208",
+            "children": []
+          },
+          {
+            "name": "Panduf",
+            "code": "erkek-panduf-x-g2-c1132",
+            "children": []
+          },
+          {
+            "name": "Deniz Ayakkabısı",
+            "code": "erkek-deniz-ayakkabisi-x-g2-c103687",
+            "children": []
+          },
+          {
+            "name": "Süet Ayakkabı",
+            "code": "suet-ayakkabi-y-s7375",
+            "children": []
+          },
+          {
+            "name": "Yürüyüş Ayakkabısı",
+            "code": "erkek-yuruyus-ayakkabisi-x-g2-c101429",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Çocuk Ayakkabı",
+        "code": "cocuk-ayakkabi-x-g3-c114",
+        "children": [
+          {
+            "name": "Spor Ayakkabı",
+            "code": "cocuk-spor-ayakkabi-x-g3-c109",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "cocuk-gunluk-ayakkabi-x-g3-c1352",
+            "children": []
+          },
+          {
+            "name": "Babet",
+            "code": "cocuk-babet-x-g3-c113",
+            "children": []
+          },
+          {
+            "name": "Bot",
+            "code": "cocuk-bot-x-g3-c1025",
+            "children": []
+          },
+          {
+            "name": "Sneaker",
+            "code": "cocuk-sneaker-x-g3-c1172",
+            "children": []
+          },
+          {
+            "name": "Sandalet",
+            "code": "cocuk-sandalet-x-g3-c111",
+            "children": []
+          },
+          {
+            "name": "Terlik",
+            "code": "cocuk-terlik-x-g3-c110",
+            "children": []
+          },
+          {
+            "name": "Panduf",
+            "code": "cocuk-panduf-x-g3-c1132",
+            "children": []
+          },
+          {
+            "name": "Çizme",
+            "code": "cocuk-cizme-x-g3-c1037",
+            "children": []
+          },
+          {
+            "name": "Basketbol Ayakkabısı",
+            "code": "cocuk-basketbol-ayakkabisi-x-g3-c101422",
+            "children": []
+          },
+          {
+            "name": "Krampon",
+            "code": "cocuk-krampon-x-g3-c144727",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Çocuk Çanta",
+        "code": "cocuk-canta-x-g3-c117",
+        "children": [
+          {
+            "name": "Sırt Çantası",
+            "code": "cocuk-sirt-cantasi-x-g3-c115",
+            "children": []
+          },
+          {
+            "name": "Okul Çantası",
+            "code": "cocuk-okul-cantasi-x-g3-c104204",
+            "children": []
+          },
+          {
+            "name": "Çekçekli Çanta",
+            "code": "cekcekli-canta-y-s5404",
+            "children": []
+          },
+          {
+            "name": "Beslenme Çantası",
+            "code": "cocuk-beslenme-cantasi-x-g3-c104040",
+            "children": []
+          },
+          {
+            "name": "Lisanslı Çantalar",
+            "code": "lisansli-okul-cantasi-y-s6127",
+            "children": []
+          },
+          {
+            "name": "Bel Çantası",
+            "code": "cocuk-bel-cantasi-x-g3-c104144",
+            "children": []
+          },
+          {
+            "name": "Postacı Çanta",
+            "code": "cocuk-postaci-canta-x-g3-c1152",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Erkek Aksesuar",
+        "code": "erkek-aksesuar-x-g2-c27",
+        "children": [
+          {
+            "name": "Saat",
+            "code": "erkek-saat-x-g2-c34",
+            "children": []
+          },
+          {
+            "name": "Güneş Gözlüğü",
+            "code": "erkek-gunes-gozlugu-x-g2-c105",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "erkek-cuzdan-x-g2-c1032",
+            "children": []
+          },
+          {
+            "name": "Kemer",
+            "code": "erkek-kemer-x-g2-c1093",
+            "children": []
+          },
+          {
+            "name": "Şapka",
+            "code": "erkek-sapka-x-g2-c1181",
+            "children": []
+          },
+          {
+            "name": "Bileklik",
+            "code": "erkek-bileklik-x-g2-c101",
+            "children": []
+          },
+          {
+            "name": "Kravat",
+            "code": "kravat-x-c1101",
+            "children": []
+          },
+          {
+            "name": "Kolye",
+            "code": "rozet-y-s6540",
+            "children": []
+          },
+          {
+            "name": "Rozet",
+            "code": "rozet-y-s6540",
+            "children": []
+          },
+          {
+            "name": "Papyon",
+            "code": "papyon-x-c1133",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kadın Aksesuar",
+        "code": "kadin-aksesuar-x-g1-c27",
+        "children": [
+          {
+            "name": "Saat",
+            "code": "kadin-saat-x-g1-c34",
+            "children": []
+          },
+          {
+            "name": "Takı",
+            "code": "kadin-taki-mucevher-x-g1-c28",
+            "children": []
+          },
+          {
+            "name": "Şapka",
+            "code": "kadin-sapka-x-g1-c1181",
+            "children": []
+          },
+          {
+            "name": "Güneş Gözlüğü",
+            "code": "gunes-gozlugu-x-c105",
+            "children": []
+          },
+          {
+            "name": "Saç Aksesuarları",
+            "code": "kadin-sac-aksesuarlari-x-g1-c101434",
+            "children": []
+          },
+          {
+            "name": "Kemer",
+            "code": "kadin-kemer-x-g1-c1093",
+            "children": []
+          },
+          {
+            "name": "Gümüş Kolye",
+            "code": "gumus-kolye-x-c103548",
+            "children": []
+          },
+          {
+            "name": "Hasır Bilezik",
+            "code": "hasir-bilezik-y-s4197",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kadın Çanta",
+        "code": "kadin-canta-x-g1-c117",
+        "children": [
+          {
+            "name": "Omuz Çantası",
+            "code": "kadin-omuz-cantasi-x-g1-c101465",
+            "children": []
+          },
+          {
+            "name": "Sırt Çantası",
+            "code": "kadin-sirt-cantasi-x-g1-c115",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "kadin-cuzdan-x-g1-c1032",
+            "children": []
+          },
+          {
+            "name": "Spor Çantası",
+            "code": "kadin-spor-cantasi-x-g1-c1174",
+            "children": []
+          },
+          {
+            "name": "Bel Çantası",
+            "code": "kadin-bel-cantasi-x-g1-c104144",
+            "children": []
+          },
+          {
+            "name": "El Çantası",
+            "code": "kadin-el-cantasi-x-g1-c104145",
+            "children": []
+          },
+          {
+            "name": "Portföy",
+            "code": "kadin-portfoy-x-g1-c1151",
+            "children": []
+          },
+          {
+            "name": "Bez Çanta",
+            "code": "bez-canta-y-s7826",
+            "children": []
+          },
+          {
+            "name": "Kartlık",
+            "code": "kadin-kartlik-x-g1-c1087",
+            "children": []
+          },
+          {
+            "name": "Abiye Çanta",
+            "code": "kadin-abiye-canta-x-g1-c103082",
+            "children": []
+          },
+          {
+            "name": "Postacı Çantası",
+            "code": "kadin-postaci-canta-x-g1-c1152",
+            "children": []
+          },
+          {
+            "name": "Plaj Çantası",
+            "code": "kadin-plaj-cantasi-x-g1-c1147",
+            "children": []
+          },
+          {
+            "name": "Laptop Çantası",
+            "code": "kadin-laptop-cantasi-x-g1-c1107",
+            "children": []
+          },
+          {
+            "name": "Kapitone Çanta",
+            "code": "kapitone-canta-y-s20422",
+            "children": []
+          },
+          {
+            "name": "Evrak Çantası",
+            "code": "dosya-cantasi-y-s5552",
+            "children": []
+          },
+          {
+            "name": "Kutu Çanta",
+            "code": "kutu-canta-y-s6087",
+            "children": []
+          },
+          {
+            "name": "Makyaj Çantası",
+            "code": "makyaj-cantasi-x-c1110",
+            "children": []
+          },
+          {
+            "name": "Peluş Çanta",
+            "code": "pelus-canta-y-s20549",
+            "children": []
+          },
+          {
+            "name": "Hasır Çanta",
+            "code": "hasir-canta-y-s7920",
+            "children": []
+          },
+          {
+            "name": "Valiz & Bavul",
+            "code": "kadin-valiz-x-g1-c1202",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Erkek Çanta",
+        "code": "erkek-canta-x-g2-c117",
+        "children": [
+          {
+            "name": "Sırt Çantası",
+            "code": "erkek-sirt-cantasi-x-g2-c115",
+            "children": []
+          },
+          {
+            "name": "Postacı Çantası",
+            "code": "erkek-postaci-canta-x-g2-c1152",
+            "children": []
+          },
+          {
+            "name": "Cüzdan & Kartlık",
+            "code": "erkek-cuzdan-kartlik-x-g2-c1353",
+            "children": []
+          },
+          {
+            "name": "Spor Çantası",
+            "code": "erkek-spor-cantasi-x-g2-c1174",
+            "children": []
+          },
+          {
+            "name": "Laptop Çantası",
+            "code": "erkek-laptop-cantasi-x-g2-c1107",
+            "children": []
+          },
+          {
+            "name": "Bel Çantası",
+            "code": "erkek-bel-cantasi-x-g2-c104144",
+            "children": []
+          },
+          {
+            "name": "Omuz Çantası",
+            "code": "erkek-omuz-cantasi-x-g2-c101465",
+            "children": []
+          },
+          {
+            "name": "Portföy Çanta",
+            "code": "erkek-portfoy-x-g2-c1151",
+            "children": []
+          },
+          {
+            "name": "Tıraş Çantası",
+            "code": "tiras-cantasi-y-s11750",
+            "children": []
+          },
+          {
+            "name": "Olta Çantası",
+            "code": "olta-cantasi-y-s9858",
+            "children": []
+          },
+          {
+            "name": "Okul Çantası",
+            "code": "erkek-okul-cantasi-x-g2-c104204",
+            "children": []
+          },
+          {
+            "name": "Valiz",
+            "code": "erkek-valiz-x-g2-c1202",
+            "children": []
+          },
+          {
+            "name": "Outdoor Çanta",
+            "code": "outdoor-sirt-cantasi-y-s12206",
+            "children": []
+          },
+          {
+            "name": "El Çantası",
+            "code": "erkek-el-cantasi-x-g2-c104145",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Lüks & Designer",
+        "code": "sr?fl=tasarim-ve-luks-markalar&wc=117,114,82&bu=100161,100160,100148",
+        "children": [
+          {
+            "name": "Lüks Çanta",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=117&bu=100161,100148",
+            "children": []
+          },
+          {
+            "name": "Lüks Ayakkabı",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=114&bu=100161,100148",
+            "children": []
+          },
+          {
+            "name": "Tasarım Çanta",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=117&bu=100160",
+            "children": []
+          },
+          {
+            "name": "Tasarım Ayakkabı",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=114&bu=100160",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spor Üst Giyim",
+    "code": "spor-giyim-x-c101447",
+    "children": [
+      {
+        "name": "Spor Tişört",
+        "code": "spor-t-shirt-x-c101459",
+        "children": []
+      },
+      {
+        "name": "Ceket & Yelek",
+        "code": "spor-yelek-x-c101461",
+        "children": []
+      },
+      {
+        "name": "Yağmurluk",
+        "code": "yagmurluk-ruzgarlik-x-c1205",
+        "children": []
+      },
+      {
+        "name": "Spor Sütyeni",
+        "code": "kadin-sporcu-sutyeni-x-g1-c1358",
+        "children": []
+      },
+      {
+        "name": "Sweatshirt",
+        "code": "spor-sweatshirt-x-c101456",
+        "children": []
+      },
+      {
+        "name": "Atlet",
+        "code": "spor-atlet-x-c101448",
+        "children": []
+      },
+      {
+        "name": "Forma",
+        "code": "forma-x-c1054",
+        "children": []
+      },
+      {
+        "name": "Spor Mont",
+        "code": "spor-mont-x-c101453",
+        "children": []
+      },
+      {
+        "name": "Spor Şapka",
+        "code": "spor-sapka-x-c101457",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "KADIN",
+    "code": "butik/liste/1/kadin",
+    "children": [
+      {
+        "name": "Giyim",
+        "code": "kadin-giyim-x-g1-c82",
+        "children": [
+          {
+            "name": "Elbise",
+            "code": "elbise-x-c56",
+            "children": []
+          },
+          {
+            "name": "Tişört",
+            "code": "kadin-t-shirt-x-g1-c73",
+            "children": []
+          },
+          {
+            "name": "Gömlek",
+            "code": "kadin-gomlek-x-g1-c75",
+            "children": []
+          },
+          {
+            "name": "Kot Pantolon",
+            "code": "kadin-jean-x-g1-c120",
+            "children": []
+          },
+          {
+            "name": "Kot Ceket",
+            "code": "kot-ceket-y-s12676",
+            "children": []
+          },
+          {
+            "name": "Pantolon",
+            "code": "kadin-pantolon-x-g1-c70",
+            "children": []
+          },
+          {
+            "name": "Mont",
+            "code": "kadin-mont-x-g1-c118",
+            "children": []
+          },
+          {
+            "name": "Bluz",
+            "code": "kadin-bluz-x-g1-c1019",
+            "children": []
+          },
+          {
+            "name": "Ceket",
+            "code": "kadin-ceket-x-g1-c1030",
+            "children": []
+          },
+          {
+            "name": "Etek",
+            "code": "etek-x-c69",
+            "children": []
+          },
+          {
+            "name": "Kazak",
+            "code": "kadin-kazak-x-g1-c1092",
+            "children": []
+          },
+          {
+            "name": "Tesettür",
+            "code": "kadin-tesettur-giyim-x-g1-c81",
+            "children": []
+          },
+          {
+            "name": "Büyük Beden",
+            "code": "kadin-buyuk-beden-x-g1-c80",
+            "children": []
+          },
+          {
+            "name": "Trençkot",
+            "code": "kadin-trenckot-x-g1-c79",
+            "children": []
+          },
+          {
+            "name": "Yağmurluk & Rüzgarlık",
+            "code": "kadin-yagmurluk-ruzgarlik-x-g1-c1205",
+            "children": []
+          },
+          {
+            "name": "Sweatshirt",
+            "code": "kadin-sweatshirt-x-g1-c1179",
+            "children": []
+          },
+          {
+            "name": "Kaban",
+            "code": "kadin-kaban-x-g1-c1075",
+            "children": []
+          },
+          {
+            "name": "Hırka",
+            "code": "kadin-hirka-x-g1-c1066",
+            "children": []
+          },
+          {
+            "name": "Palto",
+            "code": "kadin-palto-x-g1-c1130",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Ayakkabı",
+        "code": "kadin-ayakkabi-x-g1-c114",
+        "children": [
+          {
+            "name": "Topuklu Ayakkabı",
+            "code": "kadin-topuklu-ayakkabi-x-g1-c107",
+            "children": []
+          },
+          {
+            "name": "Sneaker",
+            "code": "kadin-sneaker-x-g1-c1172",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "kadin-gunluk-ayakkabi-x-g1-c1352",
+            "children": []
+          },
+          {
+            "name": "Babet",
+            "code": "kadin-babet-x-g1-c113",
+            "children": []
+          },
+          {
+            "name": "Sandalet",
+            "code": "kadin-sandalet-x-g1-c111",
+            "children": []
+          },
+          {
+            "name": "Bot",
+            "code": "kadin-bot-x-g1-c1025",
+            "children": []
+          },
+          {
+            "name": "Çizme",
+            "code": "kadin-cizme-x-g1-c1037",
+            "children": []
+          },
+          {
+            "name": "Kar Botu",
+            "code": "kadin-kar-botu-x-g1-c142587",
+            "children": []
+          },
+          {
+            "name": "Loafer",
+            "code": "kadin-loafer-x-g1-c1108",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Aksesuar & Çanta",
+        "code": "kadin-aksesuar-x-g1-c27",
+        "children": [
+          {
+            "name": "Çanta",
+            "code": "kadin-canta-x-g1-c117",
+            "children": []
+          },
+          {
+            "name": "Saat",
+            "code": "kadin-saat-x-g1-c34",
+            "children": []
+          },
+          {
+            "name": "Takı",
+            "code": "kadin-taki-mucevher-x-g1-c28",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "kadin-cuzdan-x-g1-c1032",
+            "children": []
+          },
+          {
+            "name": "Atkı",
+            "code": "kadin-atki-x-g1-c1003",
+            "children": []
+          },
+          {
+            "name": "Bere",
+            "code": "kadin-bere-x-g1-c1015",
+            "children": []
+          },
+          {
+            "name": "Eldiven",
+            "code": "kadin-eldiven-x-g1-c1046",
+            "children": []
+          },
+          {
+            "name": "Kemer",
+            "code": "kadin-kemer-x-g1-c1093",
+            "children": []
+          },
+          {
+            "name": "Şal",
+            "code": "kadin-sal-x-g1-c31",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Çanta",
+        "code": "kadin-canta-x-g1-c117",
+        "children": [
+          {
+            "name": "Omuz Çantası",
+            "code": "kadin-omuz-cantasi-x-g1-c101465",
+            "children": []
+          },
+          {
+            "name": "Sırt Çantası",
+            "code": "kadin-sirt-cantasi-x-g1-c115",
+            "children": []
+          },
+          {
+            "name": "Bel Çantası",
+            "code": "kadin-bel-cantasi-x-g1-c104144",
+            "children": []
+          },
+          {
+            "name": "Okul Çantası",
+            "code": "okul-cantasi-x-c104204",
+            "children": []
+          },
+          {
+            "name": "Laptop Çantası",
+            "code": "kadin-laptop-cantasi-x-g1-c1107",
+            "children": []
+          },
+          {
+            "name": "Portföy",
+            "code": "portfoy-x-c1151",
+            "children": []
+          },
+          {
+            "name": "Postacı Çantası",
+            "code": "kadin-postaci-canta-x-g1-c1152",
+            "children": []
+          },
+          {
+            "name": "El Çantası",
+            "code": "el-cantasi-x-c104145",
+            "children": []
+          },
+          {
+            "name": "Kanvas Çanta",
+            "code": "kanvas-canta-y-s20972",
+            "children": []
+          },
+          {
+            "name": "Makyaj Çantası",
+            "code": "makyaj-cantasi-x-c1110",
+            "children": []
+          },
+          {
+            "name": "Abiye Çanta",
+            "code": "abiye-canta-x-c103082",
+            "children": []
+          },
+          {
+            "name": "Çapraz Çanta",
+            "code": "capraz-canta-y-s8303",
+            "children": []
+          },
+          {
+            "name": "Bez Çanta",
+            "code": "bez-canta-y-s7826",
+            "children": []
+          },
+          {
+            "name": "Anne Bebek Çantası",
+            "code": "bebek-bakim-cantasi-x-c1014",
+            "children": []
+          },
+          {
+            "name": "Evrak Çantası",
+            "code": "dosya-cantasi-y-s5552",
+            "children": []
+          },
+          {
+            "name": "Tote Çanta",
+            "code": "tote-canta-y-s13491",
+            "children": []
+          },
+          {
+            "name": "Beslenme Çantası",
+            "code": "beslenme-cantasi-x-c104040",
+            "children": []
+          },
+          {
+            "name": "Kartlık",
+            "code": "kadin-cuzdan-kartlik-x-g1-c1353",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "kadin-cuzdan-x-g1-c1032",
+            "children": []
+          },
+          {
+            "name": "Kadın Spor Çantası",
+            "code": "kadin-spor-cantasi-x-g1-c1174",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "İç Giyim",
+        "code": "kadin-ic-giyim-x-g1-c64",
+        "children": [
+          {
+            "name": "Pijama Takımı",
+            "code": "kadin-pijama-takimi-x-g1-c101496",
+            "children": []
+          },
+          {
+            "name": "Gecelik",
+            "code": "kadin-gecelik-x-g1-c62",
+            "children": []
+          },
+          {
+            "name": "Sütyen",
+            "code": "kadin-sutyen-x-g1-c63",
+            "children": []
+          },
+          {
+            "name": "İç Çamaşırı Takımları",
+            "code": "kadin-ic-camasiri-takimlari-x-g1-c104536",
+            "children": []
+          },
+          {
+            "name": "Fantezi Giyim",
+            "code": "kadin-fantezi-giyim-x-g1-c109067",
+            "children": []
+          },
+          {
+            "name": "Çorap",
+            "code": "kadin-corap-x-g1-c1038",
+            "children": []
+          },
+          {
+            "name": "Korse",
+            "code": "korse-x-c1100",
+            "children": []
+          },
+          {
+            "name": "Külot",
+            "code": "kulot-x-c1105",
+            "children": []
+          },
+          {
+            "name": "Büstiyer",
+            "code": "kadin-bustiyer-x-g1-c74",
+            "children": []
+          },
+          {
+            "name": "Bralet",
+            "code": "bralet-y-s7534",
+            "children": []
+          },
+          {
+            "name": "Atlet & Body",
+            "code": "kadin-atlet-x-g1-c1004",
+            "children": []
+          },
+          {
+            "name": "Kombinezon",
+            "code": "kadin-kombinezon-x-g1-c1099",
+            "children": []
+          },
+          {
+            "name": "Jartiyer",
+            "code": "jartiyer-x-c60",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Lüks & Designer",
+        "code": "sr?bu=100161%2C100148&fl=luks-tasarim&sst=BEST_SELLER",
+        "children": [
+          {
+            "name": "Lüks Çanta",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=117&bu=100161,100148",
+            "children": []
+          },
+          {
+            "name": "Lüks Giyim",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=82&bu=100161,100148",
+            "children": []
+          },
+          {
+            "name": "Lüks Ayakkabı",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=114&bu=100161,100148",
+            "children": []
+          },
+          {
+            "name": "Tasarım Giyim",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=82&bu=100160",
+            "children": []
+          },
+          {
+            "name": "Tasarım Ayakkabı",
+            "code": "sr?fl=tasarim-ve-luks-markalar&wc=114&bu=100160",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kozmetik",
+        "code": "kozmetik-x-c89",
+        "children": [
+          {
+            "name": "Parfüm",
+            "code": "parfum-x-c86",
+            "children": []
+          },
+          {
+            "name": "Göz Makyajı",
+            "code": "goz-makyaji-x-c1347",
+            "children": []
+          },
+          {
+            "name": "Cilt Bakım",
+            "code": "cilt-bakimi-x-c85",
+            "children": []
+          },
+          {
+            "name": "Saç Bakımı",
+            "code": "sac-bakimi-x-c87",
+            "children": []
+          },
+          {
+            "name": "Makyaj",
+            "code": "makyaj-x-c100",
+            "children": []
+          },
+          {
+            "name": "Ağız Bakım",
+            "code": "agiz-bakim-x-c101396",
+            "children": []
+          },
+          {
+            "name": "Cinsel Sağlık",
+            "code": "cinsel-saglik-x-c101408",
+            "children": []
+          },
+          {
+            "name": "Vücut Bakım",
+            "code": "vucut-bakimi-x-c1204",
+            "children": []
+          },
+          {
+            "name": "Hijyenik Ped",
+            "code": "hijyenik-ped-x-c101409",
+            "children": []
+          },
+          {
+            "name": "Duş Jeli & Kremleri",
+            "code": "dus-jeli-ve-kremleri-x-c101401",
+            "children": []
+          },
+          {
+            "name": "Epilasyon Ürünleri",
+            "code": "epilasyon-urunleri-x-c104060",
+            "children": []
+          },
+          {
+            "name": "Ruj",
+            "code": "ruj-x-c1156",
+            "children": []
+          },
+          {
+            "name": "Dudak Nemlendirici",
+            "code": "dudak-nemlendiricisi-y-s5561",
+            "children": []
+          },
+          {
+            "name": "Aydınlatıcı & Highlighter",
+            "code": "aydinlatici-x-c104017",
+            "children": []
+          },
+          {
+            "name": "Eyeliner",
+            "code": "eyeliner-x-c1050",
+            "children": []
+          },
+          {
+            "name": "Ten Makyajı",
+            "code": "ten-makyaji-x-c1348",
+            "children": []
+          },
+          {
+            "name": "Manikür & Pedikür",
+            "code": "manikur-pedikur-aletleri-x-c101394",
+            "children": []
+          },
+          {
+            "name": "BB & CC Krem",
+            "code": "bb-cc-krem-x-c108823",
+            "children": []
+          },
+          {
+            "name": "El Kremi",
+            "code": "el-kremi-x-c143763",
+            "children": []
+          },
+          {
+            "name": "Yüz Nemlendirici",
+            "code": "yuz-kremi-x-c1122",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Spor & Outdoor",
+        "code": "sr/kadin-spor-outdoor-x-g1-c104593",
+        "children": [
+          {
+            "name": "Sweatshirt",
+            "code": "kadin-spor-sweatshirt-x-g1-c101456",
+            "children": []
+          },
+          {
+            "name": "Tişört",
+            "code": "kadin-spor-t-shirt-x-g1-c101459",
+            "children": []
+          },
+          {
+            "name": "Spor Sütyeni",
+            "code": "kadin-sporcu-sutyeni-x-g1-c1358",
+            "children": []
+          },
+          {
+            "name": "Tayt",
+            "code": "kadin-spor-tayt-x-g1-c101460",
+            "children": []
+          },
+          {
+            "name": "Eşofman",
+            "code": "kadin-esofman-x-g1-c1049",
+            "children": []
+          },
+          {
+            "name": "Koşu Ayakkabısı",
+            "code": "kadin-spor-ayakkabi-x-g1-c109",
+            "children": []
+          },
+          {
+            "name": "Spor Çantası",
+            "code": "spor-cantasi-x-c1174",
+            "children": []
+          },
+          {
+            "name": "Spor Ekipmanları",
+            "code": "spor-aletleri-x-c104192",
+            "children": []
+          },
+          {
+            "name": "Outdoor Ayakkabı",
+            "code": "kadin-outdoor-ayakkabi-x-g1-c1128",
+            "children": []
+          },
+          {
+            "name": "Kar Botu",
+            "code": "kadin-kar-botu-x-g1-c142587",
+            "children": []
+          },
+          {
+            "name": "Outdoor Ekipmanları",
+            "code": "outdoor-ekipmanlari-x-c104230",
+            "children": []
+          },
+          {
+            "name": "Sporcu Besinleri",
+            "code": "sporcu-besini-supplementler-x-c105131",
+            "children": []
+          },
+          {
+            "name": "Sporcu Aksesuarları",
+            "code": "kadin-sporcu-aksesuarlari-x-g1-c104521",
+            "children": []
+          },
+          {
+            "name": "Outdoor Çanta",
+            "code": "dagci-cantasi-y-s3868",
+            "children": []
+          },
+          {
+            "name": "Kayak Malzemeleri",
+            "code": "kayak-ve-snowboard-x-c145855",
+            "children": []
+          },
+          {
+            "name": "Uyku Tulumu",
+            "code": "cadir-uyku-tulumu-x-c104256",
+            "children": []
+          },
+          {
+            "name": "Mat",
+            "code": "pilates-minder-ve-mat-x-c109295",
+            "children": []
+          },
+          {
+            "name": "Dağcılık",
+            "code": "kamp-mutfak-urunleri-x-c104251",
+            "children": []
+          },
+          {
+            "name": "Kadın Spor Ceket",
+            "code": "kadin-spor-ceket-x-g1-c101450",
+            "children": []
+          },
+          {
+            "name": "Spor Ayakkabı",
+            "code": "kadin-spor-ayakkabi-x-g1-c109",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Anne & Çocuk",
+    "code": "butik/liste/3/cocuk",
+    "children": [
+      {
+        "name": "Bebek",
+        "code": "bebek-giyim-x-c104158",
+        "children": [
+          {
+            "name": "Bebek Takımları",
+            "code": "bebek-takimlari-x-c103727",
+            "children": []
+          },
+          {
+            "name": "Ayakkabı",
+            "code": "ilk-adim-ayakkabisi-y-s4263",
+            "children": []
+          },
+          {
+            "name": "Hastane Çıkışı",
+            "code": "hastane-cikisi-x-c104159",
+            "children": []
+          },
+          {
+            "name": "Yenidoğan Kıyafetleri",
+            "code": "yenidogan-bebek-kiyafetleri-y-s8230",
+            "children": []
+          },
+          {
+            "name": "Tulum",
+            "code": "bebek-tulum-y-s9416",
+            "children": []
+          },
+          {
+            "name": "Body & Zıbın",
+            "code": "bebek-body-zibin-x-c104566",
+            "children": []
+          },
+          {
+            "name": "Tişört & Atlet",
+            "code": "sr/cocuk-t-shirt-x-g3-c73?gag=2-1,1-1",
+            "children": []
+          },
+          {
+            "name": "Elbise",
+            "code": "kiz-bebek-elbise-y-s7999",
+            "children": []
+          },
+          {
+            "name": "Şort",
+            "code": "bebek-sort-y-s9435",
+            "children": []
+          },
+          {
+            "name": "Bebek Patiği",
+            "code": "bebek-patigi-y-s7272",
+            "children": []
+          },
+          {
+            "name": "Hırka",
+            "code": "cocuk-hirka-x-g3-c1066",
+            "children": []
+          },
+          {
+            "name": "Battaniye",
+            "code": "bebek-battaniyesi-x-c105581",
+            "children": []
+          },
+          {
+            "name": "Alt Üst Takım",
+            "code": "bebek-takimlari-x-c103727",
+            "children": []
+          },
+          {
+            "name": "Tişört",
+            "code": "bebek-tisort-y-s9438",
+            "children": []
+          },
+          {
+            "name": "Etek",
+            "code": "bebek-etek-y-s9451",
+            "children": []
+          },
+          {
+            "name": "Çorap",
+            "code": "bebek-corabi-y-s5282",
+            "children": []
+          },
+          {
+            "name": "Şapka",
+            "code": "bebek-sapkasi-y-s12809",
+            "children": []
+          },
+          {
+            "name": "Eldiven",
+            "code": "bebek-eldiveni-y-s3616",
+            "children": []
+          },
+          {
+            "name": "Eşofman",
+            "code": "bebek-esofman-takimi-y-s9421",
+            "children": []
+          },
+          {
+            "name": "Bere",
+            "code": "cocuk-bere-x-g3-c1015",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kız Çocuk",
+        "code": "sr/cocuk-giyim-x-g3-c82?gag=1-2",
+        "children": [
+          {
+            "name": "Elbise",
+            "code": "cocuk-elbise-x-g3-c56",
+            "children": []
+          },
+          {
+            "name": "Sweatshirt",
+            "code": "sr/cocuk-sweatshirt-x-g3-c1179?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "Spor Ayakkabı",
+            "code": "sr/cocuk-spor-ayakkabi-x-g3-c109?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "Eşofman",
+            "code": "sr/cocuk-esofman-x-g3-c1049?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "İç Giyim & Pijama",
+            "code": "sr/cocuk-ic-giyim-x-g3-c64?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "Tişört & Atlet",
+            "code": "sr/cocuk-t-shirt-x-g3-c73?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "Tayt",
+            "code": "cocuk-tayt-x-g3-c121",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "sr/cocuk-gunluk-ayakkabi-x-g3-c1352?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "Şort",
+            "code": "sr/cocuk-sort-x-g3-c119?gag=1-2",
+            "children": []
+          },
+          {
+            "name": "Mont",
+            "code": "cocuk-mont-x-g3-c118",
+            "children": []
+          },
+          {
+            "name": "Çocuk Oyun Evi",
+            "code": "cocuk-oyun-evi-y-s3854",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Bebek",
+            "code": "oyuncak-bebek-x-c103711",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Mutfak",
+            "code": "oyuncak-mutfak-y-s4730",
+            "children": []
+          },
+          {
+            "name": "Kaban",
+            "code": "cocuk-kaban-x-g3-c1075",
+            "children": []
+          },
+          {
+            "name": "Abiye & Elbise",
+            "code": "cocuk-abiye-elbise-x-g3-c55",
+            "children": []
+          },
+          {
+            "name": "Ceket",
+            "code": "cocuk-ceket-x-g3-c1030",
+            "children": []
+          },
+          {
+            "name": "Pantolon",
+            "code": "cocuk-pantolon-x-g3-c70",
+            "children": []
+          },
+          {
+            "name": "Kazak",
+            "code": "cocuk-kazak-x-g3-c1092",
+            "children": []
+          },
+          {
+            "name": "Bot",
+            "code": "cocuk-bot-x-g3-c1025",
+            "children": []
+          },
+          {
+            "name": "Şapka & Bere & Eldiven",
+            "code": "sr/cocuk-sapka-bere-eldiven-x-g3-c101499",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Erkek Çocuk",
+        "code": "sr/cocuk-giyim-x-g3-c82?gag=2-2",
+        "children": [
+          {
+            "name": "Sweatshirt",
+            "code": "sr/cocuk-sweatshirt-x-g3-c1179?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Spor Ayakkabı",
+            "code": "sr/cocuk-spor-ayakkabi-x-g3-c109?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Eşofman",
+            "code": "sr/cocuk-esofman-x-g3-c1049?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "İç Giyim & Pijama",
+            "code": "sr/cocuk-ic-giyim-x-g3-c64?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Tişört & Atlet",
+            "code": "sr/cocuk-t-shirt-x-g3-c73?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Günlük Ayakkabı",
+            "code": "sr/cocuk-gunluk-ayakkabi-x-g3-c1352?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Okul Çantası",
+            "code": "sr/cocuk-okul-cantasi-x-g3-c104204?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Şort",
+            "code": "sr/cocuk-sort-x-g3-c119?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Gömlek",
+            "code": "sr/cocuk-gomlek-x-g3-c75?gag=2-2",
+            "children": []
+          },
+          {
+            "name": "Mont",
+            "code": "cocuk-mont-x-g3-c118",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Traktör",
+            "code": "oyuncak-traktor-y-s4732",
+            "children": []
+          },
+          {
+            "name": "Akülü Araba",
+            "code": "akulu-araclar-x-c103689",
+            "children": []
+          },
+          {
+            "name": "Kumandalı Araba",
+            "code": "uzaktan-kumandali-araba-y-s4820",
+            "children": []
+          },
+          {
+            "name": "Bisiklet",
+            "code": "cocuk-bisikleti-x-c104529",
+            "children": []
+          },
+          {
+            "name": "Boxer",
+            "code": "cocuk-boxer-x-g3-c61",
+            "children": []
+          },
+          {
+            "name": "İçlik",
+            "code": "cocuk-iclik-x-g3-c103713",
+            "children": []
+          },
+          {
+            "name": "Bot",
+            "code": "cocuk-bot-x-g3-c1025",
+            "children": []
+          },
+          {
+            "name": "Krampon",
+            "code": "cocuk-krampon-x-g3-c144727",
+            "children": []
+          },
+          {
+            "name": "Şapka & Bere & Eldiven",
+            "code": "sr/cocuk-sapka-bere-eldiven-x-g3-c101499",
+            "children": []
+          },
+          {
+            "name": "Takım Elbise",
+            "code": "cocuk-takim-elbise-x-g3-c78",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Bebek Bakım",
+        "code": "anne-bebek-bakim-x-c101414",
+        "children": [
+          {
+            "name": "Bebek Bezi",
+            "code": "bebek-bezi-x-c1363",
+            "children": []
+          },
+          {
+            "name": "Bebek Şampuanı",
+            "code": "bebek-sampuani-x-c105562",
+            "children": []
+          },
+          {
+            "name": "Krem & Yağlar",
+            "code": "bebek-krem-yaglar-x-c103769",
+            "children": []
+          },
+          {
+            "name": "Bebek Çantası",
+            "code": "bebek-bakim-cantasi-x-c1014",
+            "children": []
+          },
+          {
+            "name": "Bebek Sabunları",
+            "code": "bebek-sabunu-x-c105561",
+            "children": []
+          },
+          {
+            "name": "Bebek Deterjanları",
+            "code": "bebek-deterjani-x-c109104",
+            "children": []
+          },
+          {
+            "name": "Bebek Vücut Kremi",
+            "code": "bebek-krem-yaglar-x-c103769",
+            "children": []
+          },
+          {
+            "name": "Islak Mendil",
+            "code": "islak-mendil-x-c101411",
+            "children": []
+          },
+          {
+            "name": "Bebek Tarağı",
+            "code": "sr/cocuk-bebek-taragi-ve-fircasi-x-g3-c103771",
+            "children": []
+          },
+          {
+            "name": "Bebek Yağı",
+            "code": "bebe-yagi-y-s7316",
+            "children": []
+          },
+          {
+            "name": "Bebek Buhar Makinesi",
+            "code": "bebek-buhar-makinesi-y-s3612",
+            "children": []
+          },
+          {
+            "name": "Bebek Ateş Ölçer",
+            "code": "bebek-ates-olcer-x-c144854",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Oyuncak",
+        "code": "oyuncak-x-c90",
+        "children": [
+          {
+            "name": "Eğitici Oyuncaklar",
+            "code": "egitici-oyuncaklar-x-c145168",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Araba",
+            "code": "oyuncak-arabalar-x-c144039",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Bebek",
+            "code": "oyuncak-bebek-x-c103711",
+            "children": []
+          },
+          {
+            "name": "Bebek & Okul Öncesi",
+            "code": "bebek-ve-okul-oncesi-oyuncaklar-x-c103692",
+            "children": []
+          },
+          {
+            "name": "Kumandalı Oyuncak",
+            "code": "kumandali-oyuncaklar-x-c103819",
+            "children": []
+          },
+          {
+            "name": "Robot Oyuncak",
+            "code": "robot-oyuncak-y-s4763",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Beslenme Emzirme",
+        "code": "beslenme-emzirme-x-c103752",
+        "children": [
+          {
+            "name": "Biberon & Emzik",
+            "code": "biberon-emzik-x-c103755",
+            "children": []
+          },
+          {
+            "name": "Göğüs Pompası",
+            "code": "gogus-pompalari-x-c103760",
+            "children": []
+          },
+          {
+            "name": "Mama Sandalyesi",
+            "code": "mama-sandalyesi-x-c1111",
+            "children": []
+          },
+          {
+            "name": "Mama Önlüğü",
+            "code": "mama-onlugu-x-c103765",
+            "children": []
+          },
+          {
+            "name": "Alıştırma Bardağı",
+            "code": "alistirma-bardaklari-x-c103756",
+            "children": []
+          },
+          {
+            "name": "Biberon Temizleyici",
+            "code": "biberon-emzik-temizleyici-x-c142564",
+            "children": []
+          },
+          {
+            "name": "Biberon Seti",
+            "code": "biberon-seti-y-s5309",
+            "children": []
+          },
+          {
+            "name": "Bebek Maması",
+            "code": "bebek-mamalari-x-c103753",
+            "children": []
+          },
+          {
+            "name": "Kavanoz Mama",
+            "code": "kavanoz-mamasi-x-c105483",
+            "children": []
+          },
+          {
+            "name": "Sterilizatör",
+            "code": "biberon-isitici-sterilizator-x-c103757",
+            "children": []
+          },
+          {
+            "name": "Bebek Bakım Çantası",
+            "code": "bebek-bakim-cantasi-x-c1014",
+            "children": []
+          },
+          {
+            "name": "Yemek Setleri",
+            "code": "yemek-setleri-x-c103766",
+            "children": []
+          },
+          {
+            "name": "Kaşık Maması",
+            "code": "kasik-mamasi-x-c105482",
+            "children": []
+          },
+          {
+            "name": "Buharlı Pişirici",
+            "code": "buharli-pisirici-y-s3743",
+            "children": []
+          },
+          {
+            "name": "Termal Çanta",
+            "code": "termal-canta-x-c146258",
+            "children": []
+          },
+          {
+            "name": "Süt Pompası",
+            "code": "gogus-pompalari-x-c103760",
+            "children": []
+          },
+          {
+            "name": "Emzirme Önlüğü",
+            "code": "emzirme-onlugu-y-s5605",
+            "children": []
+          },
+          {
+            "name": "Emzirme Minderi",
+            "code": "emzirme-yastigi-x-c103764",
+            "children": []
+          },
+          {
+            "name": "Göğüs Pedi",
+            "code": "gogus-pedleri-koruyucular-x-c103759",
+            "children": []
+          },
+          {
+            "name": "Göğüs Kremi",
+            "code": "gogus-ucu-kremi-x-c103780",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Taşıma & Güvenlik",
+        "code": "cocuk-gerecleri-x-c1355",
+        "children": [
+          {
+            "name": "Bebek Arabası & Puset",
+            "code": "bebek-arabasi-puset-x-c103735",
+            "children": []
+          },
+          {
+            "name": "Park Yatak",
+            "code": "park-yatak-ve-oyun-parki-x-c103710",
+            "children": []
+          },
+          {
+            "name": "Ana Kucağı",
+            "code": "ana-kucagi-x-c103731",
+            "children": []
+          },
+          {
+            "name": "Portbebe & Kanguru",
+            "code": "portbebe-kanguru-sling-x-c103740",
+            "children": []
+          },
+          {
+            "name": "Yürüteç",
+            "code": "yurutec-x-c103741",
+            "children": []
+          },
+          {
+            "name": "Oto Koltuğu",
+            "code": "oto-koltugu-x-c103738",
+            "children": []
+          },
+          {
+            "name": "Baston Puset",
+            "code": "baston-bebek-arabasi-y-s3595",
+            "children": []
+          },
+          {
+            "name": "Kanguru",
+            "code": "portbebe-kanguru-sling-x-c103740",
+            "children": []
+          },
+          {
+            "name": "Bebek Salıncakları",
+            "code": "bebek-cocuk-odasi-x-c104510",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Bebek Odası",
+        "code": "bebek-odasi-takimi-x-c105325",
+        "children": [
+          {
+            "name": "Bebek Beşiği",
+            "code": "besik-x-c104511",
+            "children": []
+          },
+          {
+            "name": "Bebek Yatağı",
+            "code": "bebek-yatak-x-c144368",
+            "children": []
+          },
+          {
+            "name": "Bebek Nevresimleri",
+            "code": "bebek-nevresim-takimi-x-c105583",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Sepetleri",
+            "code": "oyuncak-sepeti-y-s4731",
+            "children": []
+          },
+          {
+            "name": "Bebek Cibinlik",
+            "code": "cibinlik-x-c105489",
+            "children": []
+          },
+          {
+            "name": "Oyuncak Dolabı",
+            "code": "oyuncak-dolabi-x-c151225",
+            "children": []
+          },
+          {
+            "name": "Bebek Odası Mobilyaları",
+            "code": "bebek-odasi-takimi-x-c105325",
+            "children": []
+          },
+          {
+            "name": "Bebek Oyun Matları",
+            "code": "oyun-mati-y-s6326",
+            "children": []
+          },
+          {
+            "name": "Bebek Oyun Parkı",
+            "code": "park-yatak-ve-oyun-parki-x-c103710",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SÜPERMARKET",
+    "code": "butik/liste/16/supermarket",
+    "children": [
+      {
+        "name": "Ev & Temizlik",
+        "code": "ev-bakim-ve-temizlik-x-c105478",
+        "children": [
+          {
+            "name": "Çamaşır Yıkama",
+            "code": "camasir-yikama-urunleri-x-c103809",
+            "children": []
+          },
+          {
+            "name": "Bulaşık Yıkama",
+            "code": "bulasik-yikama-x-c103801",
+            "children": []
+          },
+          {
+            "name": "Ev Temizlik",
+            "code": "ev-temizlik-urunleri-x-c101412",
+            "children": []
+          },
+          {
+            "name": "Paspas & Mop",
+            "code": "paspas-ve-mop-x-c109302",
+            "children": []
+          },
+          {
+            "name": "Dezenfektan",
+            "code": "dezenfektan-x-c109093",
+            "children": []
+          },
+          {
+            "name": "Çamaşır Deterjanı",
+            "code": "camasir-deterjani-x-c108713",
+            "children": []
+          },
+          {
+            "name": "Bulaşık Deterjanı",
+            "code": "bulasik-makinesi-deterjani-x-c103803",
+            "children": []
+          },
+          {
+            "name": "Oda Kokusu",
+            "code": "oda-kokusu-x-c105571",
+            "children": []
+          },
+          {
+            "name": "Banyo Temizleyiciler",
+            "code": "mutfak-banyo-temizlik-x-c104113",
+            "children": []
+          },
+          {
+            "name": "Yumuşatıcı",
+            "code": "yumusaticilar-x-c103814",
+            "children": []
+          },
+          {
+            "name": "Islak Mendil",
+            "code": "islak-mendil-x-c101411",
+            "children": []
+          },
+          {
+            "name": "Tuvalet Kağıdı",
+            "code": "tuvalet-kagidi-x-c104188",
+            "children": []
+          },
+          {
+            "name": "Kağıt Havlu",
+            "code": "kagit-havlu-x-c104185",
+            "children": []
+          },
+          {
+            "name": "Sıvı Deterjan",
+            "code": "camasir-sivi-deterjani-x-c104111",
+            "children": []
+          },
+          {
+            "name": "Temizlik Bezi",
+            "code": "temizlik-bezleri-x-c103923",
+            "children": []
+          },
+          {
+            "name": "Sıvı Sabun",
+            "code": "sivi-sabun-x-c148181",
+            "children": []
+          },
+          {
+            "name": "Ahşap Temizleme",
+            "code": "ahsap-temizleyici-ve-parlatici-x-c103928",
+            "children": []
+          },
+          {
+            "name": "Cam Temizleme",
+            "code": "cam-temizleyiciler-x-c103929",
+            "children": []
+          },
+          {
+            "name": "Yüzey Temizleme",
+            "code": "yuzey-temizleyici-x-c105479",
+            "children": []
+          },
+          {
+            "name": "Halı Şampuanı",
+            "code": "hali-sampuani-x-c103919",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Kişisel Bakım",
+        "code": "kozmetik-x-c89",
+        "children": [
+          {
+            "name": "Saç Bakımı",
+            "code": "sac-bakimi-x-c87",
+            "children": []
+          },
+          {
+            "name": "Ağda & Epilasyon",
+            "code": "tiras-agda-epilasyon-x-c105782",
+            "children": []
+          },
+          {
+            "name": "Banyo & Duş",
+            "code": "banyo-dus-urunleri-x-c103107",
+            "children": []
+          },
+          {
+            "name": "Ağız Bakım",
+            "code": "agiz-bakim-x-c101396",
+            "children": []
+          },
+          {
+            "name": "Cilt Bakımı",
+            "code": "cilt-bakimi-x-c85",
+            "children": []
+          },
+          {
+            "name": "Vücut Bakımı",
+            "code": "vucut-bakimi-x-c1204",
+            "children": []
+          },
+          {
+            "name": "Parfüm",
+            "code": "parfum-x-c86",
+            "children": []
+          },
+          {
+            "name": "Deodorant",
+            "code": "deodorant-x-c1040",
+            "children": []
+          },
+          {
+            "name": "Dudak Nemlendirici",
+            "code": "dudak-nemlendiricisi-y-s5561",
+            "children": []
+          },
+          {
+            "name": "Nemlendirici",
+            "code": "yuz-kremi-x-c1122",
+            "children": []
+          },
+          {
+            "name": "El Kremi",
+            "code": "el-kremi-x-c143763",
+            "children": []
+          },
+          {
+            "name": "Şarjlı Diş Fırçaları",
+            "code": "sarjli-dis-fircasi-y-s6592",
+            "children": []
+          },
+          {
+            "name": "Diş Beyazlatıcı",
+            "code": "dis-beyazlatma-urunleri-x-c104022",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Sağlık & Spor",
+        "code": "saglik-x-c105548",
+        "children": [
+          {
+            "name": "Cinsel Sağlık",
+            "code": "cinsel-saglik-x-c101408",
+            "children": []
+          },
+          {
+            "name": "Hijyenik Ped",
+            "code": "hijyenik-ped-x-c101409",
+            "children": []
+          },
+          {
+            "name": "Sporcu Besinleri",
+            "code": "sporcu-besini-supplementler-x-c105131",
+            "children": []
+          },
+          {
+            "name": "Vitamin & Ek Gıda",
+            "code": "gida-takviyeleri-vitaminler-x-c105085",
+            "children": []
+          },
+          {
+            "name": "Hasta Bezi & Temizlik",
+            "code": "hasta-bezi-ve-temizlik-x-c105547",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Bebek Bakım",
+        "code": "anne-bebek-bakim-x-c101414",
+        "children": [
+          {
+            "name": "Süt Arttırıcı İçecekler",
+            "code": "sut-arttirici-icecekler-x-c103763",
+            "children": []
+          },
+          {
+            "name": "Bebek Ek Besin",
+            "code": "bebek-ek-besin-x-c105500",
+            "children": []
+          },
+          {
+            "name": "Bebek Bezi",
+            "code": "bebek-bezi-x-c1363",
+            "children": []
+          },
+          {
+            "name": "Islak Mendil & Havlu",
+            "code": "islak-mendil-x-c101411",
+            "children": []
+          },
+          {
+            "name": "Bebek Kozmetik",
+            "code": "bebek-bakim-ve-kozmetik-x-c105559",
+            "children": []
+          },
+          {
+            "name": "Bebek Burun Aspiratörü",
+            "code": "bebek-burun-aspiratoru-y-s3613",
+            "children": []
+          },
+          {
+            "name": "Bebek Diş Fırçası",
+            "code": "bebek-dis-fircasi-x-c105560",
+            "children": []
+          },
+          {
+            "name": "Bebek Mamaları",
+            "code": "bebek-mamalari-x-c103753",
+            "children": []
+          },
+          {
+            "name": "Bebek Diş Macunu",
+            "code": "bebek-dis-macunu-x-c144838",
+            "children": []
+          },
+          {
+            "name": "Bebek Temizleme Pamuğu",
+            "code": "bebek-temizleme-pamugu-x-c144855",
+            "children": []
+          },
+          {
+            "name": "Bebek Güneş Kremi",
+            "code": "bebek-gunes-kremi-x-c103772",
+            "children": []
+          },
+          {
+            "name": "Bebek Pudrası",
+            "code": "bebek-pudrasi-y-s10417",
+            "children": []
+          },
+          {
+            "name": "Bebek Tırnak Makası",
+            "code": "bebek-tirnak-makasi-y-s3637",
+            "children": []
+          },
+          {
+            "name": "Bebek Pişik Kremi",
+            "code": "bebek-pisik-kremi-y-s3629",
+            "children": []
+          },
+          {
+            "name": "Bebek Yağı",
+            "code": "bebe-yagi-y-s7316",
+            "children": []
+          },
+          {
+            "name": "Bebek Bakım Seti",
+            "code": "bebek-bakim-seti-x-c108959",
+            "children": []
+          },
+          {
+            "name": "Bebek Şampuanı",
+            "code": "bebek-sampuani-x-c105562",
+            "children": []
+          },
+          {
+            "name": "Bebek Kolonyası",
+            "code": "bebek-pudrasi-ve-kolonyasi-x-c103774",
+            "children": []
+          },
+          {
+            "name": "Bebek Bakım Örtüsü",
+            "code": "bebek-bakim-ortusu-x-c144836",
+            "children": []
+          },
+          {
+            "name": "Bebek Ateş Ölçer",
+            "code": "bebek-ates-olcer-x-c144854",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Gıda",
+        "code": "gida-ve-icecek-x-c103946",
+        "children": [
+          {
+            "name": "Çay",
+            "code": "cay-x-c104000",
+            "children": []
+          },
+          {
+            "name": "Özel Gıda",
+            "code": "ozel-gida-urunu-x-c109242",
+            "children": []
+          },
+          {
+            "name": "Atıştırmalık",
+            "code": "atistirmalik-x-c103947",
+            "children": []
+          },
+          {
+            "name": "Kahvaltılık",
+            "code": "sut-ve-kahvaltilik-x-c103961",
+            "children": []
+          },
+          {
+            "name": "Kuru Gıda",
+            "code": "kuru-gida-x-c103970",
+            "children": []
+          },
+          {
+            "name": "Kahve",
+            "code": "kahve-x-c104004",
+            "children": []
+          },
+          {
+            "name": "Makarna",
+            "code": "makarna-x-c103978",
+            "children": []
+          },
+          {
+            "name": "Salça",
+            "code": "salca-x-c103981",
+            "children": []
+          },
+          {
+            "name": "Sıvı Yağ",
+            "code": "sivi-yaglar-x-c103982",
+            "children": []
+          },
+          {
+            "name": "Un",
+            "code": "un-x-c109358",
+            "children": []
+          },
+          {
+            "name": "Tuz & Baharat",
+            "code": "baharat-x-c103971",
+            "children": []
+          },
+          {
+            "name": "Çorba",
+            "code": "hazir-corba-x-c103974",
+            "children": []
+          },
+          {
+            "name": "Gevrek",
+            "code": "kahvaltilik-gevrek-x-c103964",
+            "children": []
+          },
+          {
+            "name": "Yulaf",
+            "code": "yulaf-ezmesi-y-s9355",
+            "children": []
+          },
+          {
+            "name": "Konserve",
+            "code": "konserveler-x-c103976",
+            "children": []
+          },
+          {
+            "name": "Şeker",
+            "code": "toz-seker-x-c145237",
+            "children": []
+          },
+          {
+            "name": "Süt",
+            "code": "sut-x-c104008",
+            "children": []
+          },
+          {
+            "name": "Pasta Süslemeleri",
+            "code": "pasta-susu-x-c145280",
+            "children": []
+          },
+          {
+            "name": "Bitki Çayları",
+            "code": "bitki-cayi-x-c144018",
+            "children": []
+          },
+          {
+            "name": "Gazsız İçecekler",
+            "code": "gazsiz-icecek-x-c109250",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Dondurulmuş & Hazır Gıda",
+        "code": "dondurulmus-gida-x-c109492",
+        "children": [
+          {
+            "name": "Dondurulmuş Hamur İşleri",
+            "code": "dondurulmus-hamur-isleri-x-c109493",
+            "children": []
+          },
+          {
+            "name": "Dondurulmuş Sebze",
+            "code": "dondurulmus-sebze-x-c109494",
+            "children": []
+          },
+          {
+            "name": "Dondurulmuş Meyve",
+            "code": "dondurulmus-meyve-x-c109495",
+            "children": []
+          },
+          {
+            "name": "Dondurulmuş Et Ürünleri",
+            "code": "dondurulmus-et-urunleri-x-c109496",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Atıştırmalık",
+        "code": "atistirmalik-x-c103947",
+        "children": [
+          {
+            "name": "Kuru Meyve",
+            "code": "meyve-kurusu-x-c144189",
+            "children": []
+          },
+          {
+            "name": "Kuruyemiş",
+            "code": "kuruyemis-x-c103953",
+            "children": []
+          },
+          {
+            "name": "Cips",
+            "code": "cips-x-c103949",
+            "children": []
+          },
+          {
+            "name": "Çikolata",
+            "code": "cikolata-x-c103950",
+            "children": []
+          },
+          {
+            "name": "Gofret",
+            "code": "gofret-x-c144188",
+            "children": []
+          },
+          {
+            "name": "Bisküvi",
+            "code": "biskuvi-x-c103948",
+            "children": []
+          },
+          {
+            "name": "Kraker",
+            "code": "kraker-x-c109635",
+            "children": []
+          },
+          {
+            "name": "Şekerleme",
+            "code": "sekerleme-x-c103956",
+            "children": []
+          },
+          {
+            "name": "Sakız",
+            "code": "sakiz-x-c103955",
+            "children": []
+          },
+          {
+            "name": "Jelibon",
+            "code": "jelibon-y-s5898",
+            "children": []
+          },
+          {
+            "name": "Protein Bar",
+            "code": "protein-bar-x-c110468",
+            "children": []
+          },
+          {
+            "name": "Sağlıklı Atıştırmalıklar",
+            "code": "saglikli-atistirmaliklar-x-c105095",
+            "children": []
+          },
+          {
+            "name": "Unlu Mamüller",
+            "code": "unlu-mamul-x-c109626",
+            "children": []
+          },
+          {
+            "name": "Kek",
+            "code": "kek-x-c105470",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Petshop",
+        "code": "pet-shop-x-c1142",
+        "children": [
+          {
+            "name": "Kedi Maması",
+            "code": "kedi-mamasi-x-c103588",
+            "children": []
+          },
+          {
+            "name": "Kedi Kumu",
+            "code": "kedi-kumu-x-c103584",
+            "children": []
+          },
+          {
+            "name": "Köpek Maması",
+            "code": "kopek-mamasi-x-c103620",
+            "children": []
+          },
+          {
+            "name": "Köpek Tasması",
+            "code": "kopek-tasmasi-x-c103631",
+            "children": []
+          },
+          {
+            "name": "Kuş Ürünleri",
+            "code": "kus-urunleri-x-c103635",
+            "children": []
+          },
+          {
+            "name": "Akvaryum Ürünleri",
+            "code": "akvaryum-urunleri-x-c103564",
+            "children": []
+          },
+          {
+            "name": "Kedi Box & Taşıma Çantaları",
+            "code": "kedi-ve-kopek-tasima-cantasi-x-c103592",
+            "children": []
+          },
+          {
+            "name": "Kedi Oyuncakları",
+            "code": "kedi-oyuncagi-x-c103590",
+            "children": []
+          },
+          {
+            "name": "Köpek Oyuncakları",
+            "code": "kopek-oyuncagi-x-c103624",
+            "children": []
+          },
+          {
+            "name": "Kedi Yaş Mamaları",
+            "code": "kedi-konserve-mamalari-x-c103581",
+            "children": []
+          },
+          {
+            "name": "Kedi Ödül Mamaları",
+            "code": "kedi-odulu-x-c103589",
+            "children": []
+          },
+          {
+            "name": "Köpek Ödül Mamaları",
+            "code": "kopek-odulu-x-c103622",
+            "children": []
+          },
+          {
+            "name": "Kısır Kedi Mamaları",
+            "code": "kisirlastirilmis-kedi-mamasi-y-s6026",
+            "children": []
+          },
+          {
+            "name": "Kedi Şampuanı",
+            "code": "kedi-sampuani-x-c105438",
+            "children": []
+          },
+          {
+            "name": "Su ve Mama Kapları",
+            "code": "kedi-ve-kopek-mama-su-kabi-x-c103587",
+            "children": []
+          },
+          {
+            "name": "Kedi Yatakları",
+            "code": "kedi-ve-kopek-yatagi-x-c103597",
+            "children": []
+          },
+          {
+            "name": "Köpek Yatakları",
+            "code": "kedi-ve-kopek-yatagi-x-c103597",
+            "children": []
+          },
+          {
+            "name": "Kuş Kafesleri",
+            "code": "kus-kafesi-x-c103640",
+            "children": []
+          },
+          {
+            "name": "Kuş Banyolukları",
+            "code": "kus-banyosu-x-c103638",
+            "children": []
+          },
+          {
+            "name": "Kuş Yemleri",
+            "code": "kus-yemi-x-c103647",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spor Alt Giyim",
+    "code": "spor-giyim-x-c101447",
+    "children": [
+      {
+        "name": "Eşofman Takımı",
+        "code": "esofman-takimi-x-c101452",
+        "children": []
+      },
+      {
+        "name": "Tayt",
+        "code": "spor-tayt-x-c101460",
+        "children": []
+      },
+      {
+        "name": "Şort",
+        "code": "spor-sort-x-c101458",
+        "children": []
+      },
+      {
+        "name": "Termal Giyim",
+        "code": "iclik-x-c103713",
+        "children": []
+      },
+      {
+        "name": "Çorap",
+        "code": "corap-x-c1038",
+        "children": []
+      },
+      {
+        "name": "Spor Pantolon",
+        "code": "spor-pantolon-x-c109028",
+        "children": []
+      },
+      {
+        "name": "Terlik",
+        "code": "spor-terlik-y-s11545",
+        "children": []
+      },
+      {
+        "name": "Eşofman",
+        "code": "esofman-x-c1049",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Fitness Kondisyon",
+    "code": "fitness-ve-kondisyon-x-c104273",
+    "children": [
+      {
+        "name": "Pilates Malzemeleri",
+        "code": "pilates-malzemeleri-x-c1146",
+        "children": []
+      },
+      {
+        "name": "Fitness Aletleri",
+        "code": "fitness-aletleri-x-c108957",
+        "children": []
+      },
+      {
+        "name": "Kondisyon Bisikleti",
+        "code": "kondisyon-bisikletleri-x-c104276",
+        "children": []
+      },
+      {
+        "name": "Koşu Bandı",
+        "code": "kosu-bantlari-x-c104277",
+        "children": []
+      },
+      {
+        "name": "Yoga Malzemeleri",
+        "code": "yoga-malzemeleri-x-c104280",
+        "children": []
+      },
+      {
+        "name": "Dambıl Seti",
+        "code": "dambil-seti-x-c109318",
+        "children": []
+      },
+      {
+        "name": "Ağırlık Plakaları",
+        "code": "dambillar-ve-agirlik-plakalari-x-c104287",
+        "children": []
+      },
+      {
+        "name": "Barfiks",
+        "code": "barfiks-ve-sinav-barlari-x-c104285",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "SAAT & AKSESUAR",
+    "code": "butik/liste/10/saat--aksesuar",
+    "children": [
+      {
+        "name": "Kadın",
+        "code": "kadin-aksesuar-x-g1-c27",
+        "children": [
+          {
+            "name": "Saat",
+            "code": "kadin-saat-x-g1-c34",
+            "children": []
+          },
+          {
+            "name": "Güneş Gözlüğü",
+            "code": "kadin-gunes-gozlugu-x-g1-c105",
+            "children": []
+          },
+          {
+            "name": "Takı",
+            "code": "kadin-taki-mucevher-x-g1-c28",
+            "children": []
+          },
+          {
+            "name": "Cüzdan",
+            "code": "kadin-cuzdan-x-g1-c1032",
+            "children": []
+          },
+          {
+            "name": "Kemer",
+            "code": "kadin-kemer-x-g1-c1093",
+            "children": []
+          },
+          {
+            "name": "Şapka",
+            "code": "kadin-sapka-x-g1-c1181",
+            "children": []
+          },
+          {
+            "name": "Atkı Bere Eldiven",
+            "code": "sr/kadin-sapka--bere--eldiven-x-g1-c101499",
+            "children": []
+          },
+          {
+            "name": "Şal & Fular",
+            "code": "kadin-sal-ve-fular-x-g1-c101433",
+            "children": []
+          },
+          {
+            "name": "Şemsiye",
+            "code": "semsiye-x-c1183",
+            "children": []
+          },
+          {
+            "name": "Gözlük Kabı",
+            "code": "gozluk-kabi-x-c108709",
+            "children": []
+          },
+          {
+            "name": "Saç Aksesuarı",
+            "code": "kadin-sac-aksesuarlari-x-g1-c101434",
+            "children": []
+          },
+          {
+            "name": "Hasır Bilezik",
+            "code": "hasir-bilezik-y-s4197",
+            "children": []
+          },
+          {
+            "name": "Burma Bilezik",
+            "code": "22-ayar-burma-bilezik-y-s4972",
+            "children": []
+          },
+          {
+            "name": "22 Ayar Bilezik",
+            "code": "22-ayar-bilezik-y-s3301",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Takı & Mücevher",
+        "code": "taki-mucevher-x-c28",
+        "children": [
+          {
+            "name": "Kolye",
+            "code": "kolye-x-c102",
+            "children": []
+          },
+          {
+            "name": "Küpe",
+            "code": "kupe-x-c1106",
+            "children": []
+          },
+          {
+            "name": "Bileklik",
+            "code": "bileklik-x-c101",
+            "children": []
+          },
+          {
+            "name": "Halhal",
+            "code": "halhal-x-c1062",
+            "children": []
+          },
+          {
+            "name": "Yüzük",
+            "code": "yuzuk-x-c103",
+            "children": []
+          },
+          {
+            "name": "Altın",
+            "code": "altin-x-c103532",
+            "children": []
+          },
+          {
+            "name": "Piercing",
+            "code": "piercing-x-c109007",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Elektronik Aksesuarlar",
+        "code": "elektronik-x-c104024",
+        "children": [
+          {
+            "name": "Telefon Kılıfı",
+            "code": "kapak-ve-kilif-x-c104026",
+            "children": []
+          },
+          {
+            "name": "Akıllı Saat",
+            "code": "akilli-saat-x-c1240",
+            "children": []
+          },
+          {
+            "name": "Akıllı Bileklik",
+            "code": "akilli-bileklik-x-c103111",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Erkek",
+        "code": "erkek-aksesuar-x-g2-c27",
+        "children": [
+          {
+            "name": "Saat",
+            "code": "erkek-saat-x-g2-c34",
+            "children": []
+          },
+          {
+            "name": "Güneş Gözlüğü",
+            "code": "erkek-gunes-gozlugu-x-g2-c105",
+            "children": []
+          },
+          {
+            "name": "Cüzdan & Kartlık",
+            "code": "erkek-cuzdan-kartlik-x-g2-c1353",
+            "children": []
+          },
+          {
+            "name": "Kemer",
+            "code": "erkek-kemer-x-g2-c1093",
+            "children": []
+          },
+          {
+            "name": "Bileklik",
+            "code": "erkek-bileklik-x-g2-c101",
+            "children": []
+          },
+          {
+            "name": "Şapka Bere Eldiven",
+            "code": "sr/erkek-sapka--bere--eldiven-x-g2-c101499",
+            "children": []
+          },
+          {
+            "name": "Kravat",
+            "code": "erkek-kravat-x-g2-c1101",
+            "children": []
+          },
+          {
+            "name": "Valiz",
+            "code": "valiz-x-c1202",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Çocuk Aksesuar",
+        "code": "cocuk-aksesuar-x-g3-c27",
+        "children": [
+          {
+            "name": "Saat",
+            "code": "cocuk-saat-x-g3-c34",
+            "children": []
+          },
+          {
+            "name": "Güneş Gözlüğü",
+            "code": "cocuk-gunes-gozlugu-x-g3-c105",
+            "children": []
+          },
+          {
+            "name": "Şapka",
+            "code": "cocuk-sapka-x-g3-c1181",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Top",
+    "code": "top-x-c104281",
+    "children": [
+      {
+        "name": "Basketbol Topu",
+        "code": "basketbol-topu-x-c109389",
+        "children": []
+      },
+      {
+        "name": "Futbol Topu",
+        "code": "futbol-topu-x-c109372",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "Çocuk Bisikletleri",
+    "code": "cocuk-bisikleti-x-c104529",
+    "children": []
+  },
+  {
+    "name": "Elektrikli Bisikletler",
+    "code": "elektrikli-bisiklet-x-c110349",
+    "children": []
+  },
+  {
+    "name": "Bisikletçi Ekipmanları",
+    "code": "bisiklet-aksesuarlari-x-c104581",
+    "children": []
+  },
+  {
+    "name": "Bisiklet Kaskları",
+    "code": "bisiklet-kaski-x-c145636",
+    "children": []
+  },
+  {
+    "name": "Protein Tozu",
+    "code": "protein-tozu-x-c104165",
+    "children": []
+  },
+  {
+    "name": "Amino Asit",
+    "code": "amino-asit-x-c104160",
+    "children": []
+  },
+  {
+    "name": "Karbonhidrat",
+    "code": "karbonhidrat-mass-gainer-x-c104161",
+    "children": []
+  },
+  {
+    "name": "L-Karnitin (CLA)",
+    "code": "l-karnitin-cla-x-c104163",
+    "children": []
+  },
+  {
+    "name": "Güç ve Performans",
+    "code": "guc-ve-performans-urunleri-x-c105094",
+    "children": []
+  },
+  {
+    "name": "Gıda Takviyesi & Vitaminler",
+    "code": "gida-takviyeleri-vitaminler-x-c105085",
+    "children": []
+  },
+  {
+    "name": "Kreatin",
+    "code": "kreatin-x-c104162",
+    "children": []
+  },
+  {
+    "name": "Shaker",
+    "code": "shaker-aksesuar-x-c104225",
+    "children": []
+  }
+]
