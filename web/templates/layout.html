@@ -141,20 +141,9 @@
 /* "Daha" menü oku: kapalıyken aşağı, açıkken yukarı bakar. */
 [data-nav-more] .nav-more-icon { transition: transform .2s ease; }
 [data-nav-more][aria-expanded="true"] .nav-more-icon { transform: rotate(180deg); }
-/* Navbar kategori panelleri (8 API'li sitenin ana kategorileri) */
+/* Navbar: sadece ana kategori linkleri */
 .mp-catbar-inner { gap: 0; }
 .mp-catlink { padding-left: 8px; padding-right: 8px; font-size: 12px; }
-.mp-navcat { position: relative; flex-shrink: 0; }
-.mp-navcat > summary { list-style: none; cursor: pointer; font-size: 12px; }
-.mp-navcat > summary::-webkit-details-marker { display: none; }
-.mp-navcat[open] > summary { color: var(--mp-primary); border-bottom-color: var(--mp-primary); }
-.mp-navcat .nav-caret { transition: transform .2s ease; }
-.mp-navcat[open] .nav-caret { transform: rotate(180deg); }
-.mp-navpanel { display: none; position: absolute; left: 0; top: 100%; margin-top: 2px; min-width: 210px; max-height: 70vh; overflow-y: auto; z-index: 80; background: var(--mp-surface); border: 1px solid var(--mp-border); border-radius: 12px; box-shadow: var(--mp-shadow); padding: 8px; }
-.mp-navcat[open] .mp-navpanel { display: grid; gap: 2px; }
-.mp-navpanel a { display: block; padding: 7px 9px; border-radius: 8px; font-size: 13px; color: var(--mp-text); text-decoration: none; white-space: nowrap; }
-.mp-navpanel a:hover { background: rgba(242,122,26,.12); color: var(--mp-primary); }
-.mp-navpanel a.mp-navpanel-all { font-weight: 800; color: var(--mp-primary); border-bottom: 1px solid var(--mp-border); margin-bottom: 4px; border-radius: 8px 8px 0 0; }
 </style>
 </head>
 <body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
@@ -203,25 +192,13 @@
         <a href="/compare" class="mp-catlink {{ 'active' if '/compare' in request.url.path else '' }}">Karşılaştır</a>
         <span class="mp-cat-sep" aria-hidden="true"></span>
         {% for c in nav_categories %}
-        <details class="mp-navcat">
-          <summary class="mp-catlink" title="{{ c.name }}"><span>{{ c.short or c.name }}</span><svg class="icon nav-caret" style="font-size:11px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></summary>
-          <div class="mp-navpanel">
-            <a href="{{ c.url }}" class="mp-navpanel-all">Tüm {{ c.name }} ürünleri →</a>
-            {% for sub in c.subcategories %}
-            <a href="{{ sub.url }}">{{ sub.name }}</a>
-            {% endfor %}
-          </div>
-        </details>
+        <a href="{{ c.url }}" class="mp-catlink" title="{{ c.name }}">{{ c.short or c.name }}</a>
         {% endfor %}
       </nav>
       <div class="relative" style="display:flex;align-items:center;flex-shrink:0">
         <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu" class="mp-catlink" style="background:none;border:0;cursor:pointer">Daha <svg class="icon nav-more-icon" style="font-size:12px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></button>
         <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-1 w-72 rounded-xl p-2 z-[70] shadow-xl max-h-[70vh] overflow-y-auto" style="background:var(--mp-surface);border:1px solid var(--mp-border)">
-          <p class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Trendcord Kategorileri</p>
-          {% for c in official_categories %}
-          <a href="/kategoriler/{{ c.name|urlencode }}" class="block px-3 py-1.5 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">{{ c.name }}</a>
-          {% endfor %}
-          <p class="px-3 py-1 mt-2 pt-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="border-top:1px solid var(--mp-border)">Diğer Sayfalar</p>
+          <p class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Diğer Sayfalar</p>
           <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
           <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Analizi</a>
           <a href="/alerts" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Alarmları</a>
