@@ -482,22 +482,27 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /* Kirik urun gorselleri icin temiz placeholder (dis CDN engellerine karsi) */
-document.addEventListener('error', function (e) {
-    var img = e.target;
+function tcFallbackImage(img) {
     if (!img || img.tagName !== 'IMG' || img.dataset.fallback !== 'product') return;
-    var box = img.closest('.mp-product-img');
+    var box = img.closest('.tc-product-img, .mp-product-img');
     if (!box || box.dataset.fallbackDone) return;
     box.dataset.fallbackDone = '1';
-    var card = img.closest('.mp-product');
+    var card = img.closest('.tc-product, .mp-product');
     var store = '';
     if (card) {
         var m = card.textContent.match(/([A-Za-zÇçİıÖöŞşÜüğĞ]+)\s+mağazasında/i);
         if (m) store = m[1];
     }
-    box.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--mp-muted)">' +
+    box.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--muted)">' +
         '<svg class="icon" style="font-size:34px;opacity:.5" aria-hidden="true"><use href="#i-inventory_2"/></svg>' +
         '<span style="font-size:11px">' + (store || 'Ürün görseli') + '</span></div>';
-}, true);
+}
+document.addEventListener('error', function (e) { tcFallbackImage(e.target); }, true);
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('img[data-fallback="product"]').forEach(function (img) {
+        if (img.complete && img.naturalWidth === 0) tcFallbackImage(img);
+    });
+});
 
 /* Navbar kategori panelleri: sadece biri acik kalsin, dis tiklayinca kapanirsin */
 document.addEventListener('DOMContentLoaded', function () {

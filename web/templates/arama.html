@@ -65,7 +65,7 @@
         <a href="/product/{{ p.product_id }}" class="tc-product">
           <div class="tc-product-img">
             {% if p.image_url %}
-            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" data-fallback="product">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" data-fallback="product">
             {% else %}
             <div class="tc-store-ph">{{ (p.marketplace or 'Ürün')|capitalize }}</div>
             {% endif %}

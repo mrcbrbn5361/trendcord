@@ -26,7 +26,10 @@ def tokens(text: str) -> List[str]:
 
 
 ACCESSORY_WORDS = ("kılıf", "kilif", "şarj", "sarj", "kablo", "kablosu", "kapak",
-                   "coruyucu", "koruyucu", "aksesuar", "stand", "tutucu", "powerbank")
+                   "koruyucu", "aksesuar", "stand", "tutucu", "powerbank",
+                   "cage", "rig", "case", "holder", "mount", "tripod", "lens",
+                   "screen", "filtre", "adapter", "adaptor", "nabız", "kordon",
+                   "çanta", "canta", "kolçak", "yedek", "tamir")
 
 
 def score(query: str, item: Dict[str, Any]) -> float:

@@ -19,7 +19,7 @@
     {% for p in products %}
     <a href="/product/{{ p.product_id if p.product_id is defined else 'mkt_' }}" class="tc-product" {% if not (p.product_id is defined) %}target="_blank" rel="noopener noreferrer"{% endif %}>
       <div class="tc-product-img">
-        {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" data-fallback="product">
+        {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" data-fallback="product">
         {% else %}<div class="tc-store-ph">{{ (p.marketplace or 'Ürün')|capitalize }}</div>{% endif %}
       </div>
       <div class="tc-product-info">
