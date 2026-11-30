@@ -99,7 +99,7 @@ img{max-width:100%;display:block}
 
 /* ---------- Search layout + filters ---------- */
 .tc-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start}
-.tc-sidebar{position:sticky;top:120px;display:grid;gap:12px}
+.tc-sidebar{position:sticky;top:120px;display:grid;gap:12px;max-height:calc(100vh - 130px);overflow-y:auto;padding-right:2px}
 .tc-filter h3{font-size:13px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
 .tc-filter .grp{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .tc-filter a{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;

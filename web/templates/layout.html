@@ -85,7 +85,7 @@
     <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
     <link rel="preload" href="/static/fonts/plus-jakarta-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/static/css/tailwind.min.v16.css">
-    <link rel="stylesheet" href="/static/css/trendcord.css?v=6">
+    <link rel="stylesheet" href="/static/css/trendcord.css?v=7">
     <link rel="preconnect" href="https://cdn.discordapp.com">
     <script type="application/ld+json">
     {
@@ -190,7 +190,11 @@
       <div class="relative" style="display:flex;align-items:center;flex-shrink:0">
         <button type="button" data-nav-more aria-expanded="false" aria-controls="navMoreMenu" class="mp-catlink" style="background:none;border:0;cursor:pointer">Daha <svg class="icon nav-more-icon" style="font-size:12px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></button>
         <div id="navMoreMenu" hidden class="absolute right-0 top-full mt-1 w-72 rounded-xl p-2 z-[70] shadow-xl max-h-[70vh] overflow-y-auto" style="background:var(--mp-surface);border:1px solid var(--mp-border)">
-          <p class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Diğer Sayfalar</p>
+          <p class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Trendcord Kategorileri</p>
+          {% for c in official_categories %}
+          <a href="/kategoriler/{{ c.name|urlencode }}" class="block px-3 py-1.5 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">{{ c.name }}</a>
+          {% endfor %}
+          <p class="px-3 py-1 mt-2 pt-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="border-top:1px solid var(--mp-border)">Diğer Sayfalar</p>
           <a href="/compare" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Karşılaştır</a>
           <a href="/endeks" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Endeksi</a>
           <a href="/analiz" class="block px-3 py-2 rounded-lg text-sm hover:bg-primary/10 hover:text-primary">Fiyat Analizi</a>
