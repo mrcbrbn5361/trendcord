@@ -1167,7 +1167,8 @@ async def glitch_page(request: Request):
 
 
 @app.get("/arama", response_class=HTMLResponse)
-async def arama(request: Request, q: str = Query(""), page: int = 1):
+async def arama(request: Request, q: str = Query(""), page: int = 1,
+                store: str = "", sort: str = ""):
     """Herkese acik urun arama: 8 sitenin tamamindan canli urunler, sayfalı."""
     _ensure_db()
     q = (q or "").strip()
@@ -1261,6 +1262,22 @@ async def arama(request: Request, q: str = Query(""), page: int = 1):
         results = apply_relevance(q, results)
         _cache_set(pool_key, {"results": results[:300], "tracked": tracked[:50]})
 
+    # Filtreler ve siralama (havuz cache'lendikten sonra uygulanir)
+    from collections import Counter
+    store_counts = Counter((r.get("marketplace") or "diger") for r in results)
+    if store:
+        def _matches(r):
+            if (r.get("marketplace") or "") == store:
+                return True
+            return any((o or {}).get("marketplace") == store for o in (r.get("offers") or []))
+        results = [r for r in results if _matches(r)]
+    if sort == "price_asc":
+        results.sort(key=lambda r: float(r.get("price") or r.get("current_price") or 0))
+    elif sort == "price_desc":
+        results.sort(key=lambda r: -float(r.get("price") or r.get("current_price") or 0))
+    elif sort == "rating":
+        results.sort(key=lambda r: -float(r.get("rating") or 0))
+
     total = len(results)
     total_pages = max(1, (total + per_page - 1) // per_page)
     page = min(page, total_pages)
@@ -1274,6 +1291,9 @@ async def arama(request: Request, q: str = Query(""), page: int = 1):
         "q": q,
         "results": page_results,
         "pagination": pagination,
+        "stores": sorted(store_counts.items(), key=lambda x: -x[1]),
+        "current_store": store,
+        "current_sort": sort,
         "tracked_count": len(tracked),
         "noindex": not bool(q),
         "active_page": "search",

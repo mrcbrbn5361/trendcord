@@ -1,118 +1,139 @@
 {% extends "layout.html" %}
-{% block title %}{% if q %}"{{ q }}" Arama Sonuçları - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
-{% block description %}Trendcord'da ürün ara, çoklu mağaza fiyatlarını karşılaştır, alarm kur.{% endblock %}
-
+{% block title %}{% if q %}"{{ q }}" Fiyatları - Trendcord{% else %}Ürün Ara - Trendcord{% endif %}{% endblock %}
+{% block description %}Trendcord'da ürün ara, 8 mağazada fiyat karşılaştır, en uygun ürünü bul.{% endblock %}
 {% block content %}
-<section class="mp-section">
-  <div class="mp-container">
-    <div class="mp-breadcrumb"><a href="/">Ana Sayfa</a> / <span>Arama</span>{% if q %} / <strong>{{ q }}</strong>{% endif %}</div>
-    <div class="mp-card mp-card-pad" style="margin-bottom:16px">
-      <h1 class="mp-section-title" style="margin-bottom:12px">{% if q %}"{{ q }}" için sonuçlar{% else %}Ürün Ara{% endif %}</h1>
-      <form action="/arama" method="GET" class="mp-hero-search" style="max-width:100%" role="search">
-        <label class="sr-only" for="q">Ara</label>
-        <input id="q" type="search" name="q" value="{{ q }}" placeholder="Ürün, marka veya model ara...">
-        <button type="submit">Ara</button>
-      </form>
-    </div>
+<div class="tc-wrap tc-main">
+  <div class="tc-crumb"><a href="/">Ana Sayfa</a> <span>/</span> <span>Arama</span>{% if q %} <span>/</span> <strong>{{ q }}</strong>{% endif %}</div>
 
-    {% if q %}
-      {% if results %}
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
-        <div style="font-size:14px;color:var(--mp-muted)"><strong style="color:var(--mp-text)">{{ pagination.total if pagination else results|length }}</strong> ürün bulundu{% if pagination and pagination.total_pages > 1 %} · Sayfa {{ pagination.page }}/{{ pagination.total_pages }}{% endif %}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <span class="mp-pill">Fiyat karşılaştır</span>
-          <span class="mp-pill">Alarm kur</span>
+  <div class="tc-card tc-pad" style="margin-bottom:18px">
+    <h1 class="tc-page-title">{% if q %}"{{ q }}" için fiyatlar{% else %}Ürün ara{% endif %}</h1>
+    <p class="tc-sub">Trendcord · 8 mağazada canlı fiyat karşılaştırması</p>
+    <form action="/arama" method="GET" class="tc-search" style="max-width:none;margin-top:14px" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" name="q" value="{{ q }}" placeholder="Ürün, marka veya model ara...">
+      {% if current_store %}<input type="hidden" name="store" value="{{ current_store }}">{% endif %}
+      {% if current_sort %}<input type="hidden" name="sort" value="{{ current_sort }}">{% endif %}
+      <button type="submit">Ara</button>
+    </form>
+  </div>
+
+  {% if q %}
+  {% if results %}
+  <div class="tc-layout">
+    <aside class="tc-sidebar">
+      <div class="tc-card tc-pad tc-filter">
+        <h3>Filtreler</h3>
+        <div class="grp">
+          <h3>Mağazalar</h3>
+          <a href="/arama?q={{ q|urlencode }}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="{{ 'active' if not current_store else '' }}">Tüm mağazalar <span class="cnt">{{ pagination.total }}</span></a>
+          {% for name, count in stores %}
+          <a href="/arama?q={{ q|urlencode }}&store={{ name|urlencode }}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="{{ 'active' if current_store == name else '' }}">{{ name|capitalize }} <span class="cnt">{{ count }}</span></a>
+          {% endfor %}
+        </div>
+        <div class="grp">
+          <h3>Sıralama</h3>
+          <a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if not current_sort else '' }}">Alaka</a>
+          <a href="/arama?q={{ q|urlencode }}&sort=price_asc{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if current_sort == 'price_asc' else '' }}">En düşük fiyat</a>
+          <a href="/arama?q={{ q|urlencode }}&sort=price_desc{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if current_sort == 'price_desc' else '' }}">En yüksek fiyat</a>
+          <a href="/arama?q={{ q|urlencode }}&sort=rating{% if current_store %}&store={{ current_store|urlencode }}{% endif %}" class="{{ 'active' if current_sort == 'rating' else '' }}">En yüksek puan</a>
         </div>
       </div>
-      <div class="mp-grid">
-        {% set ns = namespace(weak_started=false) %}
+      <div class="tc-card tc-pad">
+        <h3 style="font-size:13px;font-weight:800;margin:0 0 6px">Fiyat alarmı</h3>
+        <p class="tc-sub">Ürün fiyatı düşünce Discord'dan haberdar ol.</p>
+        <a href="/dashboard" class="tc-btn tc-btn-outline" style="width:100%;margin-top:10px">Panelle git →</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="tc-toolbar">
+        <div style="font-size:14px;color:var(--muted)"><strong style="color:var(--text)">{{ pagination.total }}</strong> ürün bulundu{% if pagination.total_pages > 1 %} · Sayfa {{ pagination.page }}/{{ pagination.total_pages }}{% endif %}</div>
+        <div class="tc-sort">
+          <span class="tc-pill">8 mağaza</span>
+          <span class="tc-pill">Canlı fiyat</span>
+        </div>
+      </div>
+
+      <div class="tc-results">
+        {% set ns = namespace(weak=false) %}
         {% for p in results %}
-        {% if not p.relevant and not ns.weak_started %}
-        <div style="grid-column:1/-1;border-top:1px solid var(--mp-border);padding-top:14px;margin-top:6px;color:var(--mp-muted);font-size:13px">Aşağıdakiler aramanla <strong>zayıf ilişkili</strong> ürünler (alaka skoru düşük):</div>
-        {% set ns.weak_started = true %}
+        {% if not p.relevant and not ns.weak %}
+        <div class="tc-line" style="grid-column:1/-1"></div>
+        <div style="color:var(--muted);font-size:13px;grid-column:1/-1">Aşağıdakiler aramanla <strong>zayıf ilişkili</strong> ürünler:</div>
+        {% set ns.weak = true %}
         {% endif %}
-        {% set is_tracked = p.product_id is defined %}
-        <a href="/product/{{ p.product_id }}" class="mp-product">
-          <div class="mp-product-img">
+        <a href="/product/{{ p.product_id }}" class="tc-product">
+          <div class="tc-product-img">
             {% if p.image_url %}
-            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="300" height="300" referrerpolicy="no-referrer" data-fallback="product">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" data-fallback="product">
             {% else %}
-            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;color:var(--mp-muted)">
-              <svg class="icon" style="font-size:34px;opacity:.5" aria-hidden="true"><use href="#i-inventory_2"/></svg>
-              <span style="font-size:11px">{{ (p.marketplace or 'Ürün')|capitalize }}</span>
-            </div>
+            <div class="tc-store-ph">{{ (p.marketplace or 'Ürün')|capitalize }}</div>
             {% endif %}
           </div>
-          <div class="mp-product-body">
-            <div class="mp-product-name">{{ p.name }}</div>
-            <div class="mp-price">
-              {% set price = p.current_price if p.current_price is defined and p.current_price else (p.price if p.price is defined and p.price else None) %}
-              {% if price %}{{ price|tl }} TL{% else %}<span style="color:var(--mp-muted);font-size:13px">Fiyat alınamadı</span>{% endif %}
+          <div class="tc-product-info">
+            <div class="tc-product-name">{{ p.name }}</div>
+            <div class="tc-product-meta">
+              {% if p.rating %}<span class="tc-stars">★</span> <span>{{ p.rating|round(1) }}</span>{% endif %}
+              {% if p.review_count %}<span>({{ p.review_count }})</span>{% endif %}
+              {% if p.free_cargo %}<span class="tc-badge tc-badge-green">Kargo bedava</span>{% endif %}
+              {% if p.campaign_name %}<span class="tc-badge tc-badge-brand">🎁 {{ p.campaign_name|truncate(38) }}</span>{% endif %}
+              {% if p.coupon %}<span class="tc-badge tc-badge-green">Kupon: {{ p.coupon }}</span>{% endif %}
             </div>
             {% if p.basket_price and p.basket_price < (p.current_price or p.price or p.basket_price) %}
-            <div class="mp-store-count" style="color:#16a34a;font-weight:700">Sepette {{ p.basket_price|tl }} TL</div>
+            <div class="tc-badge tc-badge-green">Sepette {{ p.basket_price|tl }} TL</div>
             {% endif %}
-            {% if p.campaign_name %}
-            <div class="mp-store-count" style="color:#16a34a">🎁 {{ p.campaign_name }}</div>
-            {% endif %}
-            {% if p.relevance_score is defined and p.relevance_score < 0.5 %}
-            <div class="mp-store-count" style="color:var(--mp-muted)">Alaka skoru {{ (p.relevance_score * 100)|int }}%</div>
-            {% endif %}
-            <div class="mp-store-count">
-              {% if p.marketplace %}{{ p.marketplace|capitalize }} mağazasında{% else %}Takip edilen ürün{% endif %}
-              {% if p.store_count and p.store_count > 1 %} · {{ p.store_count }} mağazada karşılaştır{% else %} · Trendcord'da incele{% endif %}
+            <div class="tc-product-bottom">
+              <div>
+                {% set price = p.current_price if p.current_price is defined and p.current_price else (p.price if p.price is defined and p.price else None) %}
+                {% if price %}
+                <span class="tc-price">{{ price|tl }} TL</span>
+                {% if p.original_price and p.original_price > price %}<span class="tc-price-old">{{ p.original_price|tl }} TL</span>{% endif %}
+                {% else %}<span style="color:var(--muted)">Fiyat alınamadı</span>{% endif %}
+                <div class="tc-offers">
+                  {% if p.store_count and p.store_count > 1 %}{{ p.store_count }} mağazada karşılaştır{% endif %}
+                  {% if p.offers %}{% for o in p.offers[:3] %} · {{ o.marketplace|capitalize }} {{ o.price|tl }} TL{% endfor %}{% endif %}
+                </div>
+              </div>
+              <span class="tc-store"><span class="tc-store-dot"></span>{{ (p.marketplace or 'Takip edilen')|capitalize }}</span>
             </div>
-            {% if p.offers and p.offers|length > 0 %}
-            <div style="font-size:11px;color:var(--mp-muted);margin-top:2px">
-              Diğer: {% for o in p.offers[:3] %}{{ o.marketplace|capitalize }} {{ o.price|tl }} TL{% if not loop.last %}, {% endif %}{% endfor %}
-            </div>
-            {% endif %}
-            <div style="margin-top:auto;padding-top:8px"><span class="mp-btn mp-btn-primary" style="width:100%">İncele</span></div>
           </div>
         </a>
         {% endfor %}
       </div>
-      {% if pagination and pagination.total_pages > 1 %}
-      <nav class="mp-pagination" aria-label="Sayfalama" style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:24px">
-        {% if pagination.has_prev %}
-        <a class="mp-pill" href="/arama?q={{ q|urlencode }}&page={{ pagination.page - 1 }}">← Önceki</a>
-        {% endif %}
+
+      {% if pagination.total_pages > 1 %}
+      <nav class="tc-pages" aria-label="Sayfalama">
+        {% if pagination.has_prev %}<a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&page={{ pagination.page - 1 }}">← Önceki</a>{% endif %}
         {% for n in range(1, pagination.total_pages + 1) %}
-          {% if n == pagination.page %}
-          <span class="mp-pill mp-pill-ok" aria-current="page">{{ n }}</span>
+          {% if n == pagination.page %}<span class="on">{{ n }}</span>
           {% elif n <= 2 or n >= pagination.total_pages - 1 or (n >= pagination.page - 2 and n <= pagination.page + 2) %}
-          <a class="mp-pill" href="/arama?q={{ q|urlencode }}&page={{ n }}">{{ n }}</a>
-          {% elif n == 3 or n == pagination.total_pages - 2 %}
-          <span style="color:var(--mp-muted);padding:0 2px">…</span>
+          <a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&page={{ n }}">{{ n }}</a>
           {% endif %}
         {% endfor %}
-        {% if pagination.has_next %}
-        <a class="mp-pill" href="/arama?q={{ q|urlencode }}&page={{ pagination.page + 1 }}">Sonraki →</a>
-        {% endif %}
+        {% if pagination.has_next %}<a href="/arama?q={{ q|urlencode }}{% if current_store %}&store={{ current_store|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&page={{ pagination.page + 1 }}">Sonraki →</a>{% endif %}
       </nav>
-      <p style="text-align:center;color:var(--mp-muted);font-size:12px;margin-top:8px">{{ pagination.total }} üründen {{ (pagination.page - 1) * pagination.per_page + 1 }}–{{ [pagination.page * pagination.per_page, pagination.total]|min }} arası gösteriliyor</p>
+      <p class="tc-note">{{ pagination.total }} üründen {{ (pagination.page - 1) * pagination.per_page + 1 }}–{{ [pagination.page * pagination.per_page, pagination.total]|min }} arası gösteriliyor</p>
       {% endif %}
-      {% else %}
-      <div class="mp-card mp-card-pad" style="text-align:center;padding:40px 20px">
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px">Sonuç bulunamadı</div>
-        <p style="color:var(--mp-muted);margin:0 0 16px">"{{ q }}" için sonuç bulunamadı. Farklı bir arama deneyin.</p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <a href="/dashboard" class="mp-btn mp-btn-primary">Panele Git</a>
-          <a href="/magazalar" class="mp-btn mp-btn-outline">Mağazalar</a>
-        </div>
-      </div>
-      {% endif %}
-    {% else %}
-      <div class="mp-card mp-card-pad">
-        <div style="font-weight:800;margin-bottom:8px">Popüler aramalar</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="mp-pill" href="/arama?q=iphone">iPhone</a>
-          <a class="mp-pill" href="/arama?q=airfryer">Airfryer</a>
-          <a class="mp-pill" href="/arama?q=laptop">Laptop</a>
-          <a class="mp-pill" href="/arama?q=kulakl%C4%B1k">Kulaklık</a>
-        </div>
-      </div>
-    {% endif %}
+    </div>
   </div>
-</section>
+  {% else %}
+  <div class="tc-card tc-empty">
+    <h3>Sonuç bulunamadı</h3>
+    <p>"{{ q }}" için ürün bulunamadı. Farklı bir arama deneyin.</p>
+    <a href="/" class="tc-btn tc-btn-primary">Ana sayfaya dön</a>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="tc-card tc-pad">
+    <h3 style="font-weight:800;margin-bottom:10px">Popüler aramalar</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="tc-pill" href="/arama?q=iphone">iPhone</a>
+      <a class="tc-pill" href="/arama?q=airfryer">Airfryer</a>
+      <a class="tc-pill" href="/arama?q=laptop">Laptop</a>
+      <a class="tc-pill" href="/arama?q=kulakl%C4%B1k">Kulaklık</a>
+      <a class="tc-pill" href="/arama?q=ruj">Ruj</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
 {% endblock %}
