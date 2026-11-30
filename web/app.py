@@ -818,7 +818,7 @@ async def endeks(request: Request):
     brands = db_instance.get_brand_stats(10) if db_instance else []
     ctx = template_context(request, {
         "index": idx, "queries": queries, "brands": brands,
-        "index_json": json.dumps([{"t": r["day"], "p": r["avg_price"]} for r in idx], ensure_ascii=False),
+        "index_json": [{"t": r["day"], "p": _safe_num(r["avg_price"])} for r in (idx or [])],
         "noindex": False, "active_page": "endeks",
     })
     return templates.TemplateResponse("endeks.html", ctx)
