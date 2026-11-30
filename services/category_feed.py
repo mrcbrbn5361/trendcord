@@ -98,6 +98,14 @@ def api_store_categories() -> list:
 JUNK_SUBS = {"sanal grup", "diğer", "diger", "tümü", "tumu", "tüm ürünler", "tüm kategoriler"}
 
 # Kanonik taksonomide alt kategorisi olmayan 3 temsilci kategori icin temiz liste.
+SHORT_LABELS = {
+    "Telefon & Aksesuar": "Telefon",
+    "Bilgisayar & Tablet": "Bilgisayar",
+    "Çiçek & Hediye": "Çiçek",
+    "Ses & Görüntü": "Ses",
+    "Oyun & Konsol": "Oyun",
+}
+
 CURATED_SUBS = {
     "Elektronik": ["Bilgisayar & Tablet", "Telefon & Aksesuar", "Beyaz Eşya",
                    "Ses & Görüntü", "Oyun & Konsol", "Küçük Ev Aletleri"],
@@ -122,6 +130,7 @@ def _category_item(cat: str, subs_map: dict, store_count: int = 0, limit: int = 
             break
     return {
         "name": cat.replace("&amp;", "&"),
+        "short": SHORT_LABELS.get(cat, cat.replace("&amp;", "&")),
         "url": base,
         "store_count": store_count,
         "subcategories": [

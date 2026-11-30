@@ -204,7 +204,7 @@
         <span class="mp-cat-sep" aria-hidden="true"></span>
         {% for c in nav_categories %}
         <details class="mp-navcat">
-          <summary class="mp-catlink"><span>{{ c.name }}</span><svg class="icon nav-caret" style="font-size:11px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></summary>
+          <summary class="mp-catlink" title="{{ c.name }}"><span>{{ c.short or c.name }}</span><svg class="icon nav-caret" style="font-size:11px" aria-hidden="true" focusable="false"><use href="#i-arrow_downward"/></svg></summary>
           <div class="mp-navpanel">
             <a href="{{ c.url }}" class="mp-navpanel-all">Tüm {{ c.name }} ürünleri →</a>
             {% for sub in c.subcategories %}
