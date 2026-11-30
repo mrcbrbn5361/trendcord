@@ -87,7 +87,7 @@ class TrendyolAdapter(MarketplaceAdapter):
         # 2) SSR HTML parse (API erisilemezse)
         try:
             from services.fetcher import fetch_html
-            res = fetch_html(f"https://www.trendyol.com/sr?q={quote_plus(str(query))}", timeout=20, allow_playwright=True)
+            res = fetch_html(f"https://www.trendyol.com/sr?q={quote_plus(str(query))}", timeout=20, allow_playwright=False)
             html = res.get("html") or ""
             rows = parse_cards(html, "trendyol", "https://www.trendyol.com", limit=limit)
             if rows:
@@ -214,7 +214,7 @@ class HepsiburadaAdapter(MarketplaceAdapter):
         # Eski HTML fallback
         from services.fetcher import fetch_html
         try:
-            res = fetch_html("https://www.hepsiburada.com/ara", params={"q": query}, timeout=20, allow_playwright=True)
+            res = fetch_html("https://www.hepsiburada.com/ara", params={"q": query}, timeout=20, allow_playwright=False)
             if int(res.get("status") or 0) >= 400:
                 return []
             return parse_cards(res.get("html") or "", "hepsiburada", "https://www.hepsiburada.com", limit=limit)

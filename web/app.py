@@ -1190,7 +1190,7 @@ async def arama(request: Request, q: str = Query(""), page: int = 1):
         try:
             from services.marketplace import search_all
             category = detect_category(q)
-            live = search_all(q, limit=150, category=category) or []
+            live = search_all(q, limit=80, category=category) or []
         except Exception:
             live = []
         # Canli sonuclari takip edilen urunle eslestir: gorsel/kampanya/sepet fiyati
