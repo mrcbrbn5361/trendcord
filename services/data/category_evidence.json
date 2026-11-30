@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-11-30",
+  "method": "reverse-api-engineer (public category APIs) + REA browser DOM/network evidence",
+  "note": "Akakce not included; only the merge model is analogous. Target content treated as untrusted data.",
+  "rea_observations": [
+    {
+      "site": "vatan",
+      "evidence_id": "ev_20ffaf5d6c638137e01a0aba483344e0f4aea7e131bdbdf7170a9d3bc6d3c5bb",
+      "observation": "Full homepage DOM captured (504 KB) with main navigation category links and subcategory anchors; menu.min.js observed in network.",
+      "confidence": "observed",
+      "limitations": "Only Vatan; other sites returned Cloudflare challenges or JS skeletons under headless Chromium."
+    },
+    {
+      "site": "hepsiburada",
+      "evidence_id": "ev_76c1b33a90cdbc6969572301f8057cde2ee9404fd04976f48aefd0b776ae9d51",
+      "observation": "Homepage loaded without Cloudflare block but DOM was a JS skeleton (1.8 KB); categories are client-rendered.",
+      "confidence": "observed",
+      "limitations": "No server-rendered category tree in DOM; API source needed."
+    },
+    {
+      "site": "pttavm",
+      "evidence_id": "ev_973d47a2467b1b42a08b7d8109480d39f97fdae081f38f445746effff5d818cb",
+      "observation": "Headless Chromium served a Cloudflare challenge; no category DOM available from REA.",
+      "confidence": "observed",
+      "limitations": "Bot protection; category codes must come from the discovered public API."
+    },
+    {
+      "site": "n11",
+      "evidence_id": "ev_85160e4e5bec0645c6e5d9e50bbc7ba86228a768626219fc67aa79e9ec2a673c",
+      "observation": "Cloudflare challenge under headless Chromium; no category DOM available from REA.",
+      "confidence": "observed",
+      "limitations": "Bot protection."
+    },
+    {
+      "site": "teknosa",
+      "evidence_id": "ev_fff9298e0bc819479a2cecf1d082216060b2714b8a9cc200d6f2bc760e32d9f3",
+      "observation": "Cloudflare 'Sorry, you have been blocked' page under headless Chromium.",
+      "confidence": "observed",
+      "limitations": "Bot protection."
+    }
+  ],
+  "merge_rules": [
+    "Ayni normalize edilmis isim tek kategori dugumunde toplanir; site listesi birlesir.",
+    "Alt kategorilerde ayni kural uygulanir; yeni isim yeni dugum olarak eklenir.",
+    "Bilinmeyen/isim benzerligi düsük varyantlar birlestirilmez."
+  ]
+}
