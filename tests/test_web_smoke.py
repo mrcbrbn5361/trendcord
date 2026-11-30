@@ -1,7 +1,7 @@
 """Trendcord web katmani duman testleri (CSRF, guvenlik basligi, rota kapilari).
 
 Calistirma:
-    COOKIE_SECURE=0 venv/bin/python tests/test_web_smoke.py
+    COOKIE_SECURE=0 RUN_SMOKE=1 venv/bin/python tests/test_web_smoke.py
 
 `COOKIE_SECURE=0` zorunludur: session cookie'si `Secure` isaretli oldugu icin
 tarayici benzeticisi duz HTTP uzerinde gondermez ve CSRF belirteci eslesmez.

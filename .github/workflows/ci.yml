@@ -34,13 +34,15 @@ jobs:
           cache: "pip"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
 
       # Gercek web katmanini (web.app) ayaga kaldirip rota/CSRF/guvenlik
       # basliklarini dogrular. COOKIE_SECURE=0 zorunlu (duz HTTP testi).
+      # RUN_SMOKE=1: dosya pytest koleksiyonunda atlanir, burada calistirilir.
       - name: Run smoke tests
         env:
           COOKIE_SECURE: "0"
+          RUN_SMOKE: "1"
         run: python tests/test_web_smoke.py
 
   cog-guards:
@@ -104,7 +106,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
 
       - name: Run unit tests
-        run: python -m pytest tests/test_db.py tests/test_mcp.py tests/test_scraper.py tests/test_intel.py tests/test_transparency.py tests/test_pricing.py tests/test_scraper.py tests/test_pricing.py -q
+        run: python -m pytest tests/ -q
