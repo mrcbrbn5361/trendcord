@@ -289,7 +289,9 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "web" / "templates"))
 
 # --- CSRF (durumsuz: oturum kimliginden turetir, ek depolama gerektirmez) ---
 def _csrf_secret() -> bytes:
-    raw = os.getenv("SECRET_KEY") or os.getenv("DISCORD_CLIENT_SECRET") or "trendcord-dev-csrf"
+    raw = os.getenv("SECRET_KEY")
+    if not raw:
+        raise RuntimeError("SECRET_KEY ortam degiskeni tanimli degil")
     return raw.encode("utf-8")
 
 

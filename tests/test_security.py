@@ -104,8 +104,10 @@ if products_fn:
 print("\n== Genel")
 check("SQL parametrik (string-format SELECT yok)",
       'q("SELECT * FROM products LIMIT' not in api_src)
-check("SECRET_KEY gercek (placeholder degil)",
-      'or "trendcord-dev-csrf"' in app_src)   # fallback var ama SECRET_KEY oncelikli
+check("CSRF sabit yedek degeri yok",
+      'or "trendcord-dev-csrf"' not in app_src)
+check("CSRF SECRET_KEY zorunlu (RuntimeError)",
+      'raise RuntimeError("SECRET_KEY' in app_src)
 
 # ---------------------------------------------------------------- 8) bot izinleri
 print("\n== Bot daveti en az yetkiyle")
